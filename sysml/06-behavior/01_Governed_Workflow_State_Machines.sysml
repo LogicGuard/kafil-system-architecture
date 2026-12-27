@@ -154,6 +154,56 @@ package KAFIL_Behavior_Architecture {
             accept HumanStopAuthorized via operatorPort
             if identityAndAuthorityValid
             then stopped;
+
+        transition decidingToStopped
+            first deciding
+            accept HumanStopAuthorized via operatorPort
+            if identityAndAuthorityValid
+            then stopped;
+
+        transition approvedToStopped
+            first approved
+            accept HumanStopAuthorized via operatorPort
+            if identityAndAuthorityValid
+            then stopped;
+
+        transition assessingToStopped
+            first assessing
+            accept HumanStopAuthorized via operatorPort
+            if identityAndAuthorityValid
+            then stopped;
+
+        transition implementingToStopped
+            first implementing
+            accept HumanStopAuthorized via operatorPort
+            if identityAndAuthorityValid
+            then stopped;
+
+        transition reviewToStopped
+            first postImplementationReview
+            accept HumanStopAuthorized via operatorPort
+            if identityAndAuthorityValid
+            then stopped;
+
+        transition decidingFaultToHold
+            first deciding
+            accept SystemFaultDetected via operatorPort
+            then hold;
+
+        transition approvedFaultToHold
+            first approved
+            accept SystemFaultDetected via operatorPort
+            then hold;
+
+        transition reviewFaultToHold
+            first postImplementationReview
+            accept SystemFaultDetected via operatorPort
+            then hold;
+
+        transition idleFaultToHold
+            first idle
+            accept SystemFaultDetected via operatorPort
+            then hold;
     }
 
     state def LawfulOptionLifecycle {
