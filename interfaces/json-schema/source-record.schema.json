@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:source-record:1.0.0",
+  "title": "KAFIL Source Record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sourceRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceSystemId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "collectedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "receivedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sourceAuthorizationRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contentDigest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purposeTag": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qualityStatus": {
+      "type": "string"
+    },
+    "retentionPolicyRef": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "sourceRecordId",
+    "sourceSystemId",
+    "sourceReference",
+    "collectedAt",
+    "receivedAt",
+    "sourceAuthorizationRef",
+    "contentDigest",
+    "schemaVersion",
+    "classification",
+    "purposeTag"
+  ]
+}
