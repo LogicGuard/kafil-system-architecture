@@ -1,0 +1,80 @@
+{
+  "registerId": "KAFIL-REG-F0-SOURCE-VARIANTS-0001",
+  "version": "1.0.0",
+  "status": "SOURCE_VARIANT_RECONCILIATION_REQUIRED",
+  "canonicalDecision": {
+    "decisionId": "ADR-005",
+    "rule": "F0 is accepted as a horizontal common data fabric, never an eighth layer."
+  },
+  "sourceVariants": [
+    {
+      "variantId": "F0-ARCH-2",
+      "sourceRepository": "LogicGuard/kafil.arch",
+      "sourcePath": "src/engine/architecture.ts",
+      "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
+      "recordCount": 2,
+      "components": [
+        {
+          "id": "F0-A",
+          "nameFa": "گذرگاه جریان رویداد",
+          "nameEn": "Event Streaming Bus",
+          "sourceSlaTarget": "< 10ms",
+          "input": [
+            "L1-L7 Events"
+          ],
+          "output": [
+            "Subscribed Microservices"
+          ]
+        },
+        {
+          "id": "F0-B",
+          "nameFa": "مخزن بردار حالت",
+          "nameEn": "Entity-State Store",
+          "sourceSlaTarget": "< 50ms",
+          "input": [
+            "Fusion Updates"
+          ],
+          "output": [
+            "COP & Decision Engine"
+          ]
+        }
+      ],
+      "interpretation": "Two legacy architecture-level F0 module variants. Their targets are source claims and are not measurements."
+    },
+    {
+      "variantId": "F0-ENGINES-PLUS-LEDGER",
+      "sourceDocument": "Source architecture batches / F0 design descriptions",
+      "sourceDocumentContext": "Earlier architecture descriptions summarized as six engines plus an evidence ledger",
+      "sourceRecordCount": 7,
+      "namedEngineCount": 6,
+      "ledgerCount": 1,
+      "componentNames": [],
+      "status": "DETAIL_RECOVERY_REQUIRED",
+      "notes": "Exact names, definitions and interface details for the six engines were not recovered in this source package. Do not fabricate them."
+    },
+    {
+      "variantId": "F0-CANDIDATE-CAPABILITIES",
+      "sourceDocument": "New engineering decomposition",
+      "sourceRecordCount": 8,
+      "components": [
+        "Event Backbone",
+        "Schema Registry",
+        "Data Catalog & Lineage",
+        "ESV Data Product",
+        "Evidence Integrity Ledger",
+        "API & Integration Gateway",
+        "Identity & Policy Integration",
+        "Observability & Audit Pipeline"
+      ],
+      "status": "PROPOSED_NOT_ACCEPTED",
+      "notes": "Eight cross-cutting capability slices used as working decomposition; not approved as final service boundaries."
+    }
+  ],
+  "resolutionRules": [
+    "Preserve each source variant and its original count.",
+    "Do not add F0 elements to the 69 vertical module count.",
+    "Do not assign domain-owned business write models to F0.",
+    "Resolve overlap through capability ownership, data contracts, service boundaries and ADR updates.",
+    "F0 candidate capabilities may be merged or split after on-prem technology and operational ownership review."
+  ]
+}
