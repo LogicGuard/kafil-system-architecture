@@ -75,14 +75,14 @@ Information progression is L1→L7. Reverse command and feedback paths represent
 | System context | A conceptual platform-boundary view and initial actor/external-system set | Preliminary context view | Complete actor catalogue, external-system agreements, trust zones and interface ownership |
 | Functional architecture | L1–L7 and F0 definitions, flow semantics and source alignment | Source-aligned functional baseline | Complete function decomposition and allocation to internal systems/modules |
 | Source module catalogue | 69/69 source module records imported with source IDs and canonical repository IDs | Source inventory | A complete internal design for all 69 modules |
-| Module detail | Legacy source has I/O detail for 42 matched modules; four guarded L1 modules now have proposed internal-design drafts; 65 modules remain without an accepted internal design | Partial source and design detail | Complete module contracts, subcomponents, state, algorithms, technology and verification |
+| Module detail | Legacy source has I/O detail for 42 matched modules; four guarded L1 and seven guarded L2 modules now have proposed internal-design drafts; 58 modules remain NOT_DESIGNED | Partial source and design detail | Complete module contracts, subcomponents, state, algorithms, technology and verification |
 | Diagram atlas | 133 source diagram specifications across 15 categories | Source specification inventory | 133 rendered, reconciled, validated engineering diagrams |
-| Curated diagrams | 30 Mermaid architecture views (DGM-000–DGM-029) | Controlled review views | Formal SysML equivalence and validation of every view |
+| Curated diagrams | 37 Mermaid architecture views (DGM-000–DGM-036) | Controlled review views | Formal SysML equivalence and validation of every view |
 | Domain model | DA1 and DM1 source variants; seven proposed context candidates | Conflict-preserving proposal | Canonical context count, final boundaries, ownership and domain language |
 | Service decomposition | 26 candidate service families cover 68 source modules; M7-D remains recorded but outside operational decomposition | Candidate only | Accepted service boundaries, owners, runtime, persistence and operational model |
 | F0 | Three preserved source variants (2 legacy components, 6 unnamed engines + ledger, 8 engineering capabilities); six-component logical design; 12 interface classes and 17-row source crosswalk | Proposed internal design; engine recovery, ESV ownership, evidence-ledger split, event mapping and technologies remain unresolved | Accepted F0 component ownership, ESV/ADR-003, full event/contract coverage, selected products and verification evidence |
 | Data/API/event contracts | 30 JSON Schema drafts; logical OpenAPI 3.1 and AsyncAPI 3.0 contracts | Draft contracts | Provisioned endpoints/topics, conformance tooling, provider/consumer tests and production security |
-| SysML | 21 packages registered in the model manifest | Registered model inventory | Parser validation, semantic validation and verified traceability |
+| SysML | 22 packages registered in the model manifest | Registered model inventory | Parser validation, semantic validation and verified traceability |
 | On-prem deployment | Logical network and runtime views, technology trade studies and capacity methods | Reference design | Approved bill of materials, platform distribution, network configuration, capacity results and site acceptance |
 | Executable software | Source Intake vertical-slice prototype | Prototype only | Production authentication, complete interface conformance, reliable event delivery, integration and operational qualification |
 | Federated Edge | Proposed logical topology, candidate component responsibilities, Edge requirements, FMEA and interface control draft | Conceptual reference architecture | Accepted Edge architecture and every technical selection listed in Section 6 |
@@ -180,6 +180,10 @@ A technology is not “selected” until the decision, version, deployment role,
 
 ## 8. Controlled next design sequence
 
+### L2 detailed module design draft added
+
+Seven L2 module sheets are indexed in `module-catalog/internal-designs/l2-README.md`. These define guarded, aggregate, non-personal, public/authorized or integrity-focused scopes. They remain proposed. The FUS-02 mixed-gate conflict is tracked as OPEN-049 and must be resolved before service implementation.
+
 ### F0 internal design draft added
 
 The proposed F0 system definition is recorded in `docs/04-logical-architecture/systems/SYS-PLT-001-common-data-fabric.md`. It defines six logical components, 12 interface classes and a 17-row crosswalk over the three preserved source variants. The design keeps API Gateway, identity/policy authority and observability/protected audit in adjacent platform systems, treats ESV as a conditional read-only product, and separates F0 integrity primitives from FUS-05 domain evidence records. The package is not accepted and no technology is selected.
@@ -190,7 +194,7 @@ The proposed Edge technology reference is recorded in `docs/08-deployment-infras
 
 ### 8.0.2 Guarded L1 module design drafts created
 
-Four L1 modules with source gate `ALLOWED_WITH_GUARDS` now have proposed internal-design documents and diagrams: M1-E, M1-F, M1-G and M1-I (DGM-024–DGM-027). Their designs are aggregate/public/enterprise and standards-monitoring scopes only. The other 65 module designs remain `NOT_DESIGNED`; in particular, all modules gated `RESTRICTED_REDESIGN` remain without operational internal designs.
+Four L1 modules with source gate `ALLOWED_WITH_GUARDS` have proposed internal-design documents and diagrams: M1-E, M1-F, M1-G and M1-I (DGM-024–DGM-027). Seven L2 modules with the same gate now also have proposed internal-design documents and diagrams: M2, M4, M2-B, M2-C, M2-E, M2-G and M2-H (DGM-030–DGM-036). The other 58 module designs remain `NOT_DESIGNED`; all modules gated `RESTRICTED_REDESIGN` remain without operational internal designs. FUS-02 continues to have a restricted service-level gate because its current candidate boundary includes restricted M2-A/M2-F; M2/M2-C/M2-E module drafts do not authorize that service for deployment.
 
 ### 8.0 Current package created
 
