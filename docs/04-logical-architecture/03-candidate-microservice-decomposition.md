@@ -39,7 +39,7 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 | `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | M7-G, M7-I | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-OPS-05` Alert & Incident Management | BC-OPS | L7 | M7-H | `RESTRICTED_REDESIGN` |
 
-**Coverage:** 68 of 69 source modules are mapped to 25 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
+**Coverage:** 68 of 69 source modules are mapped to 26 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
 
 ## 3. Cross-cutting F0 service candidates
 
