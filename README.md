@@ -21,18 +21,21 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - 133/133 diagram specifications imported across 15 source categories.
 - Partial interface details available for 42 modules; 27 modules have no detailed input/output record in the legacy architecture source.
 - The two source module catalogues disagree in at least one field for all 42 matched records; both versions are preserved with a discrepancy register.
-- 17 top-level derived system requirements modeled and allocated to verification cases.
+- 17 top-level derived system requirements modeled and allocated to six SysML verification cases.
 - Source code states a 90-requirement total (50 IR + 40 OR), but all 90 fully expanded requirement statements are not present in the recovered model data. Eight explicit legacy requirement examples are recorded separately.
 - 26 candidate service families map 68 modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
+- Candidate operating profiles define proposed aggregate ownership, logical events and service dependencies; owner, persistence, criticality and SLO remain TBD.
 - 13 ontology entities and 13 legacy SysML engineering records imported with source status explicitly unverified.
 - DA1/DM1 bounded-context conflicts and competing F0 decompositions are machine-registered and preserved.
 - Eight F0 cross-cutting service candidates are tracked separately.
-- SysML structure, context, requirements, data contracts, application interfaces, behavior and verification-case definitions created.
-- Eight initial JSON Schemas drafted for data/event contracts.
+- 15 proposed aggregate roots plus one separate read-only ESV data product are catalogued.
+- 22 draft JSON Schemas, an OpenAPI 3.1 logical API contract and an AsyncAPI 3.0 logical event contract are present. All interfaces remain proposed and are not provisioned endpoints/topics.
+- SysML structure, context, requirements, data contracts, domain model, application interfaces, behavior and verification-case definitions created.
 - On-premises deployment, data ownership, security, privacy, integration, AI/ML and quality-attribute baselines documented.
 - Service operations, NIST-aligned incident response, alert routing, on-call and RACI frameworks documented.
 - Architecture issue register currently tracks 23 open items.
-- **SysML parser validation has not yet been executed.** No production service or performance target is claimed as implemented or verified.
+- **SysML parser validation has not yet been executed.** OpenAPI/AsyncAPI YAML parsing and structural checks are being added to CI; a dedicated OpenAPI/AsyncAPI specification validator is not yet configured.
+- No production service or performance target is claimed as implemented or verified.
 
 ## Repository map
 
@@ -42,17 +45,19 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - `docs/03-functional-architecture/` — L1–L7 functional architecture and atlas index
 - `docs/04-logical-architecture/` — logical architecture, DDD context map and service decomposition
 - `docs/05-data-architecture/` — ownership, data products, integration, classification, retention, glossary and aggregate boundaries
+- `docs/06-ai-ml-architecture/` — AI/ML lifecycle, model governance and RAG
 - `docs/07-security-governance/` — security, privacy, safety and governance controls
 - `docs/08-deployment-infrastructure/` — on-premises deployment and network segmentation
 - `docs/09-operational-architecture/` — behavioral workflow, service operations, incident, on-call and RACI baselines
 - `docs/10-verification-validation/` — validation plan, verification cases and quality attributes
 - `docs/diagrams/` — controlled Mermaid architecture views
-- `interfaces/json-schema/` — 19 versioned JSON Schema drafts (data, incident, alert, service catalogue, model card)
+- `interfaces/` — JSON Schema, OpenAPI and AsyncAPI logical contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service crosswalks
 - `requirements/` — derived system and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
 - `sysml/` — textual SysML v2 source models
 - `traceability/` — requirements, modules, services and diagrams
+- `tooling/` — static consistency and contract checks
 - `validation/` — issue register and evidence tracking
 
 ## Primary engineering artifacts
@@ -62,16 +67,21 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 | Full 69-module source catalogue | [69-module-source-catalog.json](module-catalog/69-module-source-catalog.json) |
 | 69-module enriched catalogue | [69-module-enriched-catalog.json](module-catalog/69-module-enriched-catalog.json) |
 | Candidate microservice catalogue | [candidate-service-catalog.json](module-catalog/candidate-service-catalog.json) |
+| Candidate service operating profiles | [candidate-service-operating-profiles.json](module-catalog/candidate-service-operating-profiles.json) |
 | Module-to-service crosswalk | [module-to-service-crosswalk.csv](module-catalog/module-to-service-crosswalk.csv) |
+| Service dependency matrix | [service-dependency-matrix.csv](traceability/service-dependency-matrix.csv) |
 | Implementation boundary matrix | [implementation-boundary-matrix.md](module-catalog/implementation-boundary-matrix.md) |
 | 133 source diagram specifications | [diagram-atlas-133.json](source-register/diagram-atlas-133.json) |
 | Source discrepancy register | [module-source-discrepancies.csv](traceability/module-source-discrepancies.csv) |
 | System requirements SysML | [01_System_Requirements.sysml](sysml/03-requirements/01_System_Requirements.sysml) |
 | Functional SysML model | [01_Functional_Architecture.sysml](sysml/02-structure/01_Functional_Architecture.sysml) |
+| Domain SysML model | [02_Domain_Model.sysml](sysml/05-interfaces/02_Domain_Model.sysml) |
 | Application/service SysML model | [01_Candidate_Service_Architecture.sysml](sysml/04-application/01_Candidate_Service_Architecture.sysml) |
 | Behavioral SysML model | [01_Governed_Workflow_State_Machines.sysml](sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml) |
 | Verification-case SysML | [01_Verification_Cases.sysml](sysml/07-verification/01_Verification_Cases.sysml) |
-| JSON Schema drafts (19) | [interfaces/json-schema](interfaces/json-schema) |
+| JSON Schema drafts (22) | [interfaces/json-schema](interfaces/json-schema) |
+| OpenAPI 3.1 logical API | [kafil-platform.openapi.yaml](interfaces/openapi/kafil-platform.openapi.yaml) |
+| AsyncAPI 3.0 event catalogue | [kafil-events.asyncapi.yaml](interfaces/asyncapi/kafil-events.asyncapi.yaml) |
 | Domain glossary | [05-canonical-domain-glossary.md](docs/05-data-architecture/05-canonical-domain-glossary.md) |
 | Aggregate boundaries | [06-aggregate-boundaries-and-invariants.md](docs/05-data-architecture/06-aggregate-boundaries-and-invariants.md) |
 | DDD aggregate catalogue | [ddd-aggregate-catalog.json](module-catalog/ddd-aggregate-catalog.json) |
