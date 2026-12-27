@@ -79,11 +79,20 @@ package KAFIL_Application_Architecture {
     // KAFIL-SVC-KNW-01 | BC-KNW | source modules M3-A, M3-B, M3-J
     part def KAFIL_SVC_KNW_01 :> KAFIL_ServiceEndpoint;
 
-    // KAFIL-SVC-KNW-02 | BC-KNW | source modules M3-C, M3-D, M3-I
-    part def KAFIL_SVC_KNW_02 :> KAFIL_ServiceEndpoint;
+    // KAFIL-SVC-KNW-02 | BC-KNW | M3-D | restricted source trace only
+    part def KAFIL_SVC_KNW_02 :> KAFIL_RestrictedServicePlaceholder;
 
-    // KAFIL-SVC-KNW-03 | BC-KNW | source modules M3-E, M3-F, M3-G, M3-H
-    part def KAFIL_SVC_KNW_03 :> KAFIL_ServiceEndpoint;
+    // KAFIL-SVC-KNW-04 | BC-KNW | M3-C | proposed guarded theory/invariant extraction
+    part def KAFIL_SVC_KNW_04 :> KAFIL_ServiceEndpoint;
+
+    // KAFIL-SVC-KNW-05 | BC-KNW | M3-I | proposed guarded long-horizon trends
+    part def KAFIL_SVC_KNW_05 :> KAFIL_ServiceEndpoint;
+
+    // KAFIL-SVC-KNW-03 | BC-KNW | M3-E, M3-F, M3-G | restricted source trace only
+    part def KAFIL_SVC_KNW_03 :> KAFIL_RestrictedServicePlaceholder;
+
+    // KAFIL-SVC-KNW-06 | BC-KNW | M3-H | authorized defensive vulnerability assessment only
+    part def KAFIL_SVC_KNW_06 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-DEC-01 | BC-DEC | source modules M7, M4-G
     part def KAFIL_SVC_DEC_01 :> KAFIL_ServiceEndpoint;
@@ -181,7 +190,10 @@ package KAFIL_Application_Architecture {
     part def BC_Knowledge {
         part knw_01 : KAFIL_SVC_KNW_01; // Hypothesis & Causal Analysis
         part knw_02 : KAFIL_SVC_KNW_02; // Pattern & Trend Knowledge
-        part knw_03 : KAFIL_SVC_KNW_03; // Systemic Risk & Resilience Analysis
+        part knw_03 : KAFIL_SVC_KNW_03; // Restricted Adversarial & Threat Analysis — Source Trace Only
+        part knw_04 : KAFIL_SVC_KNW_04; // Governed Theory & Invariant Extraction
+        part knw_05 : KAFIL_SVC_KNW_05; // Long-Horizon Trend Analysis
+        part knw_06 : KAFIL_SVC_KNW_06; // Authorized Defensive Vulnerability Assessment
     }
 
     part def BC_Decision_Governance {
