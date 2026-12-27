@@ -46,6 +46,14 @@
       "purpose": "17 derived top-level system requirement definitions."
     },
     {
+      "package": "KAFIL_Derived_Architecture_Requirements",
+      "path": "sysml/03-requirements/02_Derived_Architecture_Requirements.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture"
+      ],
+      "purpose": "16 engineering-derived architecture requirements; distinct from source requirement inventory."
+    },
+    {
       "package": "KAFIL_System_Context",
       "path": "sysml/01-context/01_System_Context.sysml",
       "dependsOn": [
