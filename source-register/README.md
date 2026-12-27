@@ -4,20 +4,42 @@
 
 This register protects the integrity of project inputs. Source statements, derived engineering interpretations, and newly proposed design decisions must remain distinguishable.
 
-## Source inventory
+## Primary sources and archived snapshots
+
+| Source | New-repo artifact | Source revision / identifier | Status |
+|---|---|---|---|
+| 69-module catalogue | `module-catalog/69-module-source-catalog.json` | `deliveryDocumentData.ts` · blob `a75c1095aa0749667ed08dca7eec02b35791686a` | 69/69 imported |
+| 133-diagram atlas | `source-register/diagram-atlas-133.json` | `diagramAtlasData.ts` · blob `78d0a3c8ea46d94cf9bad0e0e075a950873cd8af` | 133/133 imported |
+| Architecture engine | `source-register/snapshots/legacy-architecture.ts` | `architecture.ts` · blob `8963d68bf5893c6e99436962fb482de8b4b7c368` | Snapshot archived |
+| Initial SysML package records | `source-register/snapshots/legacy-sysmlData.ts` | `sysmlData.ts` · blob `925c0bb5fb9e23e48ca28d8c4c749d7e66a2fa32` | Snapshot archived |
+| Sequence and system design rows | `source-register/snapshots/legacy-sysmlSequenceData.ts` | `sysmlSequenceData.ts` · blob `5ff86a43d7ec5aaa939ed6470ef06f6e59cd9466` | Snapshot archived |
+| Ontology and engineering records | `source-register/snapshots/legacy-palantirOntologyData.ts` | `palantirOntologyData.ts` · blob `018fe2776b6b160b69e57c9b4fa07e40c4dd940b` | Snapshot archived |
+| Delivery document source | `source-register/snapshots/legacy-deliveryDocumentData.ts` | `deliveryDocumentData.ts` · same blob as module catalogue | Snapshot archived |
+| Diagram atlas source | `source-register/snapshots/legacy-diagramAtlasData.ts` | `diagramAtlasData.ts` · same blob as atlas import | Snapshot archived |
+
+## Conversation source inventory
 
 | Source | Known content | Status |
 |---|---|---|
-| Existing repository `LogicGuard/kafil.arch` | Architecture atlas, 69-module catalogue, 133 diagram identifiers, initial SysML-like data, ontology and delivery-document data | Available; requires controlled extraction and crosswalk |
-| Conversation source `4.5.6.md` | Earlier architecture batches including L3/L4 and other system design material | Available |
-| Conversation source `7, 8.md` | Data architecture, data models, data flows and governance | Available |
-| Batch 11–12 | Security, deployment, network, Kubernetes, CI/CD, HA, DR and federation | Partially consolidated |
-| Batch 13 | AI/ML architecture | Partially consolidated |
-| Batch 14 | Operational architecture | Partially consolidated |
-| Batch 15 | Behavioral architecture and state models | Partially consolidated |
-| Batch 16 | DevOps and governance | Partially consolidated |
-| Batch 17 | QA, business and DDD material | Partial; BR5 and DM1–DM4 missing |
-| Batch 03, 05, 09, 10 | Source batches referenced by project history | Recovery required |
+| `4.5.6.md` | Earlier architecture batches including L3/L4 and related system-design material | Available in conversation/library source; import/line-level traceability pending |
+| `7, 8.md` | Data architecture, data models, data flows and governance | Available in conversation/library source; import/line-level traceability pending |
+| Batch 11–12 | Security, deployment, network, Kubernetes, CI/CD, HA, DR and federation | Content consolidated from prior review; independent source-pack archive pending |
+| Batch 13 | AI/ML architecture | Content consolidated from prior review; independent source-pack archive pending |
+| Batch 14 | Operational architecture | Content consolidated from prior review; independent source-pack archive pending |
+| Batch 15 | Behavioral architecture and state models | Content consolidated from prior review; independent source-pack archive pending |
+| Batch 16 | DevOps and governance | Content consolidated from prior review; independent source-pack archive pending |
+| Batch 17 | QA, business and DDD material | Partial. BR5 and DM1–DM4 diagram specifications do exist in the 133-item atlas; full independent detailed source packs remain recovery-needed |
+| Batch 03, 05, 09, 10 | Source batches referenced by project history | Independent source content recovery required |
+
+## Diagram completeness clarification
+
+The source atlas includes all 133 diagram identifiers and their structured card specifications, including BR5, DM1, DM2, DM3 and DM4. The atlas import preserves category, title, standard, archetype, layer accent, core label, nodes, flow note and metric tag.
+
+A diagram card/specification is not equivalent to a full detailed engineering source pack, rendered diagram, validated SysML model, or included PDF page. These evidence states are tracked separately.
+
+## Legacy model inventory
+
+See `source-register/legacy-model-inventory.json` for the inventory of the original SysML-like package records, sequence messages, ontology entities and engineering records. Those source objects are not automatically treated as normatively valid SysML v2 constructs or verified measurements.
 
 ## Provenance labels
 
