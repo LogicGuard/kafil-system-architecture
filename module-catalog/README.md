@@ -57,3 +57,8 @@ The following four L1 records have proposed internal design sheets under `intern
 - M1-I — Global Standards & Regulatory Change Monitor.
 
 All four carry source gate `ALLOWED_WITH_GUARDS`; all other 65 module records remain `NOT_DESIGNED` in the internal-design register. Eight restricted L1 source modules remain source traceability only for operational design.
+
+
+## L2 guarded module drafts
+
+See [internal-designs/l2-README.md](internal-designs/l2-README.md) for seven proposed L2 internal design sheets. M2-A, M2-D and M2-F remain restricted and without operational internal designs. FUS-02 remains service-gated RESTRICTED_REDESIGN.
