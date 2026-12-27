@@ -1,6 +1,7 @@
 package KAFIL_Edge_Intelligence_Architecture {
     public import KAFIL_Application_Architecture::*;
     public import KAFIL_Data_Contracts::*;
+    public import KAFIL_Edge_Requirements::*;
 
     enum def KAFIL_EdgeNodeState {
         enum Registered;
