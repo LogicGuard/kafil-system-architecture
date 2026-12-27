@@ -45,11 +45,20 @@
       "purpose": "Human roles, external actors and platform context interactions."
     },
     {
+      "package": "KAFIL_Domain_Model",
+      "path": "sysml/05-interfaces/02_Domain_Model.sysml",
+      "dependsOn": [
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Canonical entity, temporal relation, hypothesis, causal model, plan, model, workflow and incident concepts."
+    },
+    {
       "package": "KAFIL_Application_Architecture",
       "path": "sysml/04-application/01_Candidate_Service_Architecture.sysml",
       "dependsOn": [
         "KAFIL_Functional_Architecture",
-        "KAFIL_Data_Contracts"
+        "KAFIL_Data_Contracts",
+        "KAFIL_Domain_Model"
       ],
       "purpose": "Candidate services grouped by proposed bounded contexts, typed event ports and API interfaces."
     },
