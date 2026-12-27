@@ -307,8 +307,8 @@
     {
       "serviceId": "KAFIL-F0-SVC-04",
       "name": "ESV Data Product",
-      "edgeMode": "CENTRAL_FUSION_OWNED; Edge read-only snapshot cache",
-      "constraints": "Versioned immutable snapshot; no local writes or stale-snapshot concealment."
+      "edgeMode": "CENTRAL_OWNER_TBD; Edge read-only snapshot cache only after approval",
+      "constraints": "No Edge ESV snapshot cache until an eligible owner and producer, data classification, purpose, freshness and retention policy are approved; no local writes."
     },
     {
       "serviceId": "KAFIL-F0-SVC-05",
