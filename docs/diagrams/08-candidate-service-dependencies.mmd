@@ -1,8 +1,12 @@
 %% Status: PROPOSED CANDIDATE MAP; no service boundary is accepted or technology-selected
 flowchart LR
   subgraph L1["BC-COL · Collection"]
-    C1["COL-01 Source Intake"]
-    C2["COL-02 Economic Observations"]
+    C1["COL-01 Restricted · policy/designation source trace"]
+    C2["COL-02 Restricted · maritime/crypto source trace"]
+    C3["COL-03 Standards / regulatory changes"]
+    C4["COL-04 Sales channel aggregates"]
+    C5["COL-05 Technology / patent trends"]
+    C6["COL-06 Infrastructure resilience indicators"]
   end
   subgraph L2["BC-FUS · Fusion"]
     F1["FUS-01 Restricted · M2-D source trace"]
@@ -44,10 +48,13 @@ flowchart LR
   end
   F0[("F0 · Event / Schema / IAM / Lineage / Audit / API / Observability")]
 
-  C1 -. blocked: COL-01 mixed/restricted .-> F4
-  C2 -. blocked: COL-02 mixed/restricted .-> F3
-  C2 -. blocked: COL-02 mixed/restricted .-> F4
-  C2 -. no approved feed .-> F6
+  C1 -. no publisher; restricted trace only .-> F4
+  C2 -. no publisher; restricted trace only .-> F3
+  C2 -. no publisher; restricted trace only .-> F4
+  C3 -. no approved contract .-> F6
+  C4 -. no approved contract .-> F6
+  C5 -. no approved contract .-> F6
+  C6 -. no approved contract .-> F6
   F6 -. proposed GraphProjectionPublished; contract pending .-> F5
   F3 --> F5
   F4 --> F5
