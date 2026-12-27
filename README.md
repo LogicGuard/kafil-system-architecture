@@ -80,6 +80,12 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - ADR-006 through ADR-009 define proposed Edge decisions; they are not yet approved by the System Owner.
 - No production service, Edge site, hardware platform or numerical performance target is claimed as implemented or verified.
 
+## Architecture conformance gate
+
+- Architecture development is currently in a controlled freeze pending source-to-model-to-contract-to-code reconciliation.
+- The preliminary evidence-based audit is recorded in `docs/00-governance/05-architecture-conformance-audit.md`.
+- Candidate services, bounded contexts, aggregates, API/event contracts, SysML packages and the Source Intake prototype must not be described as fully approved or production-verified.
+
 ## Executable implementation status
 
 - `implementation/` now contains the first runnable vertical-slice prototype: Source Intake.
