@@ -6,7 +6,7 @@
 
 ## 1. Interpretation
 
-This matrix adds data and event ownership to the candidate microservice decomposition. Every row is a candidate boundary. Aggregate roots, dependencies, and event names are design proposals, not deployed contracts. Service scope is the intersection of service and module gates; mixed-gate services remain non-deployable. KNW-02/03 are restricted source-trace placeholders; KNW-04/05/06 are independent candidates with no live producer or consumer contracts. FUS-01/FUS-02 and COL-01/COL-02 are restricted source-trace placeholders with no operational endpoints or producer events.
+This matrix adds data and event ownership to the candidate microservice decomposition. Every row is a candidate boundary. Aggregate roots, dependencies, and event names are design proposals, not deployed contracts. Service scope is the intersection of service and module gates; mixed-gate services remain non-deployable. DEC-02 and OPS-01 are restricted source-trace placeholders; DEC-05/OPS-06/OPS-07 are independent candidate boundaries. Generic WorkflowStateChanged is held; ExerciseCompleted belongs only to the proposed OPS-06 exercise-session lifecycle. KNW-02/03 are restricted source-trace placeholders; KNW-04/05/06 are independent candidates with no live producer or consumer contracts. FUS-01/FUS-02 and COL-01/COL-02 are restricted source-trace placeholders with no operational endpoints or producer events.
 
 ## 2. Candidate service profiles
 
@@ -32,8 +32,8 @@ This matrix adds data and event ownership to the candidate microservice decompos
 | `KAFIL-SVC-KNW-05` Long-Horizon Trend Analysis | BC-KNW | L3 | LongHorizonTrendSeries (read model) | No event assigned | FUS-05 evidence product; contract TBD |
 | `KAFIL-SVC-KNW-06` Authorized Defensive Vulnerability Assessment | BC-KNW | L3 | DefensiveVulnerabilityFinding (read model) | No event assigned | FUS-05 evidence; authorized scope proof required |
 | `KAFIL-SVC-DEC-01` Decision Case & Workbench | BC-DEC | L4 | DecisionCase | DecisionCaseOpened, DecisionReviewCompleted | KNW-01, OPS-02; no RiskAssessmentPublished producer is currently authorized |
-| `KAFIL-SVC-DEC-02` Option Evaluation & Risk | BC-DEC | L4 | OptionSet | OptionsEvaluated | KNW-01, KNW-03, OPS-02 |
-| `KAFIL-SVC-DEC-03` Decision Explainability | BC-DEC | L4 | ExplanationPackage | ExplanationPublished | FUS-05, KNW-01, DEC-02 |
+| `KAFIL-SVC-DEC-02` Restricted Option Design & Course-of-Action Scope — Source Trace Only | BC-DEC | L4 | — | — (held) | — |
+| `KAFIL-SVC-DEC-03` Decision Explainability | BC-DEC | L4 | ExplanationPackage | ExplanationPublished | FUS-05, KNW-01, DEC-05 |
 | `KAFIL-SVC-DEC-04` Decision Record & Audit | BC-DEC | L4 | DecisionRecord | DecisionRecorded, DecisionRecordCorrected | DEC-01, OPS-02, OPS-04 |
 | `KAFIL-SVC-PLN-01` Scenario & Robust Planning | BC-PLN | L5 | ScenarioSet | ScenarioSetPublished, PlanEvaluated | DEC-04, SIM-01, SIM-02, SIM-03, SIM-04 |
 | `KAFIL-SVC-PLN-02` Resource & Timeline Planning | BC-PLN | L5 | ResourcePlan | PlanSchedulePublished | PLN-01 |
@@ -42,11 +42,14 @@ This matrix adds data and event ownership to the candidate microservice decompos
 | `KAFIL-SVC-SIM-03` Economic System Simulation | BC-SIM | L6 | EconomicModelRun | EconomicSimulationCompleted | SIM-01, PLN-01, F0-EVENT |
 | `KAFIL-SVC-SIM-04` Network & Strategic Scenario Analysis | BC-SIM | L6 | NetworkScenario | NetworkScenarioCompleted | SIM-01, PLN-01, F0-EVENT |
 | `KAFIL-SVC-SIM-05` Multi-Agent Simulation Sandbox | BC-SIM | L6 | SimulationExperiment | AgentExperimentCompleted | SIM-01, PLN-01, F0-EVENT |
-| `KAFIL-SVC-OPS-01` Workflow Coordination | BC-OPS | L7 | WorkflowInstance | WorkflowStateChanged, ExerciseCompleted | DEC-01, DEC-04, OPS-02, OPS-04 |
+| `KAFIL-SVC-OPS-01` Restricted Mosaic & Second-Order Coordination — Source Trace Only | BC-OPS | L7 | — | — (held) | — |
 | `KAFIL-SVC-OPS-02` Policy & Guardrail Runtime | BC-OPS | L7 | PolicyBundle | PolicyDecisionRecorded | F0-IAM, F0-SCHEMA, F0-AUDIT |
-| `KAFIL-SVC-OPS-03` Operator Workspace | BC-OPS | L7 | WorkspaceView | WorkspaceStateUpdated | OPS-01, OPS-05, KNW-01, DEC-01, DEC-04 |
-| `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | OperationalRecord | OperationalRecordAppended, ReviewPublished | OPS-01, OPS-05, DEC-04, F0-AUDIT |
-| `KAFIL-SVC-OPS-05` Alert & Incident Management | BC-OPS | L7 | Alert | AlertRaised, AlertResolved, IncidentDeclared, IncidentClosed | OPS-01, OPS-04, F0-OBS |
+| `KAFIL-SVC-OPS-03` Operator Workspace | BC-OPS | L7 | WorkspaceView | WorkspaceStateUpdated | OPS-05, KNW-01, DEC-01, DEC-04, OPS-06 (ExerciseCompleted only) |
+| `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | OperationalRecord | OperationalRecordAppended, ReviewPublished | OPS-05, DEC-04, F0-AUDIT, OPS-06 (ExerciseCompleted only) |
+| `KAFIL-SVC-OPS-05` Alert & Incident Management | BC-OPS | L7 | Alert | AlertRaised, AlertResolved, IncidentDeclared, IncidentClosed | OPS-04, F0-OBS |
+| `KAFIL-SVC-DEC-05` Governed Multi-Criteria Option Evaluation | BC-DEC | L4 | Read model: OptionEvaluationScorecard | OptionsEvaluated (candidate) | KNW-01, OPS-02; human review required |
+| `KAFIL-SVC-OPS-06` Human-Governed Team Exercise Coordination | BC-OPS | L7 | TeamExerciseSession | ExerciseCompleted (candidate) | DEC-01, DEC-04, OPS-02; human authorization mandatory |
+| `KAFIL-SVC-OPS-07` Authorized Defensive Exercise Validation | BC-OPS | L7 | Read model: ExerciseValidationReport | No event assigned | OPS-06 ExerciseCompleted + FUS-05 evidence; authorized scope proof required |
 
 ## 3. Ownership and dependency constraints
 
