@@ -48,7 +48,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 28 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
 - Eight F0 cross-cutting service candidates are tracked separately. F0 now has a proposed six-component internal architecture, 12 logical interface classes and a source-to-canonical crosswalk preserving the 2 / 7 / 8 source variants; no F0 technology or service deployment boundary is selected.
 - 15 legacy context-level aggregate roots are preserved, with three separate cross-cutting governance candidates and one read-only ESV data product.
-- A separate 28-service ownership reconciliation classifies 22 aggregate-root candidates, four read-model/data-product reviews, one restricted source-trace placeholder and one central PolicyBundle ownership conflict; none is approved merely by appearing in a candidate profile.
+- A separate 28-service ownership reconciliation classifies 21 aggregate-root candidates, four read-model/data-product reviews, two restricted source-trace placeholders and one central PolicyBundle ownership conflict; none is approved merely by appearing in a candidate profile.
 - Candidate operating profiles define service-level ownership, logical events and dependencies; organizational owner, persistence, criticality and SLO remain TBD.
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
@@ -85,7 +85,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
 
 ### Architecture governance
-- Architecture issue register currently tracks 49 open issues.
+- Architecture issue register currently tracks 51 open issues.
 - ADR-006 through ADR-009 define proposed Edge decisions; they are not yet approved by the System Owner.
 - No production service, Edge site, hardware platform or numerical performance target is claimed as implemented or verified.
 
@@ -169,3 +169,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 ## Change control
 
 Use focused commits. Accepted decisions change only through an explicit ADR revision. Source-derived statements remain separately traceable. Verification status must be backed by committed evidence.
+
+
+## Current service-boundary review
+
+- [ADR-011 — proposed FUS boundary and module-gate reconciliation](architecture-decisions/ADR-011-service-module-gate-conformance.md)
+- [Service/module gate conformance audit](docs/04-logical-architecture/09-service-module-gate-conformance.md)
+- [Machine-readable conformance register](module-catalog/service-module-gate-conformance.csv)
