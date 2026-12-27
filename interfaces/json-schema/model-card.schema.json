@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:model-card:1.0.0",
+  "title": "KAFIL AI/ML Model Card",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "ownerReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intendedUse": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "prohibitedUse": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorizedDataDomains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "datasetLineageReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evaluationEvidenceReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modelCardStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review_pending",
+        "approved",
+        "rejected",
+        "deprecated"
+      ]
+    },
+    "privacyReviewStatus": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "securityReviewStatus": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "humanApprovalReference": {
+      "type": "string"
+    },
+    "approvalDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "artifactDigest": {
+      "type": "string"
+    },
+    "rollbackReference": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "modelId",
+    "modelName",
+    "version",
+    "ownerReference",
+    "intendedUse",
+    "prohibitedUse",
+    "modelCardStatus",
+    "privacyReviewStatus",
+    "securityReviewStatus"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "modelCardStatus": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "modelCardStatus"
+        ]
+      },
+      "then": {
+        "required": [
+          "humanApprovalReference",
+          "approvalDate",
+          "artifactDigest",
+          "evaluationEvidenceReferences"
+        ]
+      }
+    }
+  ]
+}
