@@ -1,0 +1,63 @@
+flowchart LR
+  subgraph EXT["External Context"]
+    U1["Analyst / Senior Analyst"]
+    U2["Operations Officer"]
+    U3["Accountable Decision Authority"]
+    U4["Observer / Auditor"]
+    U5["Platform Administrator"]
+    SRC["Approved Data Providers"]
+    ENT["Enterprise Systems"]
+    IDP["Enterprise Identity Provider"]
+    AUD["Audit & Assurance Authority"]
+    INF["On-Prem Infrastructure"]
+  end
+
+  subgraph KAFIL["KAFIL Platform — System Boundary"]
+    subgraph APP["Application & Functional Capabilities"]
+      L1["L1 · Collection"]
+      L2["L2 · Fusion"]
+      L3["L3 · Knowledge"]
+      L4["L4 · Decision Governance"]
+      L5["L5 · Planning"]
+      L6["L6 · Simulation"]
+      L7["L7 · Command & Control"]
+    end
+    F0[("F0 · Common Data Fabric<br/>Horizontal shared platform")]
+    SEC["Identity · Policy · Security"]
+    GOV["Governance · Audit · Privacy"]
+    OPS["Platform Operations"]
+    UX["User Experience"]
+  end
+
+  SRC -->|"authorized data + provenance"| L1
+  ENT <-->|"versioned enterprise APIs"| F0
+  IDP <-->|"identity federation"| SEC
+  AUD <--|"authorized evidence export"| GOV
+  INF <-->|"runtime / storage / network"| OPS
+
+  U1 <-->|"analysis workspace"| UX
+  U2 <-->|"workflow and service status"| UX
+  U3 <-->|"human approval / rejection"| L4
+  U4 -->|"controlled audit queries"| GOV
+  U5 <-->|"privileged administration"| OPS
+
+  L1 --> L2 --> L3 --> L4 --> L5 --> L6 --> L7
+  F0 -.-> L1
+  F0 -.-> L2
+  F0 -.-> L3
+  F0 -.-> L4
+  F0 -.-> L5
+  F0 -.-> L6
+  F0 -.-> L7
+
+  L7 -.->|"governed status / feedback"| L1
+  L7 -.-> L2
+  L7 -.-> L3
+  L7 -.-> L4
+  L7 -.-> L5
+  L7 -.-> L6
+
+  SEC --- APP
+  GOV --- APP
+  OPS --- APP
+  UX --- APP
