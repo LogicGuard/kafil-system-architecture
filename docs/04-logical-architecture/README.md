@@ -10,6 +10,8 @@
 | LA-SOURCE | [04-bounded-context-source-reconciliation.md](04-bounded-context-source-reconciliation.md) | Source conflict register and context acceptance gate |
 | LA-OWNERSHIP | [05-service-dependency-and-data-ownership.md](05-service-dependency-and-data-ownership.md) | Candidate service dependencies, write ownership and outputs |
 | LA-DOMAIN | [06-domain-model-realization-and-ownership.md](06-domain-model-realization-and-ownership.md) | Aggregate/service ownership reconciliation and central authority boundaries |
+| LA-SYSDEC | [07-system-decomposition-architecture.md](07-system-decomposition-architecture.md) | Proposed 3-partition / 15-logical-system decomposition and module allocation |
+| LA-SYSDEF-TPL | [08-system-definition-sheet-template.md](08-system-definition-sheet-template.md) | Controlled template for the detailed definition of each logical system |
 
 ## Architecture rules
 
@@ -20,3 +22,4 @@
 - F0 is horizontal technical fabric and does not own all domain facts.
 - Cross-context writes use the owning context's contract; shared database writes are prohibited.
 - Consequential decisions remain human-authorized, policy-checked and auditable.
+- The 15 logical systems in LA-SYSDEC are candidates, not accepted system boundaries. The 69 source-module allocations are provisional traceability links by primary functional layer.
