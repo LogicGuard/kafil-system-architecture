@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -180,6 +180,17 @@
         "KAFIL_Source_Acquisition_Architecture"
       ],
       "purpose": "Proposed internal structure drafts for four L1 modules classified ALLOWED_WITH_GUARDS (M1-E, M1-F, M1-G and M1-I). Eight restricted L1 source modules remain not designed. No technology selected."
+    },
+    {
+      "package": "KAFIL_Common_Data_Fabric_Architecture",
+      "path": "sysml/02-structure/06_Common_Data_Fabric_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Core",
+        "KAFIL_Data_Contracts",
+        "KAFIL_Data_Persistence_Architecture",
+        "KAFIL_System_Decomposition"
+      ],
+      "purpose": "Proposed six-component logical F0 architecture; horizontal fabric only, with domain-owned writes and adjacent identity, policy, API, audit and runtime authorities."
     }
   ],
   "notes": [
@@ -190,7 +201,8 @@
     "KAFIL_System_Decomposition is a proposed structural candidate package; its system boundaries and allocations require System Owner review. The manifest remains NOT_PARSER_VALIDATED.",
     "KAFIL_Source_Acquisition_Architecture is a proposed logical component package; component boundaries and interface semantics require design review. Manifest remains NOT_PARSER_VALIDATED.",
     "KAFIL_Edge_Technology_Architecture is a candidate technology reference; no device/OS/runtime/store/broker/model engine/network/key product is selected. Manifest remains NOT_PARSER_VALIDATED.",
-    "KAFIL_L1_Guarded_Module_Designs records proposed module structure only; all four drafts remain unaccepted and unimplemented. SysML parser validation remains NOT_PARSER_VALIDATED."
+    "KAFIL_L1_Guarded_Module_Designs records proposed module structure only; all four drafts remain unaccepted and unimplemented. SysML parser validation remains NOT_PARSER_VALIDATED.",
+    "KAFIL_Common_Data_Fabric_Architecture defines a proposed F0 internal logical decomposition; F0 source variants remain partially unresolved, ESV ownership is pending ADR-003, and SysML parser validation remains NOT_PARSER_VALIDATED."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",
