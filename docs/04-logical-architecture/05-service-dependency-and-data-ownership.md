@@ -6,7 +6,7 @@
 
 ## 1. Interpretation
 
-This matrix adds data and event ownership to the candidate microservice decomposition. Every row is a candidate boundary. Aggregate roots, dependencies, and event names are design proposals, not deployed contracts.
+This matrix adds data and event ownership to the candidate microservice decomposition. Every row is a candidate boundary. Aggregate roots, dependencies, and event names are design proposals, not deployed contracts. Service scope is the intersection of service and module gates; mixed-gate services remain non-deployable. FUS-01/FUS-02 are restricted source-trace placeholders with no operational endpoints.
 
 ## 2. Candidate service profiles
 
@@ -14,12 +14,14 @@ This matrix adds data and event ownership to the candidate microservice decompos
 |---|---|---|---|---|---|
 | `KAFIL-SVC-COL-01` Source Intake & Registration | BC-COL | L1 | SourceRecord | SourceRecordRegistered, IngestionCompleted | external approved source adapters |
 | `KAFIL-SVC-COL-02` Trade & Economic Observation | BC-COL | L1 | ObservationBatch | ObservationBatchPublished | approved economic and trade datasets |
-| `KAFIL-SVC-FUS-01` Entity & Record Resolution | BC-FUS | L2 | EntityRecord | EntitySnapshotPublished | FUS-05 |
-| `KAFIL-SVC-FUS-02` Graph & Temporal Fusion | BC-FUS | L2 | GraphProjection | GraphProjectionPublished | FUS-01, FUS-05 |
+| `KAFIL-SVC-FUS-01` Entity & Record Resolution — Restricted Source Trace | BC-FUS | L2 | — | EntitySnapshotPublished (held; no authorized consumer) | — |
+| `KAFIL-SVC-FUS-02` Restricted Graph/Risk Scope — Source Trace Only | BC-FUS | L2 | — | — | — |
 | `KAFIL-SVC-FUS-03` Trade Flow Analysis | BC-FUS | L2 | TradeFlowBalance | TradeFlowReconciled | COL-02, FUS-05 |
 | `KAFIL-SVC-FUS-04` Multimodal Fusion | BC-FUS | L2 | MultimodalObservation | FusionResultPublished | COL-01, COL-02, FUS-05 |
-| `KAFIL-SVC-FUS-05` Evidence & Lineage | BC-FUS | L2 | EvidencePackage | EvidencePackagePublished | FUS-01, FUS-02, FUS-03, FUS-04 |
-| `KAFIL-SVC-KNW-01` Hypothesis & Causal Analysis | BC-KNW | L3 | AnalysisCase | AnalysisPackagePublished | FUS-05, FUS-01 |
+| `KAFIL-SVC-FUS-05` Evidence & Lineage | BC-FUS | L2 | EvidencePackage | EvidencePackagePublished | FUS-03, FUS-04, FUS-06 |
+| `KAFIL-SVC-FUS-06` Aggregate Network & Temporal Projection | BC-FUS | L2 | Read model: GraphProjection / TemporalRelation | GraphProjectionPublished (candidate; not in AsyncAPI) | No approved upstream producer contract yet |
+| `KAFIL-SVC-FUS-07` Payment Rail Capacity & Resilience Analytics | BC-FUS | L2 | Read model: PaymentRailCapacityAssessment | No event assigned | Approved aggregate datasets; no transaction-level feed |
+| `KAFIL-SVC-KNW-01` Hypothesis & Causal Analysis | BC-KNW | L3 | AnalysisCase | AnalysisPackagePublished | FUS-05 |
 | `KAFIL-SVC-KNW-02` Pattern & Trend Knowledge | BC-KNW | L3 | PatternRecord | KnowledgeProductPublished | FUS-05, KNW-01 |
 | `KAFIL-SVC-KNW-03` Systemic Risk & Resilience Analysis | BC-KNW | L3 | RiskAssessment | RiskAssessmentPublished | FUS-05, KNW-01, KNW-02 |
 | `KAFIL-SVC-DEC-01` Decision Case & Workbench | BC-DEC | L4 | DecisionCase | DecisionCaseOpened, DecisionReviewCompleted | KNW-01, KNW-03, OPS-02 |
