@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:edge-inference-result:1.0.0",
+  "title": "KAFIL Advisory Edge Inference Result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "inferenceResultId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "siteId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "modelArtifactDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "modelCardReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policyBundleReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputSchemaReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "processedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resultStatus": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "ABSTAINED",
+        "REJECTED",
+        "QUARANTINED",
+        "INCONCLUSIVE"
+      ]
+    },
+    "outputReference": {
+      "type": "string"
+    },
+    "confidenceDescription": {
+      "type": "string"
+    },
+    "uncertaintyDescription": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calibrationStatus": {
+      "type": "string",
+      "enum": [
+        "VALIDATED_FOR_INTENDED_USE",
+        "NOT_VALIDATED",
+        "STALE",
+        "OUT_OF_SCOPE",
+        "UNKNOWN"
+      ]
+    },
+    "freshnessStatus": {
+      "type": "string",
+      "enum": [
+        "FRESH",
+        "STALE",
+        "UNKNOWN"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "advisoryOnly": {
+      "type": "boolean",
+      "const": true
+    },
+    "consequentialDecisionAllowed": {
+      "type": "boolean",
+      "const": false
+    },
+    "humanReviewRequired": {
+      "type": "boolean",
+      "const": true
+    },
+    "reviewStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_REVIEWED",
+        "IN_REVIEW",
+        "ACCEPTED",
+        "REJECTED",
+        "NOT_APPLICABLE"
+      ]
+    }
+  },
+  "required": [
+    "inferenceResultId",
+    "nodeId",
+    "siteId",
+    "correlationId",
+    "modelId",
+    "modelVersion",
+    "modelArtifactDigest",
+    "modelCardReference",
+    "policyBundleReference",
+    "inputSchemaReference",
+    "inputReferences",
+    "purpose",
+    "classification",
+    "capturedAt",
+    "processedAt",
+    "resultStatus",
+    "uncertaintyDescription",
+    "calibrationStatus",
+    "freshnessStatus",
+    "limitations",
+    "advisoryOnly",
+    "consequentialDecisionAllowed",
+    "humanReviewRequired",
+    "reviewStatus"
+  ]
+}
