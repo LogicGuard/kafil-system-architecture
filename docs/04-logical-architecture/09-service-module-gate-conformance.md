@@ -1,0 +1,70 @@
+# Service / Module Gate Conformance Audit
+
+- Document ID: `KAFIL-ARCH-GATE-0001`
+- Version: 0.1.0
+- Status: Engineering audit; proposed boundaries only; no service approval
+- Machine-readable result: [`service-module-gate-conformance.csv`](../../module-catalog/service-module-gate-conformance.csv)
+
+## 1. Governing rule
+
+The effective scope of a candidate service is the intersection of its service-level gate and the gates of every mapped source module. A service-level label must never widen a source-module restriction. Where a single candidate service groups modules with different gates, the whole candidate remains non-deployable until its boundary is split or its complete scope is re-reviewed. An `ALLOWED_WITH_GUARDS` module draft does not authorize deployment through a `RESTRICTED_REDESIGN` service.
+
+## 2. Current audit result
+
+The 28 candidate service records currently classify as follows:
+
+| Conformance class | Count | Meaning |
+|---|---:|---|
+| Mixed module gates | 6 | Service contains two or more distinct module gates; entire service remains non-deployable |
+| Service/module label mismatch | 5 | Module gate set is homogeneous, but service gate differs; semantic reconciliation required |
+| Restricted source-trace placeholders | 2 | FUS-01 and FUS-02 have no operational service boundary, ports or runtime |
+| Homogeneous gate match | 15 | Gate labels are consistent, but service approval is not implied |
+
+The six remaining mixed-gate services are:
+
+| Service | Restricted modules | Other module gate | Service gate | Disposition |
+|---|---|---|---|---|
+| COL-01 | M1, M1-A, M1-B, M1-C, M1-J, M1-K | M1-I: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
+| COL-02 | M1-D, M1-H | M1-E, M1-F, M1-G: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
+| KNW-02 | M3-D | M3-C, M3-I: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
+| KNW-03 | M3-E, M3-F, M3-G | M3-H: AUTHORIZED_DEFENSIVE_ONLY | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
+| DEC-02 | M5, M4-A | M4-B, M4-C, M4-E: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
+| OPS-01 | M7-A, M7-C | M9: AUTHORIZED_DEFENSIVE_ONLY; M7-F: GUARDED_HUMAN_GOVERNED | GUARDED_HUMAN_GOVERNED | Restricted modules block the complete candidate |
+
+Five homogeneous gate-label mismatches require separate semantic review: DEC-01, SIM-05, OPS-02, OPS-03 and OPS-04. This audit does not rank distinct gate categories into a single numeric severity scale; the relevant owners must confirm meaning and precedence.
+
+## 3. FUS boundary reconciliation
+
+The former mixed FUS-02 has been replaced in the candidate registers by three traceable records:
+
+- FUS-02 retains only M2-A and M2-F as a restricted source-trace placeholder. It has no endpoint, event, data product, runtime, or Edge placement.
+- FUS-06 maps M2 and M2-E to a proposed aggregate, non-personal network/temporal read-model boundary.
+- FUS-07 maps M2-C to a separate aggregate payment-rail capacity/resilience analytics boundary.
+
+FUS-06 and FUS-07 remain `CANDIDATE_NOT_APPROVED`. Their module designs are drafts, not service approvals. FUS-06 reuses the already-named logical event `GraphProjectionPublished`; it is not yet a mapped AsyncAPI channel or live feed. FUS-07 has no logical event assigned. Neither service is an ESV producer by this proposal.
+
+FUS-01 remains a restricted trace placeholder for M2-D. `EntitySnapshotPublished` remains a candidate event/channel for source traceability, but it has no authorized consumer profile. FUS-01 is not authorized to produce ESV.
+
+## 4. Restricted upstream dependency gaps
+
+The candidate dependency graph contains additional blocked paths that this change does not authorize:
+
+- COL-01 and COL-02 are mixed/restricted candidates. Their candidate events `SourceRecordRegistered` and `ObservationBatchPublished` must not be treated as live, authorized feeds.
+- FUS-03 and FUS-04 currently declare dependencies on those Collection candidates; their event inputs remain blocked pending source/service boundary review.
+- FUS-05 and KNW-01 previously referenced `EntitySnapshotPublished` from restricted FUS-01. Those consumer references have been removed from the proposed profiles.
+- FUS-05 now references the proposed `GraphProjectionPublished` output of FUS-06. This remains a logical draft dependency, not an integrated runtime contract.
+
+No direct database coupling, live broker connectivity or producer authorization is implied by these profiles.
+
+## 5. Edge allocation consequence
+
+COL-01, COL-02, FUS-01, FUS-02 and KNW-02 are marked `CENTRAL_ONLY / NOT_ALLOCATED` while their present boundaries contain restricted modules. FUS-06 and FUS-07 are also central-only and not Edge-allocated pending data and site qualification. Other Edge allocation records remain design proposals and do not authorize deployment.
+
+## 6. Required follow-on work
+
+1. Reconcile the six remaining mixed-gate boundaries without widening any module gate.
+2. Resolve the five single-gate label mismatches and define a typed gate-combination rule.
+3. Approve source/service boundaries for COL-01/COL-02 before enabling FUS-03/FUS-04 input paths.
+4. Adjudicate ADR-003; do not infer ESV ownership from the FUS bounded-context label.
+5. Assign owners, contracts, classification, retention, SLO/recovery profiles, tests and failure semantics for FUS-06/FUS-07 before approval.
+6. Reconcile Edge and SysML artifacts after domain/security review; SysML parser validation remains a separate gate.
