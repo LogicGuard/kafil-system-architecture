@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:entity-record:1.0.0",
+  "title": "KAFIL Non-Personal Entity Record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "entityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entityKind": {
+      "type": "string",
+      "enum": [
+        "legal_entity",
+        "institution",
+        "enterprise_system",
+        "infrastructure_asset",
+        "abstract_system",
+        "geographic_region"
+      ]
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "externalIdentifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "namespace",
+          "value"
+        ],
+        "properties": {
+          "namespace": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sourceReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validTo": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qualityStatus": {
+      "type": "string"
+    },
+    "reviewState": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "accepted",
+        "rejected",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  },
+  "required": [
+    "entityId",
+    "entityKind",
+    "displayName",
+    "sourceReferences",
+    "recordedAt",
+    "classification",
+    "purpose",
+    "reviewState",
+    "schemaVersion"
+  ]
+}
