@@ -32,6 +32,7 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - 23 draft JSON Schemas, an OpenAPI 3.1 logical API contract and an AsyncAPI 3.0 logical event contract are present. All interfaces remain proposed and are not provisioned endpoints/topics.
 - SysML structure, context, requirements, data contracts, domain model, application interfaces, behavior and verification-case definitions created.
 - On-premises runtime topology, service placement, technology trade study, capacity-sizing method and DevSecOps supply-chain architecture documented.
+- Data persistence, data quality, data product governance, source-to-decision data lineage and domain/fabric topology documented.
 - STRIDE threat model and trust-boundary controls recorded.
 - Per-service SLI/SLO register created for all 26 candidate services; all objectives remain unmeasured and unapproved.
 - Service operations, NIST-aligned incident response, alert routing, on-call and RACI frameworks documented.
@@ -46,13 +47,13 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - `docs/01-system-context/` — system boundary and context
 - `docs/03-functional-architecture/` — L1–L7 functional architecture and atlas index
 - `docs/04-logical-architecture/` — logical architecture, DDD context map and service decomposition
-- `docs/05-data-architecture/` — ownership, data products, integration, classification, retention, glossary and aggregate boundaries
+- `docs/05-data-architecture/` — ownership, data products, integration, classification, retention, glossary, aggregates, persistence, quality and lineage
 - `docs/06-ai-ml-architecture/` — AI/ML lifecycle, model governance and RAG
 - `docs/07-security-governance/` — security, privacy, safety, STRIDE threat model and governance controls
 - `docs/08-deployment-infrastructure/` — on-premises topology, runtime placement, technology trade study, capacity sizing and DevSecOps
 - `docs/09-operational-architecture/` — behavioral workflow, service operations, incident, on-call and RACI baselines
 - `docs/10-verification-validation/` — validation plan, verification cases, quality attributes and service SLO design
-- `docs/diagrams/` — controlled Mermaid architecture views
+- `docs/diagrams/` — 13 controlled Mermaid architecture views
 - `interfaces/` — JSON Schema, OpenAPI and AsyncAPI logical contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service crosswalks
 - `requirements/` — derived system and source requirement inventories
@@ -89,6 +90,7 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 | Capacity sizing methodology | [06-capacity-sizing-methodology.md](docs/08-deployment-infrastructure/06-capacity-sizing-methodology.md) |
 | STRIDE threat model | [02-threat-model-stride.md](docs/07-security-governance/02-threat-model-stride.md) |
 | Service SLO register | [service-slo-register.csv](traceability/service-slo-register.csv) |
+| Data architecture index | [README.md](docs/05-data-architecture/README.md) |
 | Domain glossary | [05-canonical-domain-glossary.md](docs/05-data-architecture/05-canonical-domain-glossary.md) |
 | Aggregate boundaries | [06-aggregate-boundaries-and-invariants.md](docs/05-data-architecture/06-aggregate-boundaries-and-invariants.md) |
 | DDD aggregate catalogue | [ddd-aggregate-catalog.json](module-catalog/ddd-aggregate-catalog.json) |
