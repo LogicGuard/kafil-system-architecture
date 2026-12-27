@@ -95,3 +95,24 @@ def test_registration_persists_outbox_event_atomically() -> None:
             assert len(events) == 1
             assert events[0].event_type == "SourceRecordRegistered"
             assert events[0].aggregate_id == PAYLOAD["sourceRecordId"]
+
+
+def test_payload_matches_authoritative_source_record_json_schema() -> None:
+    import json
+    from pathlib import Path
+    from jsonschema import Draft202012Validator, FormatChecker
+
+    repository_root = Path(__file__).resolve().parents[4]
+    schema_path = repository_root / "interfaces" / "json-schema" / "source-record.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(PAYLOAD)
+
+
+def test_openapi_exposes_registered_source_record_routes() -> None:
+    app = create_app("sqlite+pysqlite:///:memory:", create_schema=True)
+    spec = app.openapi()
+    assert "/v1/source-records" in spec["paths"]
+    assert "post" in spec["paths"]["/v1/source-records"]
+    assert "/v1/source-records/{source_record_id}" in spec["paths"]
+    assert "get" in spec["paths"]["/v1/source-records/{source_record_id}"]
