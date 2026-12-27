@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:analytical-claim:1.0.0",
+  "title": "KAFIL Analytical Claim",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "claimId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claimText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supportingEvidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contradictingEvidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "methodVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confidenceDescription": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertaintyDescription": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewStatus": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "claimId",
+    "claimText",
+    "supportingEvidenceRefs",
+    "contradictingEvidenceRefs",
+    "methodVersion",
+    "confidenceDescription",
+    "uncertaintyDescription",
+    "createdAt"
+  ]
+}
