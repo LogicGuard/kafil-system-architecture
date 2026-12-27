@@ -2,7 +2,7 @@
 
 Authoritative engineering workspace for the KAFIL platform: system engineering, system context, requirements, architecture, SysML v2 models, interfaces, data products, AI/ML, federated Edge, verification, deployment, governance and traceability.
 
-## Approved architecture baseline
+## Architecture baseline and decision status
 
 | Decision | Baseline |
 |---|---|
@@ -14,7 +14,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | Information flow | L1 → L7 |
 | Command / feedback flow | L7 → lower layers, subject to authorization and human control |
 | Design system | High-density, hybrid, teal accent |
-| Edge architecture | Federated bounded subsystem; central governance remains authoritative |
+| Edge architecture | Proposed bounded federated reference only; ADR-006–009 remain proposed and Edge technology is not selected |
 
 ## Engineering baseline status — 2026-12-27
 
@@ -54,7 +54,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 ### AI/ML and federated Edge
 - Central AI/ML lifecycle, model cards, RAG and model governance documented.
-- Edge reference architecture includes central fleet management, node trust, local processing, inference, encrypted local buffering and controlled synchronization.
+- Edge reference architecture describes candidate logical roles and constraints only; hardware, OS, runtime, storage, network, trust-anchor, inference engine and site profiles remain not designed / not selected.
 - 26 candidate services have explicit Edge allocation modes; central-only and limited Edge capabilities are distinguished.
 - Seven Edge-specific schemas cover node status, inference result, model release, sync batch, policy bundle, site profile and workload deployment manifest.
 - Edge node lifecycle, connectivity state machine, model release lifecycle, quarantine, offline lease and rejoin behaviour are modelled.
@@ -82,8 +82,9 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 ## Architecture conformance gate
 
-- Architecture development is currently in a controlled freeze pending source-to-model-to-contract-to-code reconciliation.
+- The current architecture baseline is frozen against silent change. Detailed system, module, F0, platform-technology and Edge-technology design is authorized as controlled, versioned architecture work; feature implementation must not outrun approved design and interface control.
 - The preliminary evidence-based audit is recorded in `docs/00-governance/05-architecture-conformance-audit.md`.
+- The controlled working baseline and design-readiness sequence are recorded in `docs/00-governance/06-controlled-architecture-baseline.md`.
 - Candidate services, bounded contexts, aggregates, API/event contracts, SysML packages and the Source Intake prototype must not be described as fully approved or production-verified.
 
 ## Executable implementation status
