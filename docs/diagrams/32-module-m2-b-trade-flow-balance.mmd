@@ -1,0 +1,14 @@
+%% DGM-032 — M2-B Aggregate Trade Flow Balancing
+%% Status: Proposed guarded module design; no technology selection or implementation.
+flowchart LR
+  SRC["Authorized aggregate trade / financial data"] --> AUTH["Purpose / scope guard"]
+  AUTH --> NORM["M2B-C02 Units & Currency Harmonizer"]
+  NORM --> MODEL["M2B-C03 Aggregate Bipartite Flow Model"]
+  MODEL --> RECON["M2B-C04 Balance / Reconciliation"]
+  RECON --> PUB["M2B-C05 Trade Balance Product"]
+  PUB --> L3["F0 → L3/L5"]
+  LIMIT["No sanctions evasion, transaction concealment or routing workaround."]
+  LIMIT -.-> MODEL
+classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+classDef control fill:#f1eef8,stroke:#71628e,color:#3a3150;
+classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
