@@ -11,27 +11,31 @@ The effective scope of a candidate service is the intersection of its service-le
 
 ## 2. Current audit result
 
-The 32 candidate service records currently classify as follows:
+The 35 candidate service records currently classify as follows:
 
 | Conformance class | Count | Meaning |
 |---|---:|---|
-| Mixed module gates | 4 | Service contains two or more distinct module gates; entire service remains non-deployable |
+| Mixed module gates | 2 | Service contains two or more distinct module gates; entire service remains non-deployable |
 | Service/module label mismatch | 5 | Module gate set is homogeneous, but service gate differs; semantic reconciliation required |
-| Restricted source-trace placeholders | 4 | FUS-01 and FUS-02 have no operational service boundary, ports or runtime |
-| Homogeneous gate match | 19 | Gate labels are consistent, but service approval is not implied |
+| Restricted source-trace placeholders | 6 | FUS-01 and FUS-02 have no operational service boundary, ports or runtime |
+| Homogeneous gate match | 22 | Gate labels are consistent, but service approval is not implied |
 
-The four remaining mixed-gate services are:
+The two remaining mixed-gate services are:
 
 | Service | Restricted modules | Other module gate | Service gate | Disposition |
 |---|---|---|---|---|
-| KNW-02 | M3-D | M3-C, M3-I: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
-| KNW-03 | M3-E, M3-F, M3-G | M3-H: AUTHORIZED_DEFENSIVE_ONLY | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
 | DEC-02 | M5, M4-A | M4-B, M4-C, M4-E: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
 | OPS-01 | M7-A, M7-C | M9: AUTHORIZED_DEFENSIVE_ONLY; M7-F: GUARDED_HUMAN_GOVERNED | GUARDED_HUMAN_GOVERNED | Restricted modules block the complete candidate |
 
 Five homogeneous gate-label mismatches require separate semantic review: DEC-01, SIM-05, OPS-02, OPS-03 and OPS-04. This audit does not rank distinct gate categories into a single numeric severity scale; the relevant owners must confirm meaning and precedence.
 
-## 3. FUS boundary reconciliation
+## 3. Collection and Knowledge boundary reconciliation
+
+Collection now has six source-bound candidate families: COL-01/COL-02 are restricted source trace only; COL-03..COL-06 carry M1-I/M1-E/M1-F/M1-G as separate guarded products. Their source events remain held and they have no live event/runtime contracts.
+
+Knowledge now has six source-bound candidate families: KNW-02 retains only M3-D, KNW-03 retains M3-E/F/G, both as restricted trace-only placeholders. KNW-04 (M3-C) and KNW-05 (M3-I) are guarded aggregate product candidates; KNW-06 (M3-H) is authorized defensive assessment only. RiskAssessmentPublished and KnowledgeProductPublished remain held, and DEC-01/DEC-02 do not have authorized consumers for those candidate outputs.
+
+## 4. FUS boundary reconciliation
 
 The former mixed FUS-02 has been replaced in the candidate registers by three traceable records:
 
@@ -45,7 +49,7 @@ Collection boundary update: COL-01 retains M1/M1-A/M1-B/M1-C/M1-J/M1-K as restri
 
 FUS-01 remains a restricted trace placeholder for M2-D. The legacy `EntityRecord` aggregate claim is preserved in the DDD source crosswalk but explicitly not reconciled as an operational aggregate under FUS-01. `EntitySnapshotPublished` remains a held candidate event/channel name for source traceability only; it has no authorized consumer profile, operational producer or ESV authority.
 
-## 4. Restricted upstream dependency gaps
+## 5. Restricted upstream dependency gaps
 
 The candidate dependency graph contains additional blocked paths that this change does not authorize:
 
@@ -56,11 +60,11 @@ The candidate dependency graph contains additional blocked paths that this chang
 
 No direct database coupling, live broker connectivity or producer authorization is implied by these profiles.
 
-## 5. Edge allocation consequence
+## 6. Edge allocation consequence
 
 COL-01, COL-02, FUS-01, FUS-02 and KNW-02 are marked `CENTRAL_ONLY / NOT_ALLOCATED` while their present boundaries contain restricted modules. FUS-06 and FUS-07 are also central-only and not Edge-allocated pending data and site qualification. Other Edge allocation records remain design proposals and do not authorize deployment.
 
-## 6. Required follow-on work
+## 7. Required follow-on work
 
 1. Reconcile the six remaining mixed-gate boundaries without widening any module gate.
 2. Resolve the five single-gate label mismatches and define a typed gate-combination rule.
