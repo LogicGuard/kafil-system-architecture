@@ -1,6 +1,6 @@
-service_id,name,context,layer,source_module_ids,aggregate_roots,produced_events,consumed_events,candidate_dependencies,runtime_profile,implementation_gate,owner_status,slo_status
-"KAFIL-SVC-COL-01","Source Intake & Registration","BC-COL","L1","M1;M1-A;M1-B;M1-C;M1-I;M1-J;M1-K","SourceRecord","SourceRecordRegistered;IngestionCompleted","","","ingestion API / event producer","RESTRICTED_REDESIGN","TBD","TBD"
-"KAFIL-SVC-COL-02","Trade & Economic Observation","BC-COL","L1","M1-D;M1-E;M1-F;M1-G;M1-H","ObservationBatch","ObservationBatchPublished","","","batch/stream producer","RESTRICTED_REDESIGN","TBD","TBD"
+"service_id","name","context","layer","source_module_ids","aggregate_roots","produced_events","consumed_events","candidate_dependencies","runtime_profile","implementation_gate","owner_status","slo_status"
+"KAFIL-SVC-COL-01","Restricted Policy & Designation Monitoring — Source Trace Only","BC-COL","L1","M1;M1-A;M1-B;M1-C;M1-J;M1-K","","","","","restricted source trace only; no runtime","RESTRICTED_REDESIGN","TBD","TBD"
+"KAFIL-SVC-COL-02","Restricted Maritime & Crypto Observation — Source Trace Only","BC-COL","L1","M1-D;M1-H","","","","","restricted source trace only; no runtime","RESTRICTED_REDESIGN","TBD","TBD"
 "KAFIL-SVC-FUS-01","Entity & Record Resolution — Restricted Source Trace","BC-FUS","L2","M2-D","","EntitySnapshotPublished","","","restricted source trace only; no runtime","RESTRICTED_REDESIGN","TBD","TBD"
 "KAFIL-SVC-FUS-02","Restricted Graph/Risk Scope — Source Trace Only","BC-FUS","L2","M2-A;M2-F","","","","","restricted source trace only; no runtime","RESTRICTED_REDESIGN","TBD","TBD"
 "KAFIL-SVC-FUS-03","Trade Flow Analysis","BC-FUS","L2","M2-B","TradeFlowBalance","TradeFlowReconciled","ObservationBatchPublished","KAFIL-SVC-COL-02;KAFIL-SVC-FUS-05","batch analytical worker","ALLOWED_WITH_GUARDS","TBD","TBD"
@@ -27,3 +27,7 @@ service_id,name,context,layer,source_module_ids,aggregate_roots,produced_events,
 "KAFIL-SVC-OPS-05","Alert & Incident Management","BC-OPS","L7","M7-H","Alert","AlertRaised;AlertResolved;IncidentDeclared;IncidentClosed","ServiceHealthSignal;SecurityTelemetrySignal;DataQualitySignal","KAFIL-SVC-OPS-01;KAFIL-SVC-OPS-04;KAFIL-F0-SVC-08","event-driven operational workflow","RESTRICTED_REDESIGN","TBD","TBD"
 "KAFIL-SVC-FUS-06","Aggregate Network & Temporal Projection","BC-FUS","L2","M2;M2-E","","GraphProjectionPublished","","","asynchronous aggregate projection; upstream source contract TBD","ALLOWED_WITH_GUARDS","TBD","TBD"
 "KAFIL-SVC-FUS-07","Payment Rail Capacity & Resilience Analytics","BC-FUS","L2","M2-C","","","","","batch aggregate analytics; no direct payment-system control path","ALLOWED_WITH_GUARDS","TBD","TBD"
+"KAFIL-SVC-COL-03","Global Standards & Regulatory Change Monitor","BC-COL","L1","M1-I","","","","","central analytical product generation; source contract TBD","ALLOWED_WITH_GUARDS","TBD","TBD"
+"KAFIL-SVC-COL-04","Sales Channel Aggregate Analytics","BC-COL","L1","M1-E","","","","","central analytical product generation; source contract TBD","ALLOWED_WITH_GUARDS","TBD","TBD"
+"KAFIL-SVC-COL-05","Technology Market & Patent Trend Monitor","BC-COL","L1","M1-F","","","","","central analytical product generation; source contract TBD","ALLOWED_WITH_GUARDS","TBD","TBD"
+"KAFIL-SVC-COL-06","Economic Infrastructure Resilience Indicators","BC-COL","L1","M1-G","","","","","central analytical product generation; source contract TBD","ALLOWED_WITH_GUARDS","TBD","TBD"
