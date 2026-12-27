@@ -1,0 +1,19 @@
+stateDiagram-v2
+  [*] --> REGISTERED
+  REGISTERED --> EVALUATED: dataset lineage + model card
+  EVALUATED --> APPROVAL_PENDING: independent review
+  APPROVAL_PENDING --> APPROVED: human governance approval
+  APPROVAL_PENDING --> REJECTED: review failure
+  APPROVED --> SIGNED: artifact digest + signing
+  SIGNED --> PUBLISHED: central release
+  PUBLISHED --> STAGED: node compatibility check
+  STAGED --> VERIFIED: signature / schema / smoke test
+  VERIFIED --> SHADOW: no output promotion
+  SHADOW --> CANARY: approved rollout gate
+  CANARY --> ACTIVE: guardrails pass
+  CANARY --> ROLLED_BACK: guardrail breach
+  ACTIVE --> SUSPENDED: drift / policy / safety trigger
+  ACTIVE --> REVOKED: central revocation
+  SUSPENDED --> ROLLED_BACK: approved prior release
+  REVOKED --> RETIRED: evidence / retention disposition
+  REJECTED --> [*]
