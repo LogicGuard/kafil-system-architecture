@@ -176,7 +176,7 @@ def main() -> int:
     req_sysml = read_text("sysml/03-requirements/01_System_Requirements.sysml")
     req_defs = re.findall(r"requirement\s+def\s+<['\"]([^'\"]+)['\"]>", req_sysml)
     check(len(req_defs) == 17, f"Expected 17 SysML requirement definitions; found {len(req_defs)}")
-    check(len(re.findall(r"requirement\\s+def\\s+", derived_req_sysml)) == 16,
+    check(len(re.findall(r"requirement\s+def\s+", derived_req_sysml)) == 16,
           "Expected 16 SysML derived architecture requirement definitions")
     check(len(req_csv) == 17, f"Expected 17 requirement architecture trace rows; found {len(req_csv)}")
     check(len(vv_csv) == 17, f"Expected 17 verification trace rows; found {len(vv_csv)}")
@@ -186,7 +186,7 @@ def main() -> int:
 
     derived_ids = {row.get("derived_requirement_id") for row in derived_requirements}
     derived_trace_ids = {row.get("derived_requirement_id") for row in derived_verification}
-    derived_model_ids = set(re.findall(r"requirement\\s+def\\s+<['\\"]([^'\\"]+)['\\"]>", derived_req_sysml))
+    derived_model_ids = set(re.findall(r"requirement\s+def\s+<'([^']+)'>", derived_req_sysml))
     check(len(derived_requirements) == 16, f"Expected 16 derived architecture requirements; found {len(derived_requirements)}")
     check(len(derived_verification) == 16, f"Expected 16 derived verification allocations; found {len(derived_verification)}")
     check(derived_ids == derived_trace_ids == derived_model_ids,
