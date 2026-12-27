@@ -649,7 +649,18 @@
         "Local health, attestation and audit telemetry"
       ],
       "candidateServices": [],
-      "allocationNote": "Maps conceptually to EDGE-C01…EDGE-C14; device composition, hardware, software stack and site profiles are not designed."
+      "allocationNote": "Maps conceptually to EDGE-C01…EDGE-C14; device composition, hardware, software stack and site profiles are not designed.",
+      "technologyArchitectureStatus": "PROPOSED_REFERENCE_NO_SELECTION",
+      "technologyArchitectureDocument": "docs/08-deployment-infrastructure/16-edge-technology-architecture.md",
+      "systemDefinitionDocument": "docs/08-deployment-infrastructure/17-edge-site-execution-system-definition.md",
+      "technologyDecisionRegister": "system-catalog/edge-technology-decision-register.csv",
+      "profileTechnologyAllocation": "system-catalog/edge-profile-technology-allocation.csv",
+      "componentTechnologyMapping": "system-catalog/edge-component-technology-mapping.csv",
+      "technologyDecisionCount": 22,
+      "siteProfileCount": 5,
+      "mappedLogicalEdgeComponentCount": 14,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "siteQualificationStatus": "NOT_QUALIFIED"
     }
   ],
   "moduleAllocationSummary": {
@@ -720,6 +731,9 @@
       "KAFIL-SYS-EDG-001",
       "KAFIL-SYS-EDG-002"
     ],
-    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology."
+    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied.",
+    "edgeTechnologyDrafts": [
+      "KAFIL-SYS-EDG-002"
+    ]
   }
 }
