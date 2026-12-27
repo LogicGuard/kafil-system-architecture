@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:decision-record:1.0.0",
+  "title": "KAFIL Human-Governed Decision Record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decisionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decisionCaseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decisionStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "approved",
+        "rejected",
+        "implemented",
+        "archived",
+        "held"
+      ]
+    },
+    "rationaleRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policyEvaluationRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "humanApproverRef": {
+      "type": "string"
+    },
+    "approvalReference": {
+      "type": "string"
+    },
+    "approvedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "auditCorrelationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidencePackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modelVersionRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertaintyDisclosureRef": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "decisionId",
+    "decisionCaseId",
+    "decisionStatus",
+    "rationaleRef",
+    "policyEvaluationRef",
+    "auditCorrelationId"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decisionStatus": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "decisionStatus"
+        ]
+      },
+      "then": {
+        "required": [
+          "humanApproverRef",
+          "approvalReference",
+          "approvedAt"
+        ]
+      }
+    }
+  ]
+}
