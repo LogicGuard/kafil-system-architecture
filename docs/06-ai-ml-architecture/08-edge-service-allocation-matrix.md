@@ -27,7 +27,10 @@ Edge placement is a per-capability design decision. It does not imply that a fun
 | `KAFIL-SVC-FUS-07` Payment Rail Capacity & Resilience Analytics | CENTRAL_ONLY | NOT_ALLOCATED | Proposed aggregate payment-rail resilience product only; no Edge data copy or routing/control path. |
 | `KAFIL-SVC-KNW-01` Hypothesis & Causal Analysis | EDGE_INFERENCE_ONLY | ALLOW_WITH_MODEL_APPROVAL | Approved aggregate/system-level hypothesis or causal model inference; results remain advisory. |
 | `KAFIL-SVC-KNW-02` Pattern & Trend Knowledge | CENTRAL_ONLY | NOT_ALLOCATED | Mixed restricted/guarded module boundary; no Edge inference until split and re-review. |
-| `KAFIL-SVC-KNW-03` Systemic Risk & Resilience Analysis | CENTRAL_ONLY | NOT_ALLOCATED | Institutional/systemic risk synthesis remains central pending governance and privacy review. |
+| `KAFIL-SVC-KNW-03` Restricted Adversarial & Threat Analysis — Source Trace Only | CENTRAL_ONLY | NOT_ALLOCATED | Restricted source trace only; no adversary modeling, threat scoring or doctrine inference. |
+| `KAFIL-SVC-KNW-04` Governed Theory & Invariant Extraction | CENTRAL_ONLY | NOT_ALLOCATED | Aggregate theory/invariant product only; source, model and consumer contracts are pending. |
+| `KAFIL-SVC-KNW-05` Long-Horizon Trend Analysis | CENTRAL_ONLY | NOT_ALLOCATED | Aggregate trend product only; no Edge inference or local model deployment. |
+| `KAFIL-SVC-KNW-06` Authorized Defensive Vulnerability Assessment | CENTRAL_ONLY | NOT_ALLOCATED | Authorized defensive assessment only; no Edge execution until scope/site qualification and security approval. |
 | `KAFIL-SVC-DEC-01` Decision Case & Workbench | CENTRAL_ONLY | NOT_ALLOCATED | Decision case, review task and human approval workflow remain central. |
 | `KAFIL-SVC-DEC-02` Option Evaluation & Risk | CENTRAL_ONLY | NOT_ALLOCATED | Option evaluation remains in the centrally governed decision domain. |
 | `KAFIL-SVC-DEC-03` Decision Explainability | CENTRAL_ONLY | NOT_ALLOCATED | Evidence-linked decision explanation remains central to preserve review context. |
