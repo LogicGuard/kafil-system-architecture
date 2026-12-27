@@ -389,12 +389,16 @@ def main() -> int:
         for row in service_gate_conformance:
             status = row.get("conformance_status")
             conformance_counts[status] = conformance_counts.get(status, 0) + 1
-        check(conformance_counts == {
+        expected_conformance_counts = {
             "MIXED_MODULE_GATES": 0,
             "RESTRICTED_SOURCE_TRACE_ONLY": 8,
             "HOMOGENEOUS_GATE_MATCH": 25,
             "SERVICE_MODULE_GATE_LABEL_MISMATCH": 5,
-        }, f"Unexpected service/module gate conformance counts: {conformance_counts}")
+        }
+        for status in expected_conformance_counts:
+            conformance_counts.setdefault(status, 0)
+        check(conformance_counts == expected_conformance_counts,
+              f"Unexpected service/module gate conformance counts: {conformance_counts}")
         check(len(service_dependency_rows) == 38 and
               {row.get("service_id") for row in service_dependency_rows} == candidate_ids,
               "Service dependency matrix must have exactly one row for each of the 38 candidates")
@@ -677,9 +681,9 @@ def main() -> int:
                   "Matched event coverage set is inconsistent")
             check(expected_unmapped == profile_events - domain_messages and len(expected_unmapped) == 23,
                   "Unexpected service-produced event gap count")
-            check(producer_gaps == domain_messages - profile_events and len(producer_gaps) == 4,
-                  "Expected two AsyncAPI domain messages without a service producer mapping")
-            print("PASS event coverage: 37 service events; 11 mapped; 26 contract gaps; 2 producer mappings open")
+            check(producer_gaps == domain_messages - profile_events and len(producer_gaps) == 5,
+                  "Expected five AsyncAPI domain messages without a service producer mapping")
+            print("PASS event coverage: 31 service events; 8 mapped; 23 contract gaps; 5 producer mappings open")
     except ImportError:
         ERRORS.append("Missing PyYAML dependency; install tooling/requirements-dev.txt")
     except Exception as exc:
@@ -757,7 +761,7 @@ def main() -> int:
         check(policy is not None and
               policy.get("disposition") == "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY",
               "PolicyBundle central-authority conflict must remain explicit")
-        print("PASS DDD ownership: 28 service candidates reconciled; 15 legacy roots preserved; governance and ESV separated")
+        print("PASS DDD ownership: 38 service candidates reconciled; 15 legacy roots preserved; governance and ESV separated")
 
     # Legacy ontology and source-variant registers.
     if ontology:
