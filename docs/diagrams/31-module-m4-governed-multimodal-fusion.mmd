@@ -1,0 +1,14 @@
+%% DGM-031 — M4 Governed Multimodal Fusion
+%% Status: Proposed guarded module design; no technology selection or implementation.
+flowchart LR
+  SRC["Approved non-personal documents / tables / imagery"] --> AUTH["Purpose / modality guard"]
+  AUTH --> PARSE["M4-C02 Modality Parsing"]
+  PARSE --> ALIGN["M4-C03 Cross-Modal Alignment"]
+  ALIGN --> CONF["M4-C04 Confidence / Conflict"]
+  CONF --> PUB["M4-C05 Governed Domain Projection"]
+  PUB --> L3["F0 → L3 Knowledge"]
+  LIMIT["No face recognition, biometrics, person tracking or tactical COP."]
+  LIMIT -.-> ALIGN
+classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+classDef control fill:#f1eef8,stroke:#71628e,color:#3a3150;
+classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
