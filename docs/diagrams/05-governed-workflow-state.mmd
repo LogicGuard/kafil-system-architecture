@@ -1,0 +1,23 @@
+stateDiagram-v2
+  [*] --> IDLE
+  IDLE --> ASSESSING: authorized BeginAssessment
+  ASSESSING --> DECIDING: assessment complete + quality/policy pass
+  ASSESSING --> HOLD: safety hold / system fault
+  DECIDING --> APPROVED: explicit human approval
+  DECIDING --> IDLE: human rejection
+  DECIDING --> HOLD: safety hold
+  APPROVED --> IMPLEMENTING: approved and authorized workflow
+  APPROVED --> HOLD: safety hold
+  IMPLEMENTING --> POST_REVIEW: work completed
+  IMPLEMENTING --> HOLD: safety hold / fault
+  POST_REVIEW --> IDLE: review accepted
+  POST_REVIEW --> HOLD: safety hold
+  IDLE --> HOLD: safety hold
+  HOLD --> ASSESSING: separately authenticated human resume + revalidation
+  HOLD --> STOPPED: authenticated human stop
+  STOPPED --> [*]
+  note right of HOLD
+    No automatic resume.
+    Model output, retry, or timeout
+    cannot exit HOLD.
+  end note
