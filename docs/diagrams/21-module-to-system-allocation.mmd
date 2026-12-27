@@ -1,0 +1,25 @@
+%% DGM-021 — proposed primary source module to system allocation
+%% Status: PROPOSED TRACEABILITY ALLOCATION based on source functional layer.
+%% This is not a final internal module design or an approved software/service allocation.
+flowchart TB
+  subgraph KAFIL["KAFIL SOURCE MODULE CATALOGUE — 69 SOURCE RECORDS"]
+    direction TB
+    L1["SYS-DOM-001 · Primary L1 allocation · 12 source modules<br/>M1 · M1-A · M1-B · M1-C · M1-D · M1-E<br/>M1-F · M1-G · M1-H · M1-I · M1-J · M1-K"]
+    L2["SYS-DOM-002 · Primary L2 allocation · 10 source modules<br/>M2 · M4 · M2-A · M2-B · M2-C<br/>M2-D · M2-E · M2-F · M2-G · M2-H"]
+    L3["SYS-DOM-003 · Primary L3 allocation · 10 source modules<br/>M3-A · M3-B · M3-C · M3-D · M3-E<br/>M3-F · M3-G · M3-H · M3-I · M3-J"]
+    L4["SYS-DOM-004 · Primary L4 allocation · 9 source modules<br/>M5 · M7 · M4-A · M4-B · M4-C<br/>M4-D · M4-E · M4-F · M4-G"]
+    L5["SYS-DOM-005 · Primary L5 allocation · 8 source modules<br/>M3 · M5-A · M5-B · M5-C<br/>M5-D · M5-E · M5-F · M5-G"]
+    L6["SYS-DOM-006 · Primary L6 allocation · 10 source modules<br/>M6-A · M6-B · M6-C · M6-D · M6-E<br/>M6-F · M6-G · M6-H · M6-I · M6-J"]
+    L7["SYS-DOM-007 · Primary L7 allocation · 10 source modules<br/>M9 · M7-A · M7-B · M7-C · M7-D<br/>M7-E · M7-F · M7-G · M7-H · M7-I"]
+  end
+  F0[["F0 is a separate horizontal system candidate.<br/>No source module is counted as an F0 module here."]]
+  NOTE["Allocation semantics:<br/>• Source layer is used as the primary traceability bridge only.<br/>• Secondary/cross-layer allocations require detailed design.<br/>• All 69 internal module designs remain NOT_DESIGNED.<br/>• M7-D is source-register-only; excluded from operational allocation."]
+  F0 -.-> KAFIL
+  NOTE -.-> KAFIL
+
+  classDef candidate fill:#eaf4f2,stroke:#167c75,color:#163e3a,stroke-width:1.5px;
+  classDef horizontal fill:#e5edf8,stroke:#426b9a,color:#1f3550,stroke-width:2px;
+  classDef note fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
+  class L1,L2,L3,L4,L5,L6,L7 candidate;
+  class F0 horizontal;
+  class NOTE note;
