@@ -741,6 +741,11 @@ def main() -> int:
         check(len(legacy_roots) == 15, f"Expected 15 legacy context aggregate roots; found {len(legacy_roots)}")
         check(len({x.get("root") for x in legacy_roots}) == 15,
               "Legacy aggregate root crosswalk contains duplicate root names")
+        legacy_entity = next((x for x in legacy_roots if x.get("root") == "EntityRecord"), None)
+        check(legacy_entity is not None and
+              legacy_entity.get("serviceMapping") == "KAFIL-SVC-FUS-01 source trace only; no operational aggregate" and
+              legacy_entity.get("reconciliation") == "LEGACY_ROOT_CLAIM_PRESERVED_SERVICE_BOUNDARY_RESTRICTED",
+              "Legacy EntityRecord source claim must not imply an operational FUS-01 aggregate")
         governance = ownership_reconciliation.get("crossCuttingGovernanceReconciliation", [])
         check({x.get("concept") for x in governance} == {"AccessPolicy", "ClassificationPolicy", "AuditRecord"},
               "Cross-cutting governance candidates are incomplete")
