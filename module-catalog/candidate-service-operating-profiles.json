@@ -1,9 +1,9 @@
 {
   "catalogId": "KAFIL-CAT-SERVICE-PROFILES-0001",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "PROPOSED_CANDIDATE_OPERATING_PROFILES",
   "counts": {
-    "candidateServices": 35,
+    "candidateServices": 38,
     "mappedModules": 68,
     "sourceModules": 69,
     "f0Capabilities": 8
@@ -398,36 +398,21 @@
     },
     {
       "serviceId": "KAFIL-SVC-DEC-02",
-      "serviceName": "Option Evaluation & Risk",
+      "serviceName": "Restricted Option Design & Course-of-Action Scope — Source Trace Only",
       "contextCandidate": "BC-DEC",
       "primaryLayer": "L4",
       "sourceModuleIds": [
         "M5",
-        "M4-A",
-        "M4-B",
-        "M4-C",
-        "M4-E"
+        "M4-A"
       ],
       "implementationGate": "RESTRICTED_REDESIGN",
-      "boundary": "Lawful compliance and resilience options only; no coercive, lethal, cyber-offensive or targeting options.",
-      "aggregateRoots": [
-        "OptionSet"
-      ],
-      "ownedDataProducts": [
-        "EvaluationResult"
-      ],
-      "producedLogicalEvents": [
-        "OptionsEvaluated"
-      ],
-      "consumedLogicalEvents": [
-        "AnalysisPackagePublished",
-        "PolicyDecisionRecorded"
-      ],
-      "candidateDependencies": [
-        "KAFIL-SVC-KNW-01",
-        "KAFIL-SVC-OPS-02"
-      ],
-      "runtimeProfile": "async deterministic evaluation worker",
+      "boundary": "M5 and M4-A are retained as restricted source references only. No operational option generation, course-of-action design, risk scoring, endpoint, data store, event or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
@@ -436,7 +421,9 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "heldCandidateEvents": [],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "serviceId": "KAFIL-SVC-DEC-03",
@@ -464,7 +451,7 @@
       "candidateDependencies": [
         "KAFIL-SVC-FUS-05",
         "KAFIL-SVC-KNW-01",
-        "KAFIL-SVC-DEC-02"
+        "KAFIL-SVC-DEC-05"
       ],
       "runtimeProfile": "stateless read/compute API",
       "persistenceSelection": "TBD",
@@ -804,39 +791,21 @@
     },
     {
       "serviceId": "KAFIL-SVC-OPS-01",
-      "serviceName": "Workflow Coordination",
+      "serviceName": "Restricted Mosaic & Second-Order Coordination — Source Trace Only",
       "contextCandidate": "BC-OPS",
       "primaryLayer": "L7",
       "sourceModuleIds": [
-        "M9",
         "M7-A",
-        "M7-C",
-        "M7-F"
+        "M7-C"
       ],
-      "implementationGate": "GUARDED_HUMAN_GOVERNED",
-      "boundary": "M9 limited to authorized defensive tabletop/validation; no autonomous operational command execution.",
-      "aggregateRoots": [
-        "WorkflowInstance"
-      ],
-      "ownedDataProducts": [
-        "ExerciseRecord"
-      ],
-      "producedLogicalEvents": [
-        "WorkflowStateChanged",
-        "ExerciseCompleted"
-      ],
-      "consumedLogicalEvents": [
-        "DecisionReviewCompleted",
-        "DecisionContextApproved",
-        "HumanApprovalRecorded"
-      ],
-      "candidateDependencies": [
-        "KAFIL-SVC-DEC-01",
-        "KAFIL-SVC-DEC-04",
-        "KAFIL-SVC-OPS-02",
-        "KAFIL-SVC-OPS-04"
-      ],
-      "runtimeProfile": "stateful workflow engine",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "M7-A/M7-C are retained as restricted source references only. No autonomous command execution, second-order adversary modeling, workflow authority, event producer, endpoint or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
@@ -845,7 +814,11 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "heldCandidateEvents": [
+        "WorkflowStateChanged"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "serviceId": "KAFIL-SVC-OPS-02",
@@ -904,17 +877,17 @@
         "WorkspaceStateUpdated"
       ],
       "consumedLogicalEvents": [
-        "WorkflowStateChanged",
         "AlertRaised",
         "AnalysisPackagePublished",
-        "DecisionRecorded"
+        "DecisionRecorded",
+        "ExerciseCompleted"
       ],
       "candidateDependencies": [
-        "KAFIL-SVC-OPS-01",
         "KAFIL-SVC-OPS-05",
         "KAFIL-SVC-KNW-01",
         "KAFIL-SVC-DEC-01",
-        "KAFIL-SVC-DEC-04"
+        "KAFIL-SVC-DEC-04",
+        "KAFIL-SVC-OPS-06"
       ],
       "runtimeProfile": "web app and read model",
       "persistenceSelection": "TBD",
@@ -949,16 +922,16 @@
         "ReviewPublished"
       ],
       "consumedLogicalEvents": [
-        "WorkflowStateChanged",
         "AlertResolved",
         "DecisionRecorded",
-        "IncidentClosed"
+        "IncidentClosed",
+        "ExerciseCompleted"
       ],
       "candidateDependencies": [
-        "KAFIL-SVC-OPS-01",
         "KAFIL-SVC-OPS-05",
         "KAFIL-SVC-DEC-04",
-        "KAFIL-F0-SVC-08"
+        "KAFIL-F0-SVC-08",
+        "KAFIL-SVC-OPS-06"
       ],
       "runtimeProfile": "durable append-only event/audit service",
       "persistenceSelection": "TBD",
@@ -999,7 +972,6 @@
         "DataQualitySignal"
       ],
       "candidateDependencies": [
-        "KAFIL-SVC-OPS-01",
         "KAFIL-SVC-OPS-04",
         "KAFIL-F0-SVC-08"
       ],
@@ -1012,7 +984,8 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "upstreamWorkflowSignals": "Service-health and security telemetry only; no domain workflow command/event dependency on restricted OPS-01."
     },
     {
       "serviceId": "KAFIL-SVC-FUS-06",
@@ -1282,6 +1255,119 @@
         "KAFIL-SVC-FUS-05"
       ],
       "runtimeProfile": "central analytical product generation; source and delivery contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-05",
+      "serviceName": "Governed Multi-Criteria Option Evaluation",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M4-B",
+        "M4-C",
+        "M4-E"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Evaluate a separately supplied, lawful enterprise/compliance/resilience option set against explicit criteria, weights, constraints, uncertainty and evidence. Outputs are advisory scorecards for authorized human review only; the service does not generate operational courses of action, approve choices, execute actions or optimize coercive/targeting outcomes.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "OptionEvaluationScorecard"
+      ],
+      "producedLogicalEvents": [
+        "OptionsEvaluated"
+      ],
+      "consumedLogicalEvents": [
+        "AnalysisPackagePublished",
+        "PolicyDecisionRecorded"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-OPS-02"
+      ],
+      "runtimeProfile": "central governed service candidate; implementation and contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-06",
+      "serviceName": "Human-Governed Team Exercise Coordination",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-F"
+      ],
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Coordinate explicitly authorized tabletop and resilience exercises across designated human teams. All membership, role changes, state transitions and exercise completion are human-authorized and audited; HOLD requires human revalidation, STOP is terminal, and no autonomous operational command execution is permitted.",
+      "aggregateRoots": [
+        "TeamExerciseSession"
+      ],
+      "ownedDataProducts": [
+        "ExerciseRoster"
+      ],
+      "producedLogicalEvents": [
+        "ExerciseCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "DecisionReviewCompleted"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-DEC-01",
+        "KAFIL-SVC-DEC-04",
+        "KAFIL-SVC-OPS-02"
+      ],
+      "runtimeProfile": "central governed service candidate; implementation and contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-07",
+      "serviceName": "Authorized Defensive Exercise Validation",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M9"
+      ],
+      "implementationGate": "AUTHORIZED_DEFENSIVE_ONLY",
+      "boundary": "Produce remediation-oriented validation reports for authorized tabletop exercises and defensive assurance activities in controlled environments. Scope evidence and written authorization are mandatory; no exploit execution, stealth, persistence, weaponization, third-party reconnaissance or autonomous response is included.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "ExerciseValidationReport"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [
+        "ExerciseCompleted",
+        "EvidencePackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-OPS-06",
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "central governed service candidate; implementation and contracts TBD",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
