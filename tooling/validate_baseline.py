@@ -174,6 +174,7 @@ def main() -> int:
     req_csv = read_csv("traceability/requirements-to-architecture.csv")
     vv_csv = read_csv("traceability/verification-requirements.csv")
     req_sysml = read_text("sysml/03-requirements/01_System_Requirements.sysml")
+    derived_req_sysml = read_text("sysml/03-requirements/02_Derived_Architecture_Requirements.sysml")
     req_defs = re.findall(r"requirement\s+def\s+<['\"]([^'\"]+)['\"]>", req_sysml)
     check(len(req_defs) == 17, f"Expected 17 SysML requirement definitions; found {len(req_defs)}")
     check(len(re.findall(r"requirement\s+def\s+", derived_req_sysml)) == 16,
