@@ -5,7 +5,7 @@
 - Source module ID: `M1-F`
 - Source layer: L1 — Collection
 - Parent system: `KAFIL-SYS-DOM-001` Source Acquisition & Registration
-- Candidate service: `KAFIL-SVC-COL-02` (not an approved deployable boundary)
+- Candidate service: `KAFIL-SVC-COL-05` (proposed boundary; not an approved deployable service)
 - Source implementation gate: `ALLOWED_WITH_GUARDS`
 - Version: `0.1.0`
 - Status: **PROPOSED INTERNAL DESIGN DRAFT — REVIEW REQUIRED**
