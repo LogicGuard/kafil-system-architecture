@@ -1,12 +1,14 @@
 {
   "catalogId": "KAFIL-CAT-SERVICES-0001",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "CANDIDATE_DECOMPOSITION",
   "rules": [
     "Modules are not services.",
     "Every mapped service is a candidate, not an accepted deployment unit.",
     "Service boundaries require domain-owner, security, transaction, scaling and operations review.",
-    "F0 candidates are cross-cutting and are not counted among the 69 source modules."
+    "F0 candidates are cross-cutting and are not counted among the 69 source modules.",
+    "The effective implementation scope is the intersection of service-level and every mapped module-level gate; a service boundary must never widen a module gate.",
+    "Any mixed-gate service remains non-deployable as a whole until its boundary is split and reviewed; module-level ALLOWED_WITH_GUARDS status does not authorize deployment through a restricted service."
   ],
   "mappedSourceModuleCount": 68,
   "excludedFromOperationalImplementation": [
@@ -98,31 +100,23 @@
     },
     {
       "candidateServiceId": "KAFIL-SVC-FUS-02",
-      "name": "Graph & Temporal Fusion",
+      "name": "Restricted Graph/Risk Scope — Source Trace Only",
       "proposedBoundedContext": "BC-FUS",
       "primaryFunctionalLayer": "L2",
       "sourceModuleIds": [
-        "M2",
         "M2-A",
-        "M2-C",
-        "M2-E",
         "M2-F"
       ],
-      "responsibility": "Build governed temporal and aggregate network representations for systemic and enterprise analysis.",
-      "candidateOwnedData": [
-        "TemporalRelation",
-        "GraphProjection",
-        "ExposureAggregate"
-      ],
-      "candidateEvents": [
-        "GraphProjectionPublished"
-      ],
-      "deploymentProfile": "Stateful graph projection; async graph computation",
+      "responsibility": "Preserve source traceability for restricted L2 modules M2-A and M2-F. This record defines no operational capability, endpoint, event producer, data store or deployable service.",
+      "candidateOwnedData": [],
+      "candidateEvents": [],
+      "deploymentProfile": "NOT_APPLICABLE_RESTRICTED_SOURCE_TRACE_ONLY",
       "implementationGate": "RESTRICTED_REDESIGN",
-      "implementationBoundary": "Aggregate systemic/enterprise topology; no target discovery or personal risk scores.",
+      "implementationBoundary": "RESTRICTED_REDESIGN; source references retained only; no operational realization.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
-      "status": "CANDIDATE_NOT_APPROVED"
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "candidateServiceId": "KAFIL-SVC-FUS-03",
@@ -678,6 +672,52 @@
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
       "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-FUS-06",
+      "name": "Aggregate Network & Temporal Projection",
+      "proposedBoundedContext": "BC-FUS",
+      "primaryFunctionalLayer": "L2",
+      "sourceModuleIds": [
+        "M2",
+        "M2-E"
+      ],
+      "responsibility": "Produce reproducible, versioned aggregate institutional/economic network and temporal projections from approved non-personal datasets; no person-level identity, targeting, individual risk scoring or exposure propagation.",
+      "candidateOwnedData": [
+        "GraphProjection",
+        "TemporalRelation"
+      ],
+      "candidateEvents": [
+        "GraphProjectionPublished"
+      ],
+      "deploymentProfile": "Asynchronous aggregate projection pipeline; read-model publication only",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Aggregate, non-personal, purpose-bound analysis only. No inputs from restricted producers until an independently approved source contract exists.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-FUS-07",
+      "name": "Payment Rail Capacity & Resilience Analytics",
+      "proposedBoundedContext": "BC-FUS",
+      "primaryFunctionalLayer": "L2",
+      "sourceModuleIds": [
+        "M2-C"
+      ],
+      "responsibility": "Generate high-level aggregate payment-rail capacity, availability and service-continuity indicators from approved public or contracted datasets; no transaction-level/person-level data, routing intervention, bypass, evasion or concealment.",
+      "candidateOwnedData": [
+        "PaymentRailCapacityAssessment"
+      ],
+      "candidateEvents": [],
+      "deploymentProfile": "Batch analytical data-product generation; no direct payment-system control path",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Aggregate institutional resilience indicators only; no transaction processing, routing control, bypass or evasion functionality.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
     }
   ],
   "f0Capabilities": [
