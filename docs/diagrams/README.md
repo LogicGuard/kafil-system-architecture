@@ -34,10 +34,12 @@ These diagrams are controlled engineering views. Each view is explicitly classif
 | DGM-025 | M1-F Technology Market & Patent Trends | `25-module-m1-f-technology-market-trends.mmd` | Guarded internal-design draft; public/authorized sector trends only |
 | DGM-026 | M1-G Economic Infrastructure Resilience | `26-module-m1-g-economic-resilience.mmd` | Guarded internal-design draft; coarse aggregate resilience indicators only |
 | DGM-027 | M1-I Standards Watch | `27-module-m1-i-standards-watch.mmd` | Guarded internal-design draft; official document change tracking with human review |
+| DGM-028 | SYS-DOM-002 Internal Architecture | `28-data-integration-evidence-internal-architecture.mmd` | Proposed 12-component L2 system structure; seven guarded module scopes and three restricted modules remain distinct |
+| DGM-029 | F0 Common Data Fabric | `29-common-data-fabric-internal-architecture.mmd` | Proposed six-component horizontal fabric; ESV, event and integrity ownership gaps remain open |
 
 ## Source atlas versus controlled architecture views
 
-The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 28 Mermaid views above (DGM-000 through DGM-027) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
+The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 30 Mermaid views above (DGM-000 through DGM-029) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
 
 ## Mandatory interpretation rules
 
