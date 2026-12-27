@@ -69,7 +69,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge node lifecycle, connectivity state machine, model release lifecycle, quarantine, offline lease and rejoin behaviour are modelled.
 - 18 Edge failure modes are registered.
 - 30 Edge verification test cases are defined; all remain NOT_RUN.
-- Hardware, node counts, offline duration, bandwidth, retention, accelerator and capacity values remain TBD pending site qualification and measurement.
+- Hardware, OS, runtime, local store/broker, accelerator/inference engine, network devices, node counts, offline duration, bandwidth, retention and capacity values remain TBD pending site qualification and measurement.
 
 ### Deployment, security and operations
 - On-prem runtime topology, service placement, technology trade study, capacity-sizing method and DevSecOps supply-chain architecture documented.
@@ -79,8 +79,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 18 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
-- 23 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
+- 19 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
+- 24 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
 
