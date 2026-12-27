@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:temporal-relation:1.0.0",
+  "title": "KAFIL Temporal Relation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "relationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relationType": {
+      "type": "string",
+      "enum": [
+        "has_parent",
+        "has_subsidiary",
+        "operates",
+        "supplies",
+        "contracts_with",
+        "regulated_by",
+        "located_in",
+        "part_of",
+        "depends_on",
+        "supports",
+        "contradicts",
+        "causes"
+      ]
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validTo": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidenceReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidenceDescription": {
+      "type": "string"
+    },
+    "reviewState": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "accepted",
+        "rejected",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "provenanceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  },
+  "required": [
+    "relationId",
+    "sourceEntityId",
+    "targetEntityId",
+    "relationType",
+    "recordedAt",
+    "evidenceReferences",
+    "reviewState",
+    "provenanceReference",
+    "schemaVersion"
+  ],
+  "not": {
+    "properties": {
+      "sourceEntityKind": {
+        "const": "natural_person"
+      }
+    },
+    "required": [
+      "sourceEntityKind"
+    ]
+  }
+}
