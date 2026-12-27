@@ -99,3 +99,12 @@ All notable architecture-baseline changes are recorded here. Entries describe re
 - Compared the 37 distinct logical events produced by the 26 candidate service profiles with the 20 current AsyncAPI channels (13 domain + 7 Edge).
 - Identified 11 mapped service-produced events, 26 not-yet-contracted names, and two existing AsyncAPI domain messages without a candidate service producer mapping.
 - Added a machine-readable event-contract gap register and static CI checks; no new topics or payload schemas were invented.
+
+
+## 2026-12-27 — Executable implementation begins
+
+- Added the first vertical-slice service under implementation/services/source-intake.
+- Implemented authorized-purpose-bound SourceRecord registration/retrieval, idempotency and transactional outbox persistence.
+- Added PostgreSQL runtime configuration, SQLite API tests, Dockerfile, local Compose profile and initial Alembic migration.
+- Added a dedicated GitHub Actions workflow for service tests.
+- Status remains prototype; cryptographic identity verification, policy integration, broker publisher, telemetry, retention and recovery qualification are not complete.
