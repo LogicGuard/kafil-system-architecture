@@ -1,0 +1,31 @@
+flowchart TB
+  L1["L1 · COLLECTION<br/>12 source modules"]
+  L2["L2 · FUSION<br/>10 source modules"]
+  L3["L3 · KNOWLEDGE<br/>10 source modules"]
+  L4["L4 · DECISION<br/>9 source modules"]
+  L5["L5 · PLANNING<br/>8 source modules"]
+  L6["L6 · SIMULATION<br/>10 source modules"]
+  L7["L7 · COMMAND & CONTROL<br/>10 source modules"]
+  F0[["F0 · COMMON DATA FABRIC<br/>Horizontal · cross-cutting · not L8"]]
+
+  L1 -->|"normalized source records"| L2
+  L2 -->|"linked records / evidence"| L3
+  L3 -->|"claims / analysis packages"| L4
+  L4 -->|"human-approved decision context"| L5
+  L5 -->|"scenario definitions"| L6
+  L6 -->|"validated simulation results"| L7
+
+  L7 -.->|"authorized feedback / workflow request"| L1
+  L7 -.-> L2
+  L7 -.-> L3
+  L7 -.-> L4
+  L7 -.-> L5
+  L7 -.-> L6
+
+  F0 -.-> L1
+  F0 -.-> L2
+  F0 -.-> L3
+  F0 -.-> L4
+  F0 -.-> L5
+  F0 -.-> L6
+  F0 -.-> L7
