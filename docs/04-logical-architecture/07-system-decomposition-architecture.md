@@ -138,11 +138,12 @@ The 69 source records have been assigned a **proposed primary system candidate b
 - 68/69 are linked to a candidate service family in the current service catalogue.
 - L7/M7-D remains in the source register with `SOURCE_TRACEABILITY_ONLY`; it receives no operational allocation.
 - Original source IDs are preserved and paired with unique canonical IDs to avoid collisions.
-- Every module's internal design status is `NOT_DESIGNED`.
+- Four guarded L1 modules (M1-E, M1-F, M1-G and M1-I) have proposed internal design drafts; 65 source modules remain `NOT_DESIGNED`. Restricted modules remain excluded from operational design.
 - System-to-requirement, interface, data-model and verification allocations remain open.
 
 See:
 - `traceability/module-to-system-allocation.csv`
+- `module-catalog/internal-designs/README.md`
 - `module-catalog/module-internal-design-register.csv`
 
 ### 4.1 Source implementation gates
