@@ -3,7 +3,7 @@
 - Source modules: 69
 - Mapped to candidate services: 68
 - Retained but excluded from operational service decomposition: 1
-- Candidate service families: 26
+- Candidate service families: 28
 
 | Canonical module ID | Source ID | Layer | Candidate service ID | Mapping status |
 |---|---|---|---|---|
@@ -19,13 +19,13 @@
 | KAFIL-MOD-L1-010 | M1-I | L1 | KAFIL-SVC-COL-01 | CANDIDATE |
 | KAFIL-MOD-L1-011 | M1-J | L1 | KAFIL-SVC-COL-01 | CANDIDATE |
 | KAFIL-MOD-L1-012 | M1-K | L1 | KAFIL-SVC-COL-01 | CANDIDATE |
-| KAFIL-MOD-L2-001 | M2 | L2 | KAFIL-SVC-FUS-02 | CANDIDATE |
+| KAFIL-MOD-L2-001 | M2 | L2 | KAFIL-SVC-FUS-06 | CANDIDATE |
 | KAFIL-MOD-L2-002 | M4 | L2 | KAFIL-SVC-FUS-04 | CANDIDATE |
 | KAFIL-MOD-L2-003 | M2-A | L2 | KAFIL-SVC-FUS-02 | CANDIDATE |
 | KAFIL-MOD-L2-004 | M2-B | L2 | KAFIL-SVC-FUS-03 | CANDIDATE |
-| KAFIL-MOD-L2-005 | M2-C | L2 | KAFIL-SVC-FUS-02 | CANDIDATE |
+| KAFIL-MOD-L2-005 | M2-C | L2 | KAFIL-SVC-FUS-07 | CANDIDATE |
 | KAFIL-MOD-L2-006 | M2-D | L2 | KAFIL-SVC-FUS-01 | CANDIDATE |
-| KAFIL-MOD-L2-007 | M2-E | L2 | KAFIL-SVC-FUS-02 | CANDIDATE |
+| KAFIL-MOD-L2-007 | M2-E | L2 | KAFIL-SVC-FUS-06 | CANDIDATE |
 | KAFIL-MOD-L2-008 | M2-F | L2 | KAFIL-SVC-FUS-02 | CANDIDATE |
 | KAFIL-MOD-L2-009 | M2-G | L2 | KAFIL-SVC-FUS-04 | CANDIDATE |
 | KAFIL-MOD-L2-010 | M2-H | L2 | KAFIL-SVC-FUS-05 | CANDIDATE |
