@@ -63,6 +63,9 @@ def main() -> int:
     enriched = read_json("module-catalog/69-module-enriched-catalog.json")
     source_req = read_json("requirements/source-requirements-catalog.json")
     manifest = read_json("sysml/model-manifest.json")
+    ontology = read_json("source-register/legacy-ontology-import.json")
+    ddd_variants = read_json("source-register/ddd-context-source-variants.json")
+    f0_variants = read_json("source-register/f0-source-variants.json")
 
     # Canonical module catalogue.
     if module_catalog:
@@ -196,12 +199,39 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 8, f"Expected 8 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 11, f"Expected 11 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
     except Exception as exc:
         ERRORS.append(f"JSON Schema validation failed: {exc}")
+
+    # Legacy ontology and source-variant registers.
+    if ontology:
+        counts = ontology.get("counts", {})
+        check(counts.get("ontologyEntities") == 13, "Expected 13 legacy ontology entities")
+        check(counts.get("engineeringRecords") == 13, "Expected 13 legacy engineering records")
+        check(len(ontology.get("entities", [])) == 13, "Ontology entity import count mismatch")
+        check(len(ontology.get("engineeringRecords", [])) == 13, "Engineering record import count mismatch")
+        check(all(x.get("verificationEvidenceStatus") == "UNVERIFIED_SOURCE_CLAIM"
+                  for x in ontology.get("engineeringRecords", [])),
+              "Legacy validation labels must remain marked as unverified source claims")
+        print("PASS legacy ontology: 13 entities and 13 engineering records")
+
+    if ddd_variants:
+        variants = ddd_variants.get("sourceVariants", [])
+        check({x.get("sourceVariantId") for x in variants} == {"DA1", "DM1"},
+              "Both DDD source variants must remain preserved")
+        check(all(x.get("sourceCount") == 6 for x in variants),
+              "DA1 and DM1 source variants should each retain six source contexts")
+        check(ddd_variants.get("candidateCanonicalModel", {}).get("status") == "PROPOSED_NOT_ACCEPTED",
+              "Candidate DDD map must remain proposed")
+
+    if f0_variants:
+        variants = f0_variants.get("sourceVariants", [])
+        check(len(variants) == 3, "Expected three preserved F0 source/decomposition variants")
+        check(f0_variants.get("canonicalDecision", {}).get("decisionId") == "ADR-005",
+              "F0 horizontal rule must trace to ADR-005")
 
     # Diagram views and issue register.
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
