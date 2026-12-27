@@ -1,7 +1,7 @@
 # Edge Service Allocation and Placement Matrix
 
 - Document ID: `KAFIL-ARCH-EDGE-0008`
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: Proposed allocation; no Edge deployment approved
 
 ## 1. Allocation principle
@@ -12,15 +12,17 @@ Edge placement is a per-capability design decision. It does not imply that a fun
 
 | Candidate service | Edge mode | Eligibility | Allowed local scope |
 |---|---|---|---|
-| `KAFIL-SVC-COL-01` Source Intake & Registration | EDGE_LOCAL_CONNECTOR | ALLOW_WITH_SITE_SCOPE | Authorized source adapter and local validation only; source scope and licensing/purpose must be centrally approved. |
-| `KAFIL-SVC-COL-02` Trade & Economic Observation | EDGE_LOCAL_PROCESSING | ALLOW_WITH_SITE_SCOPE | Aggregate economic/trade observations and normalization for approved site datasets. |
-| `KAFIL-SVC-FUS-01` Entity & Record Resolution | EDGE_PREPROCESS_ONLY | LIMITED | Local record normalization and candidate-match preparation may occur; canonical entity merge/write stays in central Fusion. |
-| `KAFIL-SVC-FUS-02` Graph & Temporal Fusion | EDGE_READ_PROJECTION_ONLY | LIMITED | Selected aggregate graph/temporal projection may be cached read-only where site requirements justify it. |
+| `KAFIL-SVC-COL-01` Source Intake & Registration | CENTRAL_ONLY | NOT_ALLOCATED | Mixed restricted/guarded module boundary; Edge allocation is held until the service is split and reviewed. |
+| `KAFIL-SVC-COL-02` Trade & Economic Observation | CENTRAL_ONLY | NOT_ALLOCATED | Mixed restricted/guarded module boundary; Edge allocation is held until the service is split and reviewed. |
+| `KAFIL-SVC-FUS-01` Entity & Record Resolution — Restricted Source Trace | CENTRAL_ONLY | NOT_ALLOCATED | M2-D remains RESTRICTED_REDESIGN; no Edge execution, preprocessing or local match preparation is approved. |
+| `KAFIL-SVC-FUS-02` Restricted Graph/Risk Scope — Source Trace Only | CENTRAL_ONLY | NOT_ALLOCATED | M2-A/M2-F restricted source-trace scope only; no Edge projection, computation or cache. |
 | `KAFIL-SVC-FUS-03` Trade Flow Analysis | EDGE_AGGREGATE_ANALYTICS | ALLOW_WITH_SITE_SCOPE | Local aggregate trade-flow balancing/reconciliation where datasets and methods are approved. |
 | `KAFIL-SVC-FUS-04` Multimodal Fusion | EDGE_LOCAL_PREPROCESSING | ALLOW_WITH_SITE_SCOPE | Local multimodal preprocessing, quality filtering and approved feature extraction. |
-| `KAFIL-SVC-FUS-05` Evidence & Lineage | EDGE_EVIDENCE_BUFFER | ALLOW_WITH_SITE_SCOPE | Local evidence reference, digest and lineage envelope creation in a bounded queue. |
+| `KAFIL-SVC-FUS-05` Evidence & Lineage | EDGE_EVIDENCE_BUFFER | ALLOW_WITH_SITE_SCOPE | Local evidence reference, digest and lineage envelope creation in a bounded queue, subject to independent site approval. |
+| `KAFIL-SVC-FUS-06` Aggregate Network & Temporal Projection | CENTRAL_ONLY | NOT_ALLOCATED | Proposed aggregate read model only; Edge placement is not proposed pending data and site qualification. |
+| `KAFIL-SVC-FUS-07` Payment Rail Capacity & Resilience Analytics | CENTRAL_ONLY | NOT_ALLOCATED | Proposed aggregate payment-rail resilience product only; no Edge data copy or routing/control path. |
 | `KAFIL-SVC-KNW-01` Hypothesis & Causal Analysis | EDGE_INFERENCE_ONLY | ALLOW_WITH_MODEL_APPROVAL | Approved aggregate/system-level hypothesis or causal model inference; results remain advisory. |
-| `KAFIL-SVC-KNW-02` Pattern & Trend Knowledge | EDGE_AGGREGATE_INFERENCE | ALLOW_WITH_MODEL_APPROVAL | Local aggregate pattern/trend summarization for authorized economic/enterprise datasets. |
+| `KAFIL-SVC-KNW-02` Pattern & Trend Knowledge | CENTRAL_ONLY | NOT_ALLOCATED | Mixed restricted/guarded module boundary; no Edge inference until split and re-review. |
 | `KAFIL-SVC-KNW-03` Systemic Risk & Resilience Analysis | CENTRAL_ONLY | NOT_ALLOCATED | Institutional/systemic risk synthesis remains central pending governance and privacy review. |
 | `KAFIL-SVC-DEC-01` Decision Case & Workbench | CENTRAL_ONLY | NOT_ALLOCATED | Decision case, review task and human approval workflow remain central. |
 | `KAFIL-SVC-DEC-02` Option Evaluation & Risk | CENTRAL_ONLY | NOT_ALLOCATED | Option evaluation remains in the centrally governed decision domain. |
