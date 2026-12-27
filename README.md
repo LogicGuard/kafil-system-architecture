@@ -40,7 +40,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units.
 - All 69 source modules have a provisional primary system traceability link, while all 69 internal design statuses remain NOT_DESIGNED.
 - A dedicated module internal design register, system interface register and controlled design templates are available.
-- The system-level logical interface register contains 10 interface classes; all remain LOGICAL_ONLY_NOT_DESIGNED.
+- The system-level logical interface register contains 10 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
 
 ### Application, domain and data architecture
 - 26 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
