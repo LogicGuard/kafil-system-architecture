@@ -1,0 +1,76 @@
+%% DGM-023 — KAFIL Edge Technology Stack
+%% Status: Proposed technology reference; no hardware, OS, runtime or product selected.
+flowchart TB
+  CENTRAL["CENTRAL KAFIL ON-PREM CONTROL PLANE<br/>Fleet Registry · PKI/Trust · Attestation Policy<br/>Policy/Model/Workload Release · Sync Gateway · Audit"]
+  subgraph SITE["FEDERATED EDGE SITE — SEPARATE TRUST BOUNDARY"]
+    direction TB
+    subgraph HW["ET-01 · HARDWARE / ROOT OF TRUST"]
+      CPU["x86_64 or ARM64 CPU"]
+      ACC["Optional qualified GPU/NPU"]
+      ROT["TPM2 / fTPM / Secure Element<br/>Secure Boot + Measured Boot"]
+      SSD["NVMe/SSD · Power · Thermal · Trusted Time"]
+    end
+    subgraph HOST["ET-02 · HOST OS / PLATFORM RUNTIME"]
+      OS["Ubuntu Server LTS / Ubuntu Core 26 / OEM Linux<br/>Candidate only"]
+      RUNTIME["systemd + OCI runtime/containerd<br/>or K3s if justified"]
+    end
+    subgraph WORKLOAD["ET-03 · WORKLOAD PLANE"]
+      GATE["Local Data Gateway"]
+      MIN["Schema / Integrity / Minimization"]
+      FEAT["Approved Aggregate Feature Processing"]
+      INFER["Approved Model Runtime<br/>ONNX Runtime / TensorRT / OpenVINO"]
+      UI["Read-only Local Workspace"]
+      GATE --> MIN --> FEAT --> INFER
+      INFER --> UI
+    end
+    subgraph DATA["ET-04 · LOCAL DATA PLANE"]
+      STORE["Encrypted Local Store<br/>LUKS2 / TPM2 key binding candidate"]
+      QUEUE["Durable Event Buffer<br/>Outbox spool / NATS JetStream candidate"]
+      CACHE["Signed Model / Workload / Policy Cache"]
+      STORE --- QUEUE
+      CACHE --- STORE
+    end
+    subgraph TRUST["ET-06 / ET-07 · POLICY / SUPPLY CHAIN"]
+      VERIFY["Signature + Digest + SBOM Verification<br/>Pinned Trust Roots"]
+      POLICY["Signed Policy Enforcement<br/>Lease / Scope / HOLD"]
+      UPDATE["Staged Update / Rollback / Recovery"]
+      VERIFY --> UPDATE
+      POLICY --> GATE
+      POLICY --> INFER
+      POLICY --> QUEUE
+    end
+    subgraph OPS["ET-08 · OBSERVABILITY"]
+      OTel["OpenTelemetry Collector<br/>Bounded Persistent WAL"]
+      AUD["Local Audit References / Health"]
+      OTel --> AUD
+    end
+    GATE --> STORE
+    MIN --> STORE
+    INFER --> STORE
+    STORE --> QUEUE
+    QUEUE --> OTel
+    RUNTIME --> WORKLOAD
+    OS --> RUNTIME
+    ROT --> VERIFY
+    UPDATE --> RUNTIME
+  end
+  SOURCES["Approved Local Sources"] --> GATE
+  QUEUE -->|"outbound mTLS sync · signed batch · durable receipt"| CENTRAL
+  CENTRAL -->|"signed policy / model / workload release"| VERIFY
+  CENTRAL -.->|"attestation decision / quarantine / revocation"| ROT
+  LIMIT["Safety / authority boundary<br/>Central owns trust, policy, model approval and domain authority.<br/>Edge inference is advisory; no local approval or external actuation.<br/>Lease/time expiry or trust failure => HOLD / safe degraded."]
+  LIMIT -.-> SITE
+
+  classDef central fill:#f1eef8,stroke:#71628e,color:#3a3150;
+  classDef hardware fill:#fff4df,stroke:#b98532,color:#5b4218;
+  classDef platform fill:#edf3fa,stroke:#53769e,color:#223a55;
+  classDef workload fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+  classDef data fill:#e8f0f7,stroke:#466f91,color:#1f3a53;
+  classDef warning fill:#fff3df,stroke:#bb8a35,color:#5b4218,stroke-dasharray:4 3;
+  class CENTRAL central;
+  class CPU,ACC,ROT,SSD hardware;
+  class OS,RUNTIME platform;
+  class GATE,MIN,FEAT,INFER,UI workload;
+  class STORE,QUEUE,CACHE data;
+  class VERIFY,POLICY,UPDATE,OTel,AUD platform;
+  class SOURCES,LIMIT warning;
