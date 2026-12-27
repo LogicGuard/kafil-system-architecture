@@ -1,0 +1,103 @@
+{
+  "registerId": "KAFIL-REG-DDD-SOURCE-VARIANTS-0001",
+  "version": "1.0.0",
+  "status": "SOURCE_CONFLICT_REGISTER",
+  "modelingRule": "Layer, bounded context, module and deployable service are distinct architecture concepts.",
+  "sourceVariants": [
+    {
+      "sourceVariantId": "DA1",
+      "sourceDocument": "7, 8.md",
+      "sourceDocumentContext": "Data Architecture batch / conceptual data model",
+      "sourceBoundedContexts": [
+        "Collection",
+        "Fusion",
+        "Knowledge",
+        "Decision",
+        "Planning",
+        "Simulation"
+      ],
+      "sourceCount": 6,
+      "sourceStatus": "SOURCE_PRESERVED",
+      "notes": "This is the six-context model explicitly recorded in the source data-architecture conceptual model. Full original file line-level citations are retained in the source file/library context and should be linked during source-pack archival."
+    },
+    {
+      "sourceVariantId": "DM1",
+      "sourceDocument": "7, 8.md",
+      "sourceDocumentContext": "Domain/DDD model variant",
+      "sourceBoundedContexts": [
+        "Collection",
+        "Fusion",
+        "Causal",
+        "Decision / DMDU",
+        "Digital Twin",
+        "Mosaic C2"
+      ],
+      "sourceCount": 6,
+      "sourceStatus": "SOURCE_PRESERVED",
+      "notes": "This is a distinct six-context variant. Do not silently normalize Causal to Knowledge, DMDU to Planning, Digital Twin to Simulation, or Mosaic C2 to Operations."
+    }
+  ],
+  "candidateCanonicalModel": {
+    "status": "PROPOSED_NOT_ACCEPTED",
+    "contextCandidates": [
+      {
+        "contextId": "BC-COL",
+        "name": "Collection",
+        "functionalLayers": [
+          "L1"
+        ]
+      },
+      {
+        "contextId": "BC-FUS",
+        "name": "Fusion",
+        "functionalLayers": [
+          "L2"
+        ]
+      },
+      {
+        "contextId": "BC-KNW",
+        "name": "Knowledge",
+        "functionalLayers": [
+          "L3"
+        ]
+      },
+      {
+        "contextId": "BC-DEC",
+        "name": "Decision Governance",
+        "functionalLayers": [
+          "L4"
+        ]
+      },
+      {
+        "contextId": "BC-PLN",
+        "name": "Planning",
+        "functionalLayers": [
+          "L5"
+        ]
+      },
+      {
+        "contextId": "BC-SIM",
+        "name": "Simulation",
+        "functionalLayers": [
+          "L6"
+        ]
+      },
+      {
+        "contextId": "BC-OPS",
+        "name": "Operations & Coordination",
+        "functionalLayers": [
+          "L7"
+        ]
+      }
+    ],
+    "derivation": "Seven candidate contexts preserve seven functional responsibility areas. This is an engineering proposal, not a source-approved context map."
+  },
+  "openQuestions": [
+    "Does Causal become a subdomain within Knowledge or a separate bounded context?",
+    "Does Decision/DMDU combine decision governance and planning, or are they distinct context boundaries?",
+    "Is Digital Twin a bounded context or a model subdomain within Simulation?",
+    "Is Mosaic C2 a bounded context, an application orchestration layer, or an operational workspace?",
+    "Should L7 operations own workflow state only while business decisions remain owned by L4?",
+    "How are aggregate roots, invariants, published language and authoritative write models assigned?"
+  ]
+}
