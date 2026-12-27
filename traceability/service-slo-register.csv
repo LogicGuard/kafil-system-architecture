@@ -1,4 +1,4 @@
-service_id,service_name,service_owner,criticality_tier,availability_sli,availability_slo,latency_sli,latency_p95_slo,latency_p99_slo,error_rate_sli,error_rate_slo,throughput_profile,data_freshness_sli,data_freshness_slo,rto,rpo,measurement_window,error_budget_policy,evidence_status,approval_status
+"service_id","service_name","service_owner","criticality_tier","availability_sli","availability_slo","latency_sli","latency_p95_slo","latency_p99_slo","error_rate_sli","error_rate_slo","throughput_profile","data_freshness_sli","data_freshness_slo","rto","rpo","measurement_window","error_budget_policy","evidence_status","approval_status"
 "KAFIL-SVC-COL-01","Source Intake & Registration","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","NOT_MEASURED","NOT_APPROVED"
 "KAFIL-SVC-COL-02","Trade & Economic Observation","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","NOT_MEASURED","NOT_APPROVED"
 "KAFIL-SVC-FUS-01","Entity & Record Resolution","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","NOT_MEASURED","NOT_APPROVED"
@@ -25,3 +25,5 @@ service_id,service_name,service_owner,criticality_tier,availability_sli,availabi
 "KAFIL-SVC-OPS-03","Operator Workspace","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","NOT_MEASURED","NOT_APPROVED"
 "KAFIL-SVC-OPS-04","Operational Audit & Review","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","NOT_MEASURED","NOT_APPROVED"
 "KAFIL-SVC-OPS-05","Alert & Incident Management","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","NOT_MEASURED","NOT_APPROVED"
+"KAFIL-SVC-FUS-06","Aggregate Network & Temporal Projection","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","NOT_MEASURED","NOT_APPROVED"
+"KAFIL-SVC-FUS-07","Payment Rail Capacity & Resilience Analytics","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","TBD","NOT_MEASURED","NOT_APPROVED"
