@@ -200,7 +200,7 @@ def main() -> int:
 
     edge_requirement_ids = {row.get("derived_requirement_id") for row in edge_requirements}
     edge_verification_ids = {row.get("derived_requirement_id") for row in edge_verification}
-    edge_model_ids = set(re.findall(r"requirement\\s+def\\s+<'([^']+)'>", edge_req_sysml))
+    edge_model_ids = set(re.findall(r"requirement\s+def\s+<'([^']+)'>", edge_req_sysml))
     check(len(edge_requirements) == 16, f"Expected 16 Edge derived requirements; found {len(edge_requirements)}")
     check(len(edge_verification) == 16, f"Expected 16 Edge verification allocations; found {len(edge_verification)}")
     check(edge_requirement_ids == edge_verification_ids == edge_model_ids,
@@ -266,7 +266,7 @@ def main() -> int:
           "On-prem deployment model must define all eight logical zones")
     check("KAFIL_EdgeNode" in edge_arch and "KAFIL_CentralEdgeManagement" in edge_arch,
           "Edge SysML model must define central management and Edge node")
-    check(len(re.findall(r"state\\s+def\\s+KAFIL_Edge", edge_arch)) == 2,
+    check(len(re.findall(r"state\s+def\s+KAFIL_Edge", edge_arch)) == 2,
           "Edge SysML model must define node and connectivity state machines")
     check(all(name in edge_arch for name in ["KAFIL_EdgePolicyEnforcementAgent","KAFIL_EdgeModelRuntime","KAFIL_EdgeSyncAgent","KAFIL_EdgeAttestationAgent"]),
           "Edge SysML model is missing critical trust, model or sync components")
