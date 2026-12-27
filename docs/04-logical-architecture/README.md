@@ -13,6 +13,7 @@
 | LA-SYSDEC | [07-system-decomposition-architecture.md](07-system-decomposition-architecture.md) | Proposed 3-partition / 15-logical-system decomposition and module allocation |
 | LA-SYSDEF-TPL | [08-system-definition-sheet-template.md](08-system-definition-sheet-template.md) | Controlled template for the detailed definition of each logical system |
 | LA-GATE | [09-service-module-gate-conformance.md](09-service-module-gate-conformance.md) | Crosswalk audit of service gates, module gates and restricted producer dependencies |
+| LA-GATE-SEM | [../00-governance/06-implementation-gate-semantics.md](../00-governance/06-implementation-gate-semantics.md) | Typed gate semantics, additional-control rule and fail-closed conformance cases |
 | LA-SYS-DOM-001 | [systems/SYS-DOM-001-source-acquisition-registration.md](systems/SYS-DOM-001-source-acquisition-registration.md) | First detailed logical system definition and 11-component internal design draft |
 | LA-SYS-DOM-002 | [systems/SYS-DOM-002-data-integration-evidence.md](systems/SYS-DOM-002-data-integration-evidence.md) | Proposed L2 internal architecture with 12 logical components and 12 interface classes |
 | LA-SYS-PLT-001 | [systems/SYS-PLT-001-common-data-fabric.md](systems/SYS-PLT-001-common-data-fabric.md) | Proposed F0 six-component horizontal fabric, source crosswalk and 12 interface classes |
