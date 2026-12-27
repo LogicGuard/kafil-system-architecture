@@ -106,6 +106,16 @@
       "purpose": "Six verification case definitions that collectively verify the 17 derived system requirements."
     },
     {
+      "package": "KAFIL_Edge_Verification_Architecture",
+      "path": "sysml/07-verification/02_Edge_Verification_Cases.sysml",
+      "dependsOn": [
+        "KAFIL_Edge_Intelligence_Architecture",
+        "KAFIL_Edge_Requirements",
+        "VerificationCases library"
+      ],
+      "purpose": "Eight SysML verification cases covering 16 Edge requirements."
+    },
+    {
       "package": "KAFIL_Deployment_Architecture",
       "path": "sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml",
       "dependsOn": [
@@ -123,6 +133,15 @@
         "KAFIL_Edge_Requirements"
       ],
       "purpose": "Federated Edge node components, central fleet management, signed policy/model contracts, node lifecycle and bounded connectivity state machines."
+    },
+    {
+      "package": "KAFIL_Edge_Site_Qualification",
+      "path": "sysml/09-edge/02_Edge_Site_Qualification_And_Hardware.sysml",
+      "dependsOn": [
+        "KAFIL_Edge_Intelligence_Architecture",
+        "KAFIL_Edge_Requirements"
+      ],
+      "purpose": "Edge site profile, hardware trust, compute, storage, network and acceptance record."
     }
   ],
   "notes": [
