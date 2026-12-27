@@ -15,17 +15,20 @@ The 38 candidate service records currently classify as follows:
 
 | Conformance class | Count | Meaning |
 |---|---:|---|
-| Mixed module gates | 0 | Service contains two or more distinct module gates; entire service remains non-deployable |
-| Service/module label mismatch | 5 | Module gate set is homogeneous, but service gate differs; semantic reconciliation required |
-| Restricted source-trace placeholders | 8 | FUS-01 and FUS-02 have no operational service boundary, ports or runtime |
-| Homogeneous gate match | 25 | Gate labels are consistent, but service approval is not implied |
+| Mixed module gates | 0 | No candidate service contains modules with differing source gates |
+| Restricted source-trace placeholders | 8 | Source identity retained; no operational endpoint, event feed, data contract or runtime |
+| Homogeneous gate match | 28 | Service-level gate equals the mapped source-module gate; approval is not implied |
+| Service gate adds control | 2 | Service-level gate is more restrictive than the module gate, with an explicit control delta |
+| Service gate weakening/unresolved | 0 | Any such row is a conformance failure |
 
-There are no remaining mixed-gate candidate services after the DEC/OPS boundary split.
+### Explicit stricter service-level controls
 
-| Service | Restricted modules | Other module gate | Service gate | Disposition |
-|---|---|---|---|---|
+| Service | Source module gate | Service gate | Additional restriction |
+|---|---|---|---|
+| DEC-01 Decision Case & Workbench | M7, M4-G: ALLOWED_WITH_GUARDS | GUARDED_HUMAN_GOVERNED | Human review/sign-off and explicit authorization are mandatory; no autonomous consequential decision. |
+| SIM-05 Multi-Agent Simulation Sandbox | M6-E: GUARDED_HIGH_LEVEL | RESTRICTED_REDESIGN | Isolated benign simulation only; no adversarial optimization, operational use or deployable runtime. |
 
-Five homogeneous gate-label mismatches require separate semantic review: DEC-01, SIM-05, OPS-02, OPS-03 and OPS-04. This audit does not rank distinct gate categories into a single numeric severity scale; the relevant owners must confirm meaning and precedence.
+The gate names are **not a single scalar severity scale**. Their restrictions are multidimensional: operational scope, human authority, defensive authorization, data purpose/classification, and deployment mode. A service may narrow module scope by adding controls, but it may never broaden a source-module permission.
 
 ## 3. Collection and Knowledge boundary reconciliation
 
