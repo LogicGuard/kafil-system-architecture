@@ -1,7 +1,7 @@
 # Domain Event and Cross-Context Process Model
 
 - Document ID: `KAFIL-ARCH-DATA-0010`
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: Proposed logical event/process catalogue; no broker topics or production workflows provisioned
 
 ## 1. Event semantics
@@ -22,11 +22,14 @@ Transport metadata does not replace domain authorization. A consumer validates s
 
 ### P-01 — Authorized source intake to evidence publication
 
-`RegisterSourceRecord` → `SourceRecordRegistered` → intake validation → `IngestionCompleted` → Fusion resolution → `EntitySnapshotPublished` / `EvidencePackagePublished`.
+`RegisterSourceRecord` → candidate `SourceRecordRegistered` → intake validation → candidate `IngestionCompleted` → separately approved downstream processing.
+
+The former Fusion-resolution continuation is held: `EntitySnapshotPublished` remains a candidate event from restricted FUS-01 with no authorized consumer. The source-to-ingestion event chain is also not a live feed: COL-01/COL-02 are mixed-gate candidate boundaries and their producer paths are unresolved.
 
 Boundaries:
 - Collection owns source registration and ingestion state.
-- Fusion owns entity resolution, temporal relationships and evidence package publication.
+- FUS-01/M2-D is a restricted source-trace candidate only; it has no approved runtime or authorized consumer path.
+- Evidence-package publication remains a separate FUS-05 proposal, with inputs subject to producer-boundary approval.
 - The process is asynchronous after the source registration command is accepted.
 - Failed, incomplete or unauthorized input is rejected or quarantined; it is not promoted as evidence.
 - Evidence packages are immutable once published; correction or withdrawal creates a new version/event.
@@ -77,7 +80,7 @@ Boundaries:
 |---|---|---|---|
 | SourceRecordRegistered | Collection | Intake to Fusion | At-least-once, idempotent |
 | IngestionCompleted | Collection | Completion status and authorized downstream processing | At-least-once |
-| EntitySnapshotPublished | Fusion | Immutable entity-state projection | Versioned product |
+| EntitySnapshotPublished | FUS-01 / Fusion candidate | Held candidate entity-state projection; producer gate RESTRICTED_REDESIGN and no authorized consumer | Not an authorized product/feed |
 | EvidencePackagePublished | Fusion | Evidence reference for Knowledge / audit | Immutable product |
 | AnalysisPackagePublished | Knowledge | Decision review input | Versioned analytical product |
 | RiskAssessmentPublished | Knowledge | Decision context input | Versioned analytical product |
@@ -93,7 +96,7 @@ Boundaries:
 | AlertRaised / AlertResolved | Operations or monitored service | Triage and response | Idempotent lifecycle events |
 | IncidentDeclared / IncidentClosed | Operations | Governance and operational review | Human-authorized lifecycle facts |
 
-The event list is a proposed domain-process view and is not proof of current AsyncAPI coverage. The exact contract coverage and ownership gaps are recorded in [event-contract-gap-register.json](../../interfaces/event-contract-gap-register.json). It does not create broker topics, guarantee delivery beyond the documented baseline, or supersede the OpenAPI/AsyncAPI draft contracts.
+The event list is a proposed domain-process view and is not proof of current AsyncAPI coverage. `EntitySnapshotPublished` is retained in AsyncAPI for source traceability, but its only candidate producer is restricted FUS-01 and its authorized consumer list is empty. No ESV producer is thereby approved. The exact contract coverage and ownership gaps are recorded in [event-contract-gap-register.json](../../interfaces/event-contract-gap-register.json). It does not create broker topics, guarantee delivery beyond the documented baseline, or supersede the OpenAPI/AsyncAPI draft contracts.
 
 ## 4. Outbox/inbox and idempotency
 
@@ -129,11 +132,11 @@ Physical topic names, schema IDs, partition keys, ordering windows, retention du
 
 ## 7. AsyncAPI coverage and producer ownership gaps
 
-The current AsyncAPI baseline has 20 channels: 13 domain messages and seven Edge messages. The 26 candidate service profiles declare 37 distinct produced logical event names. Name-level comparison shows:
+The current AsyncAPI baseline has 20 channels: 13 domain messages and seven Edge messages. The 28 candidate service profiles declare 37 distinct produced logical event names. Name-level comparison shows:
 
 - 11 service-produced domain events already represented in AsyncAPI.
 - 26 service-produced event names are not yet represented in AsyncAPI.
 - Two existing AsyncAPI domain messages, `DecisionContextApproved` and `SimulationRequested`, lack a producer mapping in the candidate service profiles.
-- Six additional transition names in this process view are still process-model candidates and are not yet in the 26-service produced-event list.
+- Six additional transition names in this process view are still process-model candidates and are not yet in the 28-service produced-event list.
 
 These counts identify contract work; they do not imply that missing events should all become separate topics. Semantic deduplication, event-versus-command classification, authoritative producer, payload, consumer need and lifecycle must be reviewed before changing AsyncAPI. The register is statically checked against the current profile and AsyncAPI documents in CI.
