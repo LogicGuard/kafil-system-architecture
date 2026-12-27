@@ -1,35 +1,48 @@
 # KAFIL JSON Schemas
 
-These files define initial logical data-contract schemas for provider/consumer contract testing and future registry publication.
+Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data and event model.
 
-## Schema set
+## Current schema set (19)
 
 - `event-envelope.schema.json`
 - `source-record.schema.json`
+- `entity-record.schema.json`
+- `temporal-relation.schema.json`
 - `evidence-package.schema.json`
 - `analytical-claim.schema.json`
+- `hypothesis.schema.json`
+- `entity-state-snapshot.schema.json`
 - `decision-record.schema.json`
 - `scenario-set.schema.json`
+- `plan-alternative.schema.json`
 - `simulation-run.schema.json`
+- `simulation-result.schema.json`
+- `operational-alert.schema.json`
+- `operational-incident.schema.json`
+- `workflow-instance.schema.json`
 - `audit-record.schema.json`
+- `service-catalog-entry.schema.json`
+- `model-card.schema.json`
 
 ## Contract rules
 
 1. Schema version uses `major.minor.patch`.
 2. Contract evolution follows the compatibility policy in the event contract catalogue.
 3. Event delivery is assumed at-least-once; consumers must be idempotent.
-4. A source record requires a source authorization reference, purpose tag and provenance.
+4. Source records require authorization reference, purpose tag and provenance.
 5. Evidence packages require integrity and lineage references.
-6. Decision records in `approved` status require a human approver, approval reference and timestamp.
+6. Approved decisions require a human approver, approval reference and timestamp.
 7. Scenario and simulation artifacts require versioned assumptions and reproducibility metadata.
-8. Audit records require actor, authority, event, correlation and integrity references.
+8. Workflow HOLD requires hold condition; STOPPED requires a human authority reference and stop reason.
+9. Model approval requires human approval, date, artifact digest and evaluation evidence.
+10. Entity and temporal relation schemas exclude natural-person identification from the operational baseline.
 
 ## Important limits
 
-- These are v1.0.0 draft schemas, not registered in a running Schema Registry.
+- These are draft schemas; they are not registered in a running Schema Registry.
 - No Kafka topic names, REST routes, authentication claims or database schemas are selected.
-- Classification values and retention policy identifiers are placeholders for governed vocabularies; their approved enumerations remain open.
-- Date-time fields use RFC 3339 / JSON Schema `date-time` format.
+- Classification values and retention policy identifiers are placeholders for governed vocabularies; approved enumerations remain open.
+- Date-time fields use JSON Schema `date-time` format.
 - JSON Schema validation does not validate legal basis, source truth, analytical validity, or human authorization.
 
 ## Change control
