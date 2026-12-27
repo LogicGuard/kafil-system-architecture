@@ -83,6 +83,8 @@ def main() -> int:
     module_system_allocation = read_csv("traceability/module-to-system-allocation.csv")
     module_design_register = read_csv("module-catalog/module-internal-design-register.csv")
     system_interface_register = read_csv("system-catalog/system-interface-register.csv")
+    sys_dom_001_components = read_csv("system-catalog/SYS-DOM-001-component-register.csv")
+    sys_dom_001_interfaces = read_csv("system-catalog/SYS-DOM-001-interface-register.csv")
 
     # Canonical module catalogue.
     if module_catalog:
@@ -148,9 +150,35 @@ def main() -> int:
               "System interface transport must remain NOT_SELECTED")
         check(any(x.get("package") == "KAFIL_System_Decomposition" for x in manifest.get("packages", [])),
               "System Decomposition SysML package is missing from the manifest")
+        check(any(x.get("package") == "KAFIL_Source_Acquisition_Architecture" for x in manifest.get("packages", [])),
+              "SYS-DOM-001 SysML structure package is missing from the manifest")
         check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
               "Registering a SysML package must not imply parser validation")
-        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; {len(module_design_register)} modules NOT_DESIGNED; {len(system_interface_register)} logical interfaces")
+        detailed = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-DOM-001"), {})
+        check(detailed.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+              "SYS-DOM-001 must remain a proposed system-definition draft")
+        check(detailed.get("logicalComponentCount") == 11 and detailed.get("logicalInterfaceCount") == 12,
+              "SYS-DOM-001 component/interface counts do not match its system catalogue record")
+        check(len(sys_dom_001_components) == 11,
+              f"Expected 11 SYS-DOM-001 component records; found {len(sys_dom_001_components)}")
+        check(len({x.get("component_id") for x in sys_dom_001_components}) == 11,
+              "SYS-DOM-001 component IDs are not unique")
+        check(all(x.get("implementation_status") == "PROPOSED_LOGICAL_COMPONENT" for x in sys_dom_001_components),
+              "SYS-DOM-001 components must remain logical proposals")
+        check(all(x.get("technology_status") == "NOT_SELECTED" for x in sys_dom_001_components),
+              "SYS-DOM-001 technology must remain NOT_SELECTED")
+        check(all(x.get("verification_status") == "NOT_VERIFIED" for x in sys_dom_001_components),
+              "SYS-DOM-001 components must remain NOT_VERIFIED")
+        check(len(sys_dom_001_interfaces) == 12,
+              f"Expected 12 SYS-DOM-001 logical interface records; found {len(sys_dom_001_interfaces)}")
+        check(len({x.get("interface_id") for x in sys_dom_001_interfaces}) == 12,
+              "SYS-DOM-001 interface IDs are not unique")
+        check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in sys_dom_001_interfaces),
+              "SYS-DOM-001 interface records must remain logical and not fully designed")
+        check(all(x.get("protocol_transport") == "NOT_SELECTED" for x in sys_dom_001_interfaces),
+              "SYS-DOM-001 physical interface transports must remain NOT_SELECTED")
+        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; {len(module_design_register)} modules NOT_DESIGNED; {len(system_interface_register)} platform interfaces")
+        print(f"PASS SYS-DOM-001: {len(sys_dom_001_components)} proposed logical components; {len(sys_dom_001_interfaces)} logical interfaces; technology NOT_SELECTED")
 
     # Candidate microservice decomposition.
     crosswalk = read_csv("module-catalog/module-to-service-crosswalk.csv")
@@ -544,7 +572,7 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 22, f"Expected at least 22 Mermaid views; found {len(diagram_files)}")
+    check(len(diagram_files) >= 23, f"Expected at least 23 Mermaid views; found {len(diagram_files)}")
     check(issue_count >= 35, f"Expected at least 35 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
