@@ -48,3 +48,9 @@ For a 30-day month:
 - 99.99% availability ⇒ (30 × 24 × 60 × 0.0001 = 4.32) minutes downtime.
 
 This arithmetic does not itself approve any availability target.
+
+
+| OPEN-032 | System decomposition acceptance | A 3-partition / 15-logical-system candidate model has been created in LA-SYSDEC | Proposed engineering baseline only; not owner-accepted | Review system boundaries, parent/child hierarchy, accountability and exclusions; record System Owner decision |
+| OPEN-033 | Primary module-to-system allocation | 69/69 source modules are provisionally allocated to a system candidate based on source layer; all internal design states remain NOT_DESIGNED | Traceability bridge only; not final functional or data ownership | Reconcile every module against full source batches, I/O detail, system definitions, DDD context and service ownership |
+| OPEN-034 | Policy runtime ownership | M7-B / KAFIL-SVC-OPS-02 is listed under L7/Operations but provides cross-cutting policy/guardrail concerns aligned with platform trust and governance | Preserve L7 source trace; system/service owner unresolved | Decide whether policy authoring, policy decision, policy enforcement and workflow-specific rules belong in separate components/systems; update DDD, service map, interfaces and SysML together |
+| OPEN-035 | AI/ML governance versus simulation ownership | Proposed central AI/ML lifecycle and model registry boundaries intersect SIM-01 digital twin/calibration candidate and Edge Model Release Manager | Cross-cutting ownership proposal; not accepted | Separate model governance authority, model execution, simulation model ownership and calibration data ownership; record contracts and ADR |
