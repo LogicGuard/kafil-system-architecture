@@ -1,10 +1,18 @@
-# API and Event Interface Contracts
+# KAFIL API, Event and Data Interface Contracts
 
-This directory contains initial logical contract descriptions.
+This directory contains logical interface contracts for the central KAFIL platform and federated Edge subsystem.
 
-- `openapi/kafil-platform.openapi.yaml` — proposed synchronous REST API.
-- `asyncapi/kafil-events.asyncapi.yaml` — proposed asynchronous domain-event interface.
-- `json-schema/` — versioned payload and data-product schemas.
+## Contract artefacts
+
+- `openapi/kafil-platform.openapi.yaml` — proposed OpenAPI 3.1 synchronous REST API (31 logical paths).
+- `asyncapi/kafil-events.asyncapi.yaml` — proposed AsyncAPI 3.0 event catalogue (20 logical channels).
+- `json-schema/` — 30 versioned payload, data-product, governance, model and Edge schemas.
+
+## Edge interface coverage
+
+OpenAPI includes interfaces for Edge site profiles, node status and quarantine, signed policy bundle retrieval, model-release registration, signed sync-batch receipt/disposition, advisory inference results and workload deployment manifests.
+
+AsyncAPI includes events for node status, attestation, policy bundle publication, approved model release, inference result, sync batch receipt and node quarantine.
 
 ## Design rules
 
@@ -18,6 +26,10 @@ This directory contains initial logical contract descriptions.
 8. ESV is read-only for consumers.
 9. Approval records are distinct, human-authenticated and bound to the exact subject version.
 10. Workflow HOLD cannot be exited by automation; a separately authenticated human approval and fresh policy check are required.
+11. Edge policy and model packages are signed, scoped and time-bounded.
+12. Edge inference outputs are advisory-only and cannot approve consequential decisions.
+13. Edge raw-data export is denied by default; each data-product export requires explicit purpose and destination policy.
+14. Edge batch transport receipt and domain acceptance are separate states.
 
 ## Deferred implementation details
 
@@ -27,8 +39,9 @@ This directory contains initial logical contract descriptions.
 - Event broker and schema registry selection.
 - Physical topic names, partition keys, retention and consumer groups.
 - API rate limits, pagination profile, idempotency storage and concurrency headers.
-- Full AsyncAPI payload-specific schema mapping and contract test fixtures.
+- Edge transport QoS, offline lease durations, queue technology and key-management product.
+- Dedicated OpenAPI/AsyncAPI specification conformance validators and provider/consumer contract fixtures.
 
 ## Validation
 
-YAML syntax is checked in CI. OpenAPI and AsyncAPI structural compatibility are not yet checked by a dedicated specification validator. SysML parser validation remains a separate stage.
+CI checks YAML syntax, basic OpenAPI/AsyncAPI structure and local JSON Schema references. Dedicated OpenAPI/AsyncAPI specification conformance is not yet configured. SysML parser validation remains a separate stage.
