@@ -538,7 +538,7 @@
       "sourceModuleIds": [
         "M7-B"
       ],
-      "responsibility": "Evaluate declared access, workflow and compliance policies before protected state transitions.",
+      "responsibility": "Evaluate signed, versioned access/workflow/compliance policies before protected state transitions. Policy authoring, amendment, publication and emergency override require an authorized human approval and separation of duties; the runtime fails closed and cannot self-authorize or mutate policy definitions.",
       "candidateOwnedData": [
         "PolicyBundle",
         "PolicyDecision",
@@ -548,8 +548,8 @@
         "PolicyDecisionRecorded"
       ],
       "deploymentProfile": "Highly available policy evaluation service; fail-closed for protected transitions",
-      "implementationGate": "ALLOWED_WITH_GUARDS",
-      "implementationBoundary": "Enforce lawful authorization, separation of duties and safety constraints.",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human approval is mandatory for policy definition and publication; runtime evaluates only signed, versioned bundles; deny/hold remains the default on missing, stale or invalid policy; no policy decision grants human delegated authority.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
       "status": "CANDIDATE_NOT_APPROVED"
@@ -562,7 +562,7 @@
       "sourceModuleIds": [
         "M7-E"
       ],
-      "responsibility": "Present approved operational status, review queues, alerts and evidence-linked dashboards.",
+      "responsibility": "Present role-scoped operational status, review queues, alerts and evidence-linked dashboards. The workspace is a human-operated view and does not directly write domain state or execute consequential actions.",
       "candidateOwnedData": [
         "WorkspaceView",
         "UserPreference"
@@ -571,8 +571,8 @@
         "WorkspaceStateUpdated"
       ],
       "deploymentProfile": "Web application/API; no direct domain writes",
-      "implementationGate": "ALLOWED_WITH_GUARDS",
-      "implementationBoundary": "Human-facing situational awareness and coordination only.",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human identity and role scope are mandatory; workflow changes require explicit human authorization through governed service interfaces; no automated approval, self-resume, command execution or consequential decision.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
       "status": "CANDIDATE_NOT_APPROVED"
@@ -586,7 +586,7 @@
         "M7-G",
         "M7-I"
       ],
-      "responsibility": "Maintain operational event history and structured after-action learning records.",
+      "responsibility": "Maintain append-only operational records, protected audit references and human-reviewed after-action reports with controlled retention.",
       "candidateOwnedData": [
         "OperationalRecord",
         "AfterActionReview"
@@ -596,8 +596,8 @@
         "ReviewPublished"
       ],
       "deploymentProfile": "Durable append-oriented storage and reporting",
-      "implementationGate": "ALLOWED_WITH_GUARDS",
-      "implementationBoundary": "Auditable service and governance records; controlled retention.",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human review and separation of duties apply to review publication and any corrective annotation; original records are never silently overwritten; correction is append-only, retention and legal-hold policy are enforced, and no autonomous consequential action is initiated.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
       "status": "CANDIDATE_NOT_APPROVED"
