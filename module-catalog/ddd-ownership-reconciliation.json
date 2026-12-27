@@ -1,0 +1,408 @@
+{
+  "catalogId": "KAFIL-DDD-OWNERSHIP-RECONCILIATION-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED_ENGINEERING_RECONCILIATION",
+  "authorityModel": {
+    "sourceFacts": "Preserved in source-register/ddd-context-source-variants.json and the existing 15-root aggregate proposal.",
+    "engineeringInterpretation": "The 26 candidate service profiles define service-level write-boundary candidates; they do not prove that every named object is a valid DDD aggregate root.",
+    "approval": "No new aggregate owner, bounded context, service boundary, or policy authority is approved by this catalogue.",
+    "contextRule": "DA1 and DM1 remain separate six-context source variants. The seven-context L1-L7 crosswalk remains an engineering candidate, not a source fact.",
+    "f0Rule": "F0 is technical cross-cutting infrastructure and owns no business aggregate by default."
+  },
+  "counts": {
+    "candidateServices": 26,
+    "serviceBoundaryCandidates": 26,
+    "clearAggregateRootCandidates": 22,
+    "readModelOrDataProductReview": 3,
+    "ownershipConflicts": 1,
+    "legacyContextAggregateRoots": 15,
+    "legacyCrossCuttingGovernanceCandidates": 3,
+    "esvProducts": 1
+  },
+  "serviceLevelOwnershipCandidates": [
+    {
+      "serviceId": "KAFIL-SVC-COL-01",
+      "contextId": "BC-COL",
+      "layer": "L1",
+      "candidateRoot": "SourceRecord",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "One source namespace/reference/revision is unique; authorization purpose and provenance are bound to the record; corrections create new versions.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-02",
+      "contextId": "BC-COL",
+      "layer": "L1",
+      "candidateRoot": "ObservationBatch",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Batch scope, period, units, schema version and source provenance are explicit; invalid or incomplete batches cannot be published as valid.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-01",
+      "contextId": "BC-FUS",
+      "layer": "L2",
+      "candidateRoot": "EntityRecord",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Entity scope is limited to approved legal, institutional, asset or abstract-system records; merge/split is reviewable, evidenced and versioned.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-02",
+      "contextId": "BC-FUS",
+      "layer": "L2",
+      "candidateRoot": "GraphProjection",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Projection is reproducible from source versions and carries freshness/lineage; it is not authoritative for source entity or relation writes.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-03",
+      "contextId": "BC-FUS",
+      "layer": "L2",
+      "candidateRoot": "TradeFlowBalance",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "A balance binds one measure, scope, period, unit and method; reconciliation discrepancies remain explicit rather than silently netted.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-04",
+      "contextId": "BC-FUS",
+      "layer": "L2",
+      "candidateRoot": "MultimodalObservation",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Each component retains provenance, timestamp, modality and quality; fusion output preserves uncertainty and does not infer a person-level identity.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-05",
+      "contextId": "BC-FUS",
+      "layer": "L2",
+      "candidateRoot": "EvidencePackage",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Published package version and manifest are immutable; references, integrity metadata, source lineage and quality status are resolvable.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-01",
+      "contextId": "BC-KNW",
+      "layer": "L3",
+      "candidateRoot": "AnalysisCase",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Claims bind to evidence and method versions; supporting and contradicting evidence are distinct; uncertainty and review state are explicit.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-02",
+      "contextId": "BC-KNW",
+      "layer": "L3",
+      "candidateRoot": "PatternRecord",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Pattern scope, population, observation window and method are explicit; aggregate/system-level analysis only; corrections are versioned.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-03",
+      "contextId": "BC-KNW",
+      "layer": "L3",
+      "candidateRoot": "RiskAssessment",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Risk statement binds context, impact scope, likelihood method, evidence, uncertainty and review status; it is not an autonomous action trigger.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-01",
+      "contextId": "BC-DEC",
+      "layer": "L4",
+      "candidateRoot": "DecisionCase",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Case version and accountable owner are explicit; review transitions are authorized; no approval is inferred from silence, timeout or model output.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-02",
+      "contextId": "BC-DEC",
+      "layer": "L4",
+      "candidateRoot": "OptionSet",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Options are bounded by declared criteria and lawful scope; evaluation is reproducible; option scoring does not itself constitute approval.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-03",
+      "contextId": "BC-DEC",
+      "layer": "L4",
+      "candidateRoot": "ExplanationPackage",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Explanation binds to exact model, data and decision versions; attribution is traceable; publication does not create or alter an authoritative decision.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-04",
+      "contextId": "BC-DEC",
+      "layer": "L4",
+      "candidateRoot": "DecisionRecord",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Record binds human authority, rationale, evidence, policy result and reviewed case version; corrections append a new record/version.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-PLN-01",
+      "contextId": "BC-PLN",
+      "layer": "L5",
+      "candidateRoot": "ScenarioSet",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Assumptions, constraints, horizon, versions and approved purpose are explicit; alternatives remain analytical proposals until human governance.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-PLN-02",
+      "contextId": "BC-PLN",
+      "layer": "L5",
+      "candidateRoot": "ResourcePlan",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Resource and schedule assumptions are versioned, aggregate and purpose-bound; commitments are not executed by planning output.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-01",
+      "contextId": "BC-SIM",
+      "layer": "L6",
+      "candidateRoot": "ModelVersion",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Model version binds code/config/data lineage, model card, evaluation, approval and permitted-use constraints; only centrally approved versions are deployable.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-02",
+      "contextId": "BC-SIM",
+      "layer": "L6",
+      "candidateRoot": "SimulationRun",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Run binds immutable model/input/parameter/environment/seed versions; outputs are immutable after completion and reproducibility metadata is retained.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-03",
+      "contextId": "BC-SIM",
+      "layer": "L6",
+      "candidateRoot": "EconomicModelRun",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Run binds aggregate economic model/data versions and assumptions; outputs expose uncertainty and cannot optimize coercive or harmful actions.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-04",
+      "contextId": "BC-SIM",
+      "layer": "L6",
+      "candidateRoot": "NetworkScenario",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Scenario represents aggregate infrastructure/economic resilience; topology and metrics are versioned; no person-level targeting or operational exploitation.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-05",
+      "contextId": "BC-SIM",
+      "layer": "L6",
+      "candidateRoot": "SimulationExperiment",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Experiment is isolated, bounded and reproducible; prohibited adversarial, targeting or real-world action-optimization use is excluded.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-01",
+      "contextId": "BC-OPS",
+      "layer": "L7",
+      "candidateRoot": "WorkflowInstance",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Only valid state transitions commit; identity and policy are checked; HOLD cannot autonomously resume; STOP is terminal; consequential transitions require human approval.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-02",
+      "contextId": "BC-OPS",
+      "layer": "L7",
+      "candidateRoot": "PolicyBundle",
+      "disposition": "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY",
+      "invariantSummary": "Existing profile places PolicyBundle here, while Edge architecture requires central authoring/signing/revocation. OPS-02 is therefore limited to policy evaluation/enforcement; authoritative bundle ownership belongs to the central governance authority, implementation boundary TBD.",
+      "ownershipStatus": "CONFLICT_REQUIRES_REWORK"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-03",
+      "contextId": "BC-OPS",
+      "layer": "L7",
+      "candidateRoot": "WorkspaceView",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "WorkspaceView is a user-facing projection; preferences may have a separate small write model; it does not own domain decisions or workflow facts.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-04",
+      "contextId": "BC-OPS",
+      "layer": "L7",
+      "candidateRoot": "OperationalRecord",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Operational records are append-oriented, attributable and retention-governed; after-action reviews reference but do not rewrite source records or domain decisions.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-05",
+      "contextId": "BC-OPS",
+      "layer": "L7",
+      "candidateRoot": "Alert",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "Alert lifecycle is owner-assigned and auditable; deduplication and closure rationale are explicit; incident declaration is a distinct governed transition.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    }
+  ],
+  "legacyContextAggregateCrosswalk": [
+    {
+      "root": "SourceRecord",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-COL-01",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "IngestionJob",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-COL-01 ownedDataProducts",
+      "reconciliation": "LIFECYCLE_ROOT_VS_DATA_PRODUCT_REVIEW"
+    },
+    {
+      "root": "EntityRecord",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-FUS-01",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "EvidencePackage",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-FUS-05",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "AnalysisCase",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-KNW-01",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "CausalModel",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-KNW-01 domain model",
+      "reconciliation": "ROOT_VS_ENTITY_OR_KNOWLEDGE_SUBDOMAIN_REVIEW"
+    },
+    {
+      "root": "DecisionCase",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-DEC-01",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "DecisionRecord",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-DEC-04",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "ScenarioSet",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-PLN-01",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "PlanAlternative",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-PLN-01 ownedDataProducts",
+      "reconciliation": "ROOT_VS_PUBLISHED_PRODUCT_REVIEW"
+    },
+    {
+      "root": "ModelVersion",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-SIM-01",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "SimulationRun",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-SIM-02",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "WorkflowInstance",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-OPS-01",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "Alert",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-OPS-05",
+      "reconciliation": "ALIGNED"
+    },
+    {
+      "root": "Incident",
+      "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
+      "serviceMapping": "KAFIL-SVC-OPS-05 ownedDataProducts",
+      "reconciliation": "INDEPENDENT_LIFECYCLE_ROOT_REVIEW"
+    }
+  ],
+  "crossCuttingGovernanceReconciliation": [
+    {
+      "concept": "AccessPolicy",
+      "sourceStatus": "PROPOSED_CROSS_CUTTING_AGGREGATE",
+      "authority": "Central identity/access governance",
+      "implementationOwner": "TBD",
+      "rule": "Policy decision points may evaluate policy; they do not authoritatively alter policy definitions."
+    },
+    {
+      "concept": "ClassificationPolicy",
+      "sourceStatus": "PROPOSED_CROSS_CUTTING_AGGREGATE",
+      "authority": "Central data governance",
+      "implementationOwner": "TBD",
+      "rule": "Classification labels are applied and enforced by trusted controls; payload labels alone are not authorization."
+    },
+    {
+      "concept": "AuditRecord",
+      "sourceStatus": "PROPOSED_CROSS_CUTTING_AGGREGATE",
+      "authority": "Central audit authority",
+      "implementationOwner": "TBD",
+      "rule": "Domain services remain accountable for originating facts; the audit pipeline provides protected append-only collection and governed query."
+    }
+  ],
+  "dataProducts": [
+    {
+      "product": "EntityStateSnapshot (ESV)",
+      "producerCandidate": "KAFIL-SVC-FUS-01 / BC-FUS",
+      "consumers": [
+        "BC-KNW",
+        "BC-DEC",
+        "BC-PLN",
+        "BC-SIM",
+        "BC-OPS"
+      ],
+      "writeSemantics": "IMMUTABLE_VERSIONED_PUBLISHED_PRODUCT",
+      "readSemantics": "GOVERNED_READ_ONLY",
+      "status": "PROPOSED_PENDING_ADR_003"
+    }
+  ],
+  "explicitRules": [
+    "One authoritative write owner per aggregate root; no cross-context database writes.",
+    "A candidate service profile is not proof that its named object is a valid DDD aggregate root.",
+    "Read models, projections and published products must not be promoted to aggregate roots without an independent lifecycle and invariants.",
+    "Domain aggregate ownership and physical storage placement are separate decisions.",
+    "Policy authoring, signing, approval and revocation remain central; runtime policy evaluation does not confer policy-authoring authority.",
+    "Domain audit facts retain producer accountability; central audit infrastructure preserves and exposes approved audit records.",
+    "ESV remains a read-only product proposal; it is not a shared writable kernel.",
+    "No aggregate or model output can authorize consequential action without an accountable human authority and audit."
+  ],
+  "openDecisions": [
+    "Confirm whether IngestionJob and Incident have independent aggregate lifecycles.",
+    "Confirm whether CausalModel is a separate aggregate root or a versioned child/model within AnalysisCase.",
+    "Confirm whether PlanAlternative is a root or a versioned product within ScenarioSet.",
+    "Review GraphProjection, ExplanationPackage and WorkspaceView as read models or published products.",
+    "Separate central PolicyBundle lifecycle ownership from OPS-02 evaluation/enforcement implementation.",
+    "Assign domain, technical and operational owners for AccessPolicy, ClassificationPolicy and AuditRecord.",
+    "Accept the ESV owner and schema through ADR-003."
+  ]
+}
