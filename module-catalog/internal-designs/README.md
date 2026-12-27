@@ -12,3 +12,8 @@ Only modules whose source implementation gate allows guarded use are drafted her
 The remaining eight L1 source modules are classified `RESTRICTED_REDESIGN` and remain `NOT_DESIGNED` for operational implementation. They are preserved in the 69-module source catalogue and internal design register without being converted into executable workflows.
 
 All four drafts retain the source catalogue statement and the legacy architecture detail separately. The source target field is not an approved SLO. Technology, API paths, topics, persistence, runtime and deployment remain unselected.
+
+
+## L2 module designs
+
+See [l2-README.md](l2-README.md) for seven guarded L2 module design drafts. These do not imply service approval or implementation. Three restricted L2 modules remain NOT_DESIGNED.
