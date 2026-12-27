@@ -1,0 +1,20 @@
+%% DGM-026 — M1-G Economic Infrastructure Dependency Resilience Monitor
+%% Status: Proposed guarded module internal design; coarse aggregate resilience analysis only.
+flowchart LR
+  INFRA["Approved public infrastructure references"] --> AUTH["Source / purpose authorization"]
+  FLOWS["Authorized aggregate trade / economic flows"] --> AUTH
+  AUTH --> GEO["M1G-C03<br/>Geospatial Coarsening & Minimizer"]
+  ADAPT["M1G-C01<br/>Infrastructure Reference Adapter"] --> GEO
+  AGG["M1G-C02<br/>Economic Flow Aggregator"] --> GRAPH["M1G-C04<br/>Sector Dependency Graph Builder"]
+  GEO --> GRAPH
+  GRAPH --> SENS["M1G-C05<br/>Resilience Sensitivity Evaluator"]
+  SENS --> PUB["M1G-C06<br/>Resilience Indicator Publisher"]
+  PUB --> F0["F0 / L2<br/>Coarse resilience indicators"]
+  LIMIT["No precise exploitable coordinates,<br/>no real-time asset tracking,<br/>no infrastructure disruption optimization."]
+  LIMIT -.-> SENS
+  classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+  classDef ctrl fill:#f1eef8,stroke:#71628e,color:#3a3150;
+  classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
+  class INFRA,FLOWS,F0 ctrl;
+  class AUTH,ADAPT,GEO,AGG,GRAPH,SENS,PUB work;
+  class LIMIT guard;
