@@ -15,12 +15,13 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 2. `KAFIL_Functional_Architecture` — seven layers, all 69 module parts and horizontal F0.
 3. `KAFIL_Data_Contracts` — canonical data objects, API envelopes and domain events.
 4. `KAFIL_Domain_Model` — entity, temporal relation, hypothesis, causal model, plan, model, workflow and incident concepts.
-5. `KAFIL_System_Requirements` — 17 derived system requirements.
-6. `KAFIL_System_Context` — actors and external context.
-7. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings, API/event ports.
-8. `KAFIL_Behavior_Architecture` — governed state machines.
-9. `KAFIL_Verification_Architecture` — verification cases using the standard `VerificationCases` library.
-10. `KAFIL_Deployment_Architecture` — on-premises zones, environments, control plane and worker pools.
+5. `KAFIL_Data_Persistence_Architecture` — context-owned write stores and F0/derived data platforms.
+6. `KAFIL_System_Requirements` — 17 derived system requirements.
+7. `KAFIL_System_Context` — actors and external context.
+8. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings, API/event ports.
+9. `KAFIL_Behavior_Architecture` — governed state machines.
+10. `KAFIL_Verification_Architecture` — verification cases using the standard `VerificationCases` library.
+11. `KAFIL_Deployment_Architecture` — on-premises zones, environments, control plane and worker pools.
 
 The exact package/import resolution must be validated with a conformant parser. See `model-manifest.json`. The current recommended parser candidate and version-pinning process are documented in [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
 
