@@ -194,6 +194,10 @@ def main() -> int:
           "Human-only resume and stop triggers are required")
     check(len(re.findall(r"verification\s+def\s+", verify)) == 6,
           "Expected 6 SysML verification case definitions")
+    check(len(re.findall(r"objective\s+[A-Za-z_][A-Za-z0-9_]*\s*\{", verify)) == 6,
+          "Each SysML verification case must have one named objective")
+    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 17,
+          "Expected 17 requirement verification links")
     check(manifest is not None and manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
           "Model manifest must explicitly show parser validation pending")
     print("PASS SysML structure inventory (static checks only; no SysML parser invoked)")
