@@ -29,6 +29,15 @@
       "purpose": "Canonical logical data product and domain event types."
     },
     {
+      "package": "KAFIL_Data_Persistence_Architecture",
+      "path": "sysml/05-interfaces/03_Data_Persistence_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Data_Contracts",
+        "KAFIL_Domain_Model"
+      ],
+      "purpose": "Logical authoritative write stores, derived projections, event backbone, evidence integrity and data catalog/lineage."
+    },
+    {
       "package": "KAFIL_System_Requirements",
       "path": "sysml/03-requirements/01_System_Requirements.sysml",
       "dependsOn": [
