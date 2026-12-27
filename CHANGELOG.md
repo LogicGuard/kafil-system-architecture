@@ -131,3 +131,10 @@ All notable architecture-baseline changes are recorded here. Entries describe re
 - Held SourceRecordRegistered, IngestionCompleted and ObservationBatchPublished as restricted-producer events; removed active consumer/dependency paths from FUS-03/FUS-04.
 - Updated module/service/system crosswalks, module design headers, DDD ownership, SLO placeholders, Edge, SysML, dependency matrix, event gap register and static CI expectations.
 - Candidate services now total 32. New guarded products have no approved source/event/runtime contracts and are not deployed.
+
+
+## 2026-12-27 — Knowledge service-boundary reconciliation
+- Split KNW-02 (M3-D) and KNW-03 (M3-E/M3-F/M3-G) into restricted source-trace-only placeholders. Their candidate output events KnowledgeProductPublished and RiskAssessmentPublished are held.
+- Moved M3-C, M3-I and M3-H into KNW-04, KNW-05 and KNW-06 respectively; KNW-06 is explicitly authorized defensive-only for owned or explicitly authorized scope.
+- Removed KNW-03 risk event/dependency paths from Decision consumers; the new Knowledge candidates remain read-model products with no live output contract.
+- Updated source crosswalks, DDD ownership, SLO/Edge/ SysML, event gap and static CI expectations. Candidate service count is now 35.
