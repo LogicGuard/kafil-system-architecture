@@ -1,0 +1,13 @@
+%% DGM-036 — M2-H Evidence Provenance & Integrity Ledger
+%% Status: Proposed guarded module design; no technology selection or implementation.
+flowchart LR
+  SRC["Evidence reference envelope"] --> CAN["M2H-C01 Canonicalizer"]
+  CAN --> HASH["M2H-C02 Digest Service"]
+  HASH --> MERKLE["M2H-C03 Merkle Batch Builder"]
+  MERKLE --> RECEIPT["M2H-C04 Integrity Receipt Adapter"]
+  RECEIPT --> VERIFY["M2H-C05 Verification / Audit API"]
+  LIMIT["Integrity does not prove factual truth or legal admissibility.<br/>Private keys remain in central key service."]
+  LIMIT -.-> RECEIPT
+classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+classDef control fill:#f1eef8,stroke:#71628e,color:#3a3150;
+classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
