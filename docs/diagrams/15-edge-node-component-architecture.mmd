@@ -1,0 +1,45 @@
+flowchart TB
+  subgraph EDGE_NODE["KAFIL Edge Node — bounded local execution"]
+    ID["Node Identity Agent"]
+    ATT["Attestation Agent"]
+    RUNTIME["Approved Workload Runtime"]
+    GATE["Local Data Gateway"]
+    MIN["Data Minimization & Quality"]
+    FEAT["Aggregate Feature Processor"]
+    MODEL["Approved Model Runtime"]
+    POLICY["Signed Policy Enforcement Agent"]
+    BUFFER["Encrypted Local Event Buffer"]
+    SYNC["Store-and-Forward Sync Agent"]
+    STORE["Secure Local Store"]
+    OBS["Observability / Audit Agent"]
+    UPDATE["Signed Update & Recovery Agent"]
+    UI["Read-only Local Workspace Adapter"]
+
+    GATE --> MIN --> FEAT --> MODEL
+    GATE --> BUFFER
+    MIN --> BUFFER
+    MODEL --> BUFFER
+    BUFFER --> STORE
+    BUFFER --> SYNC
+    ID --> ATT
+    ATT --> RUNTIME
+    POLICY -. authorization .-> GATE
+    POLICY -. authorization .-> MODEL
+    POLICY -. transfer controls .-> SYNC
+    UPDATE -. signed workload .-> RUNTIME
+    UPDATE -. signed model .-> MODEL
+    RUNTIME --> GATE
+    RUNTIME --> OBS
+    GATE --> OBS
+    MODEL --> OBS
+    BUFFER --> OBS
+    OBS --> STORE
+    MODEL --> UI
+    OBS --> UI
+  end
+  CENTRAL["Central Fleet / Policy / Model Governance"] <-->|"mTLS · signed bundles · scoped sync"| SYNC
+  CENTRAL --> POLICY
+  CENTRAL --> UPDATE
+  CENTRAL --> ID
+  LIMIT["Local inference is advisory only. No local policy authoring, approval authority or consequential execution."]
+  LIMIT -.-> MODEL
