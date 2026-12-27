@@ -146,6 +146,18 @@
       "status": "PRODUCER_OR_COMMAND_MAPPING_GAP",
       "producerCandidate": "BC-PLN; exact service TBD",
       "note": "Likely a typed request emitted by Planning and consumed by Simulation; model whether this is an event or command before contract changes."
+    },
+    {
+      "event": "SourceRecordRegistered",
+      "status": "RESTRICTED_PRODUCER_HELD_NO_SERVICE_MAPPING",
+      "producerCandidate": "KAFIL-SVC-COL-01",
+      "note": "Source-record registration remains a held candidate event: COL-01 is a restricted source-trace placeholder with no active producer or authorized consumer."
+    },
+    {
+      "event": "IngestionCompleted",
+      "status": "RESTRICTED_PRODUCER_HELD_NO_SERVICE_MAPPING",
+      "producerCandidate": "KAFIL-SVC-COL-01",
+      "note": "Ingestion completion remains a held candidate event: COL-01 is a restricted source-trace placeholder with no active producer or authorized consumer."
     }
   ],
   "additionalProcessEventCandidatesNotInServiceProfiles": [
