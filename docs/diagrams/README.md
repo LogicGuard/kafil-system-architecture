@@ -36,10 +36,17 @@ These diagrams are controlled engineering views. Each view is explicitly classif
 | DGM-027 | M1-I Standards Watch | `27-module-m1-i-standards-watch.mmd` | Guarded internal-design draft; official document change tracking with human review |
 | DGM-028 | SYS-DOM-002 Internal Architecture | `28-data-integration-evidence-internal-architecture.mmd` | Proposed 12-component L2 system structure; seven guarded module scopes and three restricted modules remain distinct |
 | DGM-029 | F0 Common Data Fabric | `29-common-data-fabric-internal-architecture.mmd` | Proposed six-component horizontal fabric; ESV, event and integrity ownership gaps remain open |
+| DGM-030 | M2 Economic Domain Graph | `30-module-m2-economic-domain-graph.mmd` | Guarded module design draft; aggregate institutional/economic graph only |
+| DGM-031 | M4 Governed Multimodal Fusion | `31-module-m4-governed-multimodal-fusion.mmd` | Guarded module design draft; non-personal evidence only |
+| DGM-032 | M2-B Trade Flow Balance | `32-module-m2-b-trade-flow-balance.mmd` | Guarded module design draft; aggregate trade reconciliation only |
+| DGM-033 | M2-C Rail Resilience | `33-module-m2-c-rail-capacity-resilience.mmd` | Guarded module design draft; public/authorized aggregate resilience only |
+| DGM-034 | M2-E Temporal Graph | `34-module-m2-e-temporal-knowledge-graph.mmd` | Guarded module design draft; institutional/economic/system facts only |
+| DGM-035 | M2-G Multimodal Evidence Features | `35-module-m2-g-multimodal-evidence-features.mmd` | Guarded module design draft; no biometric or person identification |
+| DGM-036 | M2-H Evidence Integrity | `36-module-m2-h-evidence-integrity-ledger.mmd` | Guarded module design draft; integrity primitives and domain receipt ownership separated |
 
 ## Source atlas versus controlled architecture views
 
-The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 30 Mermaid views above (DGM-000 through DGM-029) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
+The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 37 Mermaid views above (DGM-000 through DGM-036) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
 
 ## Mandatory interpretation rules
 
