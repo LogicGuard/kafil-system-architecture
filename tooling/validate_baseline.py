@@ -68,6 +68,8 @@ def main() -> int:
     service_slo_rows = read_csv("traceability/service-slo-register.csv")
     derived_requirements = read_csv("requirements/derived-architecture-requirements.csv")
     derived_verification = read_csv("traceability/derived-requirements-verification.csv")
+    edge_requirements = read_csv("requirements/derived-edge-requirements.csv")
+    edge_verification = read_csv("traceability/edge-requirements-verification.csv")
     ontology = read_json("source-register/legacy-ontology-import.json")
     ddd_variants = read_json("source-register/ddd-context-source-variants.json")
     f0_variants = read_json("source-register/f0-source-variants.json")
@@ -175,6 +177,7 @@ def main() -> int:
     vv_csv = read_csv("traceability/verification-requirements.csv")
     req_sysml = read_text("sysml/03-requirements/01_System_Requirements.sysml")
     derived_req_sysml = read_text("sysml/03-requirements/02_Derived_Architecture_Requirements.sysml")
+    edge_req_sysml = read_text("sysml/03-requirements/03_Edge_Requirements.sysml")
     req_defs = re.findall(r"requirement\s+def\s+<['\"]([^'\"]+)['\"]>", req_sysml)
     check(len(req_defs) == 17, f"Expected 17 SysML requirement definitions; found {len(req_defs)}")
     check(len(re.findall(r"requirement\s+def\s+", derived_req_sysml)) == 16,
@@ -195,6 +198,16 @@ def main() -> int:
     check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in derived_requirements),
           "Derived requirements must remain explicitly proposed and engineering-derived")
 
+    edge_requirement_ids = {row.get("derived_requirement_id") for row in edge_requirements}
+    edge_verification_ids = {row.get("derived_requirement_id") for row in edge_verification}
+    edge_model_ids = set(re.findall(r"requirement\\s+def\\s+<'([^']+)'>", edge_req_sysml))
+    check(len(edge_requirements) == 16, f"Expected 16 Edge derived requirements; found {len(edge_requirements)}")
+    check(len(edge_verification) == 16, f"Expected 16 Edge verification allocations; found {len(edge_verification)}")
+    check(edge_requirement_ids == edge_verification_ids == edge_model_ids,
+          "Edge requirement CSV, verification trace and SysML IDs do not match")
+    check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in edge_requirements),
+          "Edge requirements must remain proposed and engineering-derived")
+
     # SysML model package and structural inventory checks.
     sysml_paths = [
         "sysml/00-core/00_KAFIL_Core.sysml",
@@ -209,6 +222,7 @@ def main() -> int:
         "sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml",
         "sysml/07-verification/01_Verification_Cases.sysml",
         "sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml",
+        "sysml/09-edge/01_Edge_Intelligence_Architecture.sysml",
     ]
     sysml_sources = {p: read_text(p) for p in sysml_paths}
     structure = sysml_sources["sysml/02-structure/01_Functional_Architecture.sysml"]
@@ -218,6 +232,7 @@ def main() -> int:
     behavior = sysml_sources["sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml"]
     verify = sysml_sources["sysml/07-verification/01_Verification_Cases.sysml"]
     deployment = sysml_sources["sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml"]
+    edge_arch = sysml_sources["sysml/09-edge/01_Edge_Intelligence_Architecture.sysml"]
     check(len(re.findall(r"part\s+def\s+KAFIL_MOD_", structure)) == 69,
           "Functional SysML model must define 69 canonical module part types")
     check("part f0 : F0_Common_Data_Fabric;" in structure, "F0 part missing from functional model")
@@ -249,6 +264,16 @@ def main() -> int:
           "On-premises deployment SysML model is missing site or worker pool definitions")
     check(all(name in deployment for name in ["ExternalIntegrationZone", "EdgeDmzZone", "ManagementZone", "ApplicationZone", "DataZone", "AiMlComputeZone", "ObservabilityZone", "BackupRecoveryZone"]),
           "On-prem deployment model must define all eight logical zones")
+    check("KAFIL_EdgeNode" in edge_arch and "KAFIL_CentralEdgeManagement" in edge_arch,
+          "Edge SysML model must define central management and Edge node")
+    check(len(re.findall(r"state\\s+def\\s+KAFIL_Edge", edge_arch)) == 2,
+          "Edge SysML model must define node and connectivity state machines")
+    check(all(name in edge_arch for name in ["KAFIL_EdgePolicyEnforcementAgent","KAFIL_EdgeModelRuntime","KAFIL_EdgeSyncAgent","KAFIL_EdgeAttestationAgent"]),
+          "Edge SysML model is missing critical trust, model or sync components")
+    check(any(x.get("package") == "KAFIL_Edge_Intelligence_Architecture" for x in manifest.get("packages", [])),
+          "Edge SysML architecture package missing from model manifest")
+    check(any(x.get("package") == "KAFIL_Edge_Requirements" for x in manifest.get("packages", [])),
+          "Edge requirements package missing from model manifest")
     check(manifest is not None and manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
           "Model manifest must explicitly show parser validation pending")
     tool_candidate = manifest.get("toolchainCandidate", {}) if manifest else {}
@@ -263,7 +288,7 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 23, f"Expected 23 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 28, f"Expected 28 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
@@ -355,7 +380,7 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 13, f"Expected at least 13 Mermaid views; found {len(diagram_files)}")
+    check(len(diagram_files) >= 19, f"Expected at least 19 Mermaid views; found {len(diagram_files)}")
     check(issue_count == 23, f"Expected 23 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
