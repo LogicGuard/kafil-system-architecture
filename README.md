@@ -41,13 +41,13 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - `docs/01-system-context/` — system boundary and context
 - `docs/03-functional-architecture/` — L1–L7 functional architecture and atlas index
 - `docs/04-logical-architecture/` — logical architecture, DDD context map and service decomposition
-- `docs/05-data-architecture/` — ownership, data products, integration, classification and retention
+- `docs/05-data-architecture/` — ownership, data products, integration, classification, retention, glossary and aggregate boundaries
 - `docs/07-security-governance/` — security, privacy, safety and governance controls
 - `docs/08-deployment-infrastructure/` — on-premises deployment and network segmentation
 - `docs/09-operational-architecture/` — behavioral workflow, service operations, incident, on-call and RACI baselines
 - `docs/10-verification-validation/` — validation plan, verification cases and quality attributes
 - `docs/diagrams/` — controlled Mermaid architecture views
-- `interfaces/json-schema/` — versioned JSON Schema drafts (data, incident, alert, service catalogue)
+- `interfaces/json-schema/` — 19 versioned JSON Schema drafts (data, incident, alert, service catalogue, model card)
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service crosswalks
 - `requirements/` — derived system and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
@@ -71,7 +71,10 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 | Application/service SysML model | [01_Candidate_Service_Architecture.sysml](sysml/04-application/01_Candidate_Service_Architecture.sysml) |
 | Behavioral SysML model | [01_Governed_Workflow_State_Machines.sysml](sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml) |
 | Verification-case SysML | [01_Verification_Cases.sysml](sysml/07-verification/01_Verification_Cases.sysml) |
-| JSON Schema drafts | [interfaces/json-schema](interfaces/json-schema) |
+| JSON Schema drafts (19) | [interfaces/json-schema](interfaces/json-schema) |
+| Domain glossary | [05-canonical-domain-glossary.md](docs/05-data-architecture/05-canonical-domain-glossary.md) |
+| Aggregate boundaries | [06-aggregate-boundaries-and-invariants.md](docs/05-data-architecture/06-aggregate-boundaries-and-invariants.md) |
+| DDD aggregate catalogue | [ddd-aggregate-catalog.json](module-catalog/ddd-aggregate-catalog.json) |
 | Architecture issue register | [architecture-issue-register.md](validation/architecture-issue-register.md) |
 
 ## Engineering principles
