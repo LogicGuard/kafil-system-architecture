@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:operational-incident:1.0.0",
+  "title": "KAFIL Operational Incident",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "incidentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "incidentType": {
+      "type": "string",
+      "enum": [
+        "service",
+        "security_defensive",
+        "privacy",
+        "data_integrity",
+        "safety",
+        "compliance",
+        "recovery"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "SEV-1",
+        "SEV-2",
+        "SEV-3",
+        "SEV-4",
+        "UNCLASSIFIED"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DECLARED",
+        "ASSESSING",
+        "RESPONDING",
+        "RECOVERING",
+        "VALIDATING",
+        "CLOSED"
+      ]
+    },
+    "declaredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "detectedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "declaredBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "incidentCoordinatorRef": {
+      "type": "string"
+    },
+    "serviceOwnerRef": {
+      "type": "string"
+    },
+    "affectedServiceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "affectedEnvironment": {
+      "type": "string"
+    },
+    "impactSummary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severityRationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decisionRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "communicationsRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recoveryValidationRef": {
+      "type": "string"
+    },
+    "closureAuthorityRef": {
+      "type": "string"
+    },
+    "closedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "incidentId",
+    "correlationId",
+    "incidentType",
+    "severity",
+    "status",
+    "detectedAt",
+    "declaredBy",
+    "impactSummary",
+    "severityRationale",
+    "classification",
+    "purpose"
+  ]
+}
