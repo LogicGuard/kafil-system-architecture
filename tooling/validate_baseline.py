@@ -66,6 +66,8 @@ def main() -> int:
     aggregate_catalog = read_json("module-catalog/ddd-aggregate-catalog.json")
     service_profiles = read_json("module-catalog/candidate-service-operating-profiles.json")
     service_slo_rows = read_csv("traceability/service-slo-register.csv")
+    derived_requirements = read_csv("requirements/derived-architecture-requirements.csv")
+    derived_verification = read_csv("traceability/derived-requirements-verification.csv")
     ontology = read_json("source-register/legacy-ontology-import.json")
     ddd_variants = read_json("source-register/ddd-context-source-variants.json")
     f0_variants = read_json("source-register/f0-source-variants.json")
@@ -174,11 +176,23 @@ def main() -> int:
     req_sysml = read_text("sysml/03-requirements/01_System_Requirements.sysml")
     req_defs = re.findall(r"requirement\s+def\s+<['\"]([^'\"]+)['\"]>", req_sysml)
     check(len(req_defs) == 17, f"Expected 17 SysML requirement definitions; found {len(req_defs)}")
+    check(len(re.findall(r"requirement\\s+def\\s+", derived_req_sysml)) == 16,
+          "Expected 16 SysML derived architecture requirement definitions")
     check(len(req_csv) == 17, f"Expected 17 requirement architecture trace rows; found {len(req_csv)}")
     check(len(vv_csv) == 17, f"Expected 17 verification trace rows; found {len(vv_csv)}")
     check(set(req_defs) == {row.get("requirement_id") for row in req_csv},
           "Requirement IDs in SysML and architecture traceability do not match")
     print(f"PASS requirements: {len(req_defs)} defined and allocated to architecture and verification")
+
+    derived_ids = {row.get("derived_requirement_id") for row in derived_requirements}
+    derived_trace_ids = {row.get("derived_requirement_id") for row in derived_verification}
+    derived_model_ids = set(re.findall(r"requirement\\s+def\\s+<['\\"]([^'\\"]+)['\\"]>", derived_req_sysml))
+    check(len(derived_requirements) == 16, f"Expected 16 derived architecture requirements; found {len(derived_requirements)}")
+    check(len(derived_verification) == 16, f"Expected 16 derived verification allocations; found {len(derived_verification)}")
+    check(derived_ids == derived_trace_ids == derived_model_ids,
+          "Derived requirement CSV, verification trace and SysML IDs do not match")
+    check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in derived_requirements),
+          "Derived requirements must remain explicitly proposed and engineering-derived")
 
     # SysML model package and structural inventory checks.
     sysml_paths = [
@@ -186,6 +200,7 @@ def main() -> int:
         "sysml/01-context/01_System_Context.sysml",
         "sysml/02-structure/01_Functional_Architecture.sysml",
         "sysml/03-requirements/01_System_Requirements.sysml",
+        "sysml/03-requirements/02_Derived_Architecture_Requirements.sysml",
         "sysml/04-application/01_Candidate_Service_Architecture.sysml",
         "sysml/05-interfaces/01_Canonical_Data_Contracts.sysml",
         "sysml/05-interfaces/02_Domain_Model.sysml",
