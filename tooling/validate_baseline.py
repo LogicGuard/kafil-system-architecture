@@ -321,7 +321,7 @@ def main() -> int:
               ddd_esv.get("ownerCandidate") == "UNASSIGNED",
               "DDD ESV product must not retain FUS-01 or any unapproved producer/owner")
         ev = f0_architecture.get("eventSemantics", {}).get("eventCoverageCurrent", {})
-        check(ev == {"candidateProducedEventNames": 37, "mappedToAsyncApi": 11, "notMapped": 26, "asyncApiDomainMessagesWithoutProducerMapping": 2},
+        check(ev == {"candidateProducedEventNames": 34, "mappedToAsyncApi": 9, "notMapped": 25, "asyncApiDomainMessagesWithoutProducerMapping": 4},
               "F0 event coverage gap counts differ from the controlled event-gap register")
         f0system = next((x for x in system_decomposition.get("systems", []) if x.get("systemId") == "KAFIL-SYS-PLT-001"), {})
         check(f0system.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
@@ -338,7 +338,7 @@ def main() -> int:
     crosswalk = read_csv("module-catalog/module-to-service-crosswalk.csv")
     if service_catalog:
         services = service_catalog.get("services", [])
-        check(len(services) == 28, f"Expected 32 candidate service families; found {len(services)}")
+        check(len(services) == 32, f"Expected 32 candidate service families; found {len(services)}")
         check(service_catalog.get("sourceModules") == 69, "Service catalogue source module count must be 69")
         check(service_catalog.get("mappedSourceModuleCount") == 68, "Expected 68 mapped source modules")
         check(len(service_catalog.get("excludedFromOperationalImplementation", [])) == 1,
@@ -364,7 +364,7 @@ def main() -> int:
         profiles = service_profiles.get("services", [])
         f0_profiles = service_profiles.get("f0Capabilities", [])
         known_ids = {x.get("serviceId") for x in profiles + f0_profiles}
-        check(len(profiles) == 28, f"Expected 32 service operating profiles; found {len(profiles)}")
+        check(len(profiles) == 32, f"Expected 32 service operating profiles; found {len(profiles)}")
         check(len(f0_profiles) == 8, f"Expected 8 F0 operating profiles; found {len(f0_profiles)}")
         check(service_profiles.get("counts", {}).get("mappedModules") == 68,
               "Service operating profile must state 68 mapped modules")
@@ -377,10 +377,10 @@ def main() -> int:
         check(not unresolved, f"Unresolved candidate service dependencies: {unresolved}")
         check(all(service.get("serviceOwner") == "TBD" for service in profiles),
               "Candidate service owner must remain TBD until organizational assignment")
-        check(len(service_slo_rows) == 28, f"Expected 32 service SLO rows; found {len(service_slo_rows)}")
+        check(len(service_slo_rows) == 32, f"Expected 32 service SLO rows; found {len(service_slo_rows)}")
         check(all(row.get("evidence_status") == "NOT_MEASURED" and row.get("approval_status") == "NOT_APPROVED" for row in service_slo_rows),
               "Service SLOs must remain unmeasured and unapproved until evidence exists")
-        check(len(service_gate_conformance) == 28,
+        check(len(service_gate_conformance) == 32,
               f"Expected 32 service/module gate conformance rows; found {len(service_gate_conformance)}")
         conformance_ids = {row.get("candidate_service_id") for row in service_gate_conformance}
         check(conformance_ids == candidate_ids,
@@ -505,7 +505,7 @@ def main() -> int:
     check(len(edge_tests) == 30, f"Expected 30 Edge verification test cases; found {len(edge_tests)}")
     check(len(edge_fmea) == 18, f"Expected 18 Edge FMEA records; found {len(edge_fmea)}")
     if edge_service_allocation:
-        check(edge_service_allocation.get("sourceServiceCount") == 28, "Edge allocation must cover 32 candidate services")
+        check(edge_service_allocation.get("sourceServiceCount") == 32, "Edge allocation must cover 32 candidate services")
         check(len(edge_service_allocation.get("edgeServiceProfiles", [])) == 32, "Edge service allocation profile count mismatch")
         check(len(edge_service_allocation.get("f0Capabilities", [])) == 8, "Edge allocation must define 8 F0 capability treatments")
 
