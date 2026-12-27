@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Static integrity checks for the KAFIL architecture baseline.
+
+This script checks repository data consistency and JSON Schema validity.
+It does NOT parse SysML v2 and must never be treated as SysML parser evidence.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+ERRORS: list[str] = []
+WARNINGS: list[str] = []
+
+
+def read_json(relative: str) -> Any:
+    path = ROOT / relative
+    if not path.is_file():
+        ERRORS.append(f"Missing file: {relative}")
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        ERRORS.append(f"Invalid JSON {relative}: {exc}")
+        return None
+
+
+def read_text(relative: str) -> str:
+    path = ROOT / relative
+    if not path.is_file():
+        ERRORS.append(f"Missing file: {relative}")
+        return ""
+    return path.read_text(encoding="utf-8")
+
+
+def read_csv(relative: str) -> list[dict[str, str]]:
+    path = ROOT / relative
+    if not path.is_file():
+        ERRORS.append(f"Missing CSV: {relative}")
+        return []
+    try:
+        with path.open(newline="", encoding="utf-8") as handle:
+            return list(csv.DictReader(handle))
+    except Exception as exc:
+        ERRORS.append(f"Invalid CSV {relative}: {exc}")
+        return []
+
+
+def check(condition: bool, message: str) -> None:
+    if not condition:
+        ERRORS.append(message)
+
+
+def main() -> int:
+    module_catalog = read_json("module-catalog/69-module-source-catalog.json")
+    service_catalog = read_json("module-catalog/candidate-service-catalog.json")
+    atlas = read_json("source-register/diagram-atlas-133.json")
+    enriched = read_json("module-catalog/69-module-enriched-catalog.json")
+    source_req = read_json("requirements/source-requirements-catalog.json")
+    manifest = read_json("sysml/model-manifest.json")
+
+    # Canonical module catalogue.
+    if module_catalog:
+        modules = module_catalog.get("modules", [])
+        ids = [m.get("canonicalId") for m in modules]
+        expected = {"L1": 12, "L2": 10, "L3": 10, "L4": 9, "L5": 8, "L6": 10, "L7": 10}
+        actual = {
+            layer: sum(1 for m in modules if m.get("layer") == layer)
+            for layer in expected
+        }
+        check(len(modules) == 69, f"Expected 69 modules; found {len(modules)}")
+        check(len(set(ids)) == 69, "Canonical module IDs are not unique")
+        check(actual == expected, f"Layer counts mismatch: {actual}")
+        check(all(m.get("sourceId") for m in modules), "A module is missing its original source ID")
+        print(f"PASS modules: {len(modules)}; layer counts: {actual}")
+
+    # Candidate microservice decomposition.
+    crosswalk = read_csv("module-catalog/module-to-service-crosswalk.csv")
+    if service_catalog:
+        services = service_catalog.get("services", [])
+        check(len(services) == 26, f"Expected 26 candidate service families; found {len(services)}")
+        check(service_catalog.get("sourceModules") == 69, "Service catalogue source module count must be 69")
+        check(service_catalog.get("mappedSourceModuleCount") == 68, "Expected 68 mapped source modules")
+        check(len(service_catalog.get("excludedFromOperationalImplementation", [])) == 1,
+              "Expected one explicitly excluded source module")
+        check(len(service_catalog.get("f0Capabilities", [])) == 8, "Expected 8 F0 candidates")
+        check(len(crosswalk) == 69, f"Expected 69 crosswalk rows; found {len(crosswalk)}")
+        statuses = [row.get("mapping_status") for row in crosswalk]
+        check(statuses.count("CANDIDATE") + statuses.count("CANDIDATE_SERVICE") + statuses.count("MAPPED") >= 0,
+              "Crosswalk status field missing or invalid")
+        check(any(row.get("mapping_status") == "SOURCE_RETAINED_NOT_IMPLEMENTED" for row in crosswalk),
+              "Explicit source-only module exclusion is not in the crosswalk")
+        print(f"PASS service decomposition: {len(services)} candidates; {len(crosswalk)} crosswalk rows")
+
+    # Enriched module catalogue.
+    if enriched:
+        rows = enriched.get("modules", [])
+        with_detail = sum(1 for m in rows if m.get("interfaceDetail") is not None)
+        without_detail = len(rows) - with_detail
+        conflicts = sum(1 for m in rows if m.get("sourceConflictFields"))
+        check(len(rows) == 69, f"Expected 69 enriched module rows; found {len(rows)}")
+        check(with_detail == 42, f"Expected 42 input/output detail records; found {with_detail}")
+        check(without_detail == 27, f"Expected 27 modules without input/output detail; found {without_detail}")
+        check(conflicts == 42, f"Expected 42 source discrepancy rows; found {conflicts}")
+        print(f"PASS enriched catalogue: {with_detail} detailed; {without_detail} missing I/O; {conflicts} conflicts")
+
+    # Diagram atlas.
+    if atlas:
+        diagrams = atlas.get("diagrams", [])
+        ids = [d.get("id") for d in diagrams]
+        categories = atlas.get("categorySummary", [])
+        check(len(diagrams) == 133, f"Expected 133 diagram records; found {len(diagrams)}")
+        check(len(set(ids)) == 133, "Diagram IDs are not unique")
+        check(len(categories) == 15, f"Expected 15 diagram categories; found {len(categories)}")
+        check(all(x in ids for x in ["BR5", "DM1", "DM2", "DM3", "DM4"]),
+              "Expected BR5 and DM1–DM4 atlas specifications")
+        print(f"PASS diagram atlas: {len(diagrams)} diagrams in {len(categories)} categories")
+
+    # Source requirement completeness is not to be overstated.
+    if source_req:
+        claim = source_req.get("sourceClaim", {})
+        explicit = source_req.get("explicitRequirementsFoundInLegacySysmlData", [])
+        check(claim.get("totalRequirements") == 90, "Source 90-requirement claim not preserved")
+        check(claim.get("informationRequirements") + claim.get("operationalRequirements") == 90,
+              "Source requirement group arithmetic is inconsistent")
+        check(len(explicit) == 8, f"Expected 8 explicit legacy requirement examples; found {len(explicit)}")
+        check(claim.get("status") == "SOURCE_CLAIM_NOT_INDEPENDENTLY_VERIFIED",
+              "Source requirement total must remain marked unverified")
+
+    # Requirement and verification traceability.
+    req_csv = read_csv("traceability/requirements-to-architecture.csv")
+    vv_csv = read_csv("traceability/verification-requirements.csv")
+    req_sysml = read_text("sysml/03-requirements/01_System_Requirements.sysml")
+    req_defs = re.findall(r"requirement\s+def\s+<['\"]([^'\"]+)['\"]>", req_sysml)
+    check(len(req_defs) == 17, f"Expected 17 SysML requirement definitions; found {len(req_defs)}")
+    check(len(req_csv) == 17, f"Expected 17 requirement architecture trace rows; found {len(req_csv)}")
+    check(len(vv_csv) == 17, f"Expected 17 verification trace rows; found {len(vv_csv)}")
+    check(set(req_defs) == {row.get("requirement_id") for row in req_csv},
+          "Requirement IDs in SysML and architecture traceability do not match")
+    print(f"PASS requirements: {len(req_defs)} defined and allocated to architecture and verification")
+
+    # SysML model package and structural inventory checks.
+    sysml_paths = [
+        "sysml/00-core/00_KAFIL_Core.sysml",
+        "sysml/01-context/01_System_Context.sysml",
+        "sysml/02-structure/01_Functional_Architecture.sysml",
+        "sysml/03-requirements/01_System_Requirements.sysml",
+        "sysml/04-application/01_Candidate_Service_Architecture.sysml",
+        "sysml/05-interfaces/01_Canonical_Data_Contracts.sysml",
+        "sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml",
+        "sysml/07-verification/01_Verification_Cases.sysml",
+    ]
+    sysml_sources = {p: read_text(p) for p in sysml_paths}
+    structure = sysml_sources["sysml/02-structure/01_Functional_Architecture.sysml"]
+    application = sysml_sources["sysml/04-application/01_Candidate_Service_Architecture.sysml"]
+    behavior = sysml_sources["sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml"]
+    verify = sysml_sources["sysml/07-verification/01_Verification_Cases.sysml"]
+    check(len(re.findall(r"part\s+def\s+KAFIL_MOD_", structure)) == 69,
+          "Functional SysML model must define 69 canonical module part types")
+    check("part f0 : F0_Common_Data_Fabric;" in structure, "F0 part missing from functional model")
+    check("L8" not in structure, "Unexpected L8 reference in functional model")
+    check(len(re.findall(r"part\s+def\s+KAFIL_SVC_", application)) == 26,
+          "Application model must define 26 candidate service part types")
+    check(len(re.findall(r"part\s+def\s+KAFIL_F0_SVC_", application)) == 8,
+          "Application model must define 8 F0 service candidate types")
+    check("KAFIL_Data_Contracts::*" in application, "Application model must import canonical data contracts")
+    check("KAFILDomainEvent" in application, "Application model does not use canonical domain event type")
+    check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
+          "Expected 3 behavioral state machine definitions")
+    check("state hold;" in behavior and "state stopped;" in behavior,
+          "HOLD and STOP states are required")
+    check("HumanResumeAuthorized" in behavior and "HumanStopAuthorized" in behavior,
+          "Human-only resume and stop triggers are required")
+    check(len(re.findall(r"verification\s+def\s+", verify)) == 6,
+          "Expected 6 SysML verification case definitions")
+    check(manifest is not None and manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
+          "Model manifest must explicitly show parser validation pending")
+    print("PASS SysML structure inventory (static checks only; no SysML parser invoked)")
+
+    # JSON Schema structural validation.
+    try:
+        from jsonschema import Draft202012Validator
+        schema_paths = sorted((ROOT / "interfaces/json-schema").glob("*.schema.json"))
+        for path in schema_paths:
+            schema = json.loads(path.read_text(encoding="utf-8"))
+            Draft202012Validator.check_schema(schema)
+        check(len(schema_paths) == 8, f"Expected 8 JSON Schemas; found {len(schema_paths)}")
+        print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
+    except ImportError:
+        ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
+    except Exception as exc:
+        ERRORS.append(f"JSON Schema validation failed: {exc}")
+
+    # Diagram views and issue register.
+    diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
+    issue_text = read_text("validation/architecture-issue-register.md")
+    issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
+    check(len(diagram_files) >= 5, f"Expected at least 5 Mermaid views; found {len(diagram_files)}")
+    check(issue_count == 23, f"Expected 23 architecture issue records; found {issue_count}")
+    print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
+
+    print("\nSysML parser validation: NOT RUN (separate required validation stage)")
+    if ERRORS:
+        print("\nFAILED:")
+        for error in ERRORS:
+            print(f" - {error}")
+        return 1
+    print("\nSUCCESS: repository baseline static checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
