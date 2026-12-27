@@ -1,0 +1,66 @@
+flowchart TB
+  EXT["Approved External Providers / Enterprise Systems"]
+  USER["Authorized Users"]
+  subgraph EDGE["External Integration and Edge / DMZ"]
+    WAF["Ingress / Reverse Proxy / API Gateway"]
+    RELAY["Approved Connector Relay"]
+  end
+  subgraph MGMT["Management Plane — separate privileged access"]
+    IDP["Identity / MFA / PKI"]
+    ADMIN["Admin Access / Secrets / Cluster Control"]
+  end
+  subgraph APP["Application Zone"]
+    API["API Services / Web Workspace"]
+    DOMAIN["L1–L7 Domain Services"]
+    POLICY["Policy / Workflow Services"]
+  end
+  subgraph DATA["Private Data Zone"]
+    RDB["Relational / Transactional"]
+    GRAPH["Graph / Temporal"]
+    OBJ["Object / Evidence"]
+    SEARCH["Search / Vector"]
+    BROKER["Event Backbone / Schema"]
+  end
+  subgraph AI["AI / ML Compute Zone"]
+    WORKERS["CPU / Memory Compute"]
+    GPU["GPU / Model Serving"]
+    REG["Model Registry"]
+  end
+  subgraph OBS["Observability / Audit Zone"]
+    MON["Metrics / Logs / Traces"]
+    AUD["Protected Audit Store"]
+  end
+  subgraph DR["Backup / Recovery Zone"]
+    BACKUP["Backup / Immutable Archive"]
+    RECOVERY["Recovery Environment"]
+  end
+
+  USER -->|"TLS + authenticated identity"| WAF
+  EXT -->|"approved source traffic"| RELAY
+  WAF --> API
+  RELAY --> API
+  API --> DOMAIN
+  DOMAIN --> POLICY
+  DOMAIN --> RDB
+  DOMAIN --> GRAPH
+  DOMAIN --> OBJ
+  DOMAIN --> SEARCH
+  DOMAIN --> BROKER
+  DOMAIN --> WORKERS
+  WORKERS --> GPU
+  GPU --> REG
+  IDP -.->|"identity / policy integration"| WAF
+  IDP -.-> DOMAIN
+  ADMIN -.->|"privileged operations"| APP
+  ADMIN -.-> DATA
+  API -.-> MON
+  DOMAIN -.-> MON
+  DATA -.-> MON
+  MON --> AUD
+  RDB --> BACKUP
+  OBJ --> BACKUP
+  GRAPH --> BACKUP
+  BROKER --> BACKUP
+  BACKUP --> RECOVERY
+
+  classDef boundary stroke-dasharray: 4 3;
