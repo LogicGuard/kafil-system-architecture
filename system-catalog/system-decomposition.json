@@ -104,7 +104,13 @@
         "KAFIL-SVC-COL-01",
         "KAFIL-SVC-COL-02"
       ],
-      "allocationNote": "L1 is the primary functional alignment only; module ownership and service boundaries remain proposed."
+      "allocationNote": "L1 is the primary functional alignment only; module ownership and service boundaries remain proposed.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-001-source-acquisition-registration.md",
+      "componentRegister": "system-catalog/SYS-DOM-001-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-DOM-001-interface-register.csv",
+      "logicalComponentCount": 11,
+      "logicalInterfaceCount": 12
     },
     {
       "systemId": "KAFIL-SYS-DOM-002",
@@ -692,5 +698,28 @@
     "module-catalog/69-module-source-catalog.json",
     "module-catalog/candidate-service-catalog.json",
     "module-catalog/edge-service-allocation.json"
-  ]
+  ],
+  "systemDefinitionProgress": {
+    "completedDrafts": [
+      "KAFIL-SYS-DOM-001"
+    ],
+    "acceptedSystemDefinitions": [],
+    "remainingSystemDefinitions": [
+      "KAFIL-SYS-DOM-002",
+      "KAFIL-SYS-DOM-003",
+      "KAFIL-SYS-DOM-004",
+      "KAFIL-SYS-DOM-005",
+      "KAFIL-SYS-DOM-006",
+      "KAFIL-SYS-DOM-007",
+      "KAFIL-SYS-PLT-001",
+      "KAFIL-SYS-PLT-002",
+      "KAFIL-SYS-PLT-003",
+      "KAFIL-SYS-PLT-004",
+      "KAFIL-SYS-PLT-005",
+      "KAFIL-SYS-PLT-006",
+      "KAFIL-SYS-EDG-001",
+      "KAFIL-SYS-EDG-002"
+    ],
+    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology."
+  }
 }
