@@ -731,9 +731,17 @@
       "KAFIL-SYS-EDG-001",
       "KAFIL-SYS-EDG-002"
     ],
-    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied.",
+    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified.",
     "edgeTechnologyDrafts": [
       "KAFIL-SYS-EDG-002"
-    ]
+    ],
+    "moduleDesignDrafts": [
+      "KAFIL-MOD-L1-006",
+      "KAFIL-MOD-L1-007",
+      "KAFIL-MOD-L1-008",
+      "KAFIL-MOD-L1-010"
+    ],
+    "moduleDesignDraftCount": 4,
+    "modulesRemainingNotDesigned": 65
   }
 }
