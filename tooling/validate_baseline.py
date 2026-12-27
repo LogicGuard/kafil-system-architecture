@@ -402,7 +402,7 @@ def main() -> int:
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
     check(len(diagram_files) >= 19, f"Expected at least 19 Mermaid views; found {len(diagram_files)}")
-    check(issue_count == 23, f"Expected 23 architecture issue records; found {issue_count}")
+    check(issue_count == 31, f"Expected 31 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
     print("\nSysML parser validation: NOT RUN (separate required validation stage)")
