@@ -32,9 +32,10 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 | `KAFIL-SVC-KNW-05` Long-Horizon Trend Analysis | BC-KNW | L3 | M3-I | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-KNW-06` Authorized Defensive Vulnerability Assessment | BC-KNW | L3 | M3-H | `AUTHORIZED_DEFENSIVE_ONLY` |
 | `KAFIL-SVC-DEC-01` Decision Case & Workbench | BC-DEC | L4 | M7, M4-G | `GUARDED_HUMAN_GOVERNED` |
-| `KAFIL-SVC-DEC-02` Option Evaluation & Risk | BC-DEC | L4 | M5, M4-A, M4-B, M4-C, M4-E | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-DEC-02` Restricted Option Design & Course-of-Action Scope — Source Trace Only | BC-DEC | L4 | M5, M4-A | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-DEC-03` Decision Explainability | BC-DEC | L4 | M4-D | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-DEC-04` Decision Record & Audit | BC-DEC | L4 | M4-F | `ALLOWED_WITH_GUARDS` |
+| `KAFIL-SVC-DEC-05` Governed Multi-Criteria Option Evaluation | BC-DEC | L4 | M4-B, M4-C, M4-E | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-PLN-01` Scenario & Robust Planning | BC-PLN | L5 | M3, M5-A, M5-B, M5-C, M5-D, M5-E | `GUARDED_HIGH_LEVEL` |
 | `KAFIL-SVC-PLN-02` Resource & Timeline Planning | BC-PLN | L5 | M5-F, M5-G | `GUARDED_HIGH_LEVEL` |
 | `KAFIL-SVC-SIM-01` Digital Twin & Calibration | BC-SIM | L6 | M6-A, M6-J | `GUARDED_HIGH_LEVEL` |
@@ -42,13 +43,15 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 | `KAFIL-SVC-SIM-03` Economic System Simulation | BC-SIM | L6 | M6-D, M6-F, M6-G | `GUARDED_HIGH_LEVEL` |
 | `KAFIL-SVC-SIM-04` Network & Strategic Scenario Analysis | BC-SIM | L6 | M6-H, M6-I | `GUARDED_HIGH_LEVEL` |
 | `KAFIL-SVC-SIM-05` Multi-Agent Simulation Sandbox | BC-SIM | L6 | M6-E | `RESTRICTED_REDESIGN` |
-| `KAFIL-SVC-OPS-01` Workflow Coordination | BC-OPS | L7 | M9, M7-A, M7-C, M7-F | `GUARDED_HUMAN_GOVERNED` |
+| `KAFIL-SVC-OPS-01` Restricted Mosaic & Second-Order Coordination — Source Trace Only | BC-OPS | L7 | M7-A, M7-C | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-OPS-02` Policy & Guardrail Runtime | BC-OPS | L7 | M7-B | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-OPS-03` Operator Workspace | BC-OPS | L7 | M7-E | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | M7-G, M7-I | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-OPS-05` Alert & Incident Management | BC-OPS | L7 | M7-H | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-OPS-06` Human-Governed Team Exercise Coordination | BC-OPS | L7 | M7-F | `GUARDED_HUMAN_GOVERNED` |
+| `KAFIL-SVC-OPS-07` Authorized Defensive Exercise Validation | BC-OPS | L7 | M9 | `AUTHORIZED_DEFENSIVE_ONLY` |
 
-**Coverage:** 68 of 69 source modules are mapped to 35 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
+**Coverage:** 68 of 69 source modules are mapped to 38 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
 
 ## 3. Collection boundary decision
 
@@ -58,7 +61,13 @@ COL-01 and COL-02 are retained as restricted source-trace placeholders with no o
 
 KNW-02 is a restricted source-trace placeholder for M3-D; KNW-03 is a restricted source-trace placeholder for M3-E/M3-F/M3-G. Neither exposes an operational pattern library, adversary model, doctrine inference, risk score, event producer or runtime. M3-C, M3-I and M3-H are separated into KNW-04, KNW-05 and KNW-06 respectively. KNW-04/05 are guarded aggregate analytical products; KNW-06 is strictly authorized defensive assessment for owned or explicitly authorized scope. All three are candidate-only, with product, source, schema and consumer contracts TBD.
 
-## 5. Cross-cutting F0 service candidates
+## 5. Decision and operations boundary decision
+
+DEC-02 is now a restricted source-trace placeholder for M5/M4-A; it has no operational option generation, course-of-action design, scoring, endpoint, data store or runtime. M4-B/M4-C/M4-E are separated into DEC-05, a guarded deterministic multi-criteria scorecard service. DEC-05 evaluates a separately supplied lawful enterprise/compliance/resilience option set and produces advisory evidence-linked scorecards for authorized human review only; it does not author options, approve choices or execute actions.
+
+OPS-01 is now a restricted source-trace placeholder for M7-A/M7-C; it has no workflow engine, generic state event, command authority or runtime. M7-F moves to OPS-06 for human-governed tabletop/team exercise coordination with human authorization, separation of duties, HOLD/STOP and audit. M9 moves to OPS-07 for authorized defensive tabletop/validation reporting in owned or explicitly authorized scope only. No exploit execution, stealth, persistence, weaponization or third-party reconnaissance is in scope. `WorkflowStateChanged` is held; `ExerciseCompleted` is a candidate OPS-06 event, not a live contract.
+
+## 6. Cross-cutting F0 service candidates
 
 | Candidate capability | Responsibility | Status |
 |---|---|---|
@@ -73,7 +82,7 @@ KNW-02 is a restricted source-trace placeholder for M3-D; KNW-03 is a restricted
 
 F0 provides horizontal platform capabilities. It must not become an ownerless shared database or a single service that owns every domain's business data.
 
-## 6. Service boundary rules
+## 7. Service boundary rules
 
 A candidate may be split or merged only after evaluating:
 - bounded context and domain language;
