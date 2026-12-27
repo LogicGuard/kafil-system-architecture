@@ -79,3 +79,19 @@ def test_timestamps_must_be_timezone_aware() -> None:
         response = c.post("/v1/source-records", json=invalid,
                           headers={**AUTH, "Idempotency-Key": "idem-test-0006"})
         assert response.status_code == 422
+
+
+def test_registration_persists_outbox_event_atomically() -> None:
+    from sqlalchemy import select
+    from app.main import OutboxEventRow
+
+    app = create_app("sqlite+pysqlite:///:memory:", create_schema=True)
+    with TestClient(app) as c:
+        response = c.post("/v1/source-records", json=PAYLOAD,
+                          headers={**AUTH, "Idempotency-Key": "idem-test-outbox"})
+        assert response.status_code == 201
+        with app.state.session_factory() as session:
+            events = session.execute(select(OutboxEventRow)).scalars().all()
+            assert len(events) == 1
+            assert events[0].event_type == "SourceRecordRegistered"
+            assert events[0].aggregate_id == PAYLOAD["sourceRecordId"]
