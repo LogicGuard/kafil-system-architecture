@@ -18,10 +18,11 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 5. `KAFIL_Data_Persistence_Architecture` — context-owned write stores and F0/derived data platforms.
 6. `KAFIL_System_Requirements` — 17 derived system requirements.
 7. `KAFIL_System_Context` — actors and external context.
-9. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings, API/event ports.
-10. `KAFIL_Behavior_Architecture` — governed state machines.
-11. `KAFIL_Verification_Architecture` — verification cases using the standard `VerificationCases` library.
-12. `KAFIL_Deployment_Architecture` — on-premises zones, environments, control plane and worker pools.
+10. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings, API/event ports.
+11. `KAFIL_Behavior_Architecture` — governed state machines.
+12. `KAFIL_Verification_Architecture` — verification cases using the standard `VerificationCases` library.
+13. `KAFIL_Deployment_Architecture` — on-premises zones, environments, control plane and worker pools.
+14. `KAFIL_Edge_Intelligence_Architecture` — central Edge management, node components, signed contracts and Edge lifecycle state machines.
 
 The exact package/import resolution must be validated with a conformant parser. See `model-manifest.json`. The current recommended parser candidate and version-pinning process are documented in [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
 
