@@ -1,0 +1,13 @@
+%% DGM-035 — M2-G Governed Multimodal Evidence Fusion
+%% Status: Proposed guarded module design; no technology selection or implementation.
+flowchart LR
+  SRC["Authorized non-person asset/document"] --> META["M2G-C02 Format & Metadata Normalizer"]
+  META --> FEAT["M2G-C03 Non-identifying Feature Extractor"]
+  FEAT --> CHECK["M2G-C04 Cross-Modal Consistency"]
+  CHECK --> PUB["M2G-C05 Evidence Reference Publisher"]
+  PUB --> L3["F0 → L3"]
+  LIMIT["No biometric matching, face recognition or person identification."]
+  LIMIT -.-> FEAT
+classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+classDef control fill:#f1eef8,stroke:#71628e,color:#3a3150;
+classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
