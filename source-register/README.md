@@ -31,6 +31,16 @@ This register protects the integrity of project inputs. Source statements, deriv
 | Batch 17 | QA, business and DDD material | Partial. BR5 and DM1–DM4 diagram specifications do exist in the 133-item atlas; full independent detailed source packs remain recovery-needed |
 | Batch 03, 05, 09, 10 | Source batches referenced by project history | Independent source content recovery required |
 
+## Partial input/output detail import
+
+The legacy `architecture.ts` source provides 44 additional module records: 42 of the 69 L1–L7 modules plus two F0 variants. The 42 vertical-layer records include names, missions, algorithms, input labels, output labels and source target strings.
+
+- `source-register/legacy-module-detail-import.json` preserves the partial 44-record source.
+- `module-catalog/69-module-enriched-catalog.json` joins the 42 available records with the 69-module canonical catalogue.
+- `traceability/module-source-discrepancies.csv` records source differences.
+
+The two catalogues differ in at least one source field for all 42 matched records. The 27 remaining vertical modules have no detailed input/output record in that legacy architecture file. Neither source has been silently overwritten or selected as authoritative for conflicting fields.
+
 ## Diagram completeness clarification
 
 The source atlas includes all 133 diagram identifiers and their structured card specifications, including BR5, DM1, DM2, DM3 and DM4. The atlas import preserves category, title, standard, archetype, layer accent, core label, nodes, flow note and metric tag.
