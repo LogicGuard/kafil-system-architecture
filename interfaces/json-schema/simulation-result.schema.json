@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:simulation-result:1.0.0",
+  "title": "KAFIL Simulation Result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "resultSetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "simulationRunId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outputReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metricId",
+          "value",
+          "unit"
+        ],
+        "properties": {
+          "metricId": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "uncertainty": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "uncertaintySummary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calibrationStatus": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validationStatus": {
+      "type": "string",
+      "enum": [
+        "not_validated",
+        "in_review",
+        "validated_for_intended_use",
+        "rejected"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenanceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "resultSetId",
+    "simulationRunId",
+    "modelVersion",
+    "outputReferences",
+    "metrics",
+    "uncertaintySummary",
+    "calibrationStatus",
+    "validationStatus",
+    "createdAt",
+    "provenanceReference",
+    "limitations"
+  ]
+}
