@@ -1,0 +1,28 @@
+flowchart LR
+  SRC["Authorized Sources"] --> ING["Ingestion & Provenance"]
+  ING --> Q["Quality / Classification / Policy"]
+  Q --> OFF["Offline Data & Feature Store"]
+  Q --> ON["Online Feature Store"]
+  OFF --> TR["Training & Experimentation"]
+  TR --> EV["Evaluation & Independent Review"]
+  EV --> REG["Model Registry"]
+  REG --> AP["Human Approval"]
+  AP --> SERVE["Controlled Model Serving"]
+  ON --> SERVE
+  SERVE --> MON["Monitoring / Drift / Audit"]
+  MON --> RET["Governed Retraining"]
+  RET --> TR
+
+  DOC["Approved Documents"] --> RETR["Authorized Hybrid Retrieval"]
+  RETR --> RERANK["Re-Ranking & Evidence Pack"]
+  RERANK --> LLM["LLM Synthesis"]
+  SERVE --> LLM
+  LLM --> VAL["Citation / PII / Policy Validation"]
+  VAL --> HUMAN["Human Review"]
+  HUMAN --> OUT["Decision-Support Output"]
+
+  GOV["Identity / Purpose / Privacy / Model Governance"] -.-> ING
+  GOV -.-> RETR
+  GOV -.-> SERVE
+  GOV -.-> LLM
+  GOV -.-> OUT
