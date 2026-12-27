@@ -63,6 +63,7 @@ def main() -> int:
     enriched = read_json("module-catalog/69-module-enriched-catalog.json")
     source_req = read_json("requirements/source-requirements-catalog.json")
     manifest = read_json("sysml/model-manifest.json")
+    aggregate_catalog = read_json("module-catalog/ddd-aggregate-catalog.json")
     ontology = read_json("source-register/legacy-ontology-import.json")
     ddd_variants = read_json("source-register/ddd-context-source-variants.json")
     f0_variants = read_json("source-register/f0-source-variants.json")
@@ -162,12 +163,14 @@ def main() -> int:
         "sysml/03-requirements/01_System_Requirements.sysml",
         "sysml/04-application/01_Candidate_Service_Architecture.sysml",
         "sysml/05-interfaces/01_Canonical_Data_Contracts.sysml",
+        "sysml/05-interfaces/02_Domain_Model.sysml",
         "sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml",
         "sysml/07-verification/01_Verification_Cases.sysml",
     ]
     sysml_sources = {p: read_text(p) for p in sysml_paths}
     structure = sysml_sources["sysml/02-structure/01_Functional_Architecture.sysml"]
     application = sysml_sources["sysml/04-application/01_Candidate_Service_Architecture.sysml"]
+    domain_model = sysml_sources["sysml/05-interfaces/02_Domain_Model.sysml"]
     behavior = sysml_sources["sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml"]
     verify = sysml_sources["sysml/07-verification/01_Verification_Cases.sysml"]
     check(len(re.findall(r"part\s+def\s+KAFIL_MOD_", structure)) == 69,
@@ -179,6 +182,9 @@ def main() -> int:
     check(len(re.findall(r"part\s+def\s+KAFIL_F0_SVC_", application)) == 8,
           "Application model must define 8 F0 service candidate types")
     check("KAFIL_Data_Contracts::*" in application, "Application model must import canonical data contracts")
+    check("KAFIL_Domain_Model::*" in application, "Application model must import canonical domain model")
+    check("EntityRecord" in domain_model and "WorkflowInstance" in domain_model,
+          "Canonical domain model missing expected domain concepts")
     check("KAFILDomainEvent" in application, "Application model does not use canonical domain event type")
     check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
           "Expected 3 behavioral state machine definitions")
@@ -199,12 +205,21 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 11, f"Expected 11 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 19, f"Expected 19 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
     except Exception as exc:
         ERRORS.append(f"JSON Schema validation failed: {exc}")
+
+    # DDD aggregate catalogue.
+    if aggregate_catalog:
+        contexts = aggregate_catalog.get("contextCandidates", [])
+        check(len(contexts) == 7, f"Expected 7 proposed context candidates; found {len(contexts)}")
+        aggregate_names = [name for context in contexts for name in context.get("aggregateRoots", [])]
+        check(len(aggregate_names) >= 15, "Aggregate catalogue appears incomplete")
+        check(aggregate_catalog.get("status") == "PROPOSED",
+              "DDD aggregate ownership must remain proposed pending domain review")
 
     # Legacy ontology and source-variant registers.
     if ontology:
