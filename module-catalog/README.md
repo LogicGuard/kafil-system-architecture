@@ -61,4 +61,4 @@ All four carry source gate `ALLOWED_WITH_GUARDS`; all other 65 module records re
 
 ## L2 guarded module drafts
 
-See [internal-designs/l2-README.md](internal-designs/l2-README.md) for seven proposed L2 internal design sheets. M2-A, M2-D and M2-F remain restricted and without operational internal designs. FUS-02 remains service-gated RESTRICTED_REDESIGN.
+See [internal-designs/l2-README.md](internal-designs/l2-README.md) for seven proposed L2 internal design sheets. M2-A, M2-D and M2-F remain restricted and without operational internal designs. M2-A/M2-F are retained under restricted FUS-02; M2-D remains under restricted FUS-01. The guarded M2/M2-E candidate mapping is separated to FUS-06, and M2-C to FUS-07. These are proposed boundaries only; no service or deployment is approved.
