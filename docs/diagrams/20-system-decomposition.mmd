@@ -1,0 +1,73 @@
+%% DGM-020 — KAFIL proposed logical system decomposition
+%% Status: PROPOSED — system owner review required.
+%% Systems are candidates, not approved deployable services or final bounded contexts.
+flowchart TB
+  subgraph PLATFORM["KAFIL PLATFORM — accepted system boundary"]
+    direction TB
+
+    subgraph DOMAIN["DOMAIN CAPABILITY SUBSYSTEM — proposed partition"]
+      direction LR
+      DOM1["SYS-DOM-001<br/>Source Acquisition & Registration<br/>Primary: L1"]
+      DOM2["SYS-DOM-002<br/>Data Integration & Evidence<br/>Primary: L2"]
+      DOM3["SYS-DOM-003<br/>Knowledge & Analytical Products<br/>Primary: L3"]
+      DOM4["SYS-DOM-004<br/>Decision Support & Human Review<br/>Primary: L4"]
+      DOM5["SYS-DOM-005<br/>Planning & Resilience Analysis<br/>Primary: L5"]
+      DOM6["SYS-DOM-006<br/>Simulation & Digital Twin<br/>Primary: L6"]
+      DOM7["SYS-DOM-007<br/>Workflow & Accountable Coordination<br/>Primary: L7"]
+      DOM1 --> DOM2 --> DOM3 --> DOM4 --> DOM5 --> DOM6
+      DOM7 -. "governed workflow / review / feedback" .-> DOM1
+      DOM7 -.-> DOM2
+      DOM7 -.-> DOM3
+      DOM7 -.-> DOM4
+      DOM7 -.-> DOM5
+      DOM7 -.-> DOM6
+    end
+
+    subgraph FOUNDATION["PLATFORM FOUNDATION SUBSYSTEM — proposed partition"]
+      direction LR
+      F0[["SYS-PLT-001<br/>F0 Common Data Fabric<br/>Horizontal — not L8"]]
+      TRUST["SYS-PLT-002<br/>Identity, Access & Trust"]
+      GOV["SYS-PLT-003<br/>Governance, Privacy & Assurance"]
+      AIML["SYS-PLT-004<br/>AI/ML & Model Governance"]
+      INT["SYS-PLT-005<br/>Integration & API Mediation"]
+      OPS["SYS-PLT-006<br/>Runtime & Service Operations"]
+      F0 -.-> DOMAIN
+      TRUST -.-> DOMAIN
+      GOV -.-> DOMAIN
+      AIML -.-> DOMAIN
+      INT -.-> DOMAIN
+      OPS -.-> DOMAIN
+    end
+
+    subgraph EDGE["FEDERATED EDGE SUBSYSTEM — proposed partition"]
+      direction LR
+      EDGEM["SYS-EDG-001<br/>Central Edge Fleet & Release Management"]
+      EDGES["SYS-EDG-002<br/>Federated Edge Site Execution"]
+      EDGEM <-->|"signed policy/model/workload<br/>and controlled sync"| EDGES
+    end
+
+    TRUST -.-> EDGEM
+    GOV -.-> EDGEM
+    AIML -.-> EDGEM
+    INT -.-> EDGEM
+    OPS -.-> EDGEM
+  end
+
+  SRC["Approved source / enterprise systems"] --> DOM1
+  USERS["Authorized human roles"] <--> DOM4
+  USERS <--> DOM7
+
+  EXTERNAL["External enterprise interfaces"] <--> INT
+  LEGEND["All system boxes are logical candidates.<br/>No physical products, service boundaries or hardware are selected."]
+  LEGEND -.-> PLATFORM
+
+  classDef candidate fill:#eaf4f2,stroke:#167c75,color:#163e3a,stroke-width:1.5px;
+  classDef horizontal fill:#e5edf8,stroke:#426b9a,color:#1f3550,stroke-width:2px;
+  classDef edge fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:5 3;
+  classDef control fill:#f1eef8,stroke:#71628e,color:#3a3150;
+  classDef neutral fill:#ffffff,stroke:#7a858e,color:#303941;
+  class DOM1,DOM2,DOM3,DOM4,DOM5,DOM6,DOM7 candidate;
+  class F0 horizontal;
+  class EDGEM,EDGES edge;
+  class TRUST,GOV,AIML,INT,OPS control;
+  class SRC,USERS,EXTERNAL,LEGEND neutral;
