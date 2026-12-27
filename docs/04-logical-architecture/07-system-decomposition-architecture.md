@@ -216,13 +216,14 @@ This package can be promoted from proposal only after:
 
 ## 8. Next design package
 
-After review of the decomposition structure, proceed to **System Definition Sheets** for each logical system. The first detailed design pass should cover:
+After review of the decomposition structure, proceed through the System Definition Sheets. The first draft for **Source Acquisition & Registration** is now recorded in `systems/SYS-DOM-001-source-acquisition-registration.md`. The next design packages should cover:
 
-1. Source Acquisition & Registration;
-2. Data Integration & Evidence;
-3. Common Data Fabric (F0);
-4. Identity, Access & Trust Services;
-5. Federated Edge Site Execution.
+1. Data Integration & Evidence;
+2. Common Data Fabric (F0);
+3. Identity, Access & Trust Services;
+4. Federated Edge Site Execution.
+
+The SYS-DOM-001 sheet remains proposed until source reconciliation, interface validation, security review and System Owner acceptance are complete.
 
 The first two provide the domain data path; F0 and Trust establish common system boundaries; Edge requires its own separate site/hardware/technology design branch. Each module design then follows the approved system allocations.
 
