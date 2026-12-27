@@ -99,29 +99,22 @@
     },
     {
       "serviceId": "KAFIL-SVC-FUS-01",
-      "serviceName": "Entity & Record Resolution",
+      "serviceName": "Entity & Record Resolution — Restricted Source Trace",
       "contextCandidate": "BC-FUS",
       "primaryLayer": "L2",
       "sourceModuleIds": [
         "M2-D"
       ],
       "implementationGate": "RESTRICTED_REDESIGN",
-      "boundary": "M2-D remains RESTRICTED_REDESIGN. EntitySnapshotPublished is a candidate event name only; no active producer or authorized consumer is approved. FUS-01 is not an ESV producer.",
-      "aggregateRoots": [
-        "EntityRecord"
-      ],
-      "ownedDataProducts": [
-        "EntityLink"
-      ],
+      "boundary": "M2-D is RESTRICTED_REDESIGN and retained for source traceability only. EntitySnapshotPublished is a held candidate event name, not an authorized feed; no active producer, consumer, endpoint, data model, ESV role or runtime is approved.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
       "producedLogicalEvents": [
         "EntitySnapshotPublished"
       ],
-      "consumedLogicalEvents": [
-        "SourceRecordRegistered",
-        "ObservationBatchPublished"
-      ],
+      "consumedLogicalEvents": [],
       "candidateDependencies": [],
-      "runtimeProfile": "stateful domain API",
+      "runtimeProfile": "restricted source trace only; no runtime",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
