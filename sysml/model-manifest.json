@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -151,6 +151,15 @@
         "KAFIL_Application_Architecture"
       ],
       "purpose": "Proposed 3-partition / 15-logical-system candidate decomposition; not parser validated and not an accepted deployment breakdown."
+    },
+    {
+      "package": "KAFIL_Source_Acquisition_Architecture",
+      "path": "sysml/02-structure/03_Source_Acquisition_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Functional_Architecture"
+      ],
+      "purpose": "Proposed 11-component logical internal design for SYS-DOM-001; no technology selection and no module-level design acceptance."
     }
   ],
   "notes": [
@@ -158,7 +167,8 @@
     "The VerificationCases library package is an OMG SysML standard library dependency and is not copied into this repository.",
     "Source-derived and engineering-derived model elements are distinguished in comments, source register, and requirements IDs.",
     "Candidate DDD contexts and candidate services remain proposed; this manifest does not approve their deployment.",
-    "KAFIL_System_Decomposition is a proposed structural candidate package; its system boundaries and allocations require System Owner review. The manifest remains NOT_PARSER_VALIDATED."
+    "KAFIL_System_Decomposition is a proposed structural candidate package; its system boundaries and allocations require System Owner review. The manifest remains NOT_PARSER_VALIDATED.",
+    "KAFIL_Source_Acquisition_Architecture is a proposed logical component package; component boundaries and interface semantics require design review. Manifest remains NOT_PARSER_VALIDATED."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",
