@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-DDD-OWNERSHIP-RECONCILIATION-0001",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "PROPOSED_ENGINEERING_RECONCILIATION",
   "authorityModel": {
     "sourceFacts": "Preserved in source-register/ddd-context-source-variants.json and the existing 15-root aggregate proposal.",
@@ -10,15 +10,15 @@
     "f0Rule": "F0 is technical cross-cutting infrastructure and owns no business aggregate by default."
   },
   "counts": {
-    "candidateServices": 35,
-    "serviceBoundaryCandidates": 35,
-    "clearAggregateRootCandidates": 17,
-    "readModelOrDataProductReview": 11,
+    "candidateServices": 38,
+    "serviceBoundaryCandidates": 38,
+    "clearAggregateRootCandidates": 16,
+    "readModelOrDataProductReview": 13,
     "ownershipConflicts": 1,
     "legacyContextAggregateRoots": 15,
     "legacyCrossCuttingGovernanceCandidates": 3,
     "esvProducts": 1,
-    "restrictedSourceTraceOnly": 6
+    "restrictedSourceTraceOnly": 8
   },
   "serviceLevelOwnershipCandidates": [
     {
@@ -124,10 +124,10 @@
       "serviceId": "KAFIL-SVC-DEC-02",
       "contextId": "BC-DEC",
       "layer": "L4",
-      "candidateRoot": "OptionSet",
-      "disposition": "AGGREGATE_ROOT_CANDIDATE",
-      "invariantSummary": "Options are bounded by declared criteria and lawful scope; evaluation is reproducible; option scoring does not itself constitute approval.",
-      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+      "candidateRoot": null,
+      "disposition": "RESTRICTED_SOURCE_TRACE_ONLY",
+      "invariantSummary": "M5 and M4-A are retained as restricted source references only. No operational aggregate, domain data product, workflow state or event producer is defined.",
+      "ownershipStatus": "NOT_ELIGIBLE_FOR_AGGREGATE_APPROVAL"
     },
     {
       "serviceId": "KAFIL-SVC-DEC-03",
@@ -214,10 +214,10 @@
       "serviceId": "KAFIL-SVC-OPS-01",
       "contextId": "BC-OPS",
       "layer": "L7",
-      "candidateRoot": "WorkflowInstance",
-      "disposition": "AGGREGATE_ROOT_CANDIDATE",
-      "invariantSummary": "Only valid state transitions commit; identity and policy are checked; HOLD cannot autonomously resume; STOP is terminal; consequential transitions require human approval.",
-      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+      "candidateRoot": null,
+      "disposition": "RESTRICTED_SOURCE_TRACE_ONLY",
+      "invariantSummary": "M7-A and M7-C are retained as restricted source references only. No operational aggregate, domain data product, workflow state or event producer is defined.",
+      "ownershipStatus": "NOT_ELIGIBLE_FOR_AGGREGATE_APPROVAL"
     },
     {
       "serviceId": "KAFIL-SVC-OPS-02",
@@ -335,6 +335,33 @@
       "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
       "invariantSummary": "Assess only systems and supply chains owned by the operator or explicitly authorized in writing. Produce remediation-oriented findings, scope evidence and defensive resilience measures; no exploit execution, stealth, persistence, weaponization or third-party reconnaissance.",
       "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-05",
+      "contextId": "BC-DEC",
+      "layer": "L4",
+      "candidateRoot": "OptionEvaluationScorecard",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "A reproducible scorecard binds the supplied option-set version, criteria/weights, constraints, method, source versions, sensitivity, uncertainty and reviewer status; scoring is advisory and never constitutes authorization.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-06",
+      "contextId": "BC-OPS",
+      "layer": "L7",
+      "candidateRoot": "TeamExerciseSession",
+      "disposition": "AGGREGATE_ROOT_CANDIDATE",
+      "invariantSummary": "TeamExerciseSession binds an authorized exercise charter/version, participant roles, approvals, schedule, bounded state transitions, HOLD/STOP status and immutable completion record; separation of duties and human authorization are mandatory.",
+      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-07",
+      "contextId": "BC-OPS",
+      "layer": "L7",
+      "candidateRoot": "ExerciseValidationReport",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "ExerciseValidationReport binds the authorized scope/charter, test objective, evidence references, control observations, limitations, severity rationale and remediation ownership; publication does not execute or authorize remediation.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
     }
   ],
   "legacyContextAggregateCrosswalk": [
@@ -413,8 +440,8 @@
     {
       "root": "WorkflowInstance",
       "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
-      "serviceMapping": "KAFIL-SVC-OPS-01",
-      "reconciliation": "ALIGNED"
+      "serviceMapping": "KAFIL-SVC-OPS-01 source trace only; no operational workflow aggregate",
+      "reconciliation": "LEGACY_ROOT_CLAIM_PRESERVED_SERVICE_BOUNDARY_RESTRICTED"
     },
     {
       "root": "Alert",
