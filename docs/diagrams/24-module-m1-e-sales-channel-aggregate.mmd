@@ -1,0 +1,19 @@
+%% DGM-024 — M1-E Sales Channel Aggregate Monitor
+%% Status: Proposed guarded module internal design; aggregate-only, no customer/person tracking.
+flowchart LR
+  SRC["Authorized trade/financial aggregates"] --> AUTH["SYS-PLT-003<br/>Purpose / source authorization"]
+  AUTH --> NORM["M1E-C02<br/>Sales Schema Normalizer"]
+  NORM --> MIN["M1E-C03<br/>Privacy & Purpose Minimizer"]
+  MIN --> AGG["M1E-C04<br/>Time-Series Aggregate Builder"]
+  AGG --> QA["M1E-C05<br/>Quality & Anomaly Evaluator"]
+  QA --> PUB["M1E-C06<br/>Channel Health Product Publisher"]
+  PUB --> F0["F0 / L2<br/>Versioned aggregate product"]
+  REG["M1E-C01<br/>Approved Commercial Feed Adapter"] --> NORM
+  LIMIT["No personal identifiers or customer-level scoring.<br/>No vessel/route tracking or channel disruption advice.<br/>Source target Daily is not an approved SLO."]
+  LIMIT -.-> MIN
+  classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+  classDef ctrl fill:#f1eef8,stroke:#71628e,color:#3a3150;
+  classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
+  class SRC,F0 ctrl;
+  class AUTH,REG,NORM,MIN,AGG,QA,PUB work;
+  class LIMIT guard;
