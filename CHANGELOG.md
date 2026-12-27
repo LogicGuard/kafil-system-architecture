@@ -42,3 +42,42 @@ All notable architecture-baseline changes are recorded here. Entries describe re
 - Provider/consumer integration tests and live infrastructure deployment.
 - Production service boundaries, owners, physical products, service SLOs and capacity numbers.
 - Source recovery for missing batches and full expansion of the 90-claim source requirement inventory.
+
+## 2026-12-27 — Federated Edge and systems-engineering expansion
+
+### Systems engineering / mission / assurance
+- Added tailored SEMP and lifecycle review gates.
+- Added CONOPS with connected, degraded, disconnected, rejoining and quarantined modes.
+- Added stakeholder needs and concern register.
+- Added system V&V strategy, with verification separated from validation and parser checks.
+- Added a standards and assurance register with applicability and compliance limitations.
+
+### Federated Edge architecture
+- Established a proposed bounded federated Edge architecture under the central on-prem KAFIL platform.
+- Defined local node components, central fleet-management services, site profiles, trust zones and runtime classes.
+- Defined node enrollment, unique identity, attestation, signed policy leases, model rollout, rollback, quarantine and retirement.
+- Defined store-and-forward synchronization with at-least-once delivery, monotonic sequence, durable receipts, idempotency and owner-led conflict reconciliation.
+- Added a per-service Edge allocation for all 26 candidate services and all 8 F0 candidates.
+- Explicitly retained central ownership of policy, model approval/signing/revocation, domain write models, decision governance and audit authority.
+- Added Edge service, site, hardware, network, model and operations artefacts.
+
+### Edge requirements / interfaces / V&V
+- Added 16 Edge-derived engineering requirements and 8 SysML Edge verification cases.
+- Consolidated 49 system/general-derived/Edge-derived requirements into a digital-thread register.
+- Added Edge node status, inference result, model release, synchronization batch, policy bundle, site profile and workload deployment schemas.
+- Expanded OpenAPI to 31 logical paths and AsyncAPI to 20 logical event channels.
+- Added 18 Edge failure modes and effects and 30 Edge verification test cases; no test execution is implied.
+- Added 6 curated Edge diagrams; total curated architecture diagrams: 19.
+- Expanded architecture issue register to 31 open items.
+
+### SysML / CI
+- Added Edge intelligence, site qualification/hardware and Edge verification packages to the 16-package SysML manifest.
+- Extended static CI to validate Edge requirement traces, service allocation, FMEA, test-campaign registers, Edge SysML structure and the 30 JSON Schemas.
+- Latest observed successful run before this changelog: commit `32bbf542e31fd57fdc12deae535d9c1d720074fd`; subsequent index and baseline updates require a fresh CI run.
+
+### Not yet completed / not claimed
+- SysML v2 parser and semantic validation.
+- Dedicated OpenAPI/AsyncAPI conformance lint and provider/consumer test execution.
+- Physical Edge site qualification, hardware selection, benchmark and deployment.
+- Numerical offline lease, queue quota, RTO/RPO, SLO and hardware sizing.
+- Formal approval of ADR-006 through ADR-009 and site-specific policies.
