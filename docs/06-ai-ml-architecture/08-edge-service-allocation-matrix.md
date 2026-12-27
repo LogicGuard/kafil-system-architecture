@@ -12,8 +12,12 @@ Edge placement is a per-capability design decision. It does not imply that a fun
 
 | Candidate service | Edge mode | Eligibility | Allowed local scope |
 |---|---|---|---|
-| `KAFIL-SVC-COL-01` Source Intake & Registration | CENTRAL_ONLY | NOT_ALLOCATED | Mixed restricted/guarded module boundary; Edge allocation is held until the service is split and reviewed. |
-| `KAFIL-SVC-COL-02` Trade & Economic Observation | CENTRAL_ONLY | NOT_ALLOCATED | Mixed restricted/guarded module boundary; Edge allocation is held until the service is split and reviewed. |
+| `KAFIL-SVC-COL-01` Restricted Policy & Designation Monitoring — Source Trace Only | CENTRAL_ONLY | NOT_ALLOCATED | Restricted source trace only; no Edge acquisition or inference path is proposed. |
+| `KAFIL-SVC-COL-02` Restricted Maritime & Crypto Observation — Source Trace Only | CENTRAL_ONLY | NOT_ALLOCATED | Restricted source trace only; no Edge acquisition or inference path is proposed. |
+| `KAFIL-SVC-COL-03` Global Standards & Regulatory Change Monitor | CENTRAL_ONLY | NOT_ALLOCATED | Guarded public/authorized source monitoring; no Edge allocation until data and site qualification. |
+| `KAFIL-SVC-COL-04` Sales Channel Aggregate Analytics | CENTRAL_ONLY | NOT_ALLOCATED | Aggregate commercial indicators only; no customer-level data or Edge copy is approved. |
+| `KAFIL-SVC-COL-05` Technology Market & Patent Trend Monitor | CENTRAL_ONLY | NOT_ALLOCATED | Public/authorized sector trends only; no Edge deployment or local cache is allocated. |
+| `KAFIL-SVC-COL-06` Economic Infrastructure Resilience Indicators | CENTRAL_ONLY | NOT_ALLOCATED | Coarse-grained aggregate resilience indicators only; no local operational geography or Edge copy. |
 | `KAFIL-SVC-FUS-01` Entity & Record Resolution — Restricted Source Trace | CENTRAL_ONLY | NOT_ALLOCATED | M2-D remains RESTRICTED_REDESIGN; no Edge execution, preprocessing or local match preparation is approved. |
 | `KAFIL-SVC-FUS-02` Restricted Graph/Risk Scope — Source Trace Only | CENTRAL_ONLY | NOT_ALLOCATED | M2-A/M2-F restricted source-trace scope only; no Edge projection, computation or cache. |
 | `KAFIL-SVC-FUS-03` Trade Flow Analysis | EDGE_AGGREGATE_ANALYTICS | ALLOW_WITH_SITE_SCOPE | Local aggregate trade-flow balancing/reconciliation where datasets and methods are approved. |
