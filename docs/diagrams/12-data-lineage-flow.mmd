@@ -1,0 +1,21 @@
+flowchart LR
+  SRC["Authorized Sources"] --> SR["SourceRecord"]
+  SR --> JOB["IngestionJob"]
+  JOB --> OBS["Observation / EntityRecord"]
+  OBS --> EVR["EvidenceReference"]
+  EVR --> EVP["EvidencePackage"]
+  EVP --> CLAIM["AnalyticalClaim / Hypothesis"]
+  CLAIM --> AP["AnalysisPackage"]
+  AP --> DC["DecisionCase"]
+  DC --> APR["ApprovalRecord"]
+  APR --> DR["DecisionRecord"]
+  DR --> SS["ScenarioSet / PlanAlternative"]
+  SS --> RUN["SimulationRun"]
+  RUN --> RESULT["SimulationResult"]
+  RESULT --> REVIEW["Human Review / Updated Decision Context"]
+  SR -. provenance .-> LEDGER["Integrity / Lineage / Audit"]
+  EVP -. lineage .-> LEDGER
+  AP -. evidence refs .-> LEDGER
+  APR -. authority .-> LEDGER
+  DR -. audit .-> LEDGER
+  RUN -. model/data version .-> LEDGER
