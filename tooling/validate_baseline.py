@@ -70,6 +70,10 @@ def main() -> int:
     derived_verification = read_csv("traceability/derived-requirements-verification.csv")
     edge_requirements = read_csv("requirements/derived-edge-requirements.csv")
     edge_verification = read_csv("traceability/edge-requirements-verification.csv")
+    edge_service_allocation = read_json("module-catalog/edge-service-allocation.json")
+    edge_tests = read_csv("validation/edge-verification-test-campaign.csv")
+    edge_fmea = read_csv("validation/edge-fmea-register.csv")
+    digital_thread = read_csv("traceability/requirement-digital-thread.csv")
     ontology = read_json("source-register/legacy-ontology-import.json")
     ddd_variants = read_json("source-register/ddd-context-source-variants.json")
     f0_variants = read_json("source-register/f0-source-variants.json")
@@ -207,6 +211,13 @@ def main() -> int:
           "Edge requirement CSV, verification trace and SysML IDs do not match")
     check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in edge_requirements),
           "Edge requirements must remain proposed and engineering-derived")
+    check(len(digital_thread) == 49, f"Expected 49 digital thread requirement rows; found {len(digital_thread)}")
+    check(len(edge_tests) == 30, f"Expected 30 Edge verification test cases; found {len(edge_tests)}")
+    check(len(edge_fmea) == 18, f"Expected 18 Edge FMEA records; found {len(edge_fmea)}")
+    if edge_service_allocation:
+        check(edge_service_allocation.get("sourceServiceCount") == 26, "Edge allocation must cover 26 candidate services")
+        check(len(edge_service_allocation.get("edgeServiceProfiles", [])) == 26, "Edge service allocation profile count mismatch")
+        check(len(edge_service_allocation.get("f0Capabilities", [])) == 8, "Edge allocation must define 8 F0 capability treatments")
 
     # SysML model package and structural inventory checks.
     sysml_paths = [
@@ -288,7 +299,7 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 28, f"Expected 28 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 30, f"Expected 30 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
@@ -309,10 +320,10 @@ def main() -> int:
               "OpenAPI bearerAuth placeholder is missing")
         check(isinstance(asyncapi_doc, dict), "AsyncAPI document missing or not a YAML mapping")
         check(asyncapi_doc.get("asyncapi") == "3.0.0", "AsyncAPI document must declare 3.0.0")
-        check(len(asyncapi_doc.get("channels", {})) == 13,
-              f"Expected 13 logical event channels; found {len(asyncapi_doc.get('channels', {}))}")
-        check(len(asyncapi_doc.get("operations", {})) >= 13,
-              "AsyncAPI document must define at least 13 publish operations")
+        check(len(asyncapi_doc.get("channels", {})) == 20,
+              f"Expected 20 logical event channels; found {len(asyncapi_doc.get('channels', {}))}")
+        check(len(asyncapi_doc.get("operations", {})) >= 20,
+              "AsyncAPI document must define at least 20 publish operations")
 
         # Validate all external local schema references resolve relative to their contract file.
         for contract_path, contract_doc in [
