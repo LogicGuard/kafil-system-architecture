@@ -4,6 +4,8 @@ package KAFIL_Application_Architecture {
     public import KAFIL_Domain_Model::*;
 
     // API/event interfaces reuse canonical data-contract definitions.
+    // Restricted source-trace placeholders intentionally expose no operational ports.
+    part def KAFIL_RestrictedServicePlaceholder;
     port def KAFIL_SynchronousApiPort {
         in item request : KAFILApiRequest;
         out item response : KAFILApiResponse;
@@ -41,11 +43,11 @@ package KAFIL_Application_Architecture {
     // KAFIL-SVC-COL-02 | BC-COL | source modules M1-D, M1-E, M1-F, M1-G, M1-H
     part def KAFIL_SVC_COL_02 :> KAFIL_ServiceEndpoint;
 
-    // KAFIL-SVC-FUS-01 | BC-FUS | source modules M2-D
-    part def KAFIL_SVC_FUS_01 :> KAFIL_ServiceEndpoint;
+    // KAFIL-SVC-FUS-01 | BC-FUS | M2-D | RESTRICTED source-trace placeholder; no operational ports
+    part def KAFIL_SVC_FUS_01 :> KAFIL_RestrictedServicePlaceholder;
 
-    // KAFIL-SVC-FUS-02 | BC-FUS | source modules M2, M2-A, M2-C, M2-E, M2-F
-    part def KAFIL_SVC_FUS_02 :> KAFIL_ServiceEndpoint;
+    // KAFIL-SVC-FUS-02 | BC-FUS | M2-A, M2-F | RESTRICTED source-trace placeholder; no operational ports
+    part def KAFIL_SVC_FUS_02 :> KAFIL_RestrictedServicePlaceholder;
 
     // KAFIL-SVC-FUS-03 | BC-FUS | source modules M2-B
     part def KAFIL_SVC_FUS_03 :> KAFIL_ServiceEndpoint;
@@ -55,6 +57,12 @@ package KAFIL_Application_Architecture {
 
     // KAFIL-SVC-FUS-05 | BC-FUS | source modules M2-H
     part def KAFIL_SVC_FUS_05 :> KAFIL_ServiceEndpoint;
+
+    // KAFIL-SVC-FUS-06 | BC-FUS | source modules M2, M2-E | proposed aggregate read-model projection
+    part def KAFIL_SVC_FUS_06 :> KAFIL_ServiceEndpoint;
+
+    // KAFIL-SVC-FUS-07 | BC-FUS | source module M2-C | proposed aggregate payment-rail resilience analytics
+    part def KAFIL_SVC_FUS_07 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-KNW-01 | BC-KNW | source modules M3-A, M3-B, M3-J
     part def KAFIL_SVC_KNW_01 :> KAFIL_ServiceEndpoint;
@@ -150,6 +158,8 @@ package KAFIL_Application_Architecture {
         part fus_03 : KAFIL_SVC_FUS_03; // Trade Flow Analysis
         part fus_04 : KAFIL_SVC_FUS_04; // Multimodal Fusion
         part fus_05 : KAFIL_SVC_FUS_05; // Evidence & Lineage
+        part fus_06 : KAFIL_SVC_FUS_06; // Aggregate Network & Temporal Projection
+        part fus_07 : KAFIL_SVC_FUS_07; // Payment Rail Capacity & Resilience Analytics
     }
 
     part def BC_Knowledge {
@@ -209,7 +219,7 @@ package KAFIL_Application_Architecture {
 
         // Representative event-bus connections; each still requires a versioned AsyncAPI/schema contract.
         interface event_exchange_01 : KAFIL_EventExchange connect collection.col_01.eventOut to commonFabric.f0_01.eventIn; // Inbound intake events from source-registration service to event backbone.
-        interface event_exchange_02 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to fusion.fus_01.eventIn; // Published intake events delivered to Fusion resolution context.
+        // EntitySnapshotPublished from restricted FUS-01 is held: no authorized consumer path is modelled.
         interface event_exchange_03 : KAFIL_EventExchange connect fusion.fus_05.eventOut to commonFabric.f0_01.eventIn; // Evidence-package publication to shared event backbone.
         interface event_exchange_04 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to knowledge.knw_01.eventIn; // Evidence package events delivered to Knowledge analysis.
         interface event_exchange_05 : KAFIL_EventExchange connect knowledge.knw_01.eventOut to commonFabric.f0_01.eventIn; // Analysis package publication to shared event backbone.
@@ -226,6 +236,8 @@ package KAFIL_Application_Architecture {
         interface simulation_submission : KAFIL_SynchronousApiInterface connect simulation.sim_02.apiProvided to planning.pln_01.apiRequired;
 
         interface event_exchange_12 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to planning.pln_01.eventIn; // Simulation result event delivery to planning.
+        interface event_exchange_13 : KAFIL_EventExchange connect fusion.fus_06.eventOut to commonFabric.f0_01.eventIn; // Proposed GraphProjectionPublished; producer contract remains pending.
+        interface event_exchange_14 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to fusion.fus_05.eventIn; // Proposed graph projection consumption; no broker or runtime is deployed.
     }
 
     part applicationPlatform : KAFIL_Application_Platform;
