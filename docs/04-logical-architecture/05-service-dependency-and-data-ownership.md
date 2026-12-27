@@ -6,18 +6,22 @@
 
 ## 1. Interpretation
 
-This matrix adds data and event ownership to the candidate microservice decomposition. Every row is a candidate boundary. Aggregate roots, dependencies, and event names are design proposals, not deployed contracts. Service scope is the intersection of service and module gates; mixed-gate services remain non-deployable. FUS-01/FUS-02 are restricted source-trace placeholders with no operational endpoints.
+This matrix adds data and event ownership to the candidate microservice decomposition. Every row is a candidate boundary. Aggregate roots, dependencies, and event names are design proposals, not deployed contracts. Service scope is the intersection of service and module gates; mixed-gate services remain non-deployable. FUS-01/FUS-02 and COL-01/COL-02 are restricted source-trace placeholders with no operational endpoints or producer events.
 
 ## 2. Candidate service profiles
 
 | Service | Context | Layer | Aggregate roots | Produces | Candidate dependencies |
 |---|---|---|---|---|---|
-| `KAFIL-SVC-COL-01` Source Intake & Registration | BC-COL | L1 | SourceRecord | SourceRecordRegistered, IngestionCompleted | external approved source adapters |
-| `KAFIL-SVC-COL-02` Trade & Economic Observation | BC-COL | L1 | ObservationBatch | ObservationBatchPublished | approved economic and trade datasets |
+| `KAFIL-SVC-COL-01` Restricted Policy & Designation Monitoring — Source Trace Only | BC-COL | L1 | — | — (held) | — |
+| `KAFIL-SVC-COL-02` Restricted Maritime & Crypto Observation — Source Trace Only | BC-COL | L1 | — | — (held) | — |
+| `KAFIL-SVC-COL-03` Global Standards & Regulatory Change Monitor | BC-COL | L1 | StandardsDeltaProduct (read model) | No event assigned | Authorized public/contracted standards sources |
+| `KAFIL-SVC-COL-04` Sales Channel Aggregate Analytics | BC-COL | L1 | SalesChannelAggregate (read model) | No event assigned | Authorized aggregate commercial data |
+| `KAFIL-SVC-COL-05` Technology Market & Patent Trend Monitor | BC-COL | L1 | TechnologyTrendAggregate (read model) | No event assigned | Public/authorized patent and commercial aggregates |
+| `KAFIL-SVC-COL-06` Economic Infrastructure Resilience Indicators | BC-COL | L1 | InfrastructureResilienceIndicator (read model) | No event assigned | Approved coarse-grained economic/infrastructure datasets |
 | `KAFIL-SVC-FUS-01` Entity & Record Resolution — Restricted Source Trace | BC-FUS | L2 | — | EntitySnapshotPublished (held; no authorized consumer) | — |
 | `KAFIL-SVC-FUS-02` Restricted Graph/Risk Scope — Source Trace Only | BC-FUS | L2 | — | — | — |
-| `KAFIL-SVC-FUS-03` Trade Flow Analysis | BC-FUS | L2 | TradeFlowBalance | TradeFlowReconciled | COL-02, FUS-05 |
-| `KAFIL-SVC-FUS-04` Multimodal Fusion | BC-FUS | L2 | MultimodalObservation | FusionResultPublished | COL-01, COL-02, FUS-05 |
+| `KAFIL-SVC-FUS-03` Trade Flow Analysis | BC-FUS | L2 | TradeFlowBalance | TradeFlowReconciled | FUS-05; no approved upstream observation feed |
+| `KAFIL-SVC-FUS-04` Multimodal Fusion | BC-FUS | L2 | MultimodalObservation | FusionResultPublished | FUS-05; COL-01/COL-02 source paths held |
 | `KAFIL-SVC-FUS-05` Evidence & Lineage | BC-FUS | L2 | EvidencePackage | EvidencePackagePublished | FUS-03, FUS-04, FUS-06 |
 | `KAFIL-SVC-FUS-06` Aggregate Network & Temporal Projection | BC-FUS | L2 | Read model: GraphProjection / TemporalRelation | GraphProjectionPublished (candidate; not in AsyncAPI) | No approved upstream producer contract yet |
 | `KAFIL-SVC-FUS-07` Payment Rail Capacity & Resilience Analytics | BC-FUS | L2 | Read model: PaymentRailCapacityAssessment | No event assigned | Approved aggregate datasets; no transaction-level feed |
