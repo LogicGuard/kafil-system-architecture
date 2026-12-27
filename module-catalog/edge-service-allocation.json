@@ -1,47 +1,47 @@
 {
   "registerId": "KAFIL-EDGE-ALLOC-0001",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "PROPOSED_EDGE_CAPABILITY_ALLOCATION",
-  "sourceServiceCount": 26,
+  "sourceServiceCount": 28,
   "edgeServiceProfiles": [
     {
       "serviceId": "KAFIL-SVC-COL-01",
       "name": "Source Intake & Registration",
       "sourceModules": "M1;M1-A;M1-B;M1-C;M1-I;M1-J;M1-K",
-      "edgeMode": "EDGE_LOCAL_CONNECTOR",
-      "eligibility": "ALLOW_WITH_SITE_SCOPE",
-      "allowedScope": "Authorized source adapter and local validation only; source scope and licensing/purpose must be centrally approved.",
-      "constraints": "No source authorization authority; no arbitrary crawling or export.",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge allocation while this service boundary contains restricted source modules; re-evaluate only after a separately approved split.",
+      "constraints": "Restricted module gate applies to the whole current candidate boundary.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
       "serviceId": "KAFIL-SVC-COL-02",
       "name": "Trade & Economic Observation",
       "sourceModules": "M1-D;M1-E;M1-F;M1-G;M1-H",
-      "edgeMode": "EDGE_LOCAL_PROCESSING",
-      "eligibility": "ALLOW_WITH_SITE_SCOPE",
-      "allowedScope": "Aggregate economic/trade observations and normalization for approved site datasets.",
-      "constraints": "No personal or covert data collection; local purpose and retention checks.",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge allocation while this service boundary contains restricted source modules; re-evaluate only after a separately approved split.",
+      "constraints": "Restricted module gate applies to the whole current candidate boundary.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-01",
-      "name": "Entity & Record Resolution",
+      "name": "Entity & Record Resolution — Restricted Source Trace",
       "sourceModules": "M2-D",
-      "edgeMode": "EDGE_PREPROCESS_ONLY",
-      "eligibility": "LIMITED",
-      "allowedScope": "Local record normalization and candidate-match preparation may occur; canonical entity merge/write stays in central Fusion.",
-      "constraints": "No authoritative identity resolution or record merge at Edge.",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "M2-D remains restricted source trace only; no Edge execution or preprocessing is approved.",
+      "constraints": "No Edge matching, merge or identity-resolution execution.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-02",
-      "name": "Graph & Temporal Fusion",
-      "sourceModules": "M2;M2-A;M2-C;M2-E;M2-F",
-      "edgeMode": "EDGE_READ_PROJECTION_ONLY",
-      "eligibility": "LIMITED",
-      "allowedScope": "Selected aggregate graph/temporal projection may be cached read-only where site requirements justify it.",
-      "constraints": "No authoritative graph writes or target discovery.",
+      "name": "Restricted Graph/Risk Scope — Source Trace Only",
+      "sourceModules": "M2-A;M2-F",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Restricted M2-A/M2-F source scope only; no Edge projection, computation or cache.",
+      "constraints": "No Edge runtime or projection for restricted scope.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
@@ -88,10 +88,10 @@
       "serviceId": "KAFIL-SVC-KNW-02",
       "name": "Pattern & Trend Knowledge",
       "sourceModules": "M3-C;M3-D;M3-I",
-      "edgeMode": "EDGE_AGGREGATE_INFERENCE",
-      "eligibility": "ALLOW_WITH_MODEL_APPROVAL",
-      "allowedScope": "Local aggregate pattern/trend summarization for authorized economic/enterprise datasets.",
-      "constraints": "No adversarial evasion playbooks or personal pattern scoring.",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Mixed restricted/guarded source boundary; no Edge inference until split and re-review.",
+      "constraints": "No model execution or local pattern inference under the current mixed boundary.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
@@ -262,6 +262,26 @@
       "eligibility": "ALLOW_WITH_SITE_SCOPE",
       "allowedScope": "Local service, data-quality, security and safety alert capture and notification.",
       "constraints": "No coercive escalation; central incident authority retained.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-06",
+      "name": "Aggregate Network & Temporal Projection",
+      "sourceModules": "M2;M2-E",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge deployment or cache is proposed in this baseline; re-evaluate only after data classification and site-specific review.",
+      "constraints": "No input from restricted producers; central-only candidate read model pending approval.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-07",
+      "name": "Payment Rail Capacity & Resilience Analytics",
+      "sourceModules": "M2-C",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge deployment or local data copy is proposed; central aggregate analysis only pending explicit site approval.",
+      "constraints": "No transaction-level/person-level data or payment routing/control; no bypass/evasion functionality.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     }
   ],
