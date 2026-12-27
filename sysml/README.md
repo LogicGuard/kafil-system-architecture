@@ -20,8 +20,9 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 7. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings, API/event ports.
 8. `KAFIL_Behavior_Architecture` — governed state machines.
 9. `KAFIL_Verification_Architecture` — verification cases using the standard `VerificationCases` library.
+10. `KAFIL_Deployment_Architecture` — on-premises zones, environments, control plane and worker pools.
 
-The exact package/import resolution must be validated with a conformant parser. See `model-manifest.json`.
+The exact package/import resolution must be validated with a conformant parser. See `model-manifest.json`. The current recommended parser candidate and version-pinning process are documented in [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
 
 ## Model status
 
