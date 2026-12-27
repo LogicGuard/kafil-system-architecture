@@ -6,6 +6,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 COPY pyproject.toml ./
 COPY app ./app
+COPY migrations ./migrations
+COPY alembic.ini ./alembic.ini
 RUN pip install --no-cache-dir .
 USER 10001:10001
 EXPOSE 8080
