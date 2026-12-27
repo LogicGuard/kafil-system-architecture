@@ -1,0 +1,665 @@
+openapi: 3.1.0
+info:
+  title: KAFIL Platform Logical API
+  version: 0.1.0
+  summary: Proposed logical API surface for governed KAFIL platform services.
+  description: |
+    Draft interface contract only. Paths and operations are proposed design artifacts,
+    not deployed endpoints. The on-prem API gateway, identity provider, authorization
+    claims and service ownership remain subject to architecture approval.
+servers:
+  - url: https://{apiHost}/api
+    description: Logical on-premises API gateway address; host is not provisioned.
+    variables:
+      apiHost:
+        default: kafil.internal
+        description: Placeholder DNS name; replace only after infrastructure approval.
+security:
+  - bearerAuth: []
+tags:
+  - name: Collection
+  - name: Fusion
+  - name: Knowledge
+  - name: DecisionGovernance
+  - name: Planning
+  - name: Simulation
+  - name: Operations
+paths:
+  /v1/source-records:
+    post:
+      tags: [Collection]
+      operationId: registerSourceRecord
+      summary: Register an authorized source record.
+      description: Requires source authorization, purpose and provenance metadata. Does not provide a covert collection interface.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/source-record.schema.json'
+      responses:
+        '201':
+          description: Source record registered.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/source-records/{sourceRecordId}:
+    get:
+      tags: [Collection]
+      operationId: getSourceRecord
+      summary: Retrieve a source record reference and governed metadata.
+      parameters:
+        - $ref: '#/components/parameters/SourceRecordId'
+      responses:
+        '200':
+          description: Source record metadata.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/source-record.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/ingestion-jobs:
+    post:
+      tags: [Collection]
+      operationId: createIngestionJob
+      summary: Create an asynchronous ingestion job for an authorized source record.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [sourceRecordId, requestedPurpose]
+              properties:
+                sourceRecordId:
+                  type: string
+                requestedPurpose:
+                  type: string
+                requestedSchemaVersion:
+                  type: string
+      responses:
+        '202':
+          description: Job accepted for asynchronous processing.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/entities/{entityId}:
+    get:
+      tags: [Fusion]
+      operationId: getEntityRecord
+      summary: Retrieve a governed non-person entity record.
+      parameters:
+        - name: entityId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Canonical entity record.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/entity-record.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/entity-state-snapshots/{snapshotId}:
+    get:
+      tags: [Fusion]
+      operationId: getEntityStateSnapshot
+      summary: Retrieve an immutable, versioned ESV snapshot.
+      description: Read-only data product; consumers cannot update the published snapshot.
+      parameters:
+        - name: snapshotId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Immutable ESV snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/entity-state-snapshot.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/evidence-packages/{evidencePackageId}:
+    get:
+      tags: [Fusion]
+      operationId: getEvidencePackage
+      summary: Retrieve a versioned evidence package and lineage references.
+      parameters:
+        - name: evidencePackageId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Evidence package.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/evidence-package.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/analysis-packages/{analysisPackageId}:
+    get:
+      tags: [Knowledge]
+      operationId: getAnalysisPackage
+      summary: Retrieve an evidence-grounded analysis package.
+      parameters:
+        - name: analysisPackageId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Analysis package.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/analysis-package.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/decision-cases:
+    post:
+      tags: [DecisionGovernance]
+      operationId: createDecisionCase
+      summary: Create a human-governed decision review case.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/decision-case.schema.json'
+      responses:
+        '201':
+          description: Decision case created.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/decision-cases/{decisionCaseId}/approval-records:
+    post:
+      tags: [DecisionGovernance]
+      operationId: recordHumanApproval
+      summary: Record an explicit human approval, rejection or hold.
+      description: Approver identity, authority, delegation scope, authentication event and policy result are required. Service identity cannot substitute for human authority.
+      parameters:
+        - name: decisionCaseId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/approval-record.schema.json'
+      responses:
+        '201':
+          description: Approval record appended to the decision case.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/decision-records/{decisionId}:
+    get:
+      tags: [DecisionGovernance]
+      operationId: getDecisionRecord
+      summary: Retrieve an immutable decision record.
+      parameters:
+        - name: decisionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Decision record.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/decision-record.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/scenario-sets:
+    post:
+      tags: [Planning]
+      operationId: createScenarioSet
+      summary: Create a versioned high-level resilience scenario set.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/scenario-set.schema.json'
+      responses:
+        '201':
+          description: Scenario set created.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/plan-alternatives:
+    post:
+      tags: [Planning]
+      operationId: createPlanAlternative
+      summary: Create a lawful enterprise or resilience plan alternative.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/plan-alternative.schema.json'
+      responses:
+        '201':
+          description: Plan alternative created.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/simulation-runs:
+    post:
+      tags: [Simulation]
+      operationId: submitSimulationRun
+      summary: Submit a bounded, reproducible simulation job.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/simulation-run.schema.json'
+      responses:
+        '202':
+          description: Simulation job accepted.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/simulation-runs/{simulationRunId}:
+    get:
+      tags: [Simulation]
+      operationId: getSimulationRun
+      summary: Retrieve the state and reproducibility metadata of a simulation run.
+      parameters:
+        - name: simulationRunId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Simulation run.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/simulation-run.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/simulation-results/{resultSetId}:
+    get:
+      tags: [Simulation]
+      operationId: getSimulationResult
+      summary: Retrieve validated simulation output with uncertainty and limitations.
+      parameters:
+        - name: resultSetId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Simulation result.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/simulation-result.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/operational-alerts:
+    get:
+      tags: [Operations]
+      operationId: listOperationalAlerts
+      summary: List alerts visible to the authenticated user.
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: severity
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Authorized alert collection.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Operations]
+      operationId: raiseOperationalAlert
+      summary: Register a service, safety or governance alert.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/operational-alert.schema.json'
+      responses:
+        '201':
+          description: Alert registered.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/incidents:
+    post:
+      tags: [Operations]
+      operationId: declareOperationalIncident
+      summary: Declare a governed service, defensive security, privacy, integrity, safety or compliance incident.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/operational-incident.schema.json'
+      responses:
+        '201':
+          description: Incident declared.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/incidents/{incidentId}:
+    get:
+      tags: [Operations]
+      operationId: getIncident
+      summary: Retrieve incident state, ownership and evidence references.
+      parameters:
+        - name: incidentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Operational incident.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/operational-incident.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/workflow-instances/{workflowId}:
+    get:
+      tags: [Operations]
+      operationId: getWorkflowInstance
+      summary: Retrieve governed workflow state and transition history reference.
+      parameters:
+        - name: workflowId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Workflow state.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/workflow-instance.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/workflow-instances/{workflowId}/hold:
+    post:
+      tags: [Operations]
+      operationId: placeWorkflowOnHold
+      summary: Request a governed workflow HOLD state.
+      description: HOLD is a protective state. A request is validated by the owning workflow service and policy runtime.
+      parameters:
+        - name: workflowId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason, requestedBy, policyEvaluationReference]
+              properties:
+                reason:
+                  type: string
+                requestedBy:
+                  type: string
+                policyEvaluationReference:
+                  type: string
+      responses:
+        '202':
+          description: Hold request accepted for workflow validation.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/workflow-instances/{workflowId}/resume:
+    post:
+      tags: [Operations]
+      operationId: requestHumanWorkflowResume
+      summary: Request resumption from HOLD with separately authenticated human authority.
+      description: No service, timer, retry or model output can resume a held workflow. The owning service must verify human authority, cleared hold condition and fresh policy evaluation.
+      parameters:
+        - name: workflowId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [approvalRecordReference, holdConditionCleared, policyEvaluationReference]
+              properties:
+                approvalRecordReference:
+                  type: string
+                holdConditionCleared:
+                  type: boolean
+                  const: true
+                policyEvaluationReference:
+                  type: string
+      responses:
+        '202':
+          description: Human resume request accepted for validation.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/model-cards:
+    post:
+      tags: [Simulation]
+      operationId: registerModelCard
+      summary: Register an AI/ML model card for governance review.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/model-card.schema.json'
+      responses:
+        '201':
+          description: Model card registered for review.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Placeholder only; issuer, audience, scopes and token profile require identity architecture approval.
+  parameters:
+    CorrelationId:
+      name: X-Correlation-ID
+      in: header
+      required: true
+      schema:
+        type: string
+      description: End-to-end trace and audit correlation identifier.
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+      description: Required for state-changing requests when retry could duplicate a business effect.
+    SourceRecordId:
+      name: sourceRecordId
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: Request syntax or parameter is invalid.
+    Unauthorized:
+      description: Authentication is missing or invalid.
+    Forbidden:
+      description: Caller is authenticated but lacks the required scope, purpose or authority.
+    NotFound:
+      description: Resource is not visible or does not exist.
+    Conflict:
+      description: Version, state or idempotency conflict.
+    ValidationFailure:
+      description: Schema, business invariant or policy validation failed.
