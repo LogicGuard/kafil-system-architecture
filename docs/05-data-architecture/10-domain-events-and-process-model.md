@@ -93,7 +93,7 @@ Boundaries:
 | AlertRaised / AlertResolved | Operations or monitored service | Triage and response | Idempotent lifecycle events |
 | IncidentDeclared / IncidentClosed | Operations | Governance and operational review | Human-authorized lifecycle facts |
 
-The event list extends and clarifies existing logical event names. It does not create broker topics, guarantee delivery beyond the documented baseline, or supersede the OpenAPI/AsyncAPI draft contracts.
+The event list is a proposed domain-process view and is not proof of current AsyncAPI coverage. The exact contract coverage and ownership gaps are recorded in [event-contract-gap-register.json](../../interfaces/event-contract-gap-register.json). It does not create broker topics, guarantee delivery beyond the documented baseline, or supersede the OpenAPI/AsyncAPI draft contracts.
 
 ## 4. Outbox/inbox and idempotency
 
@@ -125,3 +125,15 @@ No saga may bypass a context's authorization, write into another context's datab
 ## 6. Unresolved contract decisions
 
 Physical topic names, schema IDs, partition keys, ordering windows, retention durations, retry quotas and numerical latency objectives remain TBD. Provider/consumer fixtures and contract-conformance tests must be added before any interface is implementation-approved.
+
+
+## 7. AsyncAPI coverage and producer ownership gaps
+
+The current AsyncAPI baseline has 20 channels: 13 domain messages and seven Edge messages. The 26 candidate service profiles declare 37 distinct produced logical event names. Name-level comparison shows:
+
+- 11 service-produced domain events already represented in AsyncAPI.
+- 26 service-produced event names are not yet represented in AsyncAPI.
+- Two existing AsyncAPI domain messages, `DecisionContextApproved` and `SimulationRequested`, lack a producer mapping in the candidate service profiles.
+- Six additional transition names in this process view are still process-model candidates and are not yet in the 26-service produced-event list.
+
+These counts identify contract work; they do not imply that missing events should all become separate topics. Semantic deduplication, event-versus-command classification, authoritative producer, payload, consumer need and lifecycle must be reviewed before changing AsyncAPI. The register is statically checked against the current profile and AsyncAPI documents in CI.
