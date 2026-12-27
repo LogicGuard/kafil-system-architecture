@@ -1,0 +1,14 @@
+%% DGM-030 — M2 Aggregate Domain Graph
+%% Status: Proposed guarded module design; no technology selection or implementation.
+flowchart LR
+  SRC["Authorized L1 economic/institutional data"] --> AUTH["Purpose / scope validation"]
+  AUTH --> NORM["M2-C02 Schema & Taxonomy Normalizer"]
+  NORM --> GRAPH["M2-C03 Aggregate Relationship Builder"]
+  GRAPH --> TEMP["M2-C04 Temporal Graph / Quality"]
+  TEMP --> PUB["M2-C05 Versioned Graph Snapshot"]
+  PUB --> L3["F0 → L3 Knowledge"]
+  LIMIT["No person nodes, personal relationships, target ranking or actor discovery."]
+  LIMIT -.-> GRAPH
+classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+classDef control fill:#f1eef8,stroke:#71628e,color:#3a3150;
+classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
