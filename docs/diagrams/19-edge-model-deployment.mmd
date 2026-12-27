@@ -1,0 +1,34 @@
+flowchart TB
+  subgraph CENTRAL["Central Engineering & Governance"]
+    MREG["Model Registry / Model Cards"]
+    APP["Evaluation + Human Approval"]
+    SIGN["Artifact / Bundle Signing"]
+    FLEET["Fleet Registry / Node Identity"]
+    POLICY["Policy Authoring"]
+    SYNC["Sync Gateway / Data Ingestion"]
+    OBS["Fleet Monitoring / Audit"]
+    MREG --> APP --> SIGN
+    FLEET --> SIGN
+    POLICY --> SIGN
+  end
+  subgraph EDGE["Edge Node"]
+    ENROLL["Enroll / Attest"]
+    INSTALL["Verify Signed Package"]
+    SHADOW["Shadow Validation"]
+    ACTIVE["Active Approved Model"]
+    INFER["Advisory Inference"]
+    MON["Local Monitoring"]
+    HOLD["Suspend / Quarantine"]
+    ENROLL --> INSTALL --> SHADOW --> ACTIVE --> INFER
+    MON -. guardrail .-> HOLD
+    INSTALL -. invalid signature .-> HOLD
+    SHADOW -. incompatible .-> HOLD
+  end
+  SIGN -->|"signed release + policy"| INSTALL
+  FLEET --> ENROLL
+  INFER -->|"signed result / evidence reference"| SYNC
+  MON --> OBS
+  HOLD --> OBS
+  ACTIVE -->|"model version / health"| OBS
+  RULE["No Edge model promotion. Human approval and central signing are prerequisites."]
+  RULE -.-> APP
