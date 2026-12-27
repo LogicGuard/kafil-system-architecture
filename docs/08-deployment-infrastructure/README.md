@@ -26,3 +26,8 @@
 - Node count, hardware vendor, CPU/GPU/NPU, network speeds and storage capacities are TBD until measured.
 - Every site requires an approved profile, owner, threat/privacy review, signed policy, workload compatibility and site acceptance evidence.
 - No node is ACTIVE solely because network connectivity is available.
+
+
+## New Edge technology package
+
+See [16-edge-technology-architecture.md](16-edge-technology-architecture.md) for the Edge technology reference and [17-edge-site-execution-system-definition.md](17-edge-site-execution-system-definition.md) for the system definition.
