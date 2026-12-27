@@ -32,9 +32,12 @@ Edge placement is a per-capability design decision. It does not imply that a fun
 | `KAFIL-SVC-KNW-05` Long-Horizon Trend Analysis | CENTRAL_ONLY | NOT_ALLOCATED | Aggregate trend product only; no Edge inference or local model deployment. |
 | `KAFIL-SVC-KNW-06` Authorized Defensive Vulnerability Assessment | CENTRAL_ONLY | NOT_ALLOCATED | Authorized defensive assessment only; no Edge execution until scope/site qualification and security approval. |
 | `KAFIL-SVC-DEC-01` Decision Case & Workbench | CENTRAL_ONLY | NOT_ALLOCATED | Decision case, review task and human approval workflow remain central. |
-| `KAFIL-SVC-DEC-02` Option Evaluation & Risk | CENTRAL_ONLY | NOT_ALLOCATED | Option evaluation remains in the centrally governed decision domain. |
+| `KAFIL-SVC-DEC-02` Restricted Option Design & Course-of-Action Scope — Source Trace Only | CENTRAL_ONLY | NOT_ALLOCATED | Restricted source trace only; no operational option generation, scoring or decision-support path. |
 | `KAFIL-SVC-DEC-03` Decision Explainability | CENTRAL_ONLY | NOT_ALLOCATED | Evidence-linked decision explanation remains central to preserve review context. |
 | `KAFIL-SVC-DEC-04` Decision Record & Audit | CENTRAL_ONLY | NOT_ALLOCATED | Authoritative decision record and audit remain central. |
+| `KAFIL-SVC-DEC-05` Governed Multi-Criteria Option Evaluation | CENTRAL_ONLY | NOT_ALLOCATED | Advisory deterministic scorecards only; human review required; no option execution or approval. |
+| `KAFIL-SVC-OPS-06` Human-Governed Team Exercise Coordination | CENTRAL_ONLY | NOT_ALLOCATED | Human-authorized team exercise only; HOLD/STOP and separation of duties required. |
+| `KAFIL-SVC-OPS-07` Authorized Defensive Exercise Validation | CENTRAL_ONLY | NOT_ALLOCATED | Defensive remediation reporting only; owned or explicitly authorized scope required; no exploit execution. |
 | `KAFIL-SVC-PLN-01` Scenario & Robust Planning | CENTRAL_ONLY | NOT_ALLOCATED | Scenario and plan governance remains central by default. |
 | `KAFIL-SVC-PLN-02` Resource & Timeline Planning | CENTRAL_ONLY | NOT_ALLOCATED | Resource and program scheduling remain central. |
 | `KAFIL-SVC-SIM-01` Digital Twin & Calibration | CENTRAL_ONLY | NOT_ALLOCATED | Model registry, calibration approval and release authority remain central. |
@@ -42,7 +45,7 @@ Edge placement is a per-capability design decision. It does not imply that a fun
 | `KAFIL-SVC-SIM-03` Economic System Simulation | EDGE_BOUNDED_SIMULATION | RESTRICTED_APPROVAL_REQUIRED | Optional local aggregate economic/system-dynamics simulation where validated and site-appropriate. |
 | `KAFIL-SVC-SIM-04` Network & Strategic Scenario Analysis | EDGE_AGGREGATE_SIMULATION | RESTRICTED_APPROVAL_REQUIRED | Optional aggregate network/service-continuity resilience simulation on approved topology data. |
 | `KAFIL-SVC-SIM-05` Multi-Agent Simulation Sandbox | CENTRAL_OR_LAB_ONLY | NOT_EDGE_BASELINE | Multi-agent experimentation remains in isolated central lab pending separate risk review. |
-| `KAFIL-SVC-OPS-01` Workflow Coordination | CENTRAL_ONLY | NOT_ALLOCATED | Workflow authority and state transitions remain central. |
+| `KAFIL-SVC-OPS-01` Restricted Mosaic & Second-Order Coordination — Source Trace Only | CENTRAL_ONLY | NOT_ALLOCATED | Restricted source trace only; no operational workflow engine or generic state stream. |
 | `KAFIL-SVC-OPS-02` Policy & Guardrail Runtime | CENTRAL_POLICY_AUTHORING | EDGE_ENFORCEMENT_AGENT_ONLY | Central policy service authors and signs policies; Edge agent enforces the cached bundle. |
 | `KAFIL-SVC-OPS-03` Operator Workspace | EDGE_READ_ONLY_VIEW | ALLOW_WITH_ROLE_SCOPE | Local read-only workspace view for approved local health and inference products. |
 | `KAFIL-SVC-OPS-04` Operational Audit & Review | EDGE_AUDIT_BUFFER | ALLOW_WITH_SITE_SCOPE | Local telemetry/audit buffer with signed sequencing and central receipt. |
