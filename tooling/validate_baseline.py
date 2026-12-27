@@ -702,10 +702,10 @@ def main() -> int:
         profile_ids = [x.get("serviceId") for x in service_profiles.get("services", [])]
         dispositions = [x.get("disposition") for x in candidates]
         expected_dispositions = {
-            "AGGREGATE_ROOT_CANDIDATE": 22,
+            "AGGREGATE_ROOT_CANDIDATE": 21,
             "READ_MODEL_OR_DATA_PRODUCT_REVIEW": 4,
             "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY": 1,
-            "RESTRICTED_SOURCE_TRACE_ONLY": 1,
+            "RESTRICTED_SOURCE_TRACE_ONLY": 2,
         }
         actual_dispositions = {key: dispositions.count(key) for key in expected_dispositions}
         check(len(candidates) == 28, f"Expected 28 service-level ownership candidates; found {len(candidates)}")
