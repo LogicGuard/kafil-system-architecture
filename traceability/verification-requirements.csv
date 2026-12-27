@@ -1,0 +1,18 @@
+verification_case,requirement_id,method,acceptance_evidence,status
+ArchitectureBoundaryVerification,KAFIL-SYS-001,inspection,"System boundary, actors, external systems and trust-zone map reviewed",NOT_RUN
+ArchitectureBoundaryVerification,KAFIL-SYS-002,inspection,"On-premises deployment architecture and constraints reviewed",NOT_RUN
+ArchitectureBoundaryVerification,KAFIL-SYS-003,analysis,"Candidate deployment boundaries and versioned service contracts reviewed",NOT_RUN
+FunctionalArchitectureVerification,KAFIL-SYS-010,analysis,"69 modules mapped to seven layers; 12/10/10/9/8/10/10 counts verified",NOT_RUN
+FunctionalArchitectureVerification,KAFIL-SYS-011,inspection,"F0 horizontal in structural model; no L8 layer",NOT_RUN
+FunctionalArchitectureVerification,KAFIL-SYS-012,analysis,"Six information and six governed feedback edges reviewed with guards",NOT_RUN
+DataOwnershipAndLineageVerification,KAFIL-SYS-020,inspection,"Context ownership, write model and anti-corruption boundaries approved",NOT_RUN
+DataOwnershipAndLineageVerification,KAFIL-SYS-021,test,"Schema registry, version compatibility and access metadata tests",NOT_RUN
+DataOwnershipAndLineageVerification,KAFIL-SYS-022,test,"Source-to-evidence-to-claim-to-decision lineage test",NOT_RUN
+SecurityAndPrivacyVerification,KAFIL-SYS-030,test,"MFA, RBAC/ABAC, SoD and least-privilege negative tests",NOT_RUN
+SecurityAndPrivacyVerification,KAFIL-SYS-031,test,"Audit integrity, append-only/WORM control and tamper evidence",NOT_RUN
+SecurityAndPrivacyVerification,KAFIL-SYS-034,inspection,"Purpose limitation, retention and privacy assessment approved",NOT_RUN
+HumanGovernanceVerification,KAFIL-SYS-032,demo,"Reviewer sees provenance, uncertainty, rationale and policy constraints",NOT_RUN
+HumanGovernanceVerification,KAFIL-SYS-033,test,"Hold/stop and human-only resume behavior validated",NOT_RUN
+ReliabilityAndPerformanceEvidenceVerification,KAFIL-SYS-040,analysis,"Service/journey SLI/SLO/SLA catalog and measurement sources approved",NOT_RUN
+ReliabilityAndPerformanceEvidenceVerification,KAFIL-SYS-041,test,"Backup restore and DR recovery exercises completed",NOT_RUN
+ReliabilityAndPerformanceEvidenceVerification,KAFIL-SYS-042,inspection,"Each metric labeled target, unverified claim or validated measurement",NOT_RUN
