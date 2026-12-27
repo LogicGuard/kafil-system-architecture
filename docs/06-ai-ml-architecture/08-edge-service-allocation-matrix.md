@@ -48,7 +48,7 @@ Edge placement is a per-capability design decision. It does not imply that a fun
 | KAFIL-F0-SVC-01 Event Backbone | CENTRAL_AUTHORITATIVE; local event buffer only | Central broker owns durable transport; Edge has bounded local queues and no global broker authority. |
 | KAFIL-F0-SVC-02 Schema Registry | CENTRAL_AUTHORITATIVE; signed schema cache at Edge | Schema publication and compatibility approval remain central. |
 | KAFIL-F0-SVC-03 Data Catalog & Lineage | CENTRAL_AUTHORITATIVE; local metadata cache | Edge receives only site-relevant metadata and lineage references. |
-| KAFIL-F0-SVC-04 ESV Data Product | CENTRAL_FUSION_OWNED; Edge read-only snapshot cache | Versioned immutable snapshot; no local writes or stale-snapshot concealment. |
+| KAFIL-F0-SVC-04 ESV Data Product | CENTRAL_OWNER_TBD; Edge read-only snapshot cache only after approval | No Edge cache until an eligible owner/producer, purpose, classification, freshness and retention are approved; no local writes. |
 | KAFIL-F0-SVC-05 Evidence Integrity Ledger | CENTRAL_AUTHORITATIVE; Edge digest/receipt buffer | Local hash and signed receipts may be buffered; central ledger acceptance remains authoritative. |
 | KAFIL-F0-SVC-06 API & Integration Gateway | CENTRAL_GATEWAY; separate site-local connector gateway | Local gateway is limited to approved sources; it is not an alternate central API gateway. |
 | KAFIL-F0-SVC-07 Identity & Policy Integration | CENTRAL_IDENTITY/POLICY; Edge enforcement agent | Node/workload identity and signed policy cache only; no local identity authority. |
