@@ -30,7 +30,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "F0_CROSS_CUTTING_CONTROLLED",
+      "implementationBoundary": "Keep as source-level F0 variant; reconcile with canonical eight F0 capabilities and prevent ownerless shared storage.",
+      "candidateServiceId": null
     },
     {
       "sourceId": "F0-B",
@@ -54,7 +57,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "F0_CROSS_CUTTING_CONTROLLED",
+      "implementationBoundary": "Keep as source-level F0 variant; reconcile with canonical eight F0 capabilities and prevent ownerless shared storage.",
+      "candidateServiceId": null
     },
     {
       "sourceId": "M1",
@@ -79,7 +85,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Public regulatory-change monitoring and aggregate policy alerts; no person-level designation prediction.",
+      "candidateServiceId": "KAFIL-SVC-COL-01"
     },
     {
       "sourceId": "M1-A",
@@ -104,7 +113,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate regulatory and policy-change forecasting only; no prediction or ranking of people or targets.",
+      "candidateServiceId": "KAFIL-SVC-COL-01"
     },
     {
       "sourceId": "M1-B",
@@ -129,7 +141,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate public-policy discourse analysis; no individual political profiling.",
+      "candidateServiceId": "KAFIL-SVC-COL-01"
     },
     {
       "sourceId": "M1-C",
@@ -154,7 +169,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Institution-level compliance indicators using authorized data; no covert intermediary tracking.",
+      "candidateServiceId": "KAFIL-SVC-COL-01"
     },
     {
       "sourceId": "M1-D",
@@ -178,7 +196,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate maritime trade and safety statistics; no operational vessel tracking or evasion-detection workflow.",
+      "candidateServiceId": "KAFIL-SVC-COL-02"
     },
     {
       "sourceId": "M1-E",
@@ -203,7 +224,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-COL-02"
     },
     {
       "sourceId": "M1-F",
@@ -228,7 +252,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-COL-02"
     },
     {
       "sourceId": "M1-G",
@@ -253,7 +280,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-COL-02"
     },
     {
       "sourceId": "M1-H",
@@ -277,7 +307,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate blockchain compliance research; no wallet attribution or targeted tracing of persons.",
+      "candidateServiceId": "KAFIL-SVC-COL-02"
     },
     {
       "sourceId": "M1-I",
@@ -302,7 +335,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-COL-01"
     },
     {
       "sourceId": "M2",
@@ -326,7 +362,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-FUS-02"
     },
     {
       "sourceId": "M4",
@@ -350,7 +389,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-FUS-04"
     },
     {
       "sourceId": "M2-A",
@@ -374,7 +416,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Organization-level exposure and compliance assessment with documented legal basis; no personal risk scoring.",
+      "candidateServiceId": "KAFIL-SVC-FUS-02"
     },
     {
       "sourceId": "M2-B",
@@ -399,7 +444,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-FUS-03"
     },
     {
       "sourceId": "M2-C",
@@ -423,7 +471,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-FUS-02"
     },
     {
       "sourceId": "M3-A",
@@ -447,7 +498,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-KNW-01"
     },
     {
       "sourceId": "M3-B",
@@ -471,7 +525,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-KNW-01"
     },
     {
       "sourceId": "M3-C",
@@ -495,7 +552,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-KNW-02"
     },
     {
       "sourceId": "M3-D",
@@ -519,7 +579,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Defensive typology library for fraud prevention and compliance; no evasion playbooks or operational countermeasure tactics.",
+      "candidateServiceId": "KAFIL-SVC-KNW-02"
     },
     {
       "sourceId": "M3-E",
@@ -543,7 +606,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "High-level analytical perspective modeling for scenario awareness; no adversarial operational prediction or manipulation.",
+      "candidateServiceId": "KAFIL-SVC-KNW-03"
     },
     {
       "sourceId": "M3-F",
@@ -568,7 +634,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Documented policy/doctrine text analysis at strategic level; no inference of actionable hostile tactics.",
+      "candidateServiceId": "KAFIL-SVC-KNW-03"
     },
     {
       "sourceId": "M5",
@@ -593,7 +662,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Lawful regulatory compliance and economic resilience analysis; no sanctions evasion design.",
+      "candidateServiceId": "KAFIL-SVC-DEC-02"
     },
     {
       "sourceId": "M7",
@@ -617,7 +689,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-DEC-01"
     },
     {
       "sourceId": "M4-A",
@@ -642,7 +717,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Generate high-level lawful enterprise risk-response options for human review; no coercive, kinetic, cyber-offensive, or targeting courses of action.",
+      "candidateServiceId": "KAFIL-SVC-DEC-02"
     },
     {
       "sourceId": "M4-B",
@@ -667,7 +745,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-DEC-02"
     },
     {
       "sourceId": "M4-C",
@@ -692,7 +773,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-DEC-02"
     },
     {
       "sourceId": "M4-D",
@@ -716,7 +800,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "candidateServiceId": "KAFIL-SVC-DEC-03"
     },
     {
       "sourceId": "M3",
@@ -741,7 +828,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "candidateServiceId": "KAFIL-SVC-PLN-01"
     },
     {
       "sourceId": "M5-A",
@@ -765,7 +855,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "candidateServiceId": "KAFIL-SVC-PLN-01"
     },
     {
       "sourceId": "M5-B",
@@ -790,7 +883,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "candidateServiceId": "KAFIL-SVC-PLN-01"
     },
     {
       "sourceId": "M5-C",
@@ -814,7 +910,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "candidateServiceId": "KAFIL-SVC-PLN-01"
     },
     {
       "sourceId": "M5-D",
@@ -838,7 +937,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "candidateServiceId": "KAFIL-SVC-PLN-01"
     },
     {
       "sourceId": "M6-A",
@@ -863,7 +965,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "candidateServiceId": "KAFIL-SVC-SIM-01"
     },
     {
       "sourceId": "M6-B",
@@ -888,7 +993,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "candidateServiceId": "KAFIL-SVC-SIM-02"
     },
     {
       "sourceId": "M6-C",
@@ -913,7 +1021,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "candidateServiceId": "KAFIL-SVC-SIM-02"
     },
     {
       "sourceId": "M6-D",
@@ -937,7 +1048,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "candidateServiceId": "KAFIL-SVC-SIM-03"
     },
     {
       "sourceId": "M6-E",
@@ -962,7 +1076,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "candidateServiceId": "KAFIL-SVC-SIM-05"
     },
     {
       "sourceId": "M9",
@@ -986,7 +1103,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "AUTHORIZED_DEFENSIVE_ONLY",
+      "implementationBoundary": "Red-team activity limited to authorized tabletop exercises and defensive validation in controlled environments.",
+      "candidateServiceId": "KAFIL-SVC-OPS-01"
     },
     {
       "sourceId": "M7-A",
@@ -1011,7 +1131,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Governed workflow coordination, status and approvals only; no autonomous operational command execution.",
+      "candidateServiceId": "KAFIL-SVC-OPS-01"
     },
     {
       "sourceId": "M7-B",
@@ -1036,7 +1159,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human authorization, bounded workflow states, audit, stop/hold and separation of duties are mandatory.",
+      "candidateServiceId": "KAFIL-SVC-OPS-02"
     },
     {
       "sourceId": "M7-C",
@@ -1061,7 +1187,10 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "High-level, non-operational stakeholder-perspective scenario analysis only.",
+      "candidateServiceId": "KAFIL-SVC-OPS-01"
     },
     {
       "sourceId": "M7-D",
@@ -1085,7 +1214,11 @@
         "path": "src/engine/architecture.ts",
         "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
         "symbol": "ARCHITECTURE_LAYERS[].modules"
-      }
+      },
+      "implementationClass": "EXCLUDE_OPERATIONAL_IMPLEMENTATION",
+      "implementationBoundary": "Retain source capability record only; no implementation design, routing logic, interfaces, or execution workflow.",
+      "candidateServiceId": "EXCLUDED_OPERATIONAL_SCOPE"
     }
-  ]
+  ],
+  "provenanceJoin": "Matched by layer::sourceId against KAFIL-CAT-MODULES-0001. F0 source variants remain independent because they are not in the 69-module vertical catalogue."
 }
