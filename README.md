@@ -1,6 +1,6 @@
 # KAFIL — System Architecture & Engineering
 
-Authoritative engineering workspace for the KAFIL platform: system context, requirements, architecture, SysML v2 models, interfaces, verification, deployment, governance, and traceability.
+Authoritative engineering workspace for the KAFIL platform: system engineering, system context, requirements, architecture, SysML v2 models, interfaces, data products, AI/ML, federated Edge, verification, deployment, governance and traceability.
 
 ## Approved architecture baseline
 
@@ -14,57 +14,95 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 | Information flow | L1 → L7 |
 | Command / feedback flow | L7 → lower layers, subject to authorization and human control |
 | Design system | High-density, hybrid, teal accent |
+| Edge architecture | Federated bounded subsystem; central governance remains authoritative |
 
-## Engineering status (2026-12-27)
+## Engineering baseline status — 2026-12-27
 
+### Source preservation and functional architecture
 - 69/69 source modules imported with unique canonical IDs and original source identifiers.
+- Layer counts: L1=12, L2=10, L3=10, L4=9, L5=8, L6=10, L7=10.
 - 133/133 diagram specifications imported across 15 source categories.
 - Partial interface details available for 42 modules; 27 modules have no detailed input/output record in the legacy architecture source.
 - The two source module catalogues disagree in at least one field for all 42 matched records; both versions are preserved with a discrepancy register.
-- 17 top-level system requirements modeled and allocated to six SysML verification cases.
-- 16 proposed engineering-derived architecture requirements linked to parent requirements and verification methods, maintained separately from source requirements.
-- Source code states a 90-requirement total (50 IR + 40 OR), but all 90 fully expanded requirement statements are not present in the recovered model data. Eight explicit legacy requirement examples are recorded separately.
-- 26 candidate service families map 68 modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
-- Candidate operating profiles define proposed aggregate ownership, logical events and service dependencies; owner, persistence, criticality and SLO remain TBD.
-- 13 ontology entities and 13 legacy SysML engineering records imported with source status explicitly unverified.
+- 13 ontology entities and 13 legacy SysML engineering records imported; source statuses remain unverified claims.
 - DA1/DM1 bounded-context conflicts and competing F0 decompositions are machine-registered and preserved.
+
+### Requirements and traceability
+- 17 top-level system requirements modelled and allocated to six SysML verification cases.
+- 16 general engineering-derived architecture requirements modelled separately from source requirements.
+- 16 engineering-derived Edge requirements modelled and allocated to eight SysML verification cases.
+- The unified requirement digital thread contains 49 rows: 17 system + 16 general derived + 16 Edge derived.
+- The legacy source code claims 90 requirements (50 IR + 40 OR), but all 90 fully expanded source statements have not been recovered. Eight explicit legacy requirement examples are recorded separately.
+- Source requirement totals are not inflated by engineering-derived requirements.
+
+### Application, domain and data architecture
+- 26 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
 - Eight F0 cross-cutting service candidates are tracked separately.
 - 15 proposed aggregate roots plus one separate read-only ESV data product are catalogued.
-- 23 draft JSON Schemas, an OpenAPI 3.1 logical API contract and an AsyncAPI 3.0 logical event contract are present. All interfaces remain proposed and are not provisioned endpoints/topics.
-- SysML structure, context, requirements, data contracts, domain model, application interfaces, behavior and verification-case definitions created.
-- On-premises runtime topology, service placement, technology trade study, capacity-sizing method and DevSecOps supply-chain architecture documented.
-- Data persistence, data quality, data product governance, source-to-decision data lineage and domain/fabric topology documented.
-- STRIDE threat model and trust-boundary controls recorded.
-- Per-service SLI/SLO register created for all 26 candidate services; all objectives remain unmeasured and unapproved.
+- Candidate operating profiles define aggregate/data ownership, logical events and service dependencies; owner, persistence, criticality and SLO remain TBD.
+- Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
+
+### Interfaces and integration
+- 30 draft JSON Schemas.
+- OpenAPI 3.1 logical API contract: 31 paths.
+- AsyncAPI 3.0 logical event contract: 20 channels.
+- Central–Edge interface control and seven Edge event families are included.
+- All API paths and event addresses are logical drafts; no endpoint or broker topic is provisioned.
+- Dedicated OpenAPI/AsyncAPI conformance validators and provider/consumer contract test fixtures remain pending.
+
+### AI/ML and federated Edge
+- Central AI/ML lifecycle, model cards, RAG and model governance documented.
+- Edge reference architecture includes central fleet management, node trust, local processing, inference, encrypted local buffering and controlled synchronization.
+- 26 candidate services have explicit Edge allocation modes; central-only and limited Edge capabilities are distinguished.
+- Seven Edge-specific schemas cover node status, inference result, model release, sync batch, policy bundle, site profile and workload deployment manifest.
+- Edge node lifecycle, connectivity state machine, model release lifecycle, quarantine, offline lease and rejoin behaviour are modelled.
+- 18 Edge failure modes are registered.
+- 30 Edge verification test cases are defined; all remain NOT_RUN.
+- Hardware, node counts, offline duration, bandwidth, retention, accelerator and capacity values remain TBD pending site qualification and measurement.
+
+### Deployment, security and operations
+- On-prem runtime topology, service placement, technology trade study, capacity-sizing method and DevSecOps supply-chain architecture documented.
+- STRIDE threat model, Zero Trust, Edge hardware trust, quarantine and compromise containment documented.
 - Service operations, NIST-aligned incident response, alert routing, on-call and RACI frameworks documented.
-- Architecture issue register currently tracks 23 open items.
-- **SysML parser validation has not yet been executed.** OpenAPI/AsyncAPI YAML parsing and structural checks are being added to CI; a dedicated OpenAPI/AsyncAPI specification validator is not yet configured.
-- No production service or performance target is claimed as implemented or verified.
+- Per-service SLI/SLO placeholders exist for all 26 candidate services; all objectives remain unmeasured and unapproved.
+- Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
+
+### Model-based systems engineering
+- 16 SysML packages registered in `sysml/model-manifest.json`.
+- 19 curated architecture diagrams are indexed separately from the 133 source-atlas specifications.
+- Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
+- **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
+
+### Architecture governance
+- Architecture issue register currently tracks 31 open issues.
+- ADR-006 through ADR-009 define proposed Edge decisions; they are not yet approved by the System Owner.
+- No production service, Edge site, hardware platform or numerical performance target is claimed as implemented or verified.
 
 ## Repository map
 
-- `architecture-decisions/` — ADR-001 through ADR-005
-- `docs/00-governance/` — baseline, modeling rules and identifiers
-- `docs/01-system-context/` — system boundary and context
-- `docs/03-functional-architecture/` — L1–L7 functional architecture and atlas index
+- `architecture-decisions/` — ADR-001 through ADR-009
+- `docs/00-governance/` — SEMP, modelling rules and SysML toolchain plan
+- `docs/01-system-context/` — system boundary and CONOPS
+- `docs/02-stakeholder-needs/` — stakeholder needs and concerns
+- `docs/03-functional-architecture/` — L1–L7 functional architecture and source atlas index
 - `docs/04-logical-architecture/` — logical architecture, DDD context map and service decomposition
 - `docs/05-data-architecture/` — ownership, data products, integration, classification, retention, glossary, aggregates, persistence, quality and lineage
-- `docs/06-ai-ml-architecture/` — AI/ML lifecycle, model governance and RAG
-- `docs/07-security-governance/` — security, privacy, safety, STRIDE threat model and governance controls
-- `docs/08-deployment-infrastructure/` — on-premises topology, runtime placement, technology trade study, capacity sizing and DevSecOps
-- `docs/09-operational-architecture/` — behavioral workflow, service operations, incident, on-call and RACI baselines
-- `docs/10-verification-validation/` — validation plan, verification cases, quality attributes and service SLO design
-- `docs/diagrams/` — 13 controlled Mermaid architecture views
-- `interfaces/` — JSON Schema, OpenAPI and AsyncAPI logical contracts
-- `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service crosswalks
+- `docs/06-ai-ml-architecture/` — central AI/ML, model governance and federated Edge intelligence
+- `docs/07-security-governance/` — security, privacy, safety, STRIDE, Edge trust and FMEA
+- `docs/08-deployment-infrastructure/` — on-prem topology, Edge site qualification, hardware, network, sync and DevSecOps
+- `docs/09-operational-architecture/` — governed workflows, service operations, incident, on-call and Edge runbooks
+- `docs/10-verification-validation/` — system V&V, quality attributes, SLOs and Edge test campaign
+- `docs/diagrams/` — 19 curated Mermaid architecture views
+- `interfaces/` — 30 JSON Schema drafts, OpenAPI and AsyncAPI contracts
+- `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service/Edge crosswalks
 - `requirements/` — system, derived architecture and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
-- `sysml/` — textual SysML v2 source models
-- `traceability/` — requirements, modules, services and diagrams
+- `sysml/` — 16 textual SysML v2 packages
+- `traceability/` — requirement digital thread, service, Edge and SLO mappings
 - `tooling/` — static consistency and contract checks
-- `validation/` — issue register and evidence tracking
+- `validation/` — architecture issue register, FMEA and test evidence registers
 
-## Primary engineering artifacts
+## Primary engineering artefacts
 
 | Purpose | Artifact |
 |---|---|
@@ -72,43 +110,33 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 | 69-module enriched catalogue | [69-module-enriched-catalog.json](module-catalog/69-module-enriched-catalog.json) |
 | Candidate microservice catalogue | [candidate-service-catalog.json](module-catalog/candidate-service-catalog.json) |
 | Candidate service operating profiles | [candidate-service-operating-profiles.json](module-catalog/candidate-service-operating-profiles.json) |
-| Module-to-service crosswalk | [module-to-service-crosswalk.csv](module-catalog/module-to-service-crosswalk.csv) |
-| Service dependency matrix | [service-dependency-matrix.csv](traceability/service-dependency-matrix.csv) |
-| Implementation boundary matrix | [implementation-boundary-matrix.md](module-catalog/implementation-boundary-matrix.md) |
+| Edge allocation of 26 services | [edge-service-allocation.json](module-catalog/edge-service-allocation.json) |
 | 133 source diagram specifications | [diagram-atlas-133.json](source-register/diagram-atlas-133.json) |
-| Source discrepancy register | [module-source-discrepancies.csv](traceability/module-source-discrepancies.csv) |
 | System requirements SysML | [01_System_Requirements.sysml](sysml/03-requirements/01_System_Requirements.sysml) |
-| Derived architecture requirements | [02_Derived_Architecture_Requirements.sysml](sysml/03-requirements/02_Derived_Architecture_Requirements.sysml) |
-| Requirements index | [README.md](requirements/README.md) |
-| Functional SysML model | [01_Functional_Architecture.sysml](sysml/02-structure/01_Functional_Architecture.sysml) |
-| Domain SysML model | [02_Domain_Model.sysml](sysml/05-interfaces/02_Domain_Model.sysml) |
-| Application/service SysML model | [01_Candidate_Service_Architecture.sysml](sysml/04-application/01_Candidate_Service_Architecture.sysml) |
-| Behavioral SysML model | [01_Governed_Workflow_State_Machines.sysml](sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml) |
-| Verification-case SysML | [01_Verification_Cases.sysml](sysml/07-verification/01_Verification_Cases.sysml) |
-| JSON Schema drafts (22) | [interfaces/json-schema](interfaces/json-schema) |
+| General derived requirements SysML | [02_Derived_Architecture_Requirements.sysml](sysml/03-requirements/02_Derived_Architecture_Requirements.sysml) |
+| Edge requirements SysML | [03_Edge_Requirements.sysml](sysml/03-requirements/03_Edge_Requirements.sysml) |
+| Federated Edge SysML | [01_Edge_Intelligence_Architecture.sysml](sysml/09-edge/01_Edge_Intelligence_Architecture.sysml) |
+| Edge site qualification SysML | [02_Edge_Site_Qualification_And_Hardware.sysml](sysml/09-edge/02_Edge_Site_Qualification_And_Hardware.sysml) |
+| Edge V&V test campaign | [06-edge-verification-test-campaign.md](docs/10-verification-validation/06-edge-verification-test-campaign.md) |
+| Edge FMEA | [04-edge-failure-modes-and-effects.md](docs/07-security-governance/04-edge-failure-modes-and-effects.md) |
+| Requirement digital thread | [requirement-digital-thread.csv](traceability/requirement-digital-thread.csv) |
+| JSON Schema drafts (30) | [interfaces/json-schema](interfaces/json-schema) |
 | OpenAPI 3.1 logical API | [kafil-platform.openapi.yaml](interfaces/openapi/kafil-platform.openapi.yaml) |
 | AsyncAPI 3.0 event catalogue | [kafil-events.asyncapi.yaml](interfaces/asyncapi/kafil-events.asyncapi.yaml) |
-| SysML v2 toolchain selection | [03-sysml-v2-toolchain-selection.md](docs/00-governance/03-sysml-v2-toolchain-selection.md) |
-| On-prem runtime topology | [03-onprem-runtime-topology.md](docs/08-deployment-infrastructure/03-onprem-runtime-topology.md) |
-| Capacity sizing methodology | [06-capacity-sizing-methodology.md](docs/08-deployment-infrastructure/06-capacity-sizing-methodology.md) |
-| STRIDE threat model | [02-threat-model-stride.md](docs/07-security-governance/02-threat-model-stride.md) |
-| Service SLO register | [service-slo-register.csv](traceability/service-slo-register.csv) |
-| Data architecture index | [README.md](docs/05-data-architecture/README.md) |
-| Domain glossary | [05-canonical-domain-glossary.md](docs/05-data-architecture/05-canonical-domain-glossary.md) |
-| Aggregate boundaries | [06-aggregate-boundaries-and-invariants.md](docs/05-data-architecture/06-aggregate-boundaries-and-invariants.md) |
-| DDD aggregate catalogue | [ddd-aggregate-catalog.json](module-catalog/ddd-aggregate-catalog.json) |
+| Diagram index | [docs/diagrams/README.md](docs/diagrams/README.md) |
 | Architecture issue register | [architecture-issue-register.md](validation/architecture-issue-register.md) |
 
 ## Engineering principles
 
 1. Preserve source statements, identifiers and diagram specifications; do not silently delete or normalize disagreements.
-2. Keep source facts distinct from derived engineering interpretations and accepted decisions.
-3. Distinguish functional layers, DDD bounded contexts, modules and deployable services.
+2. Keep source facts distinct from engineering interpretations and accepted decisions.
+3. Distinguish functional layers, DDD bounded contexts, modules, services and deployment units.
 4. F0 is horizontal and does not own all domain data.
 5. Every requirement and model element should have stable identity and source/verification traceability.
 6. Treat performance figures as stated targets, unverified claims or validated measurements.
-7. Validate SysML with a version-pinned conformant parser before baseline release.
-8. Apply privacy, legal, safety and human-oversight gates to all implementation work.
+7. Validate SysML with a version-pinned conformant parser before model baseline release.
+8. Apply privacy, legal, safety, security and human-oversight gates to all implementation work.
+9. Edge execution is bounded by central trust, signed policy, approved models and site acceptance.
 
 ## Change control
 
