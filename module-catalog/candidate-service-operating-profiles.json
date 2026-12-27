@@ -165,11 +165,8 @@
       "producedLogicalEvents": [
         "TradeFlowReconciled"
       ],
-      "consumedLogicalEvents": [
-        "ObservationBatchPublished"
-      ],
+      "consumedLogicalEvents": [],
       "candidateDependencies": [
-        "KAFIL-SVC-COL-02",
         "KAFIL-SVC-FUS-05"
       ],
       "runtimeProfile": "batch analytical worker",
@@ -181,7 +178,8 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "upstreamSourceStatus": "NO_APPROVED_COLLECTION_PRODUCER_CONTRACT; SOURCE_INTAKE PATH HELD"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-04",
@@ -203,13 +201,8 @@
       "producedLogicalEvents": [
         "FusionResultPublished"
       ],
-      "consumedLogicalEvents": [
-        "SourceRecordRegistered",
-        "ObservationBatchPublished"
-      ],
+      "consumedLogicalEvents": [],
       "candidateDependencies": [
-        "KAFIL-SVC-COL-01",
-        "KAFIL-SVC-COL-02",
         "KAFIL-SVC-FUS-05"
       ],
       "runtimeProfile": "async compute worker",
@@ -221,7 +214,8 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "upstreamSourceStatus": "NO_APPROVED_COLLECTION_PRODUCER_CONTRACT; SOURCE_INTAKE PATH HELD"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-05",
