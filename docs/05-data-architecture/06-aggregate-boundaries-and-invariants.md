@@ -15,13 +15,15 @@
 
 ## 2. Proposed aggregate catalogue
 
+The catalogue defines **15 proposed aggregate roots**. The ESV Snapshot Product is tracked separately as a **read-only published data product**, not counted as a sixteenth aggregate root.
+
 | Context candidate | Aggregate root | Core invariants | Main commands | Published events |
 |---|---|---|---|---|
 | BC-COL | SourceRecord | Source is authorized for declared purpose; source namespace and reference are stable; integrity digest recorded; corrections versioned | RegisterSourceRecord, ValidateSourceRecord, MarkSourceRecordUnavailable | SourceRecordRegistered, SourceRecordRejected, SourceRecordVersionPublished |
 | BC-COL | IngestionJob | One job ID; state transition valid; retry does not duplicate records; terminal state recorded with error/result | StartIngestion, RetryIngestion, CompleteIngestion, FailIngestion | IngestionStarted, IngestionCompleted, IngestionFailed |
 | BC-FUS | EntityRecord | Canonical identity scoped to non-person legal/system entity; merge/split decisions evidence-backed and reviewed; provenance retained | CreateEntityRecord, ProposeEntityLink, ReviewEntityLink, CorrectEntityRecord | EntityRecordCreated, EntitySnapshotPublished |
 | BC-FUS | EvidencePackage | All evidence references resolve; integrity metadata present; quality and lineage recorded; published version immutable | CreateEvidencePackage, ValidateEvidence, PublishEvidencePackage | EvidencePackagePublished, EvidencePackageWithdrawn |
-| BC-FUS | ESV Snapshot Product | Snapshot version immutable; owner and schema version explicit; consumers read-only; quality and validity metadata present | BuildSnapshot, ValidateSnapshot, PublishSnapshot | EntitySnapshotPublished |
+| BC-FUS | ESV Snapshot Product (published data product; not an aggregate root) | Snapshot version immutable; owner and schema version explicit; consumers read-only; quality and validity metadata present | BuildSnapshot, ValidateSnapshot, PublishSnapshot | EntitySnapshotPublished |
 | BC-KNW | AnalysisCase | Claims reference evidence; support and contradiction separate; assumptions, method version and uncertainty included; review state explicit | CreateHypothesis, AddEvidenceReference, EvaluateClaim, PublishAnalysis | AnalysisCaseUpdated, AnalysisPackagePublished |
 | BC-KNW | CausalModel | Variable definitions, assumptions, data lineage and version required; causal inference distinguished from correlation | DefineCausalModel, EvaluateAssumptions, RunCausalAnalysis, PublishCausalResult | CausalModelVersionPublished, CausalAnalysisCompleted |
 | BC-DEC | DecisionCase | Every case has accountable owner; submitted version immutable; approval only by authorized human; policy result and evidence bound to version | OpenDecisionCase, SubmitForReview, ApproveDecision, RejectDecision, PlaceOnHold | DecisionCaseOpened, DecisionContextApproved, DecisionRejected, DecisionHeld |
