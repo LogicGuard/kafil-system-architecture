@@ -331,28 +331,12 @@ Technology acceptance requires a pilot site, representative workload, supplier l
 
 The following current official documents were used to build the candidate trade study. They establish vendor/tool capabilities, not KAFIL product selection:
 
-- K3s overview and air-gap installation: https://docs.k3s.io/ and https://docs.k3s.io/installation/airgap
-- K3s hardware/network requirements and hardening: https://docs.k3s.io/installation/requirements and https://docs.k3s.io/security/hardening-guide
-- Ubuntu Core 26 and security features: https://ubuntu.com/download/core and https://ubuntu.com/core/features
-- NIST Zero Trust Architecture: https://www.nist.gov/publications/zero-trust-architecture
-- NATS JetStream persistence and replay: https://docs.nats.io/concepts/jetstream
-- OpenTelemetry Collector resiliency/WAL: https://opentelemetry.io/docs/collector/resiliency/
-- PostgreSQL WAL and backup/recovery: https://www.postgresql.org/docs/current/wal-intro.html and https://www.postgresql.org/docs/current/backup.html
-- systemd TPM2 / LUKS2 enrolment: https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html
-- NVIDIA Jetson Secure Boot/fTPM references: https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/SD/Security/SecureBoot.html and https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/SD/Security/FirmwareTPM/BootFlow.html
-- ONNX Runtime Execution Providers: https://onnxruntime.ai/docs/execution-providers/
-- NVIDIA TensorRT: https://docs.nvidia.com/deeplearning/tensorrt/latest/
-- Intel OpenVINO 2026 system requirements: https://docs.openvino.ai/2026/about-openvino/release-notes-openvino/system-requirements.html
-- Sigstore Cosign verification: https://docs.sigstore.dev/cosign/verifying/verify/
-
-
-## 15A. Source references
-
 - [K3s upstream overview](https://docs.k3s.io/)
 - [K3s air-gap installation](https://docs.k3s.io/installation/airgap)
 - [K3s requirements and baseline sizing](https://docs.k3s.io/installation/requirements)
 - [K3s hardening and manual security controls](https://docs.k3s.io/security/hardening-guide)
 - [Ubuntu Core 26](https://ubuntu.com/download/core)
+- [Ubuntu Core security features](https://ubuntu.com/core/features)
 - [NIST Zero Trust Architecture](https://www.nist.gov/publications/zero-trust-architecture)
 - [NATS JetStream persistence and replay](https://docs.nats.io/concepts/jetstream)
 - [OpenTelemetry Collector resiliency](https://opentelemetry.io/docs/collector/resiliency/)
