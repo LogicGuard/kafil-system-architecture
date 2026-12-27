@@ -1,6 +1,6 @@
 {
   "registerId": "KAFIL-IF-EVENT-COVERAGE-GAP-0001",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "PROPOSED_CONTRACT_COVERAGE_BASELINE",
   "baseline": {
     "asyncApiVersion": "3.0.0",
@@ -29,11 +29,11 @@
       "EdgeSyncBatchReceived",
       "EdgeNodeQuarantined"
     ],
-    "candidateServiceProfiles": 35,
-    "distinctServiceProducedEventNames": 32,
-    "serviceProducedEventsMappedToAsyncApi": 9,
+    "candidateServiceProfiles": 38,
+    "distinctServiceProducedEventNames": 31,
+    "serviceProducedEventsMappedToAsyncApi": 8,
     "serviceProducedEventsNotInAsyncApi": 23,
-    "asyncApiDomainMessagesWithoutServiceProducerMapping": 2,
+    "asyncApiDomainMessagesWithoutServiceProducerMapping": 5,
     "asyncApiDomainChannelKeys": [
       "sourceRecordRegistered",
       "ingestionCompleted",
@@ -91,7 +91,6 @@
     "SimulationCompleted",
     "SimulationResultPublished",
     "TradeFlowReconciled",
-    "WorkflowStateChanged",
     "WorkspaceStateUpdated"
   ],
   "matchedCandidateEvents": [
@@ -102,8 +101,7 @@
     "EvidencePackagePublished",
     "IncidentDeclared",
     "SimulationCompleted",
-    "SimulationResultPublished",
-    "WorkflowStateChanged"
+    "SimulationResultPublished"
   ],
   "unmappedCandidateProducedEvents": [
     "AgentExperimentCompleted",
@@ -154,6 +152,12 @@
       "status": "RESTRICTED_PRODUCER_HELD_NO_SERVICE_MAPPING",
       "producerCandidate": "KAFIL-SVC-COL-01",
       "note": "Ingestion completion remains a held candidate event: COL-01 is a restricted source-trace placeholder with no active producer or authorized consumer."
+    },
+    {
+      "event": "WorkflowStateChanged",
+      "status": "RESTRICTED_PRODUCER_HELD_NO_SERVICE_MAPPING",
+      "producerCandidate": "KAFIL-SVC-OPS-01",
+      "note": "Generic workflow state publication is held because OPS-01 is a restricted source-trace placeholder. OPS-06 publishes only ExerciseCompleted for its separately bounded human-governed exercise session; this is not a generic workflow state publisher."
     }
   ],
   "additionalProcessEventCandidatesNotInServiceProfiles": [
@@ -172,7 +176,8 @@
     "Edge messages remain a separate domain of Edge control-plane and node lifecycle events.",
     "A candidate event from a RESTRICTED_REDESIGN producer is not an authorized integration contract for ALLOWED_WITH_GUARDS consumers.",
     "COL-01 and COL-02 are restricted source-trace placeholders; their intake and observation event names are not live producer contracts.",
-    "KnowledgeProductPublished and RiskAssessmentPublished are held because KNW-02/KNW-03 are restricted source-trace placeholders; no active downstream consumer path is authorized."
+    "KnowledgeProductPublished and RiskAssessmentPublished are held because KNW-02/KNW-03 are restricted source-trace placeholders; no active downstream consumer path is authorized.",
+    "DEC-02 and OPS-01 are restricted source-trace placeholders. Their former candidate events are not operational producers."
   ],
   "nextActions": [
     "Assign authoritative producers for DecisionContextApproved and SimulationRequested.",
@@ -181,7 +186,8 @@
     "Define payload schemas, compatibility, ordering keys, retention and consumer contract tests only after ownership approval.",
     "Resolve the held EntitySnapshotPublished producer/consumer gap; do not infer an ESV producer from FUS-01 or FUS-06.",
     "Approve a separate lawful source-intake boundary or source product contract before any downstream service consumes COL-01/COL-02 event names.",
-    "Resolve the Knowledge restricted producer event gaps only after source, purpose, data classification and domain-owner review; guarded KNW-04/05/06 use separate candidate product contracts."
+    "Resolve the Knowledge restricted producer event gaps only after source, purpose, data classification and domain-owner review; guarded KNW-04/05/06 use separate candidate product contracts.",
+    "Resolve generic WorkflowStateChanged command/event semantics and authority independently; do not infer that the OPS-06 exercise session publisher owns the entire workflow state domain."
   ],
   "restrictedProducerEvents": [
     {
@@ -231,6 +237,14 @@
       "authorizedConsumerProfiles": [],
       "status": "CANDIDATE_EVENT_HELD_NO_AUTHORIZED_CONSUMER",
       "note": "Retained for source traceability only; the candidate service is a restricted source-trace placeholder with no operational runtime or authorized consumer path."
+    },
+    {
+      "event": "WorkflowStateChanged",
+      "producerCandidate": "KAFIL-SVC-OPS-01",
+      "producerGate": "RESTRICTED_REDESIGN",
+      "authorizedConsumerProfiles": [],
+      "status": "CANDIDATE_EVENT_HELD_NO_AUTHORIZED_CONSUMER",
+      "note": "Held from restricted OPS-01 source trace; no generic workflow engine or consumer feed is authorized. OPS-06's ExerciseCompleted does not establish a general workflow event stream."
     }
   ]
 }
