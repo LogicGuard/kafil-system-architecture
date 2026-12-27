@@ -27,13 +27,17 @@ These diagrams are controlled engineering views. Each view is explicitly classif
 | DGM-018 | Edge Synchronization | `18-edge-synchronization-sequence.mmd` | Proposed logical sequence; protocol, transport, queue and timing TBD |
 | DGM-019 | Edge Model Deployment | `19-edge-model-deployment.mmd` | Proposed deployment-control view; Edge technology architecture remains undesigned |
 | DGM-020 | System Decomposition | `20-system-decomposition.mmd` | Proposed 3-partition / 15-logical-system candidate architecture; not accepted boundaries |
-| DGM-021 | Module-to-System Allocation | `21-module-to-system-allocation.mmd` | Provisional source-layer traceability allocation; all 69 module internal designs remain NOT_DESIGNED |
+| DGM-021 | Module-to-System Allocation | `21-module-to-system-allocation.mmd` | Provisional source-layer traceability allocation; 65 module records remain NOT_DESIGNED; four guarded L1 modules have proposed internal-design drafts |
 | DGM-022 | SYS-DOM-001 Internal Architecture | `22-source-acquisition-internal-architecture.mmd` | Proposed 11-component logical structure; physical technology and service boundaries not selected |
 | DGM-023 | Edge Technology Stack | `23-edge-technology-stack.mmd` | Proposed technology reference and profile allocation; no hardware, OS, runtime or product selected |
+| DGM-024 | M1-E Sales Channel Aggregate Monitor | `24-module-m1-e-sales-channel-aggregate.mmd` | Guarded internal-design draft; aggregate sales-channel metrics only |
+| DGM-025 | M1-F Technology Market & Patent Trends | `25-module-m1-f-technology-market-trends.mmd` | Guarded internal-design draft; public/authorized sector trends only |
+| DGM-026 | M1-G Economic Infrastructure Resilience | `26-module-m1-g-economic-resilience.mmd` | Guarded internal-design draft; coarse aggregate resilience indicators only |
+| DGM-027 | M1-I Standards Watch | `27-module-m1-i-standards-watch.mmd` | Guarded internal-design draft; official document change tracking with human review |
 
 ## Source atlas versus controlled architecture views
 
-The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 24 Mermaid views above (DGM-000 through DGM-023) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
+The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 28 Mermaid views above (DGM-000 through DGM-027) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
 
 ## Mandatory interpretation rules
 
