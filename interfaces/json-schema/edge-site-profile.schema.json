@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:edge-site-profile:1.0.0",
+  "title": "KAFIL Edge Site Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "siteId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "siteName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "siteOwnerReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operationalStatus": {
+      "type": "string",
+      "enum": [
+        "PROPOSED",
+        "QUALIFICATION_PENDING",
+        "APPROVED",
+        "ACTIVE",
+        "SUSPENDED",
+        "RETIRED"
+      ]
+    },
+    "deploymentProfile": {
+      "type": "string",
+      "enum": [
+        "EDGE-GW",
+        "EDGE-CPU",
+        "EDGE-AI",
+        "EDGE-HA",
+        "EDGE-DISCONNECTED"
+      ]
+    },
+    "connectivityProfile": {
+      "type": "string",
+      "enum": [
+        "CONNECTED",
+        "INTERMITTENT",
+        "LOW_BANDWIDTH",
+        "DISCONNECTED_CAPABLE"
+      ]
+    },
+    "approvedNodeIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowedSourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowedDataClasses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approvedPurposeReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowedModelIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "policyBundleReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "offlineLeaseSeconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "maximumOfflineDurationSeconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "localRetentionProfileReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "networkZoneReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recoveryProfileReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supportOwnerReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "securityReviewReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "privacyReviewReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "siteAcceptanceReference": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewDate": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "siteId",
+    "siteName",
+    "siteOwnerReference",
+    "operationalStatus",
+    "deploymentProfile",
+    "connectivityProfile",
+    "approvedNodeIds",
+    "allowedSourceIds",
+    "allowedDataClasses",
+    "approvedPurposeReferences",
+    "allowedModelIds",
+    "offlineLeaseSeconds",
+    "maximumOfflineDurationSeconds",
+    "localRetentionProfileReference",
+    "networkZoneReference",
+    "recoveryProfileReference",
+    "supportOwnerReference",
+    "securityReviewReference",
+    "privacyReviewReference",
+    "createdAt"
+  ]
+}
