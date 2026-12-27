@@ -1,0 +1,46 @@
+%% DGM-028 — SYS-DOM-002 Data Integration & Evidence internal logical architecture
+%% Status: Proposed system definition; seven guarded module drafts only; three restricted source records retained without operational design.
+flowchart LR
+  L1["SYS-DOM-001<br/>Validated source records / provenance"] --> IN["DIE-C01<br/>Evidence Intake Adapter"]
+  subgraph SYS["SYS-DOM-002 · DATA INTEGRATION & EVIDENCE"]
+    direction TB
+    C02["DIE-C02<br/>Schema & Reference Normalizer"]
+    C03["DIE-C03<br/>Temporal Semantics Manager"]
+    C04["DIE-C04<br/>Privacy & Scope Enforcement"]
+    IN --> C02 --> C03 --> C04
+    M2["M2<br/>Aggregate Domain Graph"]
+    M4["M4<br/>Governed Multimodal Fusion"]
+    M2B["M2-B<br/>Aggregate Trade Balancing"]
+    M2C["M2-C<br/>Published Rail Resilience"]
+    M2E["M2-E<br/>Temporal Domain Graph"]
+    M2G["M2-G<br/>Non-personal Multimodal Features"]
+    M2H["M2-H<br/>Evidence Integrity"]
+    C04 --> M2
+    C04 --> M4
+    C04 --> M2B
+    C04 --> M2C
+    C04 --> M2E
+    C04 --> M2G
+    M2 --> Q["DIE-C09<br/>Quality & Conflict Manager"]
+    M4 --> Q
+    M2B --> Q
+    M2C --> Q
+    M2E --> Q
+    M2G --> Q
+    Q --> H["DIE-C10<br/>Provenance & Integrity Ledger"]
+    M2H --> H
+    H --> PUB["DIE-C11<br/>Evidence Product Publisher"]
+    BAD["DIE-C12<br/>Quarantine & Reconciliation"] -.-> Q
+  end
+  AUTH["SYS-PLT-002 / SYS-PLT-003<br/>Identity · Purpose · Data Class"] -.-> C04
+  F0[["F0<br/>Schema · Lineage · Event/Data Product Distribution"]] <-->|"versioned read-only products"| PUB
+  L3["L3 Knowledge<br/>Evidence consumers"] <-->|"approved projections"| F0
+  REST["M2-A · M2-D · M2-F<br/>RESTRICTED_REDESIGN<br/>No operational design in this package"] -.-> SYS
+  LIMIT["No natural-person graph / scoring / targeting.<br/>No payment bypass/evasion or route advice.<br/>No biometric or person recognition.<br/>Preserve conflict, uncertainty and source provenance."]
+  LIMIT -.-> SYS
+  classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+  classDef control fill:#f1eef8,stroke:#71628e,color:#3a3150;
+  classDef restriction fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
+  class IN,C02,C03,C04,M2,M4,M2B,M2C,M2E,M2G,M2H,Q,H,PUB,BAD work;
+  class L1,F0,L3,AUTH control;
+  class REST,LIMIT restriction;
