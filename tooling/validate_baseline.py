@@ -91,10 +91,17 @@ def main() -> int:
         check(len(service_catalog.get("f0Capabilities", [])) == 8, "Expected 8 F0 candidates")
         check(len(crosswalk) == 69, f"Expected 69 crosswalk rows; found {len(crosswalk)}")
         statuses = [row.get("mapping_status") for row in crosswalk]
-        check(statuses.count("CANDIDATE") + statuses.count("CANDIDATE_SERVICE") + statuses.count("MAPPED") >= 0,
-              "Crosswalk status field missing or invalid")
-        check(any(row.get("mapping_status") == "SOURCE_RETAINED_NOT_IMPLEMENTED" for row in crosswalk),
-              "Explicit source-only module exclusion is not in the crosswalk")
+        mapped_rows = [row for row in crosswalk if row.get("mapping_status") == "CANDIDATE"]
+        excluded_rows = [row for row in crosswalk if row.get("mapping_status") == "SOURCE_RETAINED_NOT_IMPLEMENTED"]
+        candidate_ids = {service.get("candidateServiceId") for service in services}
+        referenced_ids = {row.get("candidate_service_id") for row in mapped_rows}
+        check(len(mapped_rows) == 68, f"Expected 68 mapped modules; found {len(mapped_rows)}")
+        check(len(excluded_rows) == 1, f"Expected 1 source-only module; found {len(excluded_rows)}")
+        check(referenced_ids == candidate_ids, "Crosswalk and candidate service catalogue IDs do not match")
+        check(all(row.get("candidate_service_id") == "EXCLUDED-OPERATIONAL-SCOPE" for row in excluded_rows),
+              "The excluded module must be explicitly marked as source-only")
+        check(all(row.get("canonical_module_id") for row in crosswalk),
+              "A crosswalk row is missing canonical module identity")
         print(f"PASS service decomposition: {len(services)} candidates; {len(crosswalk)} crosswalk rows")
 
     # Enriched module catalogue.
