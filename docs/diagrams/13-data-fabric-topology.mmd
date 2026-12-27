@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph DOMAINS["Domain-owned Data Products"]
+    COL["Collection<br/>Source Records · Ingestion · Observations"]
+    FUS["Fusion<br/>Entity Records · Evidence · ESV Snapshot"]
+    KNW["Knowledge<br/>Claims · Hypotheses · Analysis Packages"]
+    DEC["Decision Governance<br/>Cases · Approvals · Decision Records"]
+    PLN["Planning<br/>Scenarios · Plan Alternatives"]
+    SIM["Simulation<br/>Model Versions · Runs · Results"]
+    OPS["Operations<br/>Workflow · Alerts · Incidents"]
+  end
+  subgraph F0["F0 — Common Data Fabric"]
+    EVT["Event Backbone"]
+    SCH["Schema Registry"]
+    CAT["Catalog / Lineage"]
+    IAM["Identity / Policy"]
+    API["API / Integration Gateway"]
+    AUD["Integrity / Audit Pipeline"]
+  end
+  COL --> EVT
+  FUS --> EVT
+  KNW --> EVT
+  DEC --> EVT
+  PLN --> EVT
+  SIM --> EVT
+  OPS --> EVT
+  SCH -. schema governance .-> EVT
+  CAT -. lineage governance .-> DOMAINS
+  IAM -. access and purpose .-> DOMAINS
+  API -. authorized access .-> DOMAINS
+  AUD -. audit evidence .-> DOMAINS
