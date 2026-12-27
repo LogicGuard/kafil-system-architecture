@@ -1,9 +1,9 @@
 {
   "catalogId": "KAFIL-CAT-SERVICE-PROFILES-0001",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "PROPOSED_CANDIDATE_OPERATING_PROFILES",
   "counts": {
-    "candidateServices": 26,
+    "candidateServices": 28,
     "mappedModules": 68,
     "sourceModules": 69,
     "f0Capabilities": 8
@@ -106,7 +106,7 @@
         "M2-D"
       ],
       "implementationGate": "RESTRICTED_REDESIGN",
-      "boundary": "Corporate/legal-entity and system-record deduplication only; no natural-person identity resolution.",
+      "boundary": "M2-D remains RESTRICTED_REDESIGN. EntitySnapshotPublished is a candidate event name only; no active producer or authorized consumer is approved. FUS-01 is not an ESV producer.",
       "aggregateRoots": [
         "EntityRecord"
       ],
@@ -120,9 +120,7 @@
         "SourceRecordRegistered",
         "ObservationBatchPublished"
       ],
-      "candidateDependencies": [
-        "KAFIL-SVC-FUS-05"
-      ],
+      "candidateDependencies": [],
       "runtimeProfile": "stateful domain API",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
@@ -132,40 +130,26 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-02",
-      "serviceName": "Graph & Temporal Fusion",
+      "serviceName": "Restricted Graph/Risk Scope — Source Trace Only",
       "contextCandidate": "BC-FUS",
       "primaryLayer": "L2",
       "sourceModuleIds": [
-        "M2",
         "M2-A",
-        "M2-C",
-        "M2-E",
         "M2-F"
       ],
       "implementationGate": "RESTRICTED_REDESIGN",
-      "boundary": "Aggregate systemic/enterprise topology; no target discovery or personal risk scores.",
-      "aggregateRoots": [
-        "GraphProjection"
-      ],
-      "ownedDataProducts": [
-        "TemporalRelation"
-      ],
-      "producedLogicalEvents": [
-        "GraphProjectionPublished"
-      ],
-      "consumedLogicalEvents": [
-        "EntitySnapshotPublished",
-        "ObservationBatchPublished"
-      ],
-      "candidateDependencies": [
-        "KAFIL-SVC-FUS-01",
-        "KAFIL-SVC-FUS-05"
-      ],
-      "runtimeProfile": "stateful graph read/write boundary",
+      "boundary": "M2-A and M2-F are retained as restricted source trace only. No endpoint, event producer/consumer, operational data model, Edge placement or deployable runtime is proposed.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
@@ -174,7 +158,8 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-03",
@@ -274,14 +259,13 @@
       ],
       "consumedLogicalEvents": [
         "FusionResultPublished",
-        "EntitySnapshotPublished",
+        "GraphProjectionPublished",
         "TradeFlowReconciled"
       ],
       "candidateDependencies": [
-        "KAFIL-SVC-FUS-01",
-        "KAFIL-SVC-FUS-02",
         "KAFIL-SVC-FUS-03",
-        "KAFIL-SVC-FUS-04"
+        "KAFIL-SVC-FUS-04",
+        "KAFIL-SVC-FUS-06"
       ],
       "runtimeProfile": "durable append-oriented domain API",
       "persistenceSelection": "TBD",
@@ -316,12 +300,10 @@
         "AnalysisPackagePublished"
       ],
       "consumedLogicalEvents": [
-        "EvidencePackagePublished",
-        "EntitySnapshotPublished"
+        "EvidencePackagePublished"
       ],
       "candidateDependencies": [
-        "KAFIL-SVC-FUS-05",
-        "KAFIL-SVC-FUS-01"
+        "KAFIL-SVC-FUS-05"
       ],
       "runtimeProfile": "async analytics + query API",
       "persistenceSelection": "TBD",
@@ -1078,6 +1060,68 @@
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
       "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-06",
+      "serviceName": "Aggregate Network & Temporal Projection",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2",
+        "M2-E"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Aggregate non-personal institutional/economic network projections only. No restricted producer input, person-level inference, targeting, individual risk score or exposure propagation.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "GraphProjection",
+        "TemporalRelation"
+      ],
+      "producedLogicalEvents": [
+        "GraphProjectionPublished"
+      ],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "asynchronous aggregate projection; upstream source contract TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-07",
+      "serviceName": "Payment Rail Capacity & Resilience Analytics",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2-C"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "High-level aggregate payment-rail capacity, availability and service-continuity analytics from approved public/contracted datasets only; no transaction-level/person-level data, payment routing control, bypass or evasion.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "PaymentRailCapacityAssessment"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "batch aggregate analytics; no direct payment-system control path",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
     }
   ],
   "f0Capabilities": [
