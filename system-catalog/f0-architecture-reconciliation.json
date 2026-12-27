@@ -114,7 +114,7 @@
     "candidateProducerGate": "NONE_APPROVED",
     "dataSemantics": "IMMUTABLE_VERSIONED_READ_ONLY_PRODUCT",
     "ownerStatus": "UNASSIGNED_PENDING_ADR_003",
-    "currentDisposition": "NO_APPROVED_ESV_OWNER_OR_PRODUCER; NO_ACTIVE_ESV_STORE_OR_SERVING_PATH",
+    "currentDisposition": "NO_ACTIVE_ESV_PRODUCER_OR_F0_OWNED_ESV_STORE",
     "conditionalF0Role": "Catalog/distribution/read-serving only after domain owner, legal data scope and ADR-003 acceptance.",
     "candidateProducerStatus": "PREVIOUS_FUS_01_CANDIDACY_WITHDRAWN; FUS-01 IS RESTRICTED SOURCE-TRACE ONLY",
     "constraints": [
