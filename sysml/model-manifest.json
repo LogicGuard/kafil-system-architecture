@@ -29,6 +29,14 @@
       "purpose": "Canonical logical data product and domain event types."
     },
     {
+      "package": "KAFIL_Domain_Model",
+      "path": "sysml/05-interfaces/02_Domain_Model.sysml",
+      "dependsOn": [
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Canonical entity, temporal relation, hypothesis, causal model, plan, model, workflow and incident concepts."
+    },
+    {
       "package": "KAFIL_Data_Persistence_Architecture",
       "path": "sysml/05-interfaces/03_Data_Persistence_Architecture.sysml",
       "dependsOn": [
@@ -54,20 +62,20 @@
       "purpose": "16 engineering-derived architecture requirements; distinct from source requirement inventory."
     },
     {
+      "package": "KAFIL_Edge_Requirements",
+      "path": "sysml/03-requirements/03_Edge_Requirements.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture"
+      ],
+      "purpose": "16 engineering-derived Edge subsystem requirements, separately traced to system requirements and V&V."
+    },
+    {
       "package": "KAFIL_System_Context",
       "path": "sysml/01-context/01_System_Context.sysml",
       "dependsOn": [
         "KAFIL_Functional_Architecture"
       ],
       "purpose": "Human roles, external actors and platform context interactions."
-    },
-    {
-      "package": "KAFIL_Domain_Model",
-      "path": "sysml/05-interfaces/02_Domain_Model.sysml",
-      "dependsOn": [
-        "KAFIL_Data_Contracts"
-      ],
-      "purpose": "Canonical entity, temporal relation, hypothesis, causal model, plan, model, workflow and incident concepts."
     },
     {
       "package": "KAFIL_Application_Architecture",
@@ -104,6 +112,17 @@
         "KAFIL_Application_Architecture"
       ],
       "purpose": "On-premises deployment zones, environment boundaries, control plane and worker pool types."
+    },
+    {
+      "package": "KAFIL_Edge_Intelligence_Architecture",
+      "path": "sysml/09-edge/01_Edge_Intelligence_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Application_Architecture",
+        "KAFIL_Data_Contracts",
+        "KAFIL_Data_Persistence_Architecture",
+        "KAFIL_Edge_Requirements"
+      ],
+      "purpose": "Federated Edge node components, central fleet management, signed policy/model contracts, node lifecycle and bounded connectivity state machines."
     }
   ],
   "notes": [
