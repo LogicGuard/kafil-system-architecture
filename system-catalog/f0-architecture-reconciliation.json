@@ -111,9 +111,9 @@
     "sourceF0Element": "F0-B Entity-State Store",
     "engineeringCandidate": "ESV Data Product",
     "candidateProducer": "UNASSIGNED_NO_APPROVED_PRODUCER",
-    "candidateProducerGate": "RESTRICTED_REDESIGN",
+    "candidateProducerGate": "NONE_APPROVED",
     "dataSemantics": "IMMUTABLE_VERSIONED_READ_ONLY_PRODUCT",
-    "ownerStatus": "PROPOSED_PENDING_ADR_003",
+    "ownerStatus": "UNASSIGNED_PENDING_ADR_003",
     "currentDisposition": "NO_APPROVED_ESV_OWNER_OR_PRODUCER; NO_ACTIVE_ESV_STORE_OR_SERVING_PATH",
     "conditionalF0Role": "Catalog/distribution/read-serving only after domain owner, legal data scope and ADR-003 acceptance.",
     "candidateProducerStatus": "PREVIOUS_FUS_01_CANDIDACY_WITHDRAWN; FUS-01 IS RESTRICTED SOURCE-TRACE ONLY",
@@ -122,6 +122,16 @@
       "FUS-06 GraphProjection is a separate aggregate read model and is not equivalent to Entity-State Vector / Entity-State Snapshot.",
       "No service is nominated as replacement ESV producer; owner and producer remain TBD pending ADR-003.",
       "F0-C04 may distribute an ESV only after a separately approved producer and owner define schema, purpose, classification, quality and lifecycle."
+    ],
+    "knownIssues": [
+      "The former FUS-01 producer pointer has been withdrawn; FUS-01/M2-D is restricted source-trace only.",
+      "FUS-06 GraphProjection is not Entity-State Vector / Entity-State Snapshot and has no implicit ESV authority.",
+      "No owner, producer, canonical source model, data classification or publication contract has been approved."
+    ],
+    "openDesignGaps": [
+      "The former FUS-01 producer pointer has been withdrawn; FUS-01/M2-D is restricted source-trace only.",
+      "FUS-06 GraphProjection is not Entity-State Vector / Entity-State Snapshot and has no implicit ESV authority.",
+      "No owner, producer, canonical source model, data classification or publication contract has been approved."
     ]
   },
   "integrityDisposition": {
