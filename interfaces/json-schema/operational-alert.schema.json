@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:operational-alert:1.0.0",
+  "title": "KAFIL Operational Alert",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "alertId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceServiceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alertType": {
+      "type": "string",
+      "enum": [
+        "availability",
+        "latency",
+        "data_quality",
+        "freshness",
+        "security",
+        "privacy",
+        "integrity",
+        "backup_recovery",
+        "model_quality",
+        "governance"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "SEV-1",
+        "SEV-2",
+        "SEV-3",
+        "SEV-4",
+        "UNCLASSIFIED"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "RAISED",
+        "TRIAGED",
+        "ACKNOWLEDGED",
+        "ACTIVE",
+        "DISMISSED",
+        "RESOLVED",
+        "CLOSED"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detectedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ownerRef": {
+      "type": "string"
+    },
+    "acknowledgedBy": {
+      "type": "string"
+    },
+    "acknowledgedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolutionRef": {
+      "type": "string"
+    },
+    "closedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "alertId",
+    "correlationId",
+    "sourceServiceId",
+    "alertType",
+    "severity",
+    "status",
+    "summary",
+    "detectedAt",
+    "classification",
+    "purpose"
+  ]
+}
