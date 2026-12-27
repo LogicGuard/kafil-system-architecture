@@ -305,6 +305,23 @@ package KAFIL_Functional_Architecture {
     // F0 is a cross-cutting platform part, never an eighth layer.
     part def F0_Common_Data_Fabric;
 
+
+    // Typed relationships between the functional layers.
+    connection def InformationProgression {
+        end part source : KAFIL_Functional_Layer;
+        end part target : KAFIL_Functional_Layer;
+    }
+
+    connection def GovernedCommandFeedback {
+        end part authority : L7_Command_Control;
+        end part recipient : KAFIL_Functional_Layer;
+    }
+
+    connection def CommonFabricAccess {
+        end part layer : KAFIL_Functional_Layer;
+        end part fabric : F0_Common_Data_Fabric;
+    }
+
     part def KAFIL_Platform {
         part l1 : L1_Collection;
         part l2 : L2_Fusion;
@@ -314,6 +331,32 @@ package KAFIL_Functional_Architecture {
         part l6 : L6_Simulation;
         part l7 : L7_Command_Control;
         part f0 : F0_Common_Data_Fabric;
+
+        // Principal information progression; contracts govern actual exchanges.
+        connection flow_l1_l2 : InformationProgression { connect l1 to l2; }
+        connection flow_l2_l3 : InformationProgression { connect l2 to l3; }
+        connection flow_l3_l4 : InformationProgression { connect l3 to l4; }
+        connection flow_l4_l5 : InformationProgression { connect l4 to l5; }
+        connection flow_l5_l6 : InformationProgression { connect l5 to l6; }
+        connection flow_l6_l7 : InformationProgression { connect l6 to l7; }
+
+        // L7 feedback/control path means governed workflow requests and status,
+        // never unrestricted low-level or autonomous execution authority.
+        connection feedback_l7_l1 : GovernedCommandFeedback { connect l7 to l1; }
+        connection feedback_l7_l2 : GovernedCommandFeedback { connect l7 to l2; }
+        connection feedback_l7_l3 : GovernedCommandFeedback { connect l7 to l3; }
+        connection feedback_l7_l4 : GovernedCommandFeedback { connect l7 to l4; }
+        connection feedback_l7_l5 : GovernedCommandFeedback { connect l7 to l5; }
+        connection feedback_l7_l6 : GovernedCommandFeedback { connect l7 to l6; }
+
+        // F0 is horizontal and accessible to every functional layer.
+        connection fabric_l1 : CommonFabricAccess { connect l1 to f0; }
+        connection fabric_l2 : CommonFabricAccess { connect l2 to f0; }
+        connection fabric_l3 : CommonFabricAccess { connect l3 to f0; }
+        connection fabric_l4 : CommonFabricAccess { connect l4 to f0; }
+        connection fabric_l5 : CommonFabricAccess { connect l5 to f0; }
+        connection fabric_l6 : CommonFabricAccess { connect l6 to f0; }
+        connection fabric_l7 : CommonFabricAccess { connect l7 to f0; }
     }
 
     part kafil : KAFIL_Platform;
