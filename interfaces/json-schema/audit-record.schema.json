@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:audit-record:1.0.0",
+  "title": "KAFIL Audit Record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "auditRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actorRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorityRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eventType": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetRef": {
+      "type": "string"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policyDecisionRef": {
+      "type": "string"
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integrityReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retentionPolicyRef": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "auditRecordId",
+    "actorRef",
+    "authorityRef",
+    "eventType",
+    "occurredAt",
+    "correlationId",
+    "integrityReference",
+    "classification"
+  ]
+}
