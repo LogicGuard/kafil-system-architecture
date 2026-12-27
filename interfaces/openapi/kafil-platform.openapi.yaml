@@ -622,6 +622,240 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '422':
           $ref: '#/components/responses/ValidationFailure'
+  /v1/edge-sites/{siteId}:
+    get:
+      tags: [Operations]
+      operationId: getEdgeSiteProfile
+      summary: Retrieve an approved Edge site profile.
+      parameters:
+        - name: siteId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Edge site profile.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/edge-site-profile.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/edge-nodes/{nodeId}:
+    get:
+      tags: [Operations]
+      operationId: getEdgeNodeStatus
+      summary: Retrieve Edge node status and trust posture.
+      parameters:
+        - name: nodeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Edge node status.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/edge-node-status.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/edge-nodes/{nodeId}/quarantine:
+    post:
+      tags: [Operations]
+      operationId: quarantineEdgeNode
+      summary: Request central quarantine of an Edge node.
+      description: Restricted security/operations action; records reason, actor authority and incident correlation. It does not provide a remote command or arbitrary workload execution channel.
+      parameters:
+        - name: nodeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason, authorityReference, incidentReference]
+              properties:
+                reason:
+                  type: string
+                authorityReference:
+                  type: string
+                incidentReference:
+                  type: string
+      responses:
+        '202':
+          description: Quarantine request accepted for central policy enforcement.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/edge-nodes/{nodeId}/policy-bundle:
+    get:
+      tags: [Operations]
+      operationId: getCurrentEdgePolicyBundle
+      summary: Retrieve the current signed policy bundle reference for an enrolled node.
+      description: Access is limited to the node identity or authorized fleet/security operators. Expired policy is never extended by this query.
+      parameters:
+        - name: nodeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Signed Edge policy bundle.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/edge-policy-bundle.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/edge-model-releases:
+    post:
+      tags: [Simulation]
+      operationId: registerEdgeModelRelease
+      summary: Register an already approved and signed model release for Edge rollout.
+      description: Registration does not approve the model. The manifest must reference central approval, evaluation, privacy/security/safety reviews and artifact signature.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/edge-model-release-manifest.schema.json'
+      responses:
+        '201':
+          description: Release manifest registered for controlled rollout.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/edge-sync-batches:
+    post:
+      tags: [Operations]
+      operationId: receiveEdgeSyncBatch
+      summary: Receive a signed Edge synchronization batch.
+      description: Transport receipt and domain acceptance are separate states. The gateway verifies identity, signature, sequence, policy scope and digest before domain validation.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/edge-sync-batch.schema.json'
+      responses:
+        '202':
+          description: Batch durably received for validation.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/edge-sync-batches/{batchId}:
+    get:
+      tags: [Operations]
+      operationId: getEdgeSyncBatchDisposition
+      summary: Retrieve transport receipt and domain disposition for an Edge sync batch.
+      parameters:
+        - name: batchId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Batch receipt and validation status.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/edge-inference-results:
+    post:
+      tags: [Simulation]
+      operationId: receiveEdgeInferenceResult
+      summary: Receive an advisory Edge inference result.
+      description: The result schema enforces advisory-only output, explicit uncertainty and human review. It cannot itself approve a decision or authorize execution.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/edge-inference-result.schema.json'
+      responses:
+        '202':
+          description: Result received for provenance and domain validation.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/edge-workload-deployments:
+    post:
+      tags: [Operations]
+      operationId: registerEdgeWorkloadDeployment
+      summary: Register a signed and approved Edge workload deployment manifest.
+      description: Deployment is controlled by central rollout policy and approved site/node profile. This endpoint is not a general remote shell or command channel.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/edge-workload-deployment-manifest.schema.json'
+      responses:
+        '201':
+          description: Deployment manifest registered for staged rollout.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+
 components:
   securitySchemes:
     bearerAuth:
