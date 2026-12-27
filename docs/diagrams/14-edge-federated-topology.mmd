@@ -1,0 +1,42 @@
+flowchart TB
+  subgraph CENTRAL["Central KAFIL On-Prem Platform"]
+    FLEET["Fleet Registry / Identity / Attestation"]
+    POLICY["Policy Authoring & Signing"]
+    MODEL["Model Registry / Evaluation / Approval"]
+    RELEASE["Workload & Model Release Manager"]
+    SYNC["Edge Sync Gateway"]
+    OBS["Fleet Observability / Audit"]
+    DOMAIN["L1–L7 Domains / F0 Data Fabric"]
+    FLEET --> RELEASE
+    POLICY --> RELEASE
+    MODEL --> RELEASE
+    SYNC --> DOMAIN
+    OBS --> FLEET
+  end
+
+  subgraph SITE_A["Federated Edge Site A"]
+    EA["Edge Gateway"]
+    ENA["Edge Compute Node(s)"]
+    LDA["Approved Local Sources"]
+    LDA --> EA --> ENA
+  end
+  subgraph SITE_N["Federated Edge Site N"]
+    EN["Edge Gateway"]
+    ENN["Edge Compute / AI Node(s)"]
+    LDN["Approved Local Sources"]
+    LDN --> EN --> ENN
+  end
+
+  RELEASE -->|"signed policy, workload and model packages"| EA
+  RELEASE -->|"signed policy, workload and model packages"| EN
+  ENA -->|"signed, policy-allowed sync batches"| SYNC
+  ENN -->|"signed, policy-allowed sync batches"| SYNC
+  ENA -.->|"health / attestation / model status"| OBS
+  ENN -.->|"health / attestation / model status"| OBS
+
+  TRUST["Zero Trust: unique node identity · mTLS · attestation · scoped policy lease"]
+  TRUST -.-> SITE_A
+  TRUST -.-> SITE_N
+  NOAUTH["No Edge authority for approval, policy authoring, model promotion or external action"]
+  NOAUTH -.-> ENA
+  NOAUTH -.-> ENN
