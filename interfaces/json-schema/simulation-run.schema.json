@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:simulation-run:1.0.0",
+  "title": "KAFIL Reproducible Simulation Run",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "simulationRunId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenarioSetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameterSetRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "executionEnvironment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validationStatus": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resourceProfileRef": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "simulationRunId",
+    "scenarioSetId",
+    "modelVersion",
+    "parameterSetRef",
+    "seed",
+    "executionEnvironment",
+    "startedAt",
+    "validationStatus"
+  ]
+}
