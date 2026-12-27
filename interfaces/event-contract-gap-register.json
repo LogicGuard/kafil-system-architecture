@@ -33,7 +33,31 @@
     "distinctServiceProducedEventNames": 37,
     "serviceProducedEventsMappedToAsyncApi": 11,
     "serviceProducedEventsNotInAsyncApi": 26,
-    "asyncApiDomainMessagesWithoutServiceProducerMapping": 2
+    "asyncApiDomainMessagesWithoutServiceProducerMapping": 2,
+    "asyncApiDomainChannelKeys": [
+      "sourceRecordRegistered",
+      "ingestionCompleted",
+      "evidencePackagePublished",
+      "entitySnapshotPublished",
+      "analysisPackagePublished",
+      "decisionContextApproved",
+      "simulationRequested",
+      "simulationCompleted",
+      "simulationResultPublished",
+      "workflowStateChanged",
+      "alertRaised",
+      "alertResolved",
+      "incidentDeclared"
+    ],
+    "asyncApiEdgeChannelKeys": [
+      "edgeNodeStatus",
+      "edgeNodeAttested",
+      "edgePolicyBundlePublished",
+      "edgeModelReleaseApproved",
+      "edgeInferenceResultPublished",
+      "edgeSyncBatchReceived",
+      "edgeNodeQuarantined"
+    ]
   },
   "candidateServiceProducedEvents": [
     "AgentExperimentCompleted",
