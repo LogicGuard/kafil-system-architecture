@@ -486,11 +486,10 @@
       ],
       "implementationGate": "ALLOWED_WITH_GUARDS",
       "boundary": "Distinguish source evidence, model inference, assumptions, confidence and limitations.",
-      "aggregateRoots": [
-        "ExplanationPackage"
-      ],
+      "aggregateRoots": [],
       "ownedDataProducts": [
-        "AttributionRecord"
+        "AttributionRecord",
+        "ExplanationPackage"
       ],
       "producedLogicalEvents": [
         "ExplanationPublished"
@@ -934,11 +933,10 @@
       ],
       "implementationGate": "ALLOWED_WITH_GUARDS",
       "boundary": "Human-facing situational awareness and coordination only.",
-      "aggregateRoots": [
-        "WorkspaceView"
-      ],
+      "aggregateRoots": [],
       "ownedDataProducts": [
-        "UserPreference"
+        "UserPreference",
+        "WorkspaceView"
       ],
       "producedLogicalEvents": [
         "WorkspaceStateUpdated"
