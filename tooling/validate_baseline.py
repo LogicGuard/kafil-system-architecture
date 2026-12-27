@@ -373,6 +373,55 @@ def main() -> int:
         check(len(service_slo_rows) == 28, f"Expected 28 service SLO rows; found {len(service_slo_rows)}")
         check(all(row.get("evidence_status") == "NOT_MEASURED" and row.get("approval_status") == "NOT_APPROVED" for row in service_slo_rows),
               "Service SLOs must remain unmeasured and unapproved until evidence exists")
+        check(len(service_gate_conformance) == 28,
+              f"Expected 28 service/module gate conformance rows; found {len(service_gate_conformance)}")
+        conformance_ids = {row.get("candidate_service_id") for row in service_gate_conformance}
+        check(conformance_ids == candidate_ids,
+              "Service/module gate conformance register does not match the candidate service catalogue")
+        conformance_counts = {}
+        for row in service_gate_conformance:
+            status = row.get("conformance_status")
+            conformance_counts[status] = conformance_counts.get(status, 0) + 1
+        check(conformance_counts == {
+            "MIXED_MODULE_GATES": 6,
+            "RESTRICTED_SOURCE_TRACE_ONLY": 2,
+            "HOMOGENEOUS_GATE_MATCH": 15,
+            "SERVICE_MODULE_GATE_LABEL_MISMATCH": 5,
+        }, f"Unexpected service/module gate conformance counts: {conformance_counts}")
+        check(len(service_dependency_rows) == 28 and
+              {row.get("service_id") for row in service_dependency_rows} == candidate_ids,
+              "Service dependency matrix must have exactly one row for each of the 28 candidates")
+        crosswalk_by_source = {row.get("source_module_id"): row for row in crosswalk}
+        expected_fus_mapping = {
+            "M2": "KAFIL-SVC-FUS-06",
+            "M2-E": "KAFIL-SVC-FUS-06",
+            "M2-C": "KAFIL-SVC-FUS-07",
+            "M2-A": "KAFIL-SVC-FUS-02",
+            "M2-F": "KAFIL-SVC-FUS-02",
+            "M2-D": "KAFIL-SVC-FUS-01",
+        }
+        check(all(crosswalk_by_source.get(module, {}).get("candidate_service_id") == service
+                  for module, service in expected_fus_mapping.items()),
+              "FUS source-module to candidate-service mapping is inconsistent")
+        profile_by_id_for_fus = {x.get("serviceId"): x for x in profiles}
+        for service_id in ("KAFIL-SVC-FUS-01", "KAFIL-SVC-FUS-02"):
+            profile = profile_by_id_for_fus.get(service_id, {})
+            check(profile.get("boundaryDisposition") == "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
+                  and not profile.get("aggregateRoots")
+                  and not profile.get("ownedDataProducts")
+                  and not profile.get("consumedLogicalEvents")
+                  and not profile.get("candidateDependencies"),
+                  f"{service_id} must remain a restricted source-trace placeholder")
+        for service_id in ("KAFIL-SVC-FUS-05", "KAFIL-SVC-KNW-01"):
+            profile = profile_by_id_for_fus.get(service_id, {})
+            check("EntitySnapshotPublished" not in profile.get("consumedLogicalEvents", [])
+                  and "KAFIL-SVC-FUS-01" not in profile.get("candidateDependencies", []),
+                  f"{service_id} must not consume the restricted FUS-01 EntitySnapshotPublished candidate")
+        fus05 = profile_by_id_for_fus.get("KAFIL-SVC-FUS-05", {})
+        check("GraphProjectionPublished" in fus05.get("consumedLogicalEvents", [])
+              and "KAFIL-SVC-FUS-06" in fus05.get("candidateDependencies", []),
+              "FUS-05 must reference only the proposed FUS-06 graph projection path")
+
         print(f"PASS service profiles: {len(profiles)} candidate services; {len(f0_profiles)} F0 capabilities; dependencies resolved; {len(service_slo_rows)} SLO placeholders")
 
     # Enriched module catalogue.
