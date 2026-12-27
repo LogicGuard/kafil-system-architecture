@@ -1,27 +1,27 @@
 {
   "registerId": "KAFIL-EDGE-ALLOC-0001",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "PROPOSED_EDGE_CAPABILITY_ALLOCATION",
-  "sourceServiceCount": 28,
+  "sourceServiceCount": 32,
   "edgeServiceProfiles": [
     {
       "serviceId": "KAFIL-SVC-COL-01",
-      "name": "Source Intake & Registration",
-      "sourceModules": "M1;M1-A;M1-B;M1-C;M1-I;M1-J;M1-K",
+      "name": "Restricted Policy & Designation Monitoring — Source Trace Only",
+      "sourceModules": "M1;M1-A;M1-B;M1-C;M1-J;M1-K",
       "edgeMode": "CENTRAL_ONLY",
       "eligibility": "NOT_ALLOCATED",
-      "allowedScope": "No Edge allocation while this service boundary contains restricted source modules; re-evaluate only after a separately approved split.",
-      "constraints": "Restricted module gate applies to the whole current candidate boundary.",
+      "allowedScope": "Restricted source trace only; no Edge acquisition or inference path is proposed.",
+      "constraints": "No operational service, no Edge runtime, no local cache or processing.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
       "serviceId": "KAFIL-SVC-COL-02",
-      "name": "Trade & Economic Observation",
-      "sourceModules": "M1-D;M1-E;M1-F;M1-G;M1-H",
+      "name": "Restricted Maritime & Crypto Observation — Source Trace Only",
+      "sourceModules": "M1-D;M1-H",
       "edgeMode": "CENTRAL_ONLY",
       "eligibility": "NOT_ALLOCATED",
-      "allowedScope": "No Edge allocation while this service boundary contains restricted source modules; re-evaluate only after a separately approved split.",
-      "constraints": "Restricted module gate applies to the whole current candidate boundary.",
+      "allowedScope": "Restricted source trace only; no Edge acquisition or inference path is proposed.",
+      "constraints": "No operational service, no Edge runtime, no local cache or processing.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
@@ -282,6 +282,46 @@
       "eligibility": "NOT_ALLOCATED",
       "allowedScope": "No Edge deployment or local data copy is proposed; central aggregate analysis only pending explicit site approval.",
       "constraints": "No transaction-level/person-level data or payment routing/control; no bypass/evasion functionality.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-03",
+      "name": "Global Standards & Regulatory Change Monitor",
+      "sourceModules": "M1-I",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Guarded public/authorized standards and regulatory monitoring only; no Edge allocation until data and site qualification.",
+      "constraints": "No person designation prediction, targeted profiling or legal determination.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-04",
+      "name": "Sales Channel Aggregate Analytics",
+      "sourceModules": "M1-E",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Aggregate commercial indicators only; no customer-level data or Edge copy is approved.",
+      "constraints": "No customer/person/account identifiers, vessel or shipment tracking.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-05",
+      "name": "Technology Market & Patent Trend Monitor",
+      "sourceModules": "M1-F",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Public/authorized sector trends only; no Edge deployment or local cache is allocated.",
+      "constraints": "No person/owner tracing, target ranking or exploitability ranking.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-06",
+      "name": "Economic Infrastructure Resilience Indicators",
+      "sourceModules": "M1-G",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Coarse-grained aggregate resilience indicators only; no local operational geography or Edge copy.",
+      "constraints": "No precise vulnerable-point coordinates, operational timing or disruption optimization.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     }
   ],
