@@ -12,8 +12,12 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 
 | Candidate service | Context | Layer | Source modules | Gate |
 |---|---|---|---|---|
-| `KAFIL-SVC-COL-01` Source Intake & Registration | BC-COL | L1 | M1, M1-A, M1-B, M1-C, M1-I, M1-J, M1-K | `RESTRICTED_REDESIGN` |
-| `KAFIL-SVC-COL-02` Trade & Economic Observation | BC-COL | L1 | M1-D, M1-E, M1-F, M1-G, M1-H | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-COL-01` Restricted Policy & Designation Monitoring — Source Trace Only | BC-COL | L1 | M1, M1-A, M1-B, M1-C, M1-J, M1-K | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-COL-02` Restricted Maritime & Crypto Observation — Source Trace Only | BC-COL | L1 | M1-D, M1-H | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-COL-03` Global Standards & Regulatory Change Monitor | BC-COL | L1 | M1-I | `ALLOWED_WITH_GUARDS` |
+| `KAFIL-SVC-COL-04` Sales Channel Aggregate Analytics | BC-COL | L1 | M1-E | `ALLOWED_WITH_GUARDS` |
+| `KAFIL-SVC-COL-05` Technology Market & Patent Trend Monitor | BC-COL | L1 | M1-F | `ALLOWED_WITH_GUARDS` |
+| `KAFIL-SVC-COL-06` Economic Infrastructure Resilience Indicators | BC-COL | L1 | M1-G | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-FUS-01` Entity & Record Resolution — Restricted Source Trace | BC-FUS | L2 | M2-D | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-FUS-02` Restricted Graph/Risk Scope — Source Trace Only | BC-FUS | L2 | M2-A, M2-F | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-FUS-03` Trade Flow Analysis | BC-FUS | L2 | M2-B | `ALLOWED_WITH_GUARDS` |
@@ -41,9 +45,13 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 | `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | M7-G, M7-I | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-OPS-05` Alert & Incident Management | BC-OPS | L7 | M7-H | `RESTRICTED_REDESIGN` |
 
-**Coverage:** 68 of 69 source modules are mapped to 28 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
+**Coverage:** 68 of 69 source modules are mapped to 32 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
 
-## 3. Cross-cutting F0 service candidates
+## 3. Collection boundary decision
+
+COL-01 and COL-02 are retained as restricted source-trace placeholders with no operational endpoints, event publishers, data stores, or Edge placement. M1-I, M1-E, M1-F and M1-G are moved to COL-03 through COL-06 as independent aggregate/read-model candidates. These four candidates have no approved source, schema, consumer, event or runtime contracts. The existing Source Intake prototype is not evidence that the restricted COL-01/COL-02 source modules have an operational service boundary.
+
+## 4. Cross-cutting F0 service candidates
 
 | Candidate capability | Responsibility | Status |
 |---|---|---|
@@ -58,7 +66,7 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 
 F0 provides horizontal platform capabilities. It must not become an ownerless shared database or a single service that owns every domain's business data.
 
-## 4. Service boundary rules
+## 5. Service boundary rules
 
 A candidate may be split or merged only after evaluating:
 - bounded context and domain language;
