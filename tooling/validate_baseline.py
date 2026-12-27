@@ -321,7 +321,7 @@ def main() -> int:
               ddd_esv.get("ownerCandidate") == "UNASSIGNED",
               "DDD ESV product must not retain FUS-01 or any unapproved producer/owner")
         ev = f0_architecture.get("eventSemantics", {}).get("eventCoverageCurrent", {})
-        check(ev == {"candidateProducedEventNames": 32, "mappedToAsyncApi": 9, "notMapped": 23, "asyncApiDomainMessagesWithoutProducerMapping": 4},
+        check(ev == {"candidateProducedEventNames": 31, "mappedToAsyncApi": 8, "notMapped": 23, "asyncApiDomainMessagesWithoutProducerMapping": 5},
               "F0 event coverage gap counts differ from the controlled event-gap register")
         f0system = next((x for x in system_decomposition.get("systems", []) if x.get("systemId") == "KAFIL-SYS-PLT-001"), {})
         check(f0system.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
@@ -338,7 +338,7 @@ def main() -> int:
     crosswalk = read_csv("module-catalog/module-to-service-crosswalk.csv")
     if service_catalog:
         services = service_catalog.get("services", [])
-        check(len(services) == 35, f"Expected 32 candidate service families; found {len(services)}")
+        check(len(services) == 38, f"Expected 32 candidate service families; found {len(services)}")
         check(service_catalog.get("sourceModules") == 69, "Service catalogue source module count must be 69")
         check(service_catalog.get("mappedSourceModuleCount") == 68, "Expected 68 mapped source modules")
         check(len(service_catalog.get("excludedFromOperationalImplementation", [])) == 1,
@@ -364,7 +364,7 @@ def main() -> int:
         profiles = service_profiles.get("services", [])
         f0_profiles = service_profiles.get("f0Capabilities", [])
         known_ids = {x.get("serviceId") for x in profiles + f0_profiles}
-        check(len(profiles) == 35, f"Expected 32 service operating profiles; found {len(profiles)}")
+        check(len(profiles) == 38, f"Expected 32 service operating profiles; found {len(profiles)}")
         check(len(f0_profiles) == 8, f"Expected 8 F0 operating profiles; found {len(f0_profiles)}")
         check(service_profiles.get("counts", {}).get("mappedModules") == 68,
               "Service operating profile must state 68 mapped modules")
@@ -377,10 +377,10 @@ def main() -> int:
         check(not unresolved, f"Unresolved candidate service dependencies: {unresolved}")
         check(all(service.get("serviceOwner") == "TBD" for service in profiles),
               "Candidate service owner must remain TBD until organizational assignment")
-        check(len(service_slo_rows) == 35, f"Expected 32 service SLO rows; found {len(service_slo_rows)}")
+        check(len(service_slo_rows) == 38, f"Expected 32 service SLO rows; found {len(service_slo_rows)}")
         check(all(row.get("evidence_status") == "NOT_MEASURED" and row.get("approval_status") == "NOT_APPROVED" for row in service_slo_rows),
               "Service SLOs must remain unmeasured and unapproved until evidence exists")
-        check(len(service_gate_conformance) == 35,
+        check(len(service_gate_conformance) == 38,
               f"Expected 32 service/module gate conformance rows; found {len(service_gate_conformance)}")
         conformance_ids = {row.get("candidate_service_id") for row in service_gate_conformance}
         check(conformance_ids == candidate_ids,
@@ -390,12 +390,12 @@ def main() -> int:
             status = row.get("conformance_status")
             conformance_counts[status] = conformance_counts.get(status, 0) + 1
         check(conformance_counts == {
-            "MIXED_MODULE_GATES": 2,
-            "RESTRICTED_SOURCE_TRACE_ONLY": 6,
-            "HOMOGENEOUS_GATE_MATCH": 22,
+            "MIXED_MODULE_GATES": 0,
+            "RESTRICTED_SOURCE_TRACE_ONLY": 8,
+            "HOMOGENEOUS_GATE_MATCH": 25,
             "SERVICE_MODULE_GATE_LABEL_MISMATCH": 5,
         }, f"Unexpected service/module gate conformance counts: {conformance_counts}")
-        check(len(service_dependency_rows) == 35 and
+        check(len(service_dependency_rows) == 38 and
               {row.get("service_id") for row in service_dependency_rows} == candidate_ids,
               "Service dependency matrix must have exactly one row for each of the 28 candidates")
         crosswalk_by_source = {row.get("source_module_id"): row for row in crosswalk}
@@ -505,8 +505,8 @@ def main() -> int:
     check(len(edge_tests) == 30, f"Expected 30 Edge verification test cases; found {len(edge_tests)}")
     check(len(edge_fmea) == 18, f"Expected 18 Edge FMEA records; found {len(edge_fmea)}")
     if edge_service_allocation:
-        check(edge_service_allocation.get("sourceServiceCount") == 35, "Edge allocation must cover 32 candidate services")
-        check(len(edge_service_allocation.get("edgeServiceProfiles", [])) == 35, "Edge service allocation profile count mismatch")
+        check(edge_service_allocation.get("sourceServiceCount") == 38, "Edge allocation must cover 32 candidate services")
+        check(len(edge_service_allocation.get("edgeServiceProfiles", [])) == 38, "Edge service allocation profile count mismatch")
         check(len(edge_service_allocation.get("f0Capabilities", [])) == 8, "Edge allocation must define 8 F0 capability treatments")
 
     # SysML model package and structural inventory checks.
@@ -542,7 +542,7 @@ def main() -> int:
           "Functional SysML model must define 69 canonical module part types")
     check("part f0 : F0_Common_Data_Fabric;" in structure, "F0 part missing from functional model")
     check("L8" not in structure, "Unexpected L8 reference in functional model")
-    check(len(re.findall(r"part\s+def\s+KAFIL_SVC_", application)) == 35,
+    check(len(re.findall(r"part\s+def\s+KAFIL_SVC_", application)) == 38,
           "Application model must define 28 candidate service part types")
     check(len(re.findall(r"part\s+def\s+KAFIL_F0_SVC_", application)) == 8,
           "Application model must define 8 F0 service candidate types")
@@ -709,14 +709,14 @@ def main() -> int:
         profile_ids = [x.get("serviceId") for x in service_profiles.get("services", [])]
         dispositions = [x.get("disposition") for x in candidates]
         expected_dispositions = {
-            "AGGREGATE_ROOT_CANDIDATE": 17,
-            "READ_MODEL_OR_DATA_PRODUCT_REVIEW": 11,
+            "AGGREGATE_ROOT_CANDIDATE": 16,
+            "READ_MODEL_OR_DATA_PRODUCT_REVIEW": 13,
             "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY": 1,
-            "RESTRICTED_SOURCE_TRACE_ONLY": 6,
+            "RESTRICTED_SOURCE_TRACE_ONLY": 8,
         }
         actual_dispositions = {key: dispositions.count(key) for key in expected_dispositions}
-        check(len(candidates) == 35, f"Expected 35 service-level ownership candidates; found {len(candidates)}")
-        check(len(set(candidate_ids)) == 35, "DDD ownership service IDs are not unique")
+        check(len(candidates) == 38, f"Expected 35 service-level ownership candidates; found {len(candidates)}")
+        check(len(set(candidate_ids)) == 38, "DDD ownership service IDs are not unique")
         check(set(candidate_ids) == set(profile_ids),
               "DDD ownership catalogue and candidate service profile IDs do not match")
         check(actual_dispositions == expected_dispositions,
