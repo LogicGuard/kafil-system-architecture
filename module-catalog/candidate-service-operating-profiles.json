@@ -1,9 +1,9 @@
 {
   "catalogId": "KAFIL-CAT-SERVICE-PROFILES-0001",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "PROPOSED_CANDIDATE_OPERATING_PROFILES",
   "counts": {
-    "candidateServices": 28,
+    "candidateServices": 32,
     "mappedModules": 68,
     "sourceModules": 69,
     "f0Capabilities": 8
@@ -18,7 +18,7 @@
   "services": [
     {
       "serviceId": "KAFIL-SVC-COL-01",
-      "serviceName": "Source Intake & Registration",
+      "serviceName": "Restricted Policy & Designation Monitoring — Source Trace Only",
       "contextCandidate": "BC-COL",
       "primaryLayer": "L1",
       "sourceModuleIds": [
@@ -26,25 +26,17 @@
         "M1-A",
         "M1-B",
         "M1-C",
-        "M1-I",
         "M1-J",
         "M1-K"
       ],
       "implementationGate": "RESTRICTED_REDESIGN",
-      "boundary": "Authorized public/contracted sources; aggregate policy and regulatory monitoring only.",
-      "aggregateRoots": [
-        "SourceRecord"
-      ],
-      "ownedDataProducts": [
-        "IngestionJob"
-      ],
-      "producedLogicalEvents": [
-        "SourceRecordRegistered",
-        "IngestionCompleted"
-      ],
+      "boundary": "Restricted political/designation and related monitoring modules are preserved as source references only; no operational monitoring, prediction, profile, ingestion feed or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
       "consumedLogicalEvents": [],
       "candidateDependencies": [],
-      "runtimeProfile": "ingestion API / event producer",
+      "runtimeProfile": "restricted source trace only; no runtime",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
@@ -56,34 +48,30 @@
       "status": "CANDIDATE_PROFILE_NOT_APPROVED",
       "externalDependencies": [
         "Approved source systems and authorized provider adapters"
-      ]
+      ],
+      "heldCandidateEvents": [
+        "SourceRecordRegistered",
+        "IngestionCompleted"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "serviceId": "KAFIL-SVC-COL-02",
-      "serviceName": "Trade & Economic Observation",
+      "serviceName": "Restricted Maritime & Crypto Observation — Source Trace Only",
       "contextCandidate": "BC-COL",
       "primaryLayer": "L1",
       "sourceModuleIds": [
         "M1-D",
-        "M1-E",
-        "M1-F",
-        "M1-G",
         "M1-H"
       ],
       "implementationGate": "RESTRICTED_REDESIGN",
-      "boundary": "Aggregate economic, trade and resilience indicators; no covert or targeted tracking.",
-      "aggregateRoots": [
-        "ObservationBatch"
-      ],
-      "ownedDataProducts": [
-        "ObservationRecord"
-      ],
-      "producedLogicalEvents": [
-        "ObservationBatchPublished"
-      ],
+      "boundary": "M1-D and M1-H remain restricted source references only; no vessel/wallet tracing, entity attribution, operational observation feed, endpoint or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
       "consumedLogicalEvents": [],
       "candidateDependencies": [],
-      "runtimeProfile": "batch/stream producer",
+      "runtimeProfile": "restricted source trace only; no runtime",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
@@ -95,7 +83,11 @@
       "status": "CANDIDATE_PROFILE_NOT_APPROVED",
       "externalDependencies": [
         "Approved licensed/public aggregate economic and trade datasets"
-      ]
+      ],
+      "heldCandidateEvents": [
+        "ObservationBatchPublished"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-01",
@@ -1103,6 +1095,124 @@
       "consumedLogicalEvents": [],
       "candidateDependencies": [],
       "runtimeProfile": "batch aggregate analytics; no direct payment-system control path",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-03",
+      "serviceName": "Global Standards & Regulatory Change Monitor",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-I"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Monitor publicly available or contractually authorized standards and regulatory changes; publish versioned, source-linked change summaries and effective dates. No person designation prediction, targeted profiling, legal determination or enforcement action.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "StandardsDeltaProduct"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "central analytical product generation; source contracts, persistence and delivery path TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-04",
+      "serviceName": "Sales Channel Aggregate Analytics",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-E"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Produce sector/channel-level sales volume, price and trend aggregates from authorized commercial datasets. No customer/person/account identifiers, vessel or shipment tracking, individual behavior profiling or channel disruption recommendations.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "SalesChannelAggregate",
+        "ChannelHealthIndicator"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "central analytical product generation; source contracts, persistence and delivery path TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-05",
+      "serviceName": "Technology Market & Patent Trend Monitor",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-F"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Analyze public patents, publications and authorized commercial aggregates at sector/technology-class level. No person/owner tracing, exploitability ranking, target lists, covert supply-chain collection or procurement/bypass instructions.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "TechnologyTrendAggregate",
+        "SectorDependencyIndicator"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "central analytical product generation; source contracts, persistence and delivery path TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-06",
+      "serviceName": "Economic Infrastructure Resilience Indicators",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-G"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Publish coarse-grained, aggregate economic and infrastructure dependency/resilience indicators from approved public or contracted data. No precise vulnerable-point coordinates, operational timing, individual/vehicle tracking or disruption optimization.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "InfrastructureResilienceIndicator"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "central analytical product generation; source contracts, persistence and delivery path TBD",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
