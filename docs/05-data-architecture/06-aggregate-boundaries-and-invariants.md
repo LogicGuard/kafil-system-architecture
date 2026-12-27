@@ -1,7 +1,7 @@
 # Aggregate Boundaries, Ownership and Invariants
 
 - Document ID: `KAFIL-ARCH-DATA-0006`
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: Proposed DDD aggregate model
 
 ## 1. Aggregate design principles
@@ -75,3 +75,17 @@ Use canonical IDs and immutable version references. Never duplicate the authorit
 4. HOLD is a protected state and only an authenticated human authority may resume after revalidation.
 5. STOP is terminal for the workflow instance.
 6. Rejected/held/approved states remain auditable.
+
+
+## 8. Service-level ownership reconciliation
+
+The earlier 15-root conceptual catalogue is preserved; it is not replaced by the 26 candidate service profiles. The service profiles use a finer decomposition and include objects that may be read models or published products rather than aggregates.
+
+See:
+- [DDD ownership reconciliation](../../module-catalog/ddd-ownership-reconciliation.json)
+- [Domain model realization and ownership](../04-logical-architecture/06-domain-model-realization-and-ownership.md)
+- [ADR-010](../../architecture-decisions/ADR-010-aggregate-and-data-product-authority.md)
+
+Current review disposition: 22 aggregate-root candidates, three read-model/data-product reviews and one policy ownership conflict across the 26 service profiles. These are all proposed, not accepted. The 15 legacy context-level root names and three cross-cutting governance candidates remain preserved as separate inventories.
+
+Policy bundles remain centrally authored, signed, approved and revoked. OPS-02 is a runtime evaluation/enforcement candidate, not an authoring authority. ESV remains a separate immutable read-only product pending ADR-003.
