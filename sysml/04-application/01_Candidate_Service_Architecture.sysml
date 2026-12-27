@@ -97,8 +97,11 @@ package KAFIL_Application_Architecture {
     // KAFIL-SVC-DEC-01 | BC-DEC | source modules M7, M4-G
     part def KAFIL_SVC_DEC_01 :> KAFIL_ServiceEndpoint;
 
-    // KAFIL-SVC-DEC-02 | BC-DEC | source modules M5, M4-A, M4-B, M4-C, M4-E
-    part def KAFIL_SVC_DEC_02 :> KAFIL_ServiceEndpoint;
+    // KAFIL-SVC-DEC-02 | BC-DEC | M5, M4-A | restricted source trace only
+    part def KAFIL_SVC_DEC_02 :> KAFIL_RestrictedServicePlaceholder;
+
+    // KAFIL-SVC-DEC-05 | BC-DEC | M4-B, M4-C, M4-E | proposed guarded multi-criteria evaluation
+    part def KAFIL_SVC_DEC_05 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-DEC-03 | BC-DEC | source modules M4-D
     part def KAFIL_SVC_DEC_03 :> KAFIL_ServiceEndpoint;
@@ -127,8 +130,14 @@ package KAFIL_Application_Architecture {
     // KAFIL-SVC-SIM-05 | BC-SIM | source modules M6-E
     part def KAFIL_SVC_SIM_05 :> KAFIL_ServiceEndpoint;
 
-    // KAFIL-SVC-OPS-01 | BC-OPS | source modules M9, M7-A, M7-C, M7-F
-    part def KAFIL_SVC_OPS_01 :> KAFIL_ServiceEndpoint;
+    // KAFIL-SVC-OPS-01 | BC-OPS | M7-A, M7-C | restricted source trace only
+    part def KAFIL_SVC_OPS_01 :> KAFIL_RestrictedServicePlaceholder;
+
+    // KAFIL-SVC-OPS-06 | BC-OPS | M7-F | human-governed exercise coordination
+    part def KAFIL_SVC_OPS_06 :> KAFIL_ServiceEndpoint;
+
+    // KAFIL-SVC-OPS-07 | BC-OPS | M9 | authorized defensive exercise validation only
+    part def KAFIL_SVC_OPS_07 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-OPS-02 | BC-OPS | source modules M7-B
     part def KAFIL_SVC_OPS_02 :> KAFIL_ServiceEndpoint;
@@ -201,6 +210,7 @@ package KAFIL_Application_Architecture {
         part dec_02 : KAFIL_SVC_DEC_02; // Option Evaluation & Risk
         part dec_03 : KAFIL_SVC_DEC_03; // Decision Explainability
         part dec_04 : KAFIL_SVC_DEC_04; // Decision Record & Audit
+        part dec_05 : KAFIL_SVC_DEC_05; // Governed Multi-Criteria Option Evaluation
     }
 
     part def BC_Planning {
@@ -222,6 +232,8 @@ package KAFIL_Application_Architecture {
         part ops_03 : KAFIL_SVC_OPS_03; // Operator Workspace
         part ops_04 : KAFIL_SVC_OPS_04; // Operational Audit & Review
         part ops_05 : KAFIL_SVC_OPS_05; // Alert & Incident Management
+        part ops_06 : KAFIL_SVC_OPS_06; // Human-Governed Team Exercise Coordination
+        part ops_07 : KAFIL_SVC_OPS_07; // Authorized Defensive Exercise Validation
     }
 
     part def F0_CrossCutting_Services {
