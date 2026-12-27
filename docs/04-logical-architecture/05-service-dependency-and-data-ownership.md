@@ -6,7 +6,7 @@
 
 ## 1. Interpretation
 
-This matrix adds data and event ownership to the candidate microservice decomposition. Every row is a candidate boundary. Aggregate roots, dependencies, and event names are design proposals, not deployed contracts. Service scope is the intersection of service and module gates; mixed-gate services remain non-deployable. FUS-01/FUS-02 and COL-01/COL-02 are restricted source-trace placeholders with no operational endpoints or producer events.
+This matrix adds data and event ownership to the candidate microservice decomposition. Every row is a candidate boundary. Aggregate roots, dependencies, and event names are design proposals, not deployed contracts. Service scope is the intersection of service and module gates; mixed-gate services remain non-deployable. KNW-02/03 are restricted source-trace placeholders; KNW-04/05/06 are independent candidates with no live producer or consumer contracts. FUS-01/FUS-02 and COL-01/COL-02 are restricted source-trace placeholders with no operational endpoints or producer events.
 
 ## 2. Candidate service profiles
 
@@ -26,9 +26,12 @@ This matrix adds data and event ownership to the candidate microservice decompos
 | `KAFIL-SVC-FUS-06` Aggregate Network & Temporal Projection | BC-FUS | L2 | Read model: GraphProjection / TemporalRelation | GraphProjectionPublished (candidate; not in AsyncAPI) | No approved upstream producer contract yet |
 | `KAFIL-SVC-FUS-07` Payment Rail Capacity & Resilience Analytics | BC-FUS | L2 | Read model: PaymentRailCapacityAssessment | No event assigned | Approved aggregate datasets; no transaction-level feed |
 | `KAFIL-SVC-KNW-01` Hypothesis & Causal Analysis | BC-KNW | L3 | AnalysisCase | AnalysisPackagePublished | FUS-05 |
-| `KAFIL-SVC-KNW-02` Pattern & Trend Knowledge | BC-KNW | L3 | PatternRecord | KnowledgeProductPublished | FUS-05, KNW-01 |
-| `KAFIL-SVC-KNW-03` Systemic Risk & Resilience Analysis | BC-KNW | L3 | RiskAssessment | RiskAssessmentPublished | FUS-05, KNW-01, KNW-02 |
-| `KAFIL-SVC-DEC-01` Decision Case & Workbench | BC-DEC | L4 | DecisionCase | DecisionCaseOpened, DecisionReviewCompleted | KNW-01, KNW-03, OPS-02 |
+| `KAFIL-SVC-KNW-02` Restricted Pattern Library — Source Trace Only | BC-KNW | L3 | — | — (held) | — |
+| `KAFIL-SVC-KNW-03` Restricted Adversarial & Threat Analysis — Source Trace Only | BC-KNW | L3 | — | — (held) | — |
+| `KAFIL-SVC-KNW-04` Governed Theory & Invariant Extraction | BC-KNW | L3 | TheoryInvariantProduct (read model) | No event assigned | FUS-05 evidence product; contract TBD |
+| `KAFIL-SVC-KNW-05` Long-Horizon Trend Analysis | BC-KNW | L3 | LongHorizonTrendSeries (read model) | No event assigned | FUS-05 evidence product; contract TBD |
+| `KAFIL-SVC-KNW-06` Authorized Defensive Vulnerability Assessment | BC-KNW | L3 | DefensiveVulnerabilityFinding (read model) | No event assigned | FUS-05 evidence; authorized scope proof required |
+| `KAFIL-SVC-DEC-01` Decision Case & Workbench | BC-DEC | L4 | DecisionCase | DecisionCaseOpened, DecisionReviewCompleted | KNW-01, OPS-02; no RiskAssessmentPublished producer is currently authorized |
 | `KAFIL-SVC-DEC-02` Option Evaluation & Risk | BC-DEC | L4 | OptionSet | OptionsEvaluated | KNW-01, KNW-03, OPS-02 |
 | `KAFIL-SVC-DEC-03` Decision Explainability | BC-DEC | L4 | ExplanationPackage | ExplanationPublished | FUS-05, KNW-01, DEC-02 |
 | `KAFIL-SVC-DEC-04` Decision Record & Audit | BC-DEC | L4 | DecisionRecord | DecisionRecorded, DecisionRecordCorrected | DEC-01, OPS-02, OPS-04 |
