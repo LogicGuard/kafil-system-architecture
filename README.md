@@ -46,7 +46,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 ### Interfaces and integration
 - 30 draft JSON Schemas.
 - OpenAPI 3.1 logical API contract: 31 paths.
-- AsyncAPI 3.0 logical event contract: 20 channels.
+- AsyncAPI 3.0 logical event contract: 20 channels (13 domain messages + 7 Edge messages).
+- Event coverage gap register: 37 distinct produced event names across 26 candidate services; 11 mapped to current AsyncAPI, 26 not yet represented, and two AsyncAPI domain messages lack a candidate-service producer mapping.
 - Central–Edge interface control and seven Edge event families are included.
 - All API paths and event addresses are logical drafts; no endpoint or broker topic is provisioned.
 - Dedicated OpenAPI/AsyncAPI conformance validators and provider/consumer contract test fixtures remain pending.
@@ -126,6 +127,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | JSON Schema drafts (30) | [interfaces/json-schema](interfaces/json-schema) |
 | OpenAPI 3.1 logical API | [kafil-platform.openapi.yaml](interfaces/openapi/kafil-platform.openapi.yaml) |
 | AsyncAPI 3.0 event catalogue | [kafil-events.asyncapi.yaml](interfaces/asyncapi/kafil-events.asyncapi.yaml) |
+| Event coverage gap register | [event-contract-gap-register.json](interfaces/event-contract-gap-register.json) |
 | Diagram index | [docs/diagrams/README.md](docs/diagrams/README.md) |
 | Architecture issue register | [architecture-issue-register.md](validation/architecture-issue-register.md) |
 
