@@ -76,27 +76,24 @@
     },
     {
       "candidateServiceId": "KAFIL-SVC-FUS-01",
-      "name": "Entity & Record Resolution",
+      "name": "Entity & Record Resolution — Restricted Source Trace",
       "proposedBoundedContext": "BC-FUS",
       "primaryFunctionalLayer": "L2",
       "sourceModuleIds": [
         "M2-D"
       ],
-      "responsibility": "Resolve duplicate legal-entity and non-person system records with confidence and provenance.",
-      "candidateOwnedData": [
-        "EntityRecord",
-        "EntityLink",
-        "ResolutionCase"
-      ],
+      "responsibility": "Preserve the source reference for restricted module M2-D only. No operational entity resolution, matching, merge/split, API, data store or deployable runtime is defined.",
+      "candidateOwnedData": [],
       "candidateEvents": [
         "EntitySnapshotPublished"
       ],
-      "deploymentProfile": "Stateful domain service; isolated write model",
+      "deploymentProfile": "NOT_APPLICABLE_RESTRICTED_SOURCE_TRACE_ONLY",
       "implementationGate": "RESTRICTED_REDESIGN",
-      "implementationBoundary": "Corporate/legal-entity and system-record deduplication only; no natural-person identity resolution.",
+      "implementationBoundary": "RESTRICTED_REDESIGN; source trace only. No person-level identity processing or operational entity-resolution capability.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
-      "status": "CANDIDATE_NOT_APPROVED"
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "candidateServiceId": "KAFIL-SVC-FUS-02",
