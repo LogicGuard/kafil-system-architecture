@@ -1,0 +1,1171 @@
+{
+  "catalogId": "KAFIL-CAT-SERVICE-PROFILES-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED_CANDIDATE_OPERATING_PROFILES",
+  "counts": {
+    "candidateServices": 26,
+    "mappedModules": 68,
+    "sourceModules": 69,
+    "f0Capabilities": 8
+  },
+  "semantics": {
+    "aggregateRoots": "Candidate transactional consistency boundaries; proposed, not accepted.",
+    "events": "Logical event names only. No broker topics or AsyncAPI channels have been provisioned.",
+    "dependencies": "Candidate dependencies requiring contract and failure-mode review; not a runtime topology.",
+    "serviceOwner": "TBD until organizational service ownership is assigned.",
+    "performance": "No numerical SLO is assumed in this catalogue."
+  },
+  "services": [
+    {
+      "serviceId": "KAFIL-SVC-COL-01",
+      "serviceName": "Source Intake & Registration",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1",
+        "M1-A",
+        "M1-B",
+        "M1-C",
+        "M1-I",
+        "M1-J",
+        "M1-K"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Authorized public/contracted sources; aggregate policy and regulatory monitoring only.",
+      "aggregateRoots": [
+        "SourceRecord"
+      ],
+      "ownedDataProducts": [
+        "IngestionJob"
+      ],
+      "producedLogicalEvents": [
+        "SourceRecordRegistered",
+        "IngestionCompleted"
+      ],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [
+        "external approved source adapters"
+      ],
+      "runtimeProfile": "ingestion API / event producer",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-02",
+      "serviceName": "Trade & Economic Observation",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-D",
+        "M1-E",
+        "M1-F",
+        "M1-G",
+        "M1-H"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Aggregate economic, trade and resilience indicators; no covert or targeted tracking.",
+      "aggregateRoots": [
+        "ObservationBatch"
+      ],
+      "ownedDataProducts": [
+        "ObservationRecord"
+      ],
+      "producedLogicalEvents": [
+        "ObservationBatchPublished"
+      ],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [
+        "approved economic and trade datasets"
+      ],
+      "runtimeProfile": "batch/stream producer",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-01",
+      "serviceName": "Entity & Record Resolution",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2-D"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Corporate/legal-entity and system-record deduplication only; no natural-person identity resolution.",
+      "aggregateRoots": [
+        "EntityRecord"
+      ],
+      "ownedDataProducts": [
+        "EntityLink"
+      ],
+      "producedLogicalEvents": [
+        "EntitySnapshotPublished"
+      ],
+      "consumedLogicalEvents": [
+        "SourceRecordRegistered",
+        "ObservationBatchPublished"
+      ],
+      "candidateDependencies": [
+        "FUS-05"
+      ],
+      "runtimeProfile": "stateful domain API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-02",
+      "serviceName": "Graph & Temporal Fusion",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2",
+        "M2-A",
+        "M2-C",
+        "M2-E",
+        "M2-F"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Aggregate systemic/enterprise topology; no target discovery or personal risk scores.",
+      "aggregateRoots": [
+        "GraphProjection"
+      ],
+      "ownedDataProducts": [
+        "TemporalRelation"
+      ],
+      "producedLogicalEvents": [
+        "GraphProjectionPublished"
+      ],
+      "consumedLogicalEvents": [
+        "EntitySnapshotPublished",
+        "ObservationBatchPublished"
+      ],
+      "candidateDependencies": [
+        "FUS-01",
+        "FUS-05"
+      ],
+      "runtimeProfile": "stateful graph read/write boundary",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-03",
+      "serviceName": "Trade Flow Analysis",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2-B"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Aggregate trade statistics and reconciliation with source quality controls.",
+      "aggregateRoots": [
+        "TradeFlowBalance"
+      ],
+      "ownedDataProducts": [
+        "ReconciliationResult"
+      ],
+      "producedLogicalEvents": [
+        "TradeFlowReconciled"
+      ],
+      "consumedLogicalEvents": [
+        "ObservationBatchPublished"
+      ],
+      "candidateDependencies": [
+        "COL-02",
+        "FUS-05"
+      ],
+      "runtimeProfile": "batch analytical worker",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-04",
+      "serviceName": "Multimodal Fusion",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M4",
+        "M2-G"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Privacy filtering, rights-aware media use, provenance and human review.",
+      "aggregateRoots": [
+        "MultimodalObservation"
+      ],
+      "ownedDataProducts": [
+        "FusionResult"
+      ],
+      "producedLogicalEvents": [
+        "FusionResultPublished"
+      ],
+      "consumedLogicalEvents": [
+        "SourceRecordRegistered",
+        "ObservationBatchPublished"
+      ],
+      "candidateDependencies": [
+        "COL-01",
+        "COL-02",
+        "FUS-05"
+      ],
+      "runtimeProfile": "async compute worker",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-05",
+      "serviceName": "Evidence & Lineage",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2-H"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Integrity and provenance only; no evidentiary claims without source quality and chain of custody.",
+      "aggregateRoots": [
+        "EvidencePackage"
+      ],
+      "ownedDataProducts": [
+        "EvidenceReference"
+      ],
+      "producedLogicalEvents": [
+        "EvidencePackagePublished"
+      ],
+      "consumedLogicalEvents": [
+        "FusionResultPublished",
+        "EntitySnapshotPublished",
+        "TradeFlowReconciled"
+      ],
+      "candidateDependencies": [
+        "FUS-01",
+        "FUS-02",
+        "FUS-03",
+        "FUS-04"
+      ],
+      "runtimeProfile": "durable append-oriented domain API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-01",
+      "serviceName": "Hypothesis & Causal Analysis",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-A",
+        "M3-B",
+        "M3-J"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Expose assumptions, evidence support, contradiction, confidence and uncertainty.",
+      "aggregateRoots": [
+        "AnalysisCase"
+      ],
+      "ownedDataProducts": [
+        "Hypothesis"
+      ],
+      "producedLogicalEvents": [
+        "AnalysisPackagePublished"
+      ],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished",
+        "EntitySnapshotPublished"
+      ],
+      "candidateDependencies": [
+        "FUS-05",
+        "FUS-01"
+      ],
+      "runtimeProfile": "async analytics + query API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-02",
+      "serviceName": "Pattern & Trend Knowledge",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-C",
+        "M3-D",
+        "M3-I"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Defensive fraud/compliance typologies and aggregate trends only; no evasion playbooks.",
+      "aggregateRoots": [
+        "PatternRecord"
+      ],
+      "ownedDataProducts": [
+        "TrendSeries"
+      ],
+      "producedLogicalEvents": [
+        "KnowledgeProductPublished"
+      ],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished",
+        "AnalysisPackagePublished"
+      ],
+      "candidateDependencies": [
+        "FUS-05",
+        "KNW-01"
+      ],
+      "runtimeProfile": "batch/stream analytics",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-03",
+      "serviceName": "Systemic Risk & Resilience Analysis",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-E",
+        "M3-F",
+        "M3-G",
+        "M3-H"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Aggregate institutional analysis, high-level policy text analysis and authorized defensive vulnerability assessment only.",
+      "aggregateRoots": [
+        "RiskAssessment"
+      ],
+      "ownedDataProducts": [
+        "ResilienceFinding"
+      ],
+      "producedLogicalEvents": [
+        "RiskAssessmentPublished"
+      ],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished",
+        "KnowledgeProductPublished"
+      ],
+      "candidateDependencies": [
+        "FUS-05",
+        "KNW-01",
+        "KNW-02"
+      ],
+      "runtimeProfile": "scoped analytical service",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-01",
+      "serviceName": "Decision Case & Workbench",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M7",
+        "M4-G"
+      ],
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Human-driven review and sign-off; no autonomous consequential decisions.",
+      "aggregateRoots": [
+        "DecisionCase"
+      ],
+      "ownedDataProducts": [
+        "ReviewTask"
+      ],
+      "producedLogicalEvents": [
+        "DecisionCaseOpened",
+        "DecisionReviewCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "AnalysisPackagePublished",
+        "RiskAssessmentPublished"
+      ],
+      "candidateDependencies": [
+        "KNW-01",
+        "KNW-03",
+        "OPS-02"
+      ],
+      "runtimeProfile": "stateful workflow/API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-02",
+      "serviceName": "Option Evaluation & Risk",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M5",
+        "M4-A",
+        "M4-B",
+        "M4-C",
+        "M4-E"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Lawful compliance and resilience options only; no coercive, lethal, cyber-offensive or targeting options.",
+      "aggregateRoots": [
+        "OptionSet"
+      ],
+      "ownedDataProducts": [
+        "EvaluationResult"
+      ],
+      "producedLogicalEvents": [
+        "OptionsEvaluated"
+      ],
+      "consumedLogicalEvents": [
+        "AnalysisPackagePublished",
+        "RiskAssessmentPublished",
+        "PolicyDecisionRecorded"
+      ],
+      "candidateDependencies": [
+        "KNW-01",
+        "KNW-03",
+        "OPS-02"
+      ],
+      "runtimeProfile": "async deterministic evaluation worker",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-03",
+      "serviceName": "Decision Explainability",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M4-D"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Distinguish source evidence, model inference, assumptions, confidence and limitations.",
+      "aggregateRoots": [
+        "ExplanationPackage"
+      ],
+      "ownedDataProducts": [
+        "AttributionRecord"
+      ],
+      "producedLogicalEvents": [
+        "ExplanationPublished"
+      ],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished",
+        "AnalysisPackagePublished",
+        "OptionsEvaluated"
+      ],
+      "candidateDependencies": [
+        "FUS-05",
+        "KNW-01",
+        "DEC-02"
+      ],
+      "runtimeProfile": "stateless read/compute API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-04",
+      "serviceName": "Decision Record & Audit",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M4-F"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Immutable/auditable records, least privilege and controlled retention.",
+      "aggregateRoots": [
+        "DecisionRecord"
+      ],
+      "ownedDataProducts": [
+        "DecisionAuditEntry"
+      ],
+      "producedLogicalEvents": [
+        "DecisionRecorded",
+        "DecisionRecordCorrected"
+      ],
+      "consumedLogicalEvents": [
+        "DecisionReviewCompleted",
+        "DecisionContextApproved"
+      ],
+      "candidateDependencies": [
+        "DEC-01",
+        "OPS-02",
+        "OPS-04"
+      ],
+      "runtimeProfile": "durable append-oriented domain API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-PLN-01",
+      "serviceName": "Scenario & Robust Planning",
+      "contextCandidate": "BC-PLN",
+      "primaryLayer": "L5",
+      "sourceModuleIds": [
+        "M3",
+        "M5-A",
+        "M5-B",
+        "M5-C",
+        "M5-D",
+        "M5-E"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Economic resilience, business continuity, public-policy and nonviolent system planning only.",
+      "aggregateRoots": [
+        "ScenarioSet"
+      ],
+      "ownedDataProducts": [
+        "PlanAlternative"
+      ],
+      "producedLogicalEvents": [
+        "ScenarioSetPublished",
+        "PlanEvaluated"
+      ],
+      "consumedLogicalEvents": [
+        "DecisionContextApproved",
+        "SimulationResultPublished"
+      ],
+      "candidateDependencies": [
+        "DEC-04",
+        "SIM-01",
+        "SIM-02",
+        "SIM-03",
+        "SIM-04"
+      ],
+      "runtimeProfile": "async planning orchestration",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-PLN-02",
+      "serviceName": "Resource & Timeline Planning",
+      "contextCandidate": "BC-PLN",
+      "primaryLayer": "L5",
+      "sourceModuleIds": [
+        "M5-F",
+        "M5-G"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Resource and schedule planning for lawful enterprise or civilian resilience activities.",
+      "aggregateRoots": [
+        "ResourcePlan"
+      ],
+      "ownedDataProducts": [
+        "DependencySchedule"
+      ],
+      "producedLogicalEvents": [
+        "PlanSchedulePublished"
+      ],
+      "consumedLogicalEvents": [
+        "PlanEvaluated"
+      ],
+      "candidateDependencies": [
+        "PLN-01"
+      ],
+      "runtimeProfile": "transactional planning API + worker",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-01",
+      "serviceName": "Digital Twin & Calibration",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-A",
+        "M6-J"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Economic/infrastructure resilience models with documented validation and uncertainty.",
+      "aggregateRoots": [
+        "ModelVersion"
+      ],
+      "ownedDataProducts": [
+        "CalibrationRun"
+      ],
+      "producedLogicalEvents": [
+        "ModelVersionPublished",
+        "ModelCalibrated"
+      ],
+      "consumedLogicalEvents": [
+        "ScenarioSetPublished"
+      ],
+      "candidateDependencies": [
+        "PLN-01",
+        "OPS-02",
+        "F0-SCHEMA"
+      ],
+      "runtimeProfile": "model registry + controlled worker",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-02",
+      "serviceName": "Impact & Counterfactual Simulation",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-B",
+        "M6-C"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Aggregate economic, service-continuity and resilience impact only.",
+      "aggregateRoots": [
+        "SimulationRun"
+      ],
+      "ownedDataProducts": [
+        "ImpactResult"
+      ],
+      "producedLogicalEvents": [
+        "SimulationCompleted",
+        "SimulationResultPublished"
+      ],
+      "consumedLogicalEvents": [
+        "SimulationRequested",
+        "ModelVersionPublished"
+      ],
+      "candidateDependencies": [
+        "SIM-01",
+        "PLN-01",
+        "F0-EVENT"
+      ],
+      "runtimeProfile": "isolated async compute",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-03",
+      "serviceName": "Economic System Simulation",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-D",
+        "M6-F",
+        "M6-G"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Nonviolent macroeconomic/system resilience simulation; no coercive action optimization.",
+      "aggregateRoots": [
+        "EconomicModelRun"
+      ],
+      "ownedDataProducts": [
+        "AggregateStateSeries"
+      ],
+      "producedLogicalEvents": [
+        "EconomicSimulationCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "SimulationRequested",
+        "ModelVersionPublished"
+      ],
+      "candidateDependencies": [
+        "SIM-01",
+        "PLN-01",
+        "F0-EVENT"
+      ],
+      "runtimeProfile": "isolated compute pool",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-04",
+      "serviceName": "Network & Strategic Scenario Analysis",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-H",
+        "M6-I"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Aggregate network resilience and non-operational policy scenario analysis only.",
+      "aggregateRoots": [
+        "NetworkScenario"
+      ],
+      "ownedDataProducts": [
+        "ResilienceMetric"
+      ],
+      "producedLogicalEvents": [
+        "NetworkScenarioCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "SimulationRequested",
+        "ModelVersionPublished"
+      ],
+      "candidateDependencies": [
+        "SIM-01",
+        "PLN-01",
+        "F0-EVENT"
+      ],
+      "runtimeProfile": "async graph compute",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-05",
+      "serviceName": "Multi-Agent Simulation Sandbox",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-E"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "No adversarial strategy optimization, real-world targeting or operational action planning.",
+      "aggregateRoots": [
+        "SimulationExperiment"
+      ],
+      "ownedDataProducts": [
+        "AgentPolicyVersion"
+      ],
+      "producedLogicalEvents": [
+        "AgentExperimentCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "ScenarioSetPublished",
+        "ModelVersionPublished"
+      ],
+      "candidateDependencies": [
+        "SIM-01",
+        "PLN-01",
+        "F0-EVENT"
+      ],
+      "runtimeProfile": "strongly isolated simulation sandbox",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-01",
+      "serviceName": "Workflow Coordination",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M9",
+        "M7-A",
+        "M7-C",
+        "M7-F"
+      ],
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "M9 limited to authorized defensive tabletop/validation; no autonomous operational command execution.",
+      "aggregateRoots": [
+        "WorkflowInstance"
+      ],
+      "ownedDataProducts": [
+        "ExerciseRecord"
+      ],
+      "producedLogicalEvents": [
+        "WorkflowStateChanged",
+        "ExerciseCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "DecisionReviewCompleted",
+        "DecisionContextApproved",
+        "HumanApprovalRecorded"
+      ],
+      "candidateDependencies": [
+        "DEC-01",
+        "DEC-04",
+        "OPS-02",
+        "OPS-04"
+      ],
+      "runtimeProfile": "stateful workflow engine",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-02",
+      "serviceName": "Policy & Guardrail Runtime",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-B"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Enforce lawful authorization, separation of duties and safety constraints.",
+      "aggregateRoots": [
+        "PolicyBundle"
+      ],
+      "ownedDataProducts": [
+        "PolicyDecision"
+      ],
+      "producedLogicalEvents": [
+        "PolicyDecisionRecorded"
+      ],
+      "consumedLogicalEvents": [
+        "PolicyBundlePublished"
+      ],
+      "candidateDependencies": [
+        "F0-IAM",
+        "F0-SCHEMA",
+        "F0-AUDIT"
+      ],
+      "runtimeProfile": "policy evaluation API; fail closed",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-03",
+      "serviceName": "Operator Workspace",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-E"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Human-facing situational awareness and coordination only.",
+      "aggregateRoots": [
+        "WorkspaceView"
+      ],
+      "ownedDataProducts": [
+        "UserPreference"
+      ],
+      "producedLogicalEvents": [
+        "WorkspaceStateUpdated"
+      ],
+      "consumedLogicalEvents": [
+        "WorkflowStateChanged",
+        "AlertRaised",
+        "AnalysisPackagePublished",
+        "DecisionRecorded"
+      ],
+      "candidateDependencies": [
+        "OPS-01",
+        "OPS-05",
+        "KNW-01",
+        "DEC-01",
+        "DEC-04"
+      ],
+      "runtimeProfile": "web app and read model",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-04",
+      "serviceName": "Operational Audit & Review",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-G",
+        "M7-I"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Auditable service and governance records; controlled retention.",
+      "aggregateRoots": [
+        "OperationalRecord"
+      ],
+      "ownedDataProducts": [
+        "AfterActionReview"
+      ],
+      "producedLogicalEvents": [
+        "OperationalRecordAppended",
+        "ReviewPublished"
+      ],
+      "consumedLogicalEvents": [
+        "WorkflowStateChanged",
+        "AlertResolved",
+        "DecisionRecorded",
+        "IncidentClosed"
+      ],
+      "candidateDependencies": [
+        "OPS-01",
+        "OPS-05",
+        "DEC-04",
+        "F0-AUDIT"
+      ],
+      "runtimeProfile": "durable append-only event/audit service",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-05",
+      "serviceName": "Alert & Incident Management",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-H"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Only IT/service incidents, safety issues and lawful governance escalations; no coercive escalation ladder.",
+      "aggregateRoots": [
+        "Alert"
+      ],
+      "ownedDataProducts": [
+        "Incident"
+      ],
+      "producedLogicalEvents": [
+        "AlertRaised",
+        "AlertResolved",
+        "IncidentDeclared",
+        "IncidentClosed"
+      ],
+      "consumedLogicalEvents": [
+        "ServiceHealthSignal",
+        "SecurityTelemetrySignal",
+        "DataQualitySignal"
+      ],
+      "candidateDependencies": [
+        "OPS-01",
+        "OPS-04",
+        "F0-OBS"
+      ],
+      "runtimeProfile": "event-driven operational workflow",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+    }
+  ],
+  "f0Capabilities": [
+    {
+      "serviceId": "KAFIL-F0-SVC-01",
+      "name": "Event Backbone",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Durable event transport, partitioning and replay; no domain ownership.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-02",
+      "name": "Schema Registry",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Versioned event and data-contract schemas with compatibility policy.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-03",
+      "name": "Data Catalog & Lineage",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Data-product metadata, provenance, discovery, quality and lineage.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-04",
+      "name": "ESV Data Product",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Publish immutable, versioned Entity-State Vector projections; ownership proposal remains pending.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-05",
+      "name": "Evidence Integrity Ledger",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Integrity receipts, hash references and append-only evidence metadata.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-06",
+      "name": "API & Integration Gateway",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "North-south API mediation, authentication integration, quotas and schema enforcement.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-07",
+      "name": "Identity & Policy Integration",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Identity federation, authorization decision integration and policy distribution.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-08",
+      "name": "Observability & Audit Pipeline",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Logs, metrics, traces, security events and audit export controls.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    }
+  ]
+}
