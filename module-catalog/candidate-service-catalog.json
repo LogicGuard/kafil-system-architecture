@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-CAT-SERVICES-0001",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "CANDIDATE_DECOMPOSITION",
   "rules": [
     "Modules are not services.",
@@ -201,56 +201,43 @@
     },
     {
       "candidateServiceId": "KAFIL-SVC-KNW-02",
-      "name": "Pattern & Trend Knowledge",
+      "name": "Restricted Pattern Library — Source Trace Only",
       "proposedBoundedContext": "BC-KNW",
       "primaryFunctionalLayer": "L3",
       "sourceModuleIds": [
-        "M3-C",
-        "M3-D",
-        "M3-I"
+        "M3-D"
       ],
-      "responsibility": "Maintain non-operational analytical pattern knowledge and long-horizon trend products.",
-      "candidateOwnedData": [
-        "PatternRecord",
-        "TrendSeries",
-        "KnowledgeNote"
-      ],
-      "candidateEvents": [
-        "KnowledgeProductPublished"
-      ],
-      "deploymentProfile": "Batch/stream analytics with versioned library",
+      "responsibility": "M3-D is retained as a restricted source reference only. The source describes evasion typologies; no operational pattern library, playbook, evasion method, event producer, consumer or runtime is defined.",
+      "candidateOwnedData": [],
+      "candidateEvents": [],
+      "deploymentProfile": "NOT_APPLICABLE_RESTRICTED_SOURCE_TRACE_ONLY",
       "implementationGate": "RESTRICTED_REDESIGN",
-      "implementationBoundary": "Defensive fraud/compliance typologies and aggregate trends only; no evasion playbooks.",
+      "implementationBoundary": "RESTRICTED_REDESIGN; source traceability only; no operational realization.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
-      "status": "CANDIDATE_NOT_APPROVED"
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "candidateServiceId": "KAFIL-SVC-KNW-03",
-      "name": "Systemic Risk & Resilience Analysis",
+      "name": "Restricted Adversarial & Threat Analysis — Source Trace Only",
       "proposedBoundedContext": "BC-KNW",
       "primaryFunctionalLayer": "L3",
       "sourceModuleIds": [
         "M3-E",
         "M3-F",
-        "M3-G",
-        "M3-H"
+        "M3-G"
       ],
-      "responsibility": "Assess high-level systemic and enterprise resilience risks with traceable evidence and controlled scope.",
-      "candidateOwnedData": [
-        "RiskAssessment",
-        "ResilienceFinding",
-        "PolicyTextAnalysis"
-      ],
-      "candidateEvents": [
-        "RiskAssessmentPublished"
-      ],
-      "deploymentProfile": "Analytical service; authorized scopes and review gates",
+      "responsibility": "M3-E/M3-F/M3-G are retained as restricted source references only. No adversary operational model, doctrine inference, person-level threat score, risk publication, endpoint or runtime is defined.",
+      "candidateOwnedData": [],
+      "candidateEvents": [],
+      "deploymentProfile": "NOT_APPLICABLE_RESTRICTED_SOURCE_TRACE_ONLY",
       "implementationGate": "RESTRICTED_REDESIGN",
-      "implementationBoundary": "Aggregate institutional analysis, high-level policy text analysis and authorized defensive vulnerability assessment only.",
+      "implementationBoundary": "RESTRICTED_REDESIGN; source traceability only; no operational realization.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
-      "status": "CANDIDATE_NOT_APPROVED"
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "candidateServiceId": "KAFIL-SVC-DEC-01",
@@ -787,6 +774,69 @@
       "apiSchema": "NOT_DEFINED",
       "status": "CANDIDATE_NOT_APPROVED",
       "boundaryDisposition": "PROPOSED_GUARDED_ANALYTICAL_PRODUCT_PENDING_OWNER_AND_CONTRACT_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-KNW-04",
+      "name": "Governed Theory & Invariant Extraction",
+      "proposedBoundedContext": "BC-KNW",
+      "primaryFunctionalLayer": "L3",
+      "sourceModuleIds": [
+        "M3-C"
+      ],
+      "responsibility": "Extract explicit, auditable theories and invariants only from authorized, non-personal, aggregate institutional/economic evidence. Outputs are analytical hypotheses with evidence, method, assumptions and uncertainty; no adversary tactics, person inference or operational playbook.",
+      "candidateOwnedData": [
+        "TheoryInvariantProduct"
+      ],
+      "candidateEvents": [],
+      "deploymentProfile": "CENTRAL_ANALYTICAL_PRODUCT_GENERATION; source and runtime contracts TBD",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Extract explicit, auditable theories and invariants only from authorized, non-personal, aggregate institutional/economic evidence. Outputs are analytical hypotheses with evidence, method, assumptions and uncertainty; no adversary tactics, person inference or operational playbook.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_GUARDED_OR_DEFENSIVE_PRODUCT_PENDING_OWNER_AND_CONTRACT_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-KNW-05",
+      "name": "Long-Horizon Trend Analysis",
+      "proposedBoundedContext": "BC-KNW",
+      "primaryFunctionalLayer": "L3",
+      "sourceModuleIds": [
+        "M3-I"
+      ],
+      "responsibility": "Generate versioned long-horizon trend products from authorized public/contracted aggregate data. Preserve forecast intervals, model version, data freshness and limitations; no individual forecasting, targeting or autonomous consequential decisions.",
+      "candidateOwnedData": [
+        "LongHorizonTrendSeries"
+      ],
+      "candidateEvents": [],
+      "deploymentProfile": "CENTRAL_ANALYTICAL_PRODUCT_GENERATION; source and runtime contracts TBD",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Generate versioned long-horizon trend products from authorized public/contracted aggregate data. Preserve forecast intervals, model version, data freshness and limitations; no individual forecasting, targeting or autonomous consequential decisions.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_GUARDED_OR_DEFENSIVE_PRODUCT_PENDING_OWNER_AND_CONTRACT_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-KNW-06",
+      "name": "Authorized Defensive Vulnerability Assessment",
+      "proposedBoundedContext": "BC-KNW",
+      "primaryFunctionalLayer": "L3",
+      "sourceModuleIds": [
+        "M3-H"
+      ],
+      "responsibility": "Assess only systems and supply chains owned by the operator or explicitly authorized in writing. Produce remediation-oriented findings, scope evidence and defensive resilience measures; no exploit execution, stealth, persistence, weaponization or third-party reconnaissance.",
+      "candidateOwnedData": [
+        "DefensiveVulnerabilityFinding"
+      ],
+      "candidateEvents": [],
+      "deploymentProfile": "CENTRAL_ANALYTICAL_PRODUCT_GENERATION; source and runtime contracts TBD",
+      "implementationGate": "AUTHORIZED_DEFENSIVE_ONLY",
+      "implementationBoundary": "Assess only systems and supply chains owned by the operator or explicitly authorized in writing. Produce remediation-oriented findings, scope evidence and defensive resilience measures; no exploit execution, stealth, persistence, weaponization or third-party reconnaissance.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_GUARDED_OR_DEFENSIVE_PRODUCT_PENDING_OWNER_AND_CONTRACT_REVIEW"
     }
   ],
   "f0Capabilities": [
