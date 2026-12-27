@@ -45,10 +45,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - The system-level logical interface register contains 10 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
 
 ### Application, domain and data architecture
-- 26 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
+- 28 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
 - Eight F0 cross-cutting service candidates are tracked separately. F0 now has a proposed six-component internal architecture, 12 logical interface classes and a source-to-canonical crosswalk preserving the 2 / 7 / 8 source variants; no F0 technology or service deployment boundary is selected.
 - 15 legacy context-level aggregate roots are preserved, with three separate cross-cutting governance candidates and one read-only ESV data product.
-- A separate 26-service ownership reconciliation classifies 22 aggregate-root candidates, three read-model/data-product reviews and one central PolicyBundle ownership conflict; none is approved merely by appearing in a candidate profile.
+- A separate 28-service ownership reconciliation classifies 22 aggregate-root candidates, four read-model/data-product reviews, one restricted source-trace placeholder and one central PolicyBundle ownership conflict; none is approved merely by appearing in a candidate profile.
 - Candidate operating profiles define service-level ownership, logical events and dependencies; organizational owner, persistence, criticality and SLO remain TBD.
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
@@ -56,7 +56,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 30 draft JSON Schemas.
 - OpenAPI 3.1 logical API contract: 31 paths.
 - AsyncAPI 3.0 logical event contract: 20 channels (13 domain messages + 7 Edge messages).
-- Event coverage gap register: 37 distinct produced event names across 26 candidate services; 11 mapped to current AsyncAPI, 26 not yet represented, and two AsyncAPI domain messages lack a candidate-service producer mapping.
+- Event coverage gap register: 37 distinct produced event names across 28 candidate services; 11 mapped to current AsyncAPI, 26 not yet represented, and two AsyncAPI domain messages lack a candidate-service producer mapping.
 - Central–Edge interface control and seven Edge event families are included.
 - All API paths and event addresses are logical drafts; no endpoint or broker topic is provisioned.
 - Dedicated OpenAPI/AsyncAPI conformance validators and provider/consumer contract test fixtures remain pending.
@@ -64,7 +64,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 ### AI/ML and federated Edge
 - Central AI/ML lifecycle, model cards, RAG and model governance documented.
 - Edge reference architecture describes candidate logical roles and constraints only; hardware, OS, runtime, storage, network, trust-anchor, inference engine and site profiles remain not designed / not selected.
-- 26 candidate services have explicit Edge allocation modes; central-only and limited Edge capabilities are distinguished.
+- 28 candidate services have explicit Edge allocation modes; central-only and limited Edge capabilities are distinguished.
 - Seven Edge-specific schemas cover node status, inference result, model release, sync batch, policy bundle, site profile and workload deployment manifest.
 - Edge node lifecycle, connectivity state machine, model release lifecycle, quarantine, offline lease and rejoin behaviour are modelled.
 - 18 Edge failure modes are registered.
@@ -75,7 +75,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - On-prem runtime topology, service placement, technology trade study, capacity-sizing method and DevSecOps supply-chain architecture documented.
 - STRIDE threat model, Zero Trust, Edge hardware trust, quarantine and compromise containment documented.
 - Service operations, NIST-aligned incident response, alert routing, on-call and RACI frameworks documented.
-- Per-service SLI/SLO placeholders exist for all 26 candidate services; all objectives remain unmeasured and unapproved.
+- Per-service SLI/SLO placeholders exist for all 28 candidate services; all objectives remain unmeasured and unapproved.
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
@@ -137,7 +137,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | Candidate service operating profiles | [candidate-service-operating-profiles.json](module-catalog/candidate-service-operating-profiles.json) |
 | DDD aggregate/service ownership reconciliation | [ddd-ownership-reconciliation.json](module-catalog/ddd-ownership-reconciliation.json) |
 | Domain event and cross-context process model | [10-domain-events-and-process-model.md](docs/05-data-architecture/10-domain-events-and-process-model.md) |
-| Edge allocation of 26 services | [edge-service-allocation.json](module-catalog/edge-service-allocation.json) |
+| Edge allocation of 28 services | [edge-service-allocation.json](module-catalog/edge-service-allocation.json) |
 | 133 source diagram specifications | [diagram-atlas-133.json](source-register/diagram-atlas-133.json) |
 | System requirements SysML | [01_System_Requirements.sysml](sysml/03-requirements/01_System_Requirements.sysml) |
 | General derived requirements SysML | [02_Derived_Architecture_Requirements.sysml](sysml/03-requirements/02_Derived_Architecture_Requirements.sysml) |
