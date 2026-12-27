@@ -13,6 +13,7 @@
 | DA-PERSIST | [07-logical-physical-persistence-architecture.md](07-logical-physical-persistence-architecture.md) | Context write stores and derived projections |
 | DA-QUALITY | [08-data-quality-and-data-product-governance.md](08-data-quality-and-data-product-governance.md) | Ingestion controls, quality dimensions and Data Product Governance |
 | DA-FLOW | [09-data-flow-and-lineage-architecture.md](09-data-flow-and-lineage-architecture.md) | L0/L1/L2 data flows and evidence lineage |
+| DA-EVENT-PROCESS | [10-domain-events-and-process-model.md](10-domain-events-and-process-model.md) | Domain events, cross-context processes, saga boundaries and reliable delivery |
 
 ## SysML and interface artifacts
 
@@ -30,4 +31,6 @@
 - Consumers use data contracts and source-version metadata.
 - Event delivery is at-least-once by default; consumers must be idempotent.
 - Data quality, classification, privacy, retention and lineage are mandatory product metadata.
+- Aggregate ownership is reconciled separately from service deployment and data-product publication.
+- Domain events are immutable facts; commands are validated requests and must not be used as unrestricted action execution.
 - Source model conflicts and incomplete detail are recorded in the source/issue registers.
