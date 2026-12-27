@@ -124,3 +124,10 @@ All notable architecture-baseline changes are recorded here. Entries describe re
 ### Validation limits
 - These are candidate architecture artifacts only; no new service is approved, implemented, deployed or integrated by this update.
 - SysML parser validation remains NOT_PARSER_VALIDATED. OpenAPI/AsyncAPI contract validation, provider/consumer tests, deployment and performance evidence remain separate gates.
+
+
+## 2026-12-27 — Collection service-boundary reconciliation
+- Split mixed COL-01/COL-02 boundaries: restricted source modules are retained as non-deployable trace placeholders; M1-I, M1-E, M1-F and M1-G are mapped to four separate guarded aggregate/read-model candidates COL-03..COL-06.
+- Held SourceRecordRegistered, IngestionCompleted and ObservationBatchPublished as restricted-producer events; removed active consumer/dependency paths from FUS-03/FUS-04.
+- Updated module/service/system crosswalks, module design headers, DDD ownership, SLO placeholders, Edge, SysML, dependency matrix, event gap register and static CI expectations.
+- Candidate services now total 32. New guarded products have no approved source/event/runtime contracts and are not deployed.
