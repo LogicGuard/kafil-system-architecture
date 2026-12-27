@@ -45,3 +45,12 @@ AsyncAPI includes events for node status, attestation, policy bundle publication
 ## Validation
 
 CI checks YAML syntax, basic OpenAPI/AsyncAPI structure and local JSON Schema references. Dedicated OpenAPI/AsyncAPI specification conformance is not yet configured. SysML parser validation remains a separate stage.
+
+
+## Event coverage reconciliation
+
+- [Event contract gap register](event-contract-gap-register.json) compares the 26 candidate service profiles with the current AsyncAPI 3.0 message catalogue.
+- Current baseline: 13 domain messages + 7 Edge messages = 20 channels.
+- The 26 service profiles publish 37 distinct logical event names: 11 are currently represented in AsyncAPI and 26 are not yet represented.
+- Two existing domain messages (`DecisionContextApproved`, `SimulationRequested`) have no producer mapping in the candidate service profiles.
+- These are coverage/ownership gaps only. No broker topics, schemas or production endpoints are implied.
