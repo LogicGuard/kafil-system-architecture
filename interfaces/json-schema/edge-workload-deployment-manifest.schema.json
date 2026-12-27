@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:edge-workload-deployment-manifest:1.0.0",
+  "title": "KAFIL Edge Workload Deployment Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "deploymentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workloadId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateServiceId": {
+      "type": "string",
+      "pattern": "^KAFIL-SVC-[A-Z]{3}-[0-9]{2}$"
+    },
+    "targetSiteIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "targetNodeIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "deploymentProfile": {
+      "type": "string",
+      "enum": [
+        "EDGE-GW",
+        "EDGE-CPU",
+        "EDGE-AI",
+        "EDGE-HA",
+        "EDGE-DISCONNECTED"
+      ]
+    },
+    "imageDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-fA-F0-9]{64}$"
+    },
+    "imageSignatureReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sbomReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtimeCompatibility": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "hardwareCompatibility": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "policyBundleReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputSchemaReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outputSchemaReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cpuRequest": {
+      "type": "string"
+    },
+    "memoryRequest": {
+      "type": "string"
+    },
+    "acceleratorRequest": {
+      "type": "string"
+    },
+    "storageQuotaBytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "networkPolicyReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "secretReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "healthCheckProfileReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rolloutRing": {
+      "type": "string",
+      "enum": [
+        "RING-0",
+        "RING-1",
+        "RING-2",
+        "RING-3"
+      ]
+    },
+    "rollbackDeploymentReference": {
+      "type": "string"
+    },
+    "approvalReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deploymentStatus": {
+      "type": "string",
+      "enum": [
+        "PROPOSED",
+        "APPROVED",
+        "STAGED",
+        "VERIFIED",
+        "ACTIVE",
+        "SUSPENDED",
+        "ROLLED_BACK",
+        "RETIRED"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "deploymentId",
+    "workloadId",
+    "candidateServiceId",
+    "targetSiteIds",
+    "deploymentProfile",
+    "imageDigest",
+    "imageSignatureReference",
+    "sbomReference",
+    "runtimeCompatibility",
+    "hardwareCompatibility",
+    "policyBundleReference",
+    "inputSchemaReferences",
+    "outputSchemaReferences",
+    "networkPolicyReference",
+    "healthCheckProfileReference",
+    "rolloutRing",
+    "approvalReference",
+    "deploymentStatus",
+    "createdAt"
+  ]
+}
