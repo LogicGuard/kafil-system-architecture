@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:hypothesis:1.0.0",
+  "title": "KAFIL Analytical Hypothesis",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "hypothesisId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "aggregate_economic",
+        "enterprise_system",
+        "infrastructure_resilience",
+        "public_policy",
+        "defensive_security"
+      ]
+    },
+    "supportingEvidenceReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contradictingEvidenceReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidenceDescription": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertaintyDescription": {
+      "type": "string",
+      "minLength": 1
+    },
+    "methodVersion": {
+      "type": "string"
+    },
+    "reviewState": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "accepted",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ownerContext": {
+      "type": "string",
+      "const": "BC-KNW"
+    }
+  },
+  "required": [
+    "hypothesisId",
+    "statement",
+    "scope",
+    "supportingEvidenceReferences",
+    "contradictingEvidenceReferences",
+    "assumptions",
+    "confidenceDescription",
+    "uncertaintyDescription",
+    "reviewState",
+    "createdAt",
+    "ownerContext"
+  ]
+}
