@@ -19,17 +19,13 @@
     {
       "package": "KAFIL_Functional_Architecture",
       "path": "sysml/02-structure/01_Functional_Architecture.sysml",
-      "dependsOn": [
-        "KAFIL_Core"
-      ],
+      "dependsOn": [],
       "purpose": "Seven functional layers, 69 source module parts and F0 horizontal fabric."
     },
     {
       "package": "KAFIL_Data_Contracts",
       "path": "sysml/05-interfaces/01_Canonical_Data_Contracts.sysml",
-      "dependsOn": [
-        "KAFIL_Core"
-      ],
+      "dependsOn": [],
       "purpose": "Canonical logical data product and domain event types."
     },
     {
