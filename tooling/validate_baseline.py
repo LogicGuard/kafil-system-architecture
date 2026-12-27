@@ -187,6 +187,7 @@ def main() -> int:
         "sysml/05-interfaces/02_Domain_Model.sysml",
         "sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml",
         "sysml/07-verification/01_Verification_Cases.sysml",
+        "sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml",
     ]
     sysml_sources = {p: read_text(p) for p in sysml_paths}
     structure = sysml_sources["sysml/02-structure/01_Functional_Architecture.sysml"]
@@ -194,6 +195,7 @@ def main() -> int:
     domain_model = sysml_sources["sysml/05-interfaces/02_Domain_Model.sysml"]
     behavior = sysml_sources["sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml"]
     verify = sysml_sources["sysml/07-verification/01_Verification_Cases.sysml"]
+    deployment = sysml_sources["sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml"]
     check(len(re.findall(r"part\s+def\s+KAFIL_MOD_", structure)) == 69,
           "Functional SysML model must define 69 canonical module part types")
     check("part f0 : F0_Common_Data_Fabric;" in structure, "F0 part missing from functional model")
@@ -219,8 +221,15 @@ def main() -> int:
           "Each SysML verification case must have one named objective")
     check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 17,
           "Expected 17 requirement verification links")
+    check("KAFIL_OnPremisesSite" in deployment and "KAFIL_WorkerPool" in deployment,
+          "On-premises deployment SysML model is missing site or worker pool definitions")
+    check(all(name in deployment for name in ["ExternalIntegrationZone", "EdgeDmzZone", "ManagementZone", "ApplicationZone", "DataZone", "AiMlComputeZone", "ObservabilityZone", "BackupRecoveryZone"]),
+          "On-prem deployment model must define all eight logical zones")
     check(manifest is not None and manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
           "Model manifest must explicitly show parser validation pending")
+    tool_candidate = manifest.get("toolchainCandidate", {}) if manifest else {}
+    check(tool_candidate.get("release") == "2026-10" and tool_candidate.get("status") == "CANDIDATE_NOT_INSTALLED_OR_EXECUTED",
+          "SysML pilot implementation candidate must remain explicit and unexecuted")
     print("PASS SysML structure inventory (static checks only; no SysML parser invoked)")
 
     # JSON Schema structural validation.
@@ -322,7 +331,7 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 8, f"Expected at least 8 Mermaid views; found {len(diagram_files)}")
+    check(len(diagram_files) >= 10, f"Expected at least 10 Mermaid views; found {len(diagram_files)}")
     check(issue_count == 23, f"Expected 23 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
