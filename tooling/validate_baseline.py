@@ -139,10 +139,31 @@ def main() -> int:
               f"Expected 69 module internal-design register rows; found {len(module_design_register)}")
         check({x.get("canonical_module_id") for x in module_design_register} == set(alloc_ids),
               "Module internal-design register does not match the source module IDs")
-        check(all(x.get("internal_design_status") == "NOT_DESIGNED" for x in module_design_register),
-              "All module internal design records must remain NOT_DESIGNED until design sheets are completed")
+        draft_module_ids = {"M1-E", "M1-F", "M1-G", "M1-I"}
+        draft_rows = [x for x in module_design_register if x.get("internal_design_status") == "PROPOSED_INTERNAL_DESIGN_DRAFT"]
+        not_designed_rows = [x for x in module_design_register if x.get("internal_design_status") == "NOT_DESIGNED"]
+        check(len(draft_rows) == 4 and {x.get("source_module_id") for x in draft_rows} == draft_module_ids,
+              "Exactly M1-E, M1-F, M1-G and M1-I must be the four guarded L1 internal-design drafts")
+        check(len(not_designed_rows) == 65,
+              f"Expected 65 module records to remain NOT_DESIGNED; found {len(not_designed_rows)}")
+        check(all(x.get("implementation_gate") == "ALLOWED_WITH_GUARDS" for x in draft_rows),
+              "Only modules with ALLOWED_WITH_GUARDS may be in the current internal-design draft set")
+        check(all(x.get("internal_design_status") == "NOT_DESIGNED"
+                  for x in module_design_register
+                  if x.get("source_module_id") not in draft_module_ids),
+              "Modules outside the four guarded L1 drafts must remain NOT_DESIGNED")
+        check(all(x.get("internal_design_spec_path") for x in draft_rows),
+              "Every module design draft must reference its design specification")
+        check(all(x.get("inputs_outputs_status") == "DRAFT_REVIEW_REQUIRED"
+                  and x.get("data_model_status") == "DRAFT_REVIEW_REQUIRED"
+                  and x.get("interfaces_status") == "DRAFT_REVIEW_REQUIRED"
+                  and x.get("failure_recovery_status") == "DRAFT_REVIEW_REQUIRED"
+                  for x in draft_rows),
+              "Drafted module design dimensions must remain review-required")
         check(all(x.get("technology_status") == "NOT_SELECTED" for x in module_design_register),
               "Module technology selections must remain NOT_SELECTED until ADR approval")
+        check(all(x.get("verification_status") in {"NOT_DEFINED", "NOT_RUN"} for x in module_design_register),
+              "Module verification status must remain NOT_RUN/NOT_DEFINED until evidence is recorded")
         check(len(system_interface_register) == 10,
               f"Expected 10 logical system-interface records; found {len(system_interface_register)}")
         check(len({x.get("interface_id") for x in system_interface_register}) == 10,
@@ -153,6 +174,8 @@ def main() -> int:
               "System interface transport must remain NOT_SELECTED")
         check(any(x.get("package") == "KAFIL_System_Decomposition" for x in manifest.get("packages", [])),
               "System Decomposition SysML package is missing from the manifest")
+        check(any(x.get("package") == "KAFIL_L1_Guarded_Module_Designs" for x in manifest.get("packages", [])),
+              "L1 guarded module design SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_Source_Acquisition_Architecture" for x in manifest.get("packages", [])),
               "SYS-DOM-001 SysML structure package is missing from the manifest")
         check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
@@ -180,7 +203,7 @@ def main() -> int:
               "SYS-DOM-001 interface records must remain logical and not fully designed")
         check(all(x.get("protocol_transport") == "NOT_SELECTED" for x in sys_dom_001_interfaces),
               "SYS-DOM-001 physical interface transports must remain NOT_SELECTED")
-        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; {len(module_design_register)} modules NOT_DESIGNED; {len(system_interface_register)} platform interfaces")
+        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; 65 modules NOT_DESIGNED; 4 guarded L1 module design drafts; {len(system_interface_register)} platform interfaces")
         print(f"PASS SYS-DOM-001: {len(sys_dom_001_components)} proposed logical components; {len(sys_dom_001_interfaces)} logical interfaces; technology NOT_SELECTED")
 
     # Edge technology architecture: candidate-only decision and allocation controls.
@@ -625,8 +648,8 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 24, f"Expected at least 24 Mermaid views; found {len(diagram_files)}")
-    check(issue_count >= 40, f"Expected at least 40 architecture issue records; found {issue_count}")
+    check(len(diagram_files) >= 28, f"Expected at least 28 Mermaid views; found {len(diagram_files)}")
+    check(issue_count >= 41, f"Expected at least 41 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
     print("\nSysML parser validation: NOT RUN (separate required validation stage)")
