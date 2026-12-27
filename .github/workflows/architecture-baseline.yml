@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "**/*.json"
+      - "**/*.yaml"
+      - "**/*.yml"
       - "**/*.csv"
       - "**/*.sysml"
       - "**/*.mmd"
