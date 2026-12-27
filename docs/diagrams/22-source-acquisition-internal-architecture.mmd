@@ -1,0 +1,65 @@
+%% DGM-022 — SYS-DOM-001 internal logical component architecture
+%% Status: PROPOSED SYSTEM DEFINITION — no physical service/process/technology allocation.
+flowchart LR
+  subgraph AUTH["CENTRAL AUTHORITIES — OUTSIDE SYS-DOM-001"]
+    TRUST["SYS-PLT-002<br/>Identity & Trust"]
+    GOV["SYS-PLT-003<br/>Governance / Purpose / Privacy"]
+    F0[["SYS-PLT-001 · F0<br/>Event Backbone / Schema / Lineage"]]
+    OPS["SYS-PLT-006<br/>Runtime / Observability"]
+    INT["SYS-PLT-005<br/>Integration Mediation"]
+  end
+
+  subgraph CONTROL["SYS-DOM-001 · CONTROL PLANE"]
+    C01["SAA-C01<br/>Source Registry & Catalogue"]
+    C02["SAA-C02<br/>Authorization Reference Adapter"]
+    C03["SAA-C03<br/>Connector Configuration Manager"]
+    C04["SAA-C04<br/>Ingestion Job Orchestrator"]
+    C01 --> C02 --> C03 --> C04
+  end
+
+  subgraph DATA["SYS-DOM-001 · DATA PLANE"]
+    C05["SAA-C05<br/>Approved Connector Runtime"]
+    C06["SAA-C06<br/>Ingestion Gateway & Envelope"]
+    C07["SAA-C07<br/>Schema / Integrity / Quality"]
+    C08["SAA-C08<br/>SourceRecord & Provenance"]
+    C09["SAA-C09<br/>Quarantine & Disposition"]
+    C10["SAA-C10<br/>Transactional Outbox Publisher"]
+    C11["SAA-C11<br/>Telemetry & Audit Adapter"]
+    C05 --> C06 --> C07
+    C07 -->|"ACCEPTED"| C08 --> C10
+    C07 -->|"REJECT / QUARANTINE"| C09
+    C05 -.-> C11
+    C06 -.-> C11
+    C07 -.-> C11
+    C08 -.-> C11
+    C09 -.-> C11
+    C10 -.-> C11
+  end
+
+  SRC["Approved Provider Interface"] --> C05
+  OP["Authorized Source Owner / Administrator"] --> C01
+  C04 -->|"bounded job request"| C05
+  TRUST -.-> C01
+  TRUST -.-> C04
+  TRUST -.-> C05
+  GOV -.-> C02
+  GOV -.-> C07
+  INT -.-> C05
+  C10 -->|"SourceRecordRegistered<br/>IngestionCompleted"| F0
+  C11 --> OPS
+  C11 --> GOV
+
+  LIMIT["Fail closed · allow-listed providers only · no arbitrary discovery<br/>No unapproved source/purpose · no direct cross-domain DB writes<br/>Quarantine requires governed human disposition"]
+  LIMIT -.-> CONTROL
+  LIMIT -.-> DATA
+
+  classDef control fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+  classDef dataplane fill:#edf3fa,stroke:#53769e,color:#223a55;
+  classDef authority fill:#f2eff8,stroke:#76668e,color:#3e3355;
+  classDef external fill:#ffffff,stroke:#7b858e,color:#303941;
+  classDef warning fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
+  class C01,C02,C03,C04 control;
+  class C05,C06,C07,C08,C09,C10,C11 dataplane;
+  class TRUST,GOV,F0,OPS,INT authority;
+  class SRC,OP external;
+  class LIMIT warning;
