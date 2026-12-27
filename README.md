@@ -29,9 +29,11 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - DA1/DM1 bounded-context conflicts and competing F0 decompositions are machine-registered and preserved.
 - Eight F0 cross-cutting service candidates are tracked separately.
 - 15 proposed aggregate roots plus one separate read-only ESV data product are catalogued.
-- 22 draft JSON Schemas, an OpenAPI 3.1 logical API contract and an AsyncAPI 3.0 logical event contract are present. All interfaces remain proposed and are not provisioned endpoints/topics.
+- 23 draft JSON Schemas, an OpenAPI 3.1 logical API contract and an AsyncAPI 3.0 logical event contract are present. All interfaces remain proposed and are not provisioned endpoints/topics.
 - SysML structure, context, requirements, data contracts, domain model, application interfaces, behavior and verification-case definitions created.
-- On-premises deployment, data ownership, security, privacy, integration, AI/ML and quality-attribute baselines documented.
+- On-premises runtime topology, service placement, technology trade study, capacity-sizing method and DevSecOps supply-chain architecture documented.
+- STRIDE threat model and trust-boundary controls recorded.
+- Per-service SLI/SLO register created for all 26 candidate services; all objectives remain unmeasured and unapproved.
 - Service operations, NIST-aligned incident response, alert routing, on-call and RACI frameworks documented.
 - Architecture issue register currently tracks 23 open items.
 - **SysML parser validation has not yet been executed.** OpenAPI/AsyncAPI YAML parsing and structural checks are being added to CI; a dedicated OpenAPI/AsyncAPI specification validator is not yet configured.
@@ -46,10 +48,10 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - `docs/04-logical-architecture/` — logical architecture, DDD context map and service decomposition
 - `docs/05-data-architecture/` — ownership, data products, integration, classification, retention, glossary and aggregate boundaries
 - `docs/06-ai-ml-architecture/` — AI/ML lifecycle, model governance and RAG
-- `docs/07-security-governance/` — security, privacy, safety and governance controls
-- `docs/08-deployment-infrastructure/` — on-premises deployment and network segmentation
+- `docs/07-security-governance/` — security, privacy, safety, STRIDE threat model and governance controls
+- `docs/08-deployment-infrastructure/` — on-premises topology, runtime placement, technology trade study, capacity sizing and DevSecOps
 - `docs/09-operational-architecture/` — behavioral workflow, service operations, incident, on-call and RACI baselines
-- `docs/10-verification-validation/` — validation plan, verification cases and quality attributes
+- `docs/10-verification-validation/` — validation plan, verification cases, quality attributes and service SLO design
 - `docs/diagrams/` — controlled Mermaid architecture views
 - `interfaces/` — JSON Schema, OpenAPI and AsyncAPI logical contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service crosswalks
@@ -82,6 +84,11 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 | JSON Schema drafts (22) | [interfaces/json-schema](interfaces/json-schema) |
 | OpenAPI 3.1 logical API | [kafil-platform.openapi.yaml](interfaces/openapi/kafil-platform.openapi.yaml) |
 | AsyncAPI 3.0 event catalogue | [kafil-events.asyncapi.yaml](interfaces/asyncapi/kafil-events.asyncapi.yaml) |
+| SysML v2 toolchain selection | [03-sysml-v2-toolchain-selection.md](docs/00-governance/03-sysml-v2-toolchain-selection.md) |
+| On-prem runtime topology | [03-onprem-runtime-topology.md](docs/08-deployment-infrastructure/03-onprem-runtime-topology.md) |
+| Capacity sizing methodology | [06-capacity-sizing-methodology.md](docs/08-deployment-infrastructure/06-capacity-sizing-methodology.md) |
+| STRIDE threat model | [02-threat-model-stride.md](docs/07-security-governance/02-threat-model-stride.md) |
+| Service SLO register | [service-slo-register.csv](traceability/service-slo-register.csv) |
 | Domain glossary | [05-canonical-domain-glossary.md](docs/05-data-architecture/05-canonical-domain-glossary.md) |
 | Aggregate boundaries | [06-aggregate-boundaries-and-invariants.md](docs/05-data-architecture/06-aggregate-boundaries-and-invariants.md) |
 | DDD aggregate catalogue | [ddd-aggregate-catalog.json](module-catalog/ddd-aggregate-catalog.json) |
