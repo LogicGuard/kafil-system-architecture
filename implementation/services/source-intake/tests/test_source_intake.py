@@ -1,0 +1,81 @@
+from fastapi.testclient import TestClient
+from app.main import create_app
+
+
+def client() -> TestClient:
+    return TestClient(create_app("sqlite+pysqlite:///:memory:", create_schema=True))
+
+
+AUTH = {
+    "X-KAFIL-Principal": "test-operator",
+    "X-KAFIL-Scopes": "source-record:write source-record:read",
+    "X-KAFIL-Purpose": "aggregate-resilience-analysis",
+    "X-KAFIL-Authorization-Ref": "AUTH-TEST-001",
+}
+PAYLOAD = {
+    "sourceRecordId": "SRC-TEST-0001",
+    "sourceSystemId": "PUBLIC-ECONOMIC-API",
+    "sourceReference": "dataset/revision/2026-12",
+    "collectedAt": "2026-12-27T00:00:00Z",
+    "receivedAt": "2026-12-27T00:01:00Z",
+    "sourceAuthorizationRef": "AUTH-TEST-001",
+    "contentDigest": "sha256:example-digest",
+    "schemaVersion": "1.0.0",
+    "classification": "INTERNAL",
+    "purposeTag": "aggregate-resilience-analysis",
+    "qualityStatus": "PENDING_VALIDATION",
+    "retentionPolicyRef": "RET-TEST-001",
+}
+
+
+def test_register_and_read_source_record() -> None:
+    with client() as c:
+        created = c.post("/v1/source-records", json=PAYLOAD,
+                         headers={**AUTH, "Idempotency-Key": "idem-test-0001"})
+        assert created.status_code == 201
+        fetched = c.get("/v1/source-records/SRC-TEST-0001", headers=AUTH)
+        assert fetched.status_code == 200
+        assert fetched.json()["purposeTag"] == PAYLOAD["purposeTag"]
+
+
+def test_registration_requires_gateway_context() -> None:
+    with client() as c:
+        response = c.post("/v1/source-records", json=PAYLOAD,
+                           headers={"Idempotency-Key": "idem-test-0002"})
+        assert response.status_code == 401
+
+
+def test_registration_rejects_purpose_mismatch() -> None:
+    with client() as c:
+        response = c.post("/v1/source-records", json=PAYLOAD,
+            headers={**AUTH, "X-KAFIL-Purpose": "different-purpose",
+                     "Idempotency-Key": "idem-test-0003"})
+        assert response.status_code == 403
+
+
+def test_idempotent_replay_returns_original_resource() -> None:
+    with client() as c:
+        headers = {**AUTH, "Idempotency-Key": "idem-test-0004"}
+        first = c.post("/v1/source-records", json=PAYLOAD, headers=headers)
+        replay = c.post("/v1/source-records", json=PAYLOAD, headers=headers)
+        assert first.status_code == 201
+        assert replay.status_code == 200
+        assert replay.json()["sourceRecordId"] == first.json()["sourceRecordId"]
+
+
+def test_idempotency_key_reuse_with_different_payload_conflicts() -> None:
+    with client() as c:
+        headers = {**AUTH, "Idempotency-Key": "idem-test-0005"}
+        first = c.post("/v1/source-records", json=PAYLOAD, headers=headers)
+        changed = {**PAYLOAD, "sourceReference": "different-revision"}
+        replay = c.post("/v1/source-records", json=changed, headers=headers)
+        assert first.status_code == 201
+        assert replay.status_code == 409
+
+
+def test_timestamps_must_be_timezone_aware() -> None:
+    with client() as c:
+        invalid = {**PAYLOAD, "collectedAt": "2026-12-27T00:00:00"}
+        response = c.post("/v1/source-records", json=invalid,
+                          headers={**AUTH, "Idempotency-Key": "idem-test-0006"})
+        assert response.status_code == 422
