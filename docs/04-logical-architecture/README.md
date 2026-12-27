@@ -1,0 +1,22 @@
+# KAFIL Logical Architecture Package
+
+## Controlled documents
+
+| ID | Artifact | Purpose |
+|---|---|---|
+| LA-BASE | [01-logical-architecture-baseline.md](01-logical-architecture-baseline.md) | Logical architecture views and L1–L7 responsibilities |
+| LA-DDD | [02-ddd-context-map.md](02-ddd-context-map.md) | DA1/DM1 reconciliation and candidate context/layer crosswalk |
+| LA-SVC | [03-candidate-microservice-decomposition.md](03-candidate-microservice-decomposition.md) | 26 candidate service families and F0 capabilities |
+| LA-SOURCE | [04-bounded-context-source-reconciliation.md](04-bounded-context-source-reconciliation.md) | Source conflict register and context acceptance gate |
+| LA-OWNERSHIP | [05-service-dependency-and-data-ownership.md](05-service-dependency-and-data-ownership.md) | Candidate service dependencies, write ownership and outputs |
+| LA-DOMAIN | [06-domain-model-realization-and-ownership.md](06-domain-model-realization-and-ownership.md) | Aggregate/service ownership reconciliation and central authority boundaries |
+
+## Architecture rules
+
+- Platform boundary, on-premises deployment and microservices remain the approved baseline.
+- Functional layers, bounded contexts, modules, aggregates, services and deployment units are distinct.
+- DA1 and DM1 remain preserved source variants; the seven-context L1–L7 mapping is still an engineering proposal.
+- Candidate service boundaries and aggregate ownership are not production approvals.
+- F0 is horizontal technical fabric and does not own all domain facts.
+- Cross-context writes use the owning context's contract; shared database writes are prohibited.
+- Consequential decisions remain human-authorized, policy-checked and auditable.
