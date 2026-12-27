@@ -1,6 +1,6 @@
 {
   "registerId": "KAFIL-IF-EVENT-COVERAGE-GAP-0001",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "PROPOSED_CONTRACT_COVERAGE_BASELINE",
   "baseline": {
     "asyncApiVersion": "3.0.0",
@@ -29,10 +29,10 @@
       "EdgeSyncBatchReceived",
       "EdgeNodeQuarantined"
     ],
-    "candidateServiceProfiles": 32,
-    "distinctServiceProducedEventNames": 34,
+    "candidateServiceProfiles": 35,
+    "distinctServiceProducedEventNames": 32,
     "serviceProducedEventsMappedToAsyncApi": 9,
-    "serviceProducedEventsNotInAsyncApi": 25,
+    "serviceProducedEventsNotInAsyncApi": 23,
     "asyncApiDomainMessagesWithoutServiceProducerMapping": 2,
     "asyncApiDomainChannelKeys": [
       "sourceRecordRegistered",
@@ -78,7 +78,6 @@
     "GraphProjectionPublished",
     "IncidentClosed",
     "IncidentDeclared",
-    "KnowledgeProductPublished",
     "ModelCalibrated",
     "ModelVersionPublished",
     "NetworkScenarioCompleted",
@@ -88,7 +87,6 @@
     "PlanSchedulePublished",
     "PolicyDecisionRecorded",
     "ReviewPublished",
-    "RiskAssessmentPublished",
     "ScenarioSetPublished",
     "SimulationCompleted",
     "SimulationResultPublished",
@@ -119,7 +117,6 @@
     "FusionResultPublished",
     "GraphProjectionPublished",
     "IncidentClosed",
-    "KnowledgeProductPublished",
     "ModelCalibrated",
     "ModelVersionPublished",
     "NetworkScenarioCompleted",
@@ -129,7 +126,6 @@
     "PlanSchedulePublished",
     "PolicyDecisionRecorded",
     "ReviewPublished",
-    "RiskAssessmentPublished",
     "ScenarioSetPublished",
     "TradeFlowReconciled",
     "WorkspaceStateUpdated"
@@ -175,7 +171,8 @@
     "AsyncAPI remains the interface contract source; this register reports coverage and ownership gaps only.",
     "Edge messages remain a separate domain of Edge control-plane and node lifecycle events.",
     "A candidate event from a RESTRICTED_REDESIGN producer is not an authorized integration contract for ALLOWED_WITH_GUARDS consumers.",
-    "COL-01 and COL-02 are restricted source-trace placeholders; their intake and observation event names are not live producer contracts."
+    "COL-01 and COL-02 are restricted source-trace placeholders; their intake and observation event names are not live producer contracts.",
+    "KnowledgeProductPublished and RiskAssessmentPublished are held because KNW-02/KNW-03 are restricted source-trace placeholders; no active downstream consumer path is authorized."
   ],
   "nextActions": [
     "Assign authoritative producers for DecisionContextApproved and SimulationRequested.",
@@ -183,7 +180,8 @@
     "Resolve event-vs-command semantics for SimulationRequested.",
     "Define payload schemas, compatibility, ordering keys, retention and consumer contract tests only after ownership approval.",
     "Resolve the held EntitySnapshotPublished producer/consumer gap; do not infer an ESV producer from FUS-01 or FUS-06.",
-    "Approve a separate lawful source-intake boundary or source product contract before any downstream service consumes COL-01/COL-02 event names."
+    "Approve a separate lawful source-intake boundary or source product contract before any downstream service consumes COL-01/COL-02 event names.",
+    "Resolve the Knowledge restricted producer event gaps only after source, purpose, data classification and domain-owner review; guarded KNW-04/05/06 use separate candidate product contracts."
   ],
   "restrictedProducerEvents": [
     {
@@ -217,6 +215,22 @@
       "authorizedConsumerProfiles": [],
       "status": "CANDIDATE_EVENT_HELD_NO_AUTHORIZED_CONSUMER",
       "note": "Retained for source traceability only; restricted source-trace placeholder has no publisher runtime or authorized consumer path."
+    },
+    {
+      "event": "KnowledgeProductPublished",
+      "producerCandidate": "KAFIL-SVC-KNW-02",
+      "producerGate": "RESTRICTED_REDESIGN",
+      "authorizedConsumerProfiles": [],
+      "status": "CANDIDATE_EVENT_HELD_NO_AUTHORIZED_CONSUMER",
+      "note": "Retained for source traceability only; the candidate service is a restricted source-trace placeholder with no operational runtime or authorized consumer path."
+    },
+    {
+      "event": "RiskAssessmentPublished",
+      "producerCandidate": "KAFIL-SVC-KNW-03",
+      "producerGate": "RESTRICTED_REDESIGN",
+      "authorizedConsumerProfiles": [],
+      "status": "CANDIDATE_EVENT_HELD_NO_AUTHORIZED_CONSUMER",
+      "note": "Retained for source traceability only; the candidate service is a restricted source-trace placeholder with no operational runtime or authorized consumer path."
     }
   ]
 }
