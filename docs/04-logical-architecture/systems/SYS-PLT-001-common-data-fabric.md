@@ -59,7 +59,7 @@ The six unnamed engines are represented as UNRECOVERED-ENGINE-01…06 **recovery
 | Event Backbone | F0-C01 | Core cross-domain event transport |
 | Schema Registry | F0-C02 | Shared contract/version governance |
 | Data Catalog & Lineage | F0-C03 | Shared metadata and lineage-reference discovery |
-| ESV Data Product | Product, not internal F0 service; conditional F0-C04 read serving | ESV producer candidate FUS-01 is RESTRICTED_REDESIGN; owner remains pending ADR-003 |
+| ESV Data Product | Product, not internal F0 service; conditional F0-C04 read serving | Owner and producer unassigned; former FUS-01 producer pointer withdrawn; FUS-06 GraphProjection is not ESV; ADR-003 remains open |
 | Evidence Integrity Ledger | Split: F0-C05 technical primitives; SYS-DOM-002/FUS-05 domain evidence records | Prevent duplicate ownership of EvidencePackage/IntegrityReceipt |
 | API & Integration Gateway | SYS-PLT-005 | General API mediation is an adjacent platform system |
 | Identity & Policy Integration | SYS-PLT-002 and SYS-PLT-003; F0-C06 consumes decisions | Identity/policy authority must remain central |
@@ -106,9 +106,9 @@ A product owner is accountable for product meaning, content, versioning, correct
 
 ### 4.3 ESV disposition
 
-The source F0-B Entity-State Store and the engineering ESV candidate are not yet a resolved design. The current DDD register proposes an immutable, versioned, read-only ESV product, with candidate producer KAFIL-SVC-FUS-01 / BC-FUS and owner decision pending ADR-003.
+The source F0-B Entity-State Store and the engineering ESV candidate are not yet a resolved design. The immutable, versioned, read-only ESV concept remains only a product candidate. No owner or producer is approved. The former candidate pointer KAFIL-SVC-FUS-01 / BC-FUS is withdrawn: FUS-01/M2-D is now a restricted source-trace placeholder with no operational data model or runtime. FUS-06's GraphProjection is a separate aggregate read-model candidate and must not be conflated with ESV.
 
-However, FUS-01 is currently classified RESTRICTED_REDESIGN. Therefore this package authorizes **no operational ESV producer, no F0-owned ESV store and no live ESV serving path**. F0-C04 may serve an approved ESV version only after an eligible producer, product owner, purpose/scope, schema and ADR-003 acceptance are recorded.
+FUS-01 is RESTRICTED_REDESIGN and has been reduced to source trace only; it is not an eligible ESV producer. FUS-06 is not an ESV producer by implication. Therefore this package authorizes **no operational ESV producer, no F0-owned ESV store and no live ESV serving path**. F0-C04 may serve an approved ESV version only after a distinct eligible producer, product owner, purpose/scope, schema and ADR-003 acceptance are recorded.
 
 ## 5. Evidence integrity boundary
 
@@ -221,7 +221,7 @@ This package records these as proposed contract gaps. It does **not** edit the s
 This system definition may be accepted only after:
 1. the six unnamed F0 engines are recovered or explicitly accepted as unrecoverable source gaps;
 2. F0-A/F0-B source semantics and the eight engineering candidates are reconciled by an owner decision;
-3. ESV owner/producer and ADR-003 are resolved, including the FUS-01 implementation gate;
+3. ESV owner/producer and ADR-003 are resolved; FUS-01 remains excluded unless a separate future scope is approved, and FUS-06 GraphProjection is not treated as ESV;
 4. domain EvidencePackage/IntegrityReceipt ownership is separated from F0 technical primitives;
 5. event producers, command/event semantics and all 37 candidate event names receive owner dispositions;
 6. envelope metadata and schema compatibility rules are approved;
