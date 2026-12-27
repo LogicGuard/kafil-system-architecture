@@ -1,0 +1,17 @@
+flowchart LR
+  SRC["Protected Source Control"] --> CI["CI Runner / Reproducible Build"]
+  CI --> STATIC["Lint · Unit · Type · Architecture Tests"]
+  STATIC --> SEC["SAST · SCA · Secret · IaC / Image Scan"]
+  SEC --> BUILD["Build Immutable Artifact"]
+  BUILD --> SBOM["SBOM + Provenance"]
+  SBOM --> SIGN["Artifact Signing"]
+  SIGN --> CONTRACT["API / Event Contract Tests"]
+  CONTRACT --> TEST["Integration / Security / Performance Tests"]
+  TEST --> STAGE["Staging Acceptance"]
+  STAGE --> APPROVAL["Human Change Approval"]
+  APPROVAL --> PROMOTE["Promote Same Signed Digest"]
+  PROMOTE --> CANARY["Canary / Blue-Green / Rolling"]
+  CANARY --> VERIFY["Post-Deploy Verification"]
+  VERIFY --> MON["Observability / Audit"]
+  MON -. failed guardrail .-> ROLLBACK["Rollback to Approved Artifact"]
+  MON -. lessons .-> SRC
