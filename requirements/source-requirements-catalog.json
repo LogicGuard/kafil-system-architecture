@@ -1,0 +1,41 @@
+{
+  "catalogId":"KAFIL-REQ-SOURCE-0001",
+  "version":"1.0.0",
+  "status":"SOURCE_REQUIREMENT_INVENTORY",
+  "source":{
+    "repository":"LogicGuard/kafil.arch",
+    "ref":"main",
+    "sysmlDataPath":"src/engine/sysmlData.ts",
+    "sysmlDataBlobSha":"925c0bb5fb9e23e48ca28d8c4c749d7e66a2fa32",
+    "architecturePath":"src/engine/architecture.ts",
+    "architectureBlobSha":"8963d68bf5893c6e99436962fb482de8b4b7c368"
+  },
+  "sourceClaim":{
+    "totalRequirements":90,
+    "informationRequirements":50,
+    "operationalRequirements":40,
+    "status":"SOURCE_CLAIM_NOT_INDEPENDENTLY_VERIFIED",
+    "note":"The source code includes group ranges and category counts plus examples; it does not contain all 90 fully expanded requirement statements."
+  },
+  "requirementCategories":[
+    {"group":"IR","range":"IR-01..IR-12","count":12,"layer":"L1","title":"Early warning and policy/regulatory monitoring"},
+    {"group":"IR","range":"IR-13..IR-26","count":14,"layer":"L1-L2","title":"Maritime, energy, trade and financial rails"},
+    {"group":"IR","range":"IR-27..IR-38","count":12,"layer":"L2-L3","title":"Institutional exposure, technology and regional dependencies"},
+    {"group":"IR","range":"IR-39..IR-50","count":12,"layer":"L3","title":"Causal analysis, perspective modeling and pattern library"},
+    {"group":"OR","range":"OR-01..OR-12","count":12,"layer":"L4","title":"Option evaluation and multi-criteria decision support"},
+    {"group":"OR","range":"OR-13..OR-22","count":10,"layer":"L5-L6","title":"Scenario planning and economic system simulation"},
+    {"group":"OR","range":"OR-23..OR-32","count":10,"layer":"L7","title":"Mosaic command/coordination source requirements"},
+    {"group":"OR","range":"OR-33..OR-40","count":8,"layer":"F0-L7","title":"Policy, security and resilience requirements"}
+  ],
+  "explicitRequirementsFoundInLegacySysmlData":[
+    {"id":"REQ-BDD-01","text":"پشتیبانی از ۶۹ ماژول مستقل با ایزولاسیون کامل کانتینری","sourcePackage":"pkg-structure","gate":"RESTRICTED_REDESIGN","note":"Do not equate 69 modules to services; container isolation requirements must be derived after service boundaries and security review."},
+    {"id":"REQ-BDD-02","text":"معماری دوقلوی دیجیتال ۵ لایه اقتصاد با تاخیر کمتر از ۵ ثانیه","sourcePackage":"pkg-structure","gate":"GUARDED_HIGH_LEVEL","note":"Source latency target is unverified; model scope limited to nonviolent economic/infrastructure resilience."},
+    {"id":"REQ-BDD-03","text":"ایزولاسیون سخت‌افزاری Air-Gap در گره‌های مرزی پردازش داده","sourcePackage":"pkg-structure","gate":"ALLOWED_WITH_GUARDS","note":"Air-gap and cross-domain requirements require threat model and data-flow design."},
+    {"id":"REQ-ACT-01","text":"سرعت پردازش سناریوهای بحران ارزی زیر ۳۰ ثانیه","sourcePackage":"pkg-activity","gate":"GUARDED_HIGH_LEVEL","note":"Unverified target; define workload, accuracy, environment and percentile before acceptance."},
+    {"id":"REQ-ACT-02","text":"پشتیبانی از تصمیم‌گیری انسان در حلقه (HITL) با امضای رمزنگاری WORM","sourcePackage":"pkg-activity","gate":"ALLOWED_WITH_GUARDS","note":"Human approval and tamper-evident audit are retained as control requirements."},
+    {"id":"IR-01","text":"پوشش کامل شاخص‌های ارزی، گمرکی و بانکی در فریم L1","sourcePackage":"pkg-requirements","gate":"RESTRICTED_REDESIGN","note":"Use authorized aggregate indicators, purpose limitation and data minimization."},
+    {"id":"OR-01","text":"تضمین زمان پاسخ‌دهی زیر ۵ ثانیه در سناریوهای بازسازی شبکه C2","sourcePackage":"pkg-requirements","gate":"GUARDED_HUMAN_GOVERNED","note":"Source target is unverified; operational semantics must be transformed into governed workflow/availability testing."},
+    {"id":"REQ-PAR-01","text":"تخصیص بهینه کلاستر سرور با پردازنده پلاتینیوم و شتاب‌دهنده‌های امنیتی PQC","sourcePackage":"pkg-allocations","gate":"ALLOWED_WITH_GUARDS","note":"No hardware selection is implied; evaluate on-prem options, compatibility, security and lifecycle."}
+  ],
+  "importRule":"Preserve source requirement IDs and text. Do not invent the missing detailed statements for IR/OR ranges. New derived requirements remain in 00-requirements-baseline.md and use KAFIL-SYS-NNN."
+}
