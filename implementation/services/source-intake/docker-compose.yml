@@ -1,0 +1,31 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: kafil_source_intake
+      POSTGRES_USER: kafil
+      POSTGRES_PASSWORD: local-dev-only-change-me
+    volumes:
+      - source-intake-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kafil -d kafil_source_intake"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  source-intake:
+    build: .
+    environment:
+      KAFIL_DATABASE_URL: postgresql+psycopg://kafil:local-dev-only-change-me@database:5432/kafil_source_intake
+      KAFIL_AUTO_CREATE_SCHEMA: "false"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8080"]
+    volumes:
+      - .:/app
+
+volumes:
+  source-intake-db:
