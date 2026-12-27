@@ -26,10 +26,12 @@ These diagrams are controlled engineering views. Each view is explicitly classif
 | DGM-017 | Edge Model Release | `17-edge-model-release-lifecycle.mmd` | Proposed governance lifecycle; release toolchain and runtime TBD |
 | DGM-018 | Edge Synchronization | `18-edge-synchronization-sequence.mmd` | Proposed logical sequence; protocol, transport, queue and timing TBD |
 | DGM-019 | Edge Model Deployment | `19-edge-model-deployment.mmd` | Proposed deployment-control view; Edge technology architecture remains undesigned |
+| DGM-020 | System Decomposition | `20-system-decomposition.mmd` | Proposed 3-partition / 15-logical-system candidate architecture; not accepted boundaries |
+| DGM-021 | Module-to-System Allocation | `21-module-to-system-allocation.mmd` | Provisional source-layer traceability allocation; all 69 module internal designs remain NOT_DESIGNED |
 
 ## Source atlas versus controlled architecture views
 
-The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 20 Mermaid views above (DGM-000 through DGM-019) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
+The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 22 Mermaid views above (DGM-000 through DGM-021) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
 
 ## Mandatory interpretation rules
 
