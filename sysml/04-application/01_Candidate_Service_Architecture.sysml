@@ -1,110 +1,142 @@
 package KAFIL_Application_Architecture {
     public import KAFIL_Functional_Architecture::*;
 
+    // Generic event-envelope and service boundary semantics.
+    item def KAFIL_DomainEvent;
+    item def SourceRecordRegistered :> KAFIL_DomainEvent;
+    item def IngestionCompleted :> KAFIL_DomainEvent;
+    item def EvidencePackagePublished :> KAFIL_DomainEvent;
+    item def EntitySnapshotPublished :> KAFIL_DomainEvent;
+    item def AnalysisPackagePublished :> KAFIL_DomainEvent;
+    item def DecisionContextApproved :> KAFIL_DomainEvent;
+    item def SimulationRequested :> KAFIL_DomainEvent;
+    item def SimulationCompleted :> KAFIL_DomainEvent;
+    item def SimulationResultPublished :> KAFIL_DomainEvent;
+    item def WorkflowCommandRequested :> KAFIL_DomainEvent;
+    item def WorkflowStateChanged :> KAFIL_DomainEvent;
+    item def AlertRaised :> KAFIL_DomainEvent;
+    item def AlertResolved :> KAFIL_DomainEvent;
+
+    port def KAFIL_EventPublisherPort {
+        out item domainEvent : KAFIL_DomainEvent;
+    }
+    port def KAFIL_EventSubscriberPort {
+        in item domainEvent : KAFIL_DomainEvent;
+    }
+    interface def KAFIL_EventExchange {
+        end publisher : KAFIL_EventPublisherPort;
+        end subscriber : KAFIL_EventSubscriberPort;
+        flow publisher.domainEvent to subscriber.domainEvent;
+    }
+    part def KAFIL_ServiceEndpoint {
+        port eventOut : KAFIL_EventPublisherPort;
+        port eventIn : KAFIL_EventSubscriberPort;
+    }
+
     // CANDIDATE model: these are candidate deployable units, not approved services.
     // The DDD context map is still proposed; no deployment sizing is implied.
     // KAFIL-SVC-COL-01 | BC-COL | source modules M1, M1-A, M1-B, M1-C, M1-I, M1-J, M1-K
-    part def KAFIL_SVC_COL_01;
+    part def KAFIL_SVC_COL_01 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-COL-02 | BC-COL | source modules M1-D, M1-E, M1-F, M1-G, M1-H
-    part def KAFIL_SVC_COL_02;
+    part def KAFIL_SVC_COL_02 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-FUS-01 | BC-FUS | source modules M2-D
-    part def KAFIL_SVC_FUS_01;
+    part def KAFIL_SVC_FUS_01 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-FUS-02 | BC-FUS | source modules M2, M2-A, M2-C, M2-E, M2-F
-    part def KAFIL_SVC_FUS_02;
+    part def KAFIL_SVC_FUS_02 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-FUS-03 | BC-FUS | source modules M2-B
-    part def KAFIL_SVC_FUS_03;
+    part def KAFIL_SVC_FUS_03 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-FUS-04 | BC-FUS | source modules M4, M2-G
-    part def KAFIL_SVC_FUS_04;
+    part def KAFIL_SVC_FUS_04 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-FUS-05 | BC-FUS | source modules M2-H
-    part def KAFIL_SVC_FUS_05;
+    part def KAFIL_SVC_FUS_05 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-KNW-01 | BC-KNW | source modules M3-A, M3-B, M3-J
-    part def KAFIL_SVC_KNW_01;
+    part def KAFIL_SVC_KNW_01 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-KNW-02 | BC-KNW | source modules M3-C, M3-D, M3-I
-    part def KAFIL_SVC_KNW_02;
+    part def KAFIL_SVC_KNW_02 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-KNW-03 | BC-KNW | source modules M3-E, M3-F, M3-G, M3-H
-    part def KAFIL_SVC_KNW_03;
+    part def KAFIL_SVC_KNW_03 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-DEC-01 | BC-DEC | source modules M7, M4-G
-    part def KAFIL_SVC_DEC_01;
+    part def KAFIL_SVC_DEC_01 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-DEC-02 | BC-DEC | source modules M5, M4-A, M4-B, M4-C, M4-E
-    part def KAFIL_SVC_DEC_02;
+    part def KAFIL_SVC_DEC_02 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-DEC-03 | BC-DEC | source modules M4-D
-    part def KAFIL_SVC_DEC_03;
+    part def KAFIL_SVC_DEC_03 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-DEC-04 | BC-DEC | source modules M4-F
-    part def KAFIL_SVC_DEC_04;
+    part def KAFIL_SVC_DEC_04 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-PLN-01 | BC-PLN | source modules M3, M5-A, M5-B, M5-C, M5-D, M5-E
-    part def KAFIL_SVC_PLN_01;
+    part def KAFIL_SVC_PLN_01 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-PLN-02 | BC-PLN | source modules M5-F, M5-G
-    part def KAFIL_SVC_PLN_02;
+    part def KAFIL_SVC_PLN_02 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-SIM-01 | BC-SIM | source modules M6-A, M6-J
-    part def KAFIL_SVC_SIM_01;
+    part def KAFIL_SVC_SIM_01 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-SIM-02 | BC-SIM | source modules M6-B, M6-C
-    part def KAFIL_SVC_SIM_02;
+    part def KAFIL_SVC_SIM_02 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-SIM-03 | BC-SIM | source modules M6-D, M6-F, M6-G
-    part def KAFIL_SVC_SIM_03;
+    part def KAFIL_SVC_SIM_03 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-SIM-04 | BC-SIM | source modules M6-H, M6-I
-    part def KAFIL_SVC_SIM_04;
+    part def KAFIL_SVC_SIM_04 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-SIM-05 | BC-SIM | source modules M6-E
-    part def KAFIL_SVC_SIM_05;
+    part def KAFIL_SVC_SIM_05 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-OPS-01 | BC-OPS | source modules M9, M7-A, M7-C, M7-F
-    part def KAFIL_SVC_OPS_01;
+    part def KAFIL_SVC_OPS_01 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-OPS-02 | BC-OPS | source modules M7-B
-    part def KAFIL_SVC_OPS_02;
+    part def KAFIL_SVC_OPS_02 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-OPS-03 | BC-OPS | source modules M7-E
-    part def KAFIL_SVC_OPS_03;
+    part def KAFIL_SVC_OPS_03 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-OPS-04 | BC-OPS | source modules M7-G, M7-I
-    part def KAFIL_SVC_OPS_04;
+    part def KAFIL_SVC_OPS_04 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-OPS-05 | BC-OPS | source modules M7-H
-    part def KAFIL_SVC_OPS_05;
+    part def KAFIL_SVC_OPS_05 :> KAFIL_ServiceEndpoint;
 
     // F0 is modeled as a horizontal set of shared platform capabilities.
     // KAFIL-F0-SVC-01 | Event Backbone
-    part def KAFIL_F0_SVC_01;
+    part def KAFIL_F0_SVC_01 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-F0-SVC-02 | Schema Registry
-    part def KAFIL_F0_SVC_02;
+    part def KAFIL_F0_SVC_02 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-F0-SVC-03 | Data Catalog & Lineage
-    part def KAFIL_F0_SVC_03;
+    part def KAFIL_F0_SVC_03 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-F0-SVC-04 | ESV Data Product
-    part def KAFIL_F0_SVC_04;
+    part def KAFIL_F0_SVC_04 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-F0-SVC-05 | Evidence Integrity Ledger
-    part def KAFIL_F0_SVC_05;
+    part def KAFIL_F0_SVC_05 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-F0-SVC-06 | API & Integration Gateway
-    part def KAFIL_F0_SVC_06;
+    part def KAFIL_F0_SVC_06 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-F0-SVC-07 | Identity & Policy Integration
-    part def KAFIL_F0_SVC_07;
+    part def KAFIL_F0_SVC_07 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-F0-SVC-08 | Observability & Audit Pipeline
-    part def KAFIL_F0_SVC_08;
+    part def KAFIL_F0_SVC_08 :> KAFIL_ServiceEndpoint;
 
     // Candidate bounded-context groupings.
     part def BC_Collection {
@@ -174,6 +206,20 @@ package KAFIL_Application_Architecture {
         part simulation : BC_Simulation;
         part operationsCoordination : BC_Operations_Coordination;
         part commonFabric : F0_CrossCutting_Services;
+
+        // Representative event-bus connections; each still requires a versioned AsyncAPI/schema contract.
+        interface event_exchange_01 : KAFIL_EventExchange connect collection.col_01.eventOut to commonFabric.f0_01.eventIn; // Inbound intake events from source-registration service to event backbone.
+        interface event_exchange_02 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to fusion.fus_01.eventIn; // Published intake events delivered to Fusion resolution context.
+        interface event_exchange_03 : KAFIL_EventExchange connect fusion.fus_05.eventOut to commonFabric.f0_01.eventIn; // Evidence-package publication to shared event backbone.
+        interface event_exchange_04 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to knowledge.knw_01.eventIn; // Evidence package events delivered to Knowledge analysis.
+        interface event_exchange_05 : KAFIL_EventExchange connect knowledge.knw_01.eventOut to commonFabric.f0_01.eventIn; // Analysis package publication to shared event backbone.
+        interface event_exchange_06 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to decisionGovernance.dec_01.eventIn; // Analysis package events delivered to human-governed decision case.
+        interface event_exchange_07 : KAFIL_EventExchange connect decisionGovernance.dec_04.eventOut to commonFabric.f0_01.eventIn; // Approved decision record publication.
+        interface event_exchange_08 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to planning.pln_01.eventIn; // Approved decision context delivered to planning.
+        interface event_exchange_09 : KAFIL_EventExchange connect planning.pln_01.eventOut to commonFabric.f0_01.eventIn; // Scenario and planning events publication.
+        interface event_exchange_10 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to simulation.sim_02.eventIn; // Bounded simulation request delivery.
+        interface event_exchange_11 : KAFIL_EventExchange connect simulation.sim_02.eventOut to commonFabric.f0_01.eventIn; // Simulation result publication.
+        interface event_exchange_12 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to planning.pln_01.eventIn; // Simulation result event delivery to planning.
     }
 
     part applicationPlatform : KAFIL_Application_Platform;
