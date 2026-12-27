@@ -1,0 +1,205 @@
+# Module Internal Design — Sales Channel Aggregate Monitor
+
+- Document ID: `KAFIL-MODDES-M1E-0001`
+- Canonical module ID: `KAFIL-MOD-L1-006`
+- Source module ID: `M1-E`
+- Source layer: L1 — Collection
+- Parent system: `KAFIL-SYS-DOM-001` Source Acquisition & Registration
+- Candidate service: `KAFIL-SVC-COL-02` (not an approved deployable boundary)
+- Source implementation gate: `ALLOWED_WITH_GUARDS`
+- Version: `0.1.0`
+- Status: **PROPOSED INTERNAL DESIGN DRAFT — REVIEW REQUIRED**
+- Design technology: **NOT SELECTED**
+- Source register: `module-catalog/69-module-source-catalog.json`
+- Companion system definition: `docs/04-logical-architecture/systems/SYS-DOM-001-source-acquisition-registration.md`
+
+## 1. Source provenance and source/design separation
+
+| Source field | Preserved catalogue statement |
+|---|---|
+| Source name | Sales Channel Aggregate Monitor |
+| Source mission | حجم، قیمت، مشتری، کشتی، مسیر |
+| Legacy architecture mission | پایش حجم، تخفیف قیمتی، مشتریان و مسیرهای جایگزین فروش |
+| Source algorithm/stack label | Time-Series Decomposition |
+| Legacy source input labels | TRADEINT; FININT |
+| Legacy source output label | Channel Health |
+| Source target | Daily |
+| Provenance | `LogicGuard/kafil.arch@main:src/engine/deliveryDocumentData.ts` · blob `a75c1095aa0749667ed08dca7eec02b35791686a` |
+| Legacy detail provenance | `architecture.ts` · blob `8963d68bf5893c6e99436962fb482de8b4b7c368` |
+
+The source catalogue and legacy architecture export differ in at least one field for this module. Both statements are preserved. The legacy input/output terms are provenance-bearing source labels, not fully specified schemas. The source target is not an approved SLO or measured result.
+
+This internal design is a new bounded engineering interpretation of the allowed scope. It does not silently replace source wording or authorize additional data collection.
+
+## 2. Purpose and approved scope
+
+فقط داده‌های دارای مجوز، با حداقل‌سازی هدف‌محور؛ هیچ شناسه مشتری/شخص/حساب، هیچ ردیابی کشتی یا مسیر عملیاتی و هیچ توصیه برای اخلال یا بهره‌برداری از کانال. «مشتری» در شرح منبع فقط به‌عنوان داده زمینه‌ای source ثبت شده و در طراحی مجاز فعلی به داده فردی تبدیل نمی‌شود.
+
+The module supports authorized, explainable, system-level or sector-level analytical products for lawful enterprise, economic, compliance or infrastructure-resilience work.
+
+### Explicit exclusions
+- Person-level profiling, identity resolution, behavioural scoring or target ranking.
+- Covert collection or unauthorized source access.
+- Automated legal conclusions, consequential decisions or external actuation.
+- Inference beyond the authorized source purpose or permitted data class.
+- Any operation that defeats the implementation boundary recorded in the source catalogue.
+
+## 3. Logical function decomposition
+
+| Function ID | Function | Design responsibility |
+|---|---|---|
+| `M1E-F01` | ValidateSourceScope | تطبیق منبع و هدف با مجوز فعال؛ در نبود پاسخ معتبر DENY/HOLD. |
+| `M1E-F02` | NormalizeCommercialMeasures | استانداردسازی واحد، ارز، تقویم و دسته‌بندی بدون حذف منشأ. |
+| `M1E-F03` | AggregateAndMinimize | تجمیع در سطح کانال/بخش و حذف فیلدهای شناساگر فردی. |
+| `M1E-F04` | DecomposeTimeSeries | محاسبه روند/فصلیت و انحرافات در سطح سری تجمیعی. |
+| `M1E-F05` | PublishWithLineage | انتشار خروجی با نسخه طرحواره، دوره داده، quality, uncertainty و provenance. |
+
+## 4. Internal logical components
+
+| Component ID | Component | Responsibility |
+|---|---|---|
+| `M1E-C01` | Authorized Commercial Feed Adapter | دریافت فقط خوراک‌های تجاری/مالی مجاز و ثبت شناسه منبع، نسخه و محدوده مجوز. |
+| `M1E-C02` | Sales Schema Normalizer | یکسان‌سازی دوره زمانی، واحد مقدار، ارز، طبقه محصول، کانال و جغرافیای درشت‌دانه. |
+| `M1E-C03` | Privacy & Purpose Minimizer | حذف شناسه مشتری/فرد، تجمیع گروهی و اعمال حداقل حجم گروه پیش از تحلیل. |
+| `M1E-C04` | Time-Series Aggregate Builder | ساخت سری زمانی حجم، قیمت میانگین، تخفیف تجمیعی و شاخص تغییرات در سطح کانال/بخش. |
+| `M1E-C05` | Quality & Anomaly Evaluator | ارزیابی پوشش، کیفیت منبع، داده گمشده، شکست سری زمانی و نشانه‌های آماری غیرعادی؛ بدون برچسب‌گذاری اشخاص. |
+| `M1E-C06` | Channel Health Product Publisher | انتشار محصول تحلیلی نسخه‌دار و قابل‌ردیابی برای L2/F0 با عدم‌قطعیت و محدودیت‌ها. |
+
+These are logical components inside the module boundary. They are not separate processes, containers or microservices. Their internal deployment and technology mapping remain open.
+
+## 5. Input contracts — logical draft
+
+| Input ID | Contract | Semantics |
+|---|---|---|
+| `IN-M1E-01` | ApprovedTradeAggregate | داده تجاری/مالی تجمیعی مجاز با دوره، طبقه کالا، کانال، ارز و مقدار/ارزش تجمیعی. |
+| `IN-M1E-02` | SourceAuthorizationReceipt | مرجع تصمیم مجوز، هدف، طبقه داده، مقصد و بازه اعتبار از SYS-PLT-003. |
+| `IN-M1E-03` | ChannelReferenceData | تعاریف طبقه کانال، واحدها، تقویم و نگاشت جغرافیایی درشت‌دانه. |
+
+Common input envelope requirements:
+- stable source and record references;
+- acquisition timestamp and source publication/effective time where applicable;
+- schema ID/version and content digest;
+- source authorization reference, purpose, data class and retention reference;
+- correlation ID and quality/provenance metadata;
+- reject/hold state for missing, expired or unresolvable authorization.
+
+## 6. Output contracts — logical draft
+
+| Output ID | Contract | Semantics |
+|---|---|---|
+| `OUT-M1E-01` | SalesChannelAggregate | شاخص‌های تجمیعی حجم/قیمت/تخفیف و پوشش داده در سطح کانال/بخش. |
+| `OUT-M1E-02` | ChannelHealthSignal | نشانه سلامت کانال و تغییرات آماری با confidence/uncertainty و ارجاع به منابع. |
+| `OUT-M1E-03` | DataQualityAssessment | کیفیت، تازگی، پوشش، محدودیت نمونه و دلیل quarantine/reject. |
+
+All outputs include:
+- canonical module ID and module design version;
+- source record references and source version/digest;
+- transformation/algorithm version;
+- data-quality and freshness assessments;
+- uncertainty/confidence and explicit limitations;
+- classification, purpose and retention metadata;
+- correlation ID and human-review state where relevant.
+
+ChannelHealthSignal یک نشانه تحلیلی تجمیعی است، نه حکم یا توصیه اقدام؛ هر تفسیر مهم باید با بازبینی انسانی و داده منبع کنترل شود.
+
+## 7. Processing sequence
+
+1. Receive only an approved envelope from SYS-DOM-001.
+2. Resolve and verify source-purpose authorization through SYS-PLT-003; do not infer permission from a connector name.
+3. Validate input schema, source version, integrity and data class.
+4. Apply this module's privacy/purpose minimization before any analytical transformation.
+5. Normalize only the dimensions required by the approved output contract.
+6. Apply the module's bounded analytical function.
+7. Compute data-quality, provenance, uncertainty and freshness metadata.
+8. Quarantine or reject records that violate policy, schema, integrity or quality thresholds.
+9. Publish a versioned output product through the SYS-DOM-001/F0 contract path.
+10. Route material uncertainty or consequential interpretation to an accountable human reviewer.
+
+No direct write to an L2 or other system-owned database is permitted.
+
+## 8. State and failure behaviour
+
+Logical processing states:
+`RECEIVED → AUTHORIZATION_PENDING → VALIDATED → MINIMIZED → PROCESSING → OUTPUT_REVIEW_PENDING → PUBLISHED`
+
+Alternative states:
+`DENIED`, `QUARANTINED`, `REJECTED`, `FAILED_RETRYABLE`, `FAILED_TERMINAL`, `CANCELLED`.
+
+| Failure | Required behaviour |
+|---|---|
+| Authorization absent/expired | DENY/HOLD; no permissive fallback |
+| Schema or version mismatch | Quarantine with exact schema/version reason |
+| Integrity or provenance failure | Quarantine; do not publish |
+| Data below safe aggregation threshold | Suppress or retain as non-published diagnostic |
+| Insufficient coverage/quality | Publish only as explicitly low-quality if policy allows; otherwise hold |
+| Algorithm/model failure | Retry only within bounded policy; preserve input and version references |
+| F0 unavailable | Durable outbox/spool; idempotent retry after recovery |
+| Human review unavailable | Remain pending; do not mark as approved |
+
+## 9. Data and privacy boundary
+
+- No persistent person-level data model is defined for this module.
+- Source payload retention is inherited from the source/data-class policy, not from a module-specific invented period.
+- Aggregation and minimization happen before analytic feature construction.
+- Suppression thresholds and geographic/temporal granularity require privacy review and dataset-specific qualification.
+- Audit data records references and decisions; logs must not duplicate restricted payloads.
+- Deletion, legal hold and cache invalidation apply to derived outputs and queued references.
+
+## 10. Interfaces and dependencies
+
+| Interface class | Producer → Consumer | Payload | Status |
+|---|---|---|---|
+| Module input | SYS-DOM-001 SAA-C08 / approved source product → module | Authorized source envelope | LOGICAL_ONLY |
+| Governance check | SYS-PLT-003 → SYS-DOM-001/module adapter | Authorization decision reference | LOGICAL_ONLY |
+| Reference data | Approved taxonomy/market/geographic reference → module | Versioned lookup data | LOGICAL_ONLY |
+| Output | Module → SYS-DOM-001/SAA-C10 → F0 → approved L2 consumer | Versioned output product/event | LOGICAL_ONLY |
+| Audit/telemetry | Module → SYS-PLT-006 and SYS-PLT-003 | Minimized metrics/audit references | LOGICAL_ONLY |
+
+No API route, topic name, protocol, port or database product is selected.
+
+## 11. Quality attributes and verification design
+
+No numerical target is adopted from the source catalogue. Candidate measures:
+- source provenance completeness;
+- percentage of records passing schema and integrity validation;
+- aggregation/minimization compliance;
+- data freshness and missingness;
+- output reproducibility for the same source/version/parameters;
+- false-positive/false-negative review rate where signals are produced;
+- suppression and quarantine rate;
+- durable publication delay and retry behaviour.
+
+Verification families:
+- source authorization and purpose enforcement;
+- privacy/minimization negative tests;
+- schema/version/integrity tests;
+- deterministic replay and reproducibility;
+- output lineage and uncertainty completeness;
+- F0 publication idempotency and recovery;
+- reviewer workflow and audit trail;
+- access control and log-redaction tests.
+
+All tests remain `NOT_RUN` until test cases are registered and evidence is produced.
+
+## 12. Technology and implementation status
+
+- Internal logical design: `PROPOSED_INTERNAL_DESIGN_DRAFT`.
+- Data schema and API/event contracts: logical draft only.
+- Runtime, framework, database and message technology: `NOT_SELECTED`.
+- Source implementation: not established.
+- Integration and operational qualification: not established.
+- Design owner, reviewer and System Owner acceptance: TBD.
+
+## 13. Review and exit criteria
+
+This module draft can be promoted only after:
+1. source differences are resolved or recorded as accepted residuals;
+2. the exact authorized sources, purpose and data class are approved;
+3. field-level data minimization and aggregation rules are reviewed;
+4. input/output schemas are defined and validated;
+5. data quality/uncertainty thresholds are justified;
+6. interface and state/failure semantics align with SYS-DOM-001, F0 and L2;
+7. privacy/security review is accepted;
+8. verification cases and evidence are produced;
+9. the System Owner records approval.
+
