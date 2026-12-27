@@ -37,11 +37,23 @@ package KAFIL_Application_Architecture {
 
     // CANDIDATE model: these are candidate deployable units, not approved services.
     // The DDD context map is still proposed; no deployment sizing is implied.
-    // KAFIL-SVC-COL-01 | BC-COL | source modules M1, M1-A, M1-B, M1-C, M1-I, M1-J, M1-K
-    part def KAFIL_SVC_COL_01 :> KAFIL_ServiceEndpoint;
+    // KAFIL-SVC-COL-01 | BC-COL | M1, M1-A, M1-B, M1-C, M1-J, M1-K | restricted source trace only
+    part def KAFIL_SVC_COL_01 :> KAFIL_RestrictedServicePlaceholder;
 
-    // KAFIL-SVC-COL-02 | BC-COL | source modules M1-D, M1-E, M1-F, M1-G, M1-H
-    part def KAFIL_SVC_COL_02 :> KAFIL_ServiceEndpoint;
+    // KAFIL-SVC-COL-02 | BC-COL | M1-D, M1-H | restricted source trace only
+    part def KAFIL_SVC_COL_02 :> KAFIL_RestrictedServicePlaceholder;
+
+    // KAFIL-SVC-COL-03 | BC-COL | M1-I | proposed guarded standards/regulatory change product
+    part def KAFIL_SVC_COL_03 :> KAFIL_ServiceEndpoint;
+
+    // KAFIL-SVC-COL-04 | BC-COL | M1-E | proposed guarded sales-channel aggregates
+    part def KAFIL_SVC_COL_04 :> KAFIL_ServiceEndpoint;
+
+    // KAFIL-SVC-COL-05 | BC-COL | M1-F | proposed guarded technology/patent trends
+    part def KAFIL_SVC_COL_05 :> KAFIL_ServiceEndpoint;
+
+    // KAFIL-SVC-COL-06 | BC-COL | M1-G | proposed guarded infrastructure resilience indicators
+    part def KAFIL_SVC_COL_06 :> KAFIL_ServiceEndpoint;
 
     // KAFIL-SVC-FUS-01 | BC-FUS | M2-D | RESTRICTED source-trace placeholder; no operational ports
     part def KAFIL_SVC_FUS_01 :> KAFIL_RestrictedServicePlaceholder;
@@ -149,7 +161,11 @@ package KAFIL_Application_Architecture {
     // Candidate bounded-context groupings.
     part def BC_Collection {
         part col_01 : KAFIL_SVC_COL_01; // Source Intake & Registration
-        part col_02 : KAFIL_SVC_COL_02; // Trade & Economic Observation
+        part col_02 : KAFIL_SVC_COL_02; // Restricted Maritime & Crypto Observation — Source Trace Only
+        part col_03 : KAFIL_SVC_COL_03; // Global Standards & Regulatory Change Monitor
+        part col_04 : KAFIL_SVC_COL_04; // Sales Channel Aggregate Analytics
+        part col_05 : KAFIL_SVC_COL_05; // Technology Market & Patent Trend Monitor
+        part col_06 : KAFIL_SVC_COL_06; // Economic Infrastructure Resilience Indicators
     }
 
     part def BC_Fusion {
