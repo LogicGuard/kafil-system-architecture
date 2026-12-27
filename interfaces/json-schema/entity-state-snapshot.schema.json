@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:entity-state-snapshot:1.0.0",
+  "title": "KAFIL Entity-State Snapshot Data Product",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "snapshotId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "entityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "producerContext": {
+      "type": "string",
+      "const": "BC-FUS"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null",
+          "object",
+          "array"
+        ]
+      }
+    },
+    "provenanceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qualityStatus": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "immutableVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consumerAccessMode": {
+      "type": "string",
+      "const": "read_only"
+    }
+  },
+  "required": [
+    "snapshotId",
+    "schemaVersion",
+    "entityId",
+    "validTime",
+    "publishedAt",
+    "producerContext",
+    "attributes",
+    "provenanceReference",
+    "qualityStatus",
+    "classification",
+    "purpose",
+    "immutableVersion",
+    "consumerAccessMode"
+  ]
+}
