@@ -189,6 +189,7 @@ def main() -> int:
         "sysml/04-application/01_Candidate_Service_Architecture.sysml",
         "sysml/05-interfaces/01_Canonical_Data_Contracts.sysml",
         "sysml/05-interfaces/02_Domain_Model.sysml",
+        "sysml/05-interfaces/03_Data_Persistence_Architecture.sysml",
         "sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml",
         "sysml/07-verification/01_Verification_Cases.sysml",
         "sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml",
@@ -197,6 +198,7 @@ def main() -> int:
     structure = sysml_sources["sysml/02-structure/01_Functional_Architecture.sysml"]
     application = sysml_sources["sysml/04-application/01_Candidate_Service_Architecture.sysml"]
     domain_model = sysml_sources["sysml/05-interfaces/02_Domain_Model.sysml"]
+    persistence_model = sysml_sources["sysml/05-interfaces/03_Data_Persistence_Architecture.sysml"]
     behavior = sysml_sources["sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml"]
     verify = sysml_sources["sysml/07-verification/01_Verification_Cases.sysml"]
     deployment = sysml_sources["sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml"]
@@ -212,6 +214,8 @@ def main() -> int:
     check("KAFIL_Domain_Model::*" in application, "Application model must import canonical domain model")
     check("EntityRecord" in domain_model and "WorkflowInstance" in domain_model,
           "Canonical domain model missing expected domain concepts")
+    check("KAFIL_DataPersistenceTopology" in persistence_model and "KAFIL_EventBackbone" in persistence_model,
+          "Data persistence SysML model is missing the topology or event backbone")
     check("KAFILDomainEvent" in application, "Application model does not use canonical domain event type")
     check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
           "Expected 3 behavioral state machine definitions")
@@ -335,7 +339,7 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 11, f"Expected at least 11 Mermaid views; found {len(diagram_files)}")
+    check(len(diagram_files) >= 13, f"Expected at least 13 Mermaid views; found {len(diagram_files)}")
     check(issue_count == 23, f"Expected 23 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
