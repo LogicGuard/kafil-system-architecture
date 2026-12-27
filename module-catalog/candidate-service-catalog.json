@@ -1,0 +1,749 @@
+{
+  "catalogId": "KAFIL-CAT-SERVICES-0001",
+  "version": "0.1.0",
+  "status": "CANDIDATE_DECOMPOSITION",
+  "rules": [
+    "Modules are not services.",
+    "Every mapped service is a candidate, not an accepted deployment unit.",
+    "Service boundaries require domain-owner, security, transaction, scaling and operations review.",
+    "F0 candidates are cross-cutting and are not counted among the 69 source modules."
+  ],
+  "mappedSourceModuleCount": 68,
+  "excludedFromOperationalImplementation": [
+    "L7::M7-D"
+  ],
+  "sourceModules": 69,
+  "services": [
+    {
+      "candidateServiceId": "KAFIL-SVC-COL-01",
+      "name": "Source Intake & Registration",
+      "proposedBoundedContext": "BC-COL",
+      "primaryFunctionalLayer": "L1",
+      "sourceModuleIds": [
+        "M1",
+        "M1-A",
+        "M1-B",
+        "M1-C",
+        "M1-I",
+        "M1-J",
+        "M1-K"
+      ],
+      "responsibility": "Register approved source feeds and create provenance-bearing ingestion records.",
+      "candidateOwnedData": [
+        "SourceRecord",
+        "IngestionJob",
+        "SourceAuthorizationReference"
+      ],
+      "candidateEvents": [
+        "SourceRecordRegistered",
+        "IngestionCompleted"
+      ],
+      "deploymentProfile": "Stateless workers plus durable job metadata",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Authorized public/contracted sources; aggregate policy and regulatory monitoring only.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-COL-02",
+      "name": "Trade & Economic Observation",
+      "proposedBoundedContext": "BC-COL",
+      "primaryFunctionalLayer": "L1",
+      "sourceModuleIds": [
+        "M1-D",
+        "M1-E",
+        "M1-F",
+        "M1-G",
+        "M1-H"
+      ],
+      "responsibility": "Normalize aggregate trade, logistics, technology-market and macro-economic observations.",
+      "candidateOwnedData": [
+        "ObservationRecord",
+        "ObservationBatch"
+      ],
+      "candidateEvents": [
+        "ObservationBatchPublished"
+      ],
+      "deploymentProfile": "Stateless processing; source-specific adapters",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate economic, trade and resilience indicators; no covert or targeted tracking.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-FUS-01",
+      "name": "Entity & Record Resolution",
+      "proposedBoundedContext": "BC-FUS",
+      "primaryFunctionalLayer": "L2",
+      "sourceModuleIds": [
+        "M2-D"
+      ],
+      "responsibility": "Resolve duplicate legal-entity and non-person system records with confidence and provenance.",
+      "candidateOwnedData": [
+        "EntityRecord",
+        "EntityLink",
+        "ResolutionCase"
+      ],
+      "candidateEvents": [
+        "EntitySnapshotPublished"
+      ],
+      "deploymentProfile": "Stateful domain service; isolated write model",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Corporate/legal-entity and system-record deduplication only; no natural-person identity resolution.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-FUS-02",
+      "name": "Graph & Temporal Fusion",
+      "proposedBoundedContext": "BC-FUS",
+      "primaryFunctionalLayer": "L2",
+      "sourceModuleIds": [
+        "M2",
+        "M2-A",
+        "M2-C",
+        "M2-E",
+        "M2-F"
+      ],
+      "responsibility": "Build governed temporal and aggregate network representations for systemic and enterprise analysis.",
+      "candidateOwnedData": [
+        "TemporalRelation",
+        "GraphProjection",
+        "ExposureAggregate"
+      ],
+      "candidateEvents": [
+        "GraphProjectionPublished"
+      ],
+      "deploymentProfile": "Stateful graph projection; async graph computation",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate systemic/enterprise topology; no target discovery or personal risk scores.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-FUS-03",
+      "name": "Trade Flow Analysis",
+      "proposedBoundedContext": "BC-FUS",
+      "primaryFunctionalLayer": "L2",
+      "sourceModuleIds": [
+        "M2-B"
+      ],
+      "responsibility": "Reconcile aggregate commodity and trade-flow quantities across approved datasets.",
+      "candidateOwnedData": [
+        "TradeFlowBalance",
+        "ReconciliationResult"
+      ],
+      "candidateEvents": [
+        "TradeFlowReconciled"
+      ],
+      "deploymentProfile": "Batch/async analytical service",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Aggregate trade statistics and reconciliation with source quality controls.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-FUS-04",
+      "name": "Multimodal Fusion",
+      "proposedBoundedContext": "BC-FUS",
+      "primaryFunctionalLayer": "L2",
+      "sourceModuleIds": [
+        "M4",
+        "M2-G"
+      ],
+      "responsibility": "Normalize and correlate authorized text, image and numeric observations into evidence-linked data products.",
+      "candidateOwnedData": [
+        "MultimodalObservation",
+        "FusionResult"
+      ],
+      "candidateEvents": [
+        "FusionResultPublished"
+      ],
+      "deploymentProfile": "Compute-oriented worker pool; asynchronous",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Privacy filtering, rights-aware media use, provenance and human review.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-FUS-05",
+      "name": "Evidence & Lineage",
+      "proposedBoundedContext": "BC-FUS",
+      "primaryFunctionalLayer": "L2",
+      "sourceModuleIds": [
+        "M2-H"
+      ],
+      "responsibility": "Maintain evidence references, integrity metadata, provenance edges and audit-ready packages.",
+      "candidateOwnedData": [
+        "EvidencePackage",
+        "EvidenceReference",
+        "IntegrityReceipt"
+      ],
+      "candidateEvents": [
+        "EvidencePackagePublished"
+      ],
+      "deploymentProfile": "Durable stateful service; append-only integrity records",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Integrity and provenance only; no evidentiary claims without source quality and chain of custody.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-KNW-01",
+      "name": "Hypothesis & Causal Analysis",
+      "proposedBoundedContext": "BC-KNW",
+      "primaryFunctionalLayer": "L3",
+      "sourceModuleIds": [
+        "M3-A",
+        "M3-B",
+        "M3-J"
+      ],
+      "responsibility": "Generate and evaluate explainable hypotheses and causal/counterfactual analyses from governed evidence.",
+      "candidateOwnedData": [
+        "Hypothesis",
+        "Claim",
+        "CausalModel",
+        "AnalysisPackage"
+      ],
+      "candidateEvents": [
+        "AnalysisPackagePublished"
+      ],
+      "deploymentProfile": "Async analytical jobs plus read API",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Expose assumptions, evidence support, contradiction, confidence and uncertainty.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-KNW-02",
+      "name": "Pattern & Trend Knowledge",
+      "proposedBoundedContext": "BC-KNW",
+      "primaryFunctionalLayer": "L3",
+      "sourceModuleIds": [
+        "M3-C",
+        "M3-D",
+        "M3-I"
+      ],
+      "responsibility": "Maintain non-operational analytical pattern knowledge and long-horizon trend products.",
+      "candidateOwnedData": [
+        "PatternRecord",
+        "TrendSeries",
+        "KnowledgeNote"
+      ],
+      "candidateEvents": [
+        "KnowledgeProductPublished"
+      ],
+      "deploymentProfile": "Batch/stream analytics with versioned library",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Defensive fraud/compliance typologies and aggregate trends only; no evasion playbooks.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-KNW-03",
+      "name": "Systemic Risk & Resilience Analysis",
+      "proposedBoundedContext": "BC-KNW",
+      "primaryFunctionalLayer": "L3",
+      "sourceModuleIds": [
+        "M3-E",
+        "M3-F",
+        "M3-G",
+        "M3-H"
+      ],
+      "responsibility": "Assess high-level systemic and enterprise resilience risks with traceable evidence and controlled scope.",
+      "candidateOwnedData": [
+        "RiskAssessment",
+        "ResilienceFinding",
+        "PolicyTextAnalysis"
+      ],
+      "candidateEvents": [
+        "RiskAssessmentPublished"
+      ],
+      "deploymentProfile": "Analytical service; authorized scopes and review gates",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate institutional analysis, high-level policy text analysis and authorized defensive vulnerability assessment only.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-DEC-01",
+      "name": "Decision Case & Workbench",
+      "proposedBoundedContext": "BC-DEC",
+      "primaryFunctionalLayer": "L4",
+      "sourceModuleIds": [
+        "M7",
+        "M4-G"
+      ],
+      "responsibility": "Manage decision cases, reviewer tasks, decision context and human approval workflow.",
+      "candidateOwnedData": [
+        "DecisionCase",
+        "ReviewTask",
+        "ApprovalRecord"
+      ],
+      "candidateEvents": [
+        "DecisionCaseOpened",
+        "DecisionReviewCompleted"
+      ],
+      "deploymentProfile": "Stateful workflow/API service",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human-driven review and sign-off; no autonomous consequential decisions.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-DEC-02",
+      "name": "Option Evaluation & Risk",
+      "proposedBoundedContext": "BC-DEC",
+      "primaryFunctionalLayer": "L4",
+      "sourceModuleIds": [
+        "M5",
+        "M4-A",
+        "M4-B",
+        "M4-C",
+        "M4-E"
+      ],
+      "responsibility": "Evaluate lawful enterprise response alternatives against declared constraints, criteria and risk.",
+      "candidateOwnedData": [
+        "OptionSet",
+        "EvaluationResult",
+        "RiskAssessment"
+      ],
+      "candidateEvents": [
+        "OptionsEvaluated"
+      ],
+      "deploymentProfile": "Async evaluation workers; deterministic policy checks",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Lawful compliance and resilience options only; no coercive, lethal, cyber-offensive or targeting options.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-DEC-03",
+      "name": "Decision Explainability",
+      "proposedBoundedContext": "BC-DEC",
+      "primaryFunctionalLayer": "L4",
+      "sourceModuleIds": [
+        "M4-D"
+      ],
+      "responsibility": "Produce evidence-linked explanations, confidence and limitations for decision-support outputs.",
+      "candidateOwnedData": [
+        "ExplanationPackage",
+        "AttributionRecord"
+      ],
+      "candidateEvents": [
+        "ExplanationPublished"
+      ],
+      "deploymentProfile": "Stateless read/compute service with evidence references",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Distinguish source evidence, model inference, assumptions, confidence and limitations.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-DEC-04",
+      "name": "Decision Record & Audit",
+      "proposedBoundedContext": "BC-DEC",
+      "primaryFunctionalLayer": "L4",
+      "sourceModuleIds": [
+        "M4-F"
+      ],
+      "responsibility": "Persist approved decision records, rationale, actor authority, policy result and change history.",
+      "candidateOwnedData": [
+        "DecisionRecord",
+        "DecisionAuditEntry"
+      ],
+      "candidateEvents": [
+        "DecisionRecorded"
+      ],
+      "deploymentProfile": "Durable transactional service; append-only audit projection",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Immutable/auditable records, least privilege and controlled retention.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-PLN-01",
+      "name": "Scenario & Robust Planning",
+      "proposedBoundedContext": "BC-PLN",
+      "primaryFunctionalLayer": "L5",
+      "sourceModuleIds": [
+        "M3",
+        "M5-A",
+        "M5-B",
+        "M5-C",
+        "M5-D",
+        "M5-E"
+      ],
+      "responsibility": "Construct high-level civilian/economic scenarios and compare robust plans under uncertainty.",
+      "candidateOwnedData": [
+        "ScenarioSet",
+        "PlanAlternative",
+        "AssumptionSet"
+      ],
+      "candidateEvents": [
+        "ScenarioSetPublished",
+        "PlanEvaluated"
+      ],
+      "deploymentProfile": "Async simulation orchestration and analytical jobs",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Economic resilience, business continuity, public-policy and nonviolent system planning only.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-PLN-02",
+      "name": "Resource & Timeline Planning",
+      "proposedBoundedContext": "BC-PLN",
+      "primaryFunctionalLayer": "L5",
+      "sourceModuleIds": [
+        "M5-F",
+        "M5-G"
+      ],
+      "responsibility": "Evaluate resource envelopes, dependencies and schedules for authorized programs and resilience plans.",
+      "candidateOwnedData": [
+        "ResourcePlan",
+        "DependencySchedule"
+      ],
+      "candidateEvents": [
+        "PlanSchedulePublished"
+      ],
+      "deploymentProfile": "Transactional planning service plus optimization workers",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Resource and schedule planning for lawful enterprise or civilian resilience activities.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-SIM-01",
+      "name": "Digital Twin & Calibration",
+      "proposedBoundedContext": "BC-SIM",
+      "primaryFunctionalLayer": "L6",
+      "sourceModuleIds": [
+        "M6-A",
+        "M6-J"
+      ],
+      "responsibility": "Manage versioned system models, calibration evidence and reproducible twin baselines.",
+      "candidateOwnedData": [
+        "ModelVersion",
+        "CalibrationRun",
+        "ModelCard"
+      ],
+      "candidateEvents": [
+        "ModelVersionPublished",
+        "ModelCalibrated"
+      ],
+      "deploymentProfile": "Stateful model registry plus controlled compute workers",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Economic/infrastructure resilience models with documented validation and uncertainty.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-SIM-02",
+      "name": "Impact & Counterfactual Simulation",
+      "proposedBoundedContext": "BC-SIM",
+      "primaryFunctionalLayer": "L6",
+      "sourceModuleIds": [
+        "M6-B",
+        "M6-C"
+      ],
+      "responsibility": "Run bounded, reproducible impact and counterfactual analyses for aggregate systems.",
+      "candidateOwnedData": [
+        "SimulationRun",
+        "ImpactResult",
+        "CounterfactualResult"
+      ],
+      "candidateEvents": [
+        "SimulationCompleted"
+      ],
+      "deploymentProfile": "Isolated async compute jobs; resource quotas",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Aggregate economic, service-continuity and resilience impact only.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-SIM-03",
+      "name": "Economic System Simulation",
+      "proposedBoundedContext": "BC-SIM",
+      "primaryFunctionalLayer": "L6",
+      "sourceModuleIds": [
+        "M6-D",
+        "M6-F",
+        "M6-G"
+      ],
+      "responsibility": "Run economic agent-based and system-dynamics models with documented assumptions.",
+      "candidateOwnedData": [
+        "EconomicModelRun",
+        "AggregateStateSeries"
+      ],
+      "candidateEvents": [
+        "EconomicSimulationCompleted"
+      ],
+      "deploymentProfile": "Compute pool; isolated job execution",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Nonviolent macroeconomic/system resilience simulation; no coercive action optimization.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-SIM-04",
+      "name": "Network & Strategic Scenario Analysis",
+      "proposedBoundedContext": "BC-SIM",
+      "primaryFunctionalLayer": "L6",
+      "sourceModuleIds": [
+        "M6-H",
+        "M6-I"
+      ],
+      "responsibility": "Evaluate aggregate network resilience and high-level stakeholder scenarios.",
+      "candidateOwnedData": [
+        "NetworkScenario",
+        "ResilienceMetric",
+        "ScenarioOutcome"
+      ],
+      "candidateEvents": [
+        "NetworkScenarioCompleted"
+      ],
+      "deploymentProfile": "Async graph compute and deterministic solver jobs",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Aggregate network resilience and non-operational policy scenario analysis only.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-SIM-05",
+      "name": "Multi-Agent Simulation Sandbox",
+      "proposedBoundedContext": "BC-SIM",
+      "primaryFunctionalLayer": "L6",
+      "sourceModuleIds": [
+        "M6-E"
+      ],
+      "responsibility": "Provide isolated simulation experiments for benign, nonviolent multi-agent system dynamics.",
+      "candidateOwnedData": [
+        "SimulationExperiment",
+        "AgentPolicyVersion",
+        "ExperimentResult"
+      ],
+      "candidateEvents": [
+        "AgentExperimentCompleted"
+      ],
+      "deploymentProfile": "Strongly isolated sandbox; bounded compute and datasets",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "No adversarial strategy optimization, real-world targeting or operational action planning.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-OPS-01",
+      "name": "Workflow Coordination",
+      "proposedBoundedContext": "BC-OPS",
+      "primaryFunctionalLayer": "L7",
+      "sourceModuleIds": [
+        "M9",
+        "M7-A",
+        "M7-C",
+        "M7-F"
+      ],
+      "responsibility": "Coordinate governed workflows, authorized defensive exercises, collaboration and system status.",
+      "candidateOwnedData": [
+        "WorkflowInstance",
+        "ExerciseRecord",
+        "CoordinationState"
+      ],
+      "candidateEvents": [
+        "WorkflowStateChanged",
+        "ExerciseCompleted"
+      ],
+      "deploymentProfile": "Stateful workflow service with explicit state machine",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "M9 limited to authorized defensive tabletop/validation; no autonomous operational command execution.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-OPS-02",
+      "name": "Policy & Guardrail Runtime",
+      "proposedBoundedContext": "BC-OPS",
+      "primaryFunctionalLayer": "L7",
+      "sourceModuleIds": [
+        "M7-B"
+      ],
+      "responsibility": "Evaluate declared access, workflow and compliance policies before protected state transitions.",
+      "candidateOwnedData": [
+        "PolicyBundle",
+        "PolicyDecision",
+        "PolicyAudit"
+      ],
+      "candidateEvents": [
+        "PolicyDecisionRecorded"
+      ],
+      "deploymentProfile": "Highly available policy evaluation service; fail-closed for protected transitions",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Enforce lawful authorization, separation of duties and safety constraints.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-OPS-03",
+      "name": "Operator Workspace",
+      "proposedBoundedContext": "BC-OPS",
+      "primaryFunctionalLayer": "L7",
+      "sourceModuleIds": [
+        "M7-E"
+      ],
+      "responsibility": "Present approved operational status, review queues, alerts and evidence-linked dashboards.",
+      "candidateOwnedData": [
+        "WorkspaceView",
+        "UserPreference"
+      ],
+      "candidateEvents": [
+        "WorkspaceStateUpdated"
+      ],
+      "deploymentProfile": "Web application/API; no direct domain writes",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Human-facing situational awareness and coordination only.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-OPS-04",
+      "name": "Operational Audit & Review",
+      "proposedBoundedContext": "BC-OPS",
+      "primaryFunctionalLayer": "L7",
+      "sourceModuleIds": [
+        "M7-G",
+        "M7-I"
+      ],
+      "responsibility": "Maintain operational event history and structured after-action learning records.",
+      "candidateOwnedData": [
+        "OperationalRecord",
+        "AfterActionReview"
+      ],
+      "candidateEvents": [
+        "OperationalRecordAppended",
+        "ReviewPublished"
+      ],
+      "deploymentProfile": "Durable append-oriented storage and reporting",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Auditable service and governance records; controlled retention.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-OPS-05",
+      "name": "Alert & Incident Management",
+      "proposedBoundedContext": "BC-OPS",
+      "primaryFunctionalLayer": "L7",
+      "sourceModuleIds": [
+        "M7-H"
+      ],
+      "responsibility": "Manage service, safety and governance alerts with owner, acknowledgement and resolution lifecycle.",
+      "candidateOwnedData": [
+        "Alert",
+        "Incident",
+        "EscalationRecord"
+      ],
+      "candidateEvents": [
+        "AlertRaised",
+        "AlertResolved"
+      ],
+      "deploymentProfile": "Event-driven workflow with notification adapters",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Only IT/service incidents, safety issues and lawful governance escalations; no coercive escalation ladder.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED"
+    }
+  ],
+  "f0Capabilities": [
+    {
+      "candidateServiceId": "KAFIL-F0-SVC-01",
+      "name": "Event Backbone",
+      "responsibility": "Durable event transport, partitioning and replay; no domain ownership.",
+      "capabilityDomain": "Platform integration",
+      "status": "CROSS_CUTTING_CANDIDATE_NOT_APPROVED",
+      "sourceModules": []
+    },
+    {
+      "candidateServiceId": "KAFIL-F0-SVC-02",
+      "name": "Schema Registry",
+      "responsibility": "Versioned event and data-contract schemas with compatibility policy.",
+      "capabilityDomain": "Platform integration",
+      "status": "CROSS_CUTTING_CANDIDATE_NOT_APPROVED",
+      "sourceModules": []
+    },
+    {
+      "candidateServiceId": "KAFIL-F0-SVC-03",
+      "name": "Data Catalog & Lineage",
+      "responsibility": "Data-product metadata, provenance, discovery, quality and lineage.",
+      "capabilityDomain": "Governance/data fabric",
+      "status": "CROSS_CUTTING_CANDIDATE_NOT_APPROVED",
+      "sourceModules": []
+    },
+    {
+      "candidateServiceId": "KAFIL-F0-SVC-04",
+      "name": "ESV Data Product",
+      "responsibility": "Publish immutable, versioned Entity-State Vector projections; ownership proposal remains pending.",
+      "capabilityDomain": "Shared governed data product",
+      "status": "CROSS_CUTTING_CANDIDATE_NOT_APPROVED",
+      "sourceModules": []
+    },
+    {
+      "candidateServiceId": "KAFIL-F0-SVC-05",
+      "name": "Evidence Integrity Ledger",
+      "responsibility": "Integrity receipts, hash references and append-only evidence metadata.",
+      "capabilityDomain": "Evidence governance",
+      "status": "CROSS_CUTTING_CANDIDATE_NOT_APPROVED",
+      "sourceModules": []
+    },
+    {
+      "candidateServiceId": "KAFIL-F0-SVC-06",
+      "name": "API & Integration Gateway",
+      "responsibility": "North-south API mediation, authentication integration, quotas and schema enforcement.",
+      "capabilityDomain": "Platform integration",
+      "status": "CROSS_CUTTING_CANDIDATE_NOT_APPROVED",
+      "sourceModules": []
+    },
+    {
+      "candidateServiceId": "KAFIL-F0-SVC-07",
+      "name": "Identity & Policy Integration",
+      "responsibility": "Identity federation, authorization decision integration and policy distribution.",
+      "capabilityDomain": "Security/governance",
+      "status": "CROSS_CUTTING_CANDIDATE_NOT_APPROVED",
+      "sourceModules": []
+    },
+    {
+      "candidateServiceId": "KAFIL-F0-SVC-08",
+      "name": "Observability & Audit Pipeline",
+      "responsibility": "Logs, metrics, traces, security events and audit export controls.",
+      "capabilityDomain": "Platform operations",
+      "status": "CROSS_CUTTING_CANDIDATE_NOT_APPROVED",
+      "sourceModules": []
+    }
+  ]
+}
