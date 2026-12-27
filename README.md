@@ -38,8 +38,9 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 ### Application, domain and data architecture
 - 26 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
 - Eight F0 cross-cutting service candidates are tracked separately.
-- 15 proposed aggregate roots plus one separate read-only ESV data product are catalogued.
-- Candidate operating profiles define aggregate/data ownership, logical events and service dependencies; owner, persistence, criticality and SLO remain TBD.
+- 15 legacy context-level aggregate roots are preserved, with three separate cross-cutting governance candidates and one read-only ESV data product.
+- A separate 26-service ownership reconciliation classifies 22 aggregate-root candidates, three read-model/data-product reviews and one central PolicyBundle ownership conflict; none is approved merely by appearing in a candidate profile.
+- Candidate operating profiles define service-level ownership, logical events and dependencies; organizational owner, persistence, criticality and SLO remain TBD.
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
 ### Interfaces and integration
@@ -85,7 +86,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - `docs/01-system-context/` — system boundary and CONOPS
 - `docs/02-stakeholder-needs/` — stakeholder needs and concerns
 - `docs/03-functional-architecture/` — L1–L7 functional architecture and source atlas index
-- `docs/04-logical-architecture/` — logical architecture, DDD context map and service decomposition
+- `docs/04-logical-architecture/` — logical architecture, DDD context map, domain realization and service decomposition
 - `docs/05-data-architecture/` — ownership, data products, integration, classification, retention, glossary, aggregates, persistence, quality and lineage
 - `docs/06-ai-ml-architecture/` — central AI/ML, model governance and federated Edge intelligence
 - `docs/07-security-governance/` — security, privacy, safety, STRIDE, Edge trust and FMEA
@@ -110,6 +111,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | 69-module enriched catalogue | [69-module-enriched-catalog.json](module-catalog/69-module-enriched-catalog.json) |
 | Candidate microservice catalogue | [candidate-service-catalog.json](module-catalog/candidate-service-catalog.json) |
 | Candidate service operating profiles | [candidate-service-operating-profiles.json](module-catalog/candidate-service-operating-profiles.json) |
+| DDD aggregate/service ownership reconciliation | [ddd-ownership-reconciliation.json](module-catalog/ddd-ownership-reconciliation.json) |
+| Domain event and cross-context process model | [10-domain-events-and-process-model.md](docs/05-data-architecture/10-domain-events-and-process-model.md) |
 | Edge allocation of 26 services | [edge-service-allocation.json](module-catalog/edge-service-allocation.json) |
 | 133 source diagram specifications | [diagram-atlas-133.json](source-register/diagram-atlas-133.json) |
 | System requirements SysML | [01_System_Requirements.sysml](sysml/03-requirements/01_System_Requirements.sysml) |
