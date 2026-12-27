@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-DDD-OWNERSHIP-RECONCILIATION-0001",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "status": "PROPOSED_ENGINEERING_RECONCILIATION",
   "authorityModel": {
     "sourceFacts": "Preserved in source-register/ddd-context-source-variants.json and the existing 15-root aggregate proposal.",
@@ -12,13 +12,13 @@
   "counts": {
     "candidateServices": 28,
     "serviceBoundaryCandidates": 28,
-    "clearAggregateRootCandidates": 22,
+    "clearAggregateRootCandidates": 21,
     "readModelOrDataProductReview": 4,
     "ownershipConflicts": 1,
     "legacyContextAggregateRoots": 15,
     "legacyCrossCuttingGovernanceCandidates": 3,
     "esvProducts": 1,
-    "restrictedSourceTraceOnly": 1
+    "restrictedSourceTraceOnly": 2
   },
   "serviceLevelOwnershipCandidates": [
     {
@@ -43,10 +43,10 @@
       "serviceId": "KAFIL-SVC-FUS-01",
       "contextId": "BC-FUS",
       "layer": "L2",
-      "candidateRoot": "EntityRecord",
-      "disposition": "AGGREGATE_ROOT_CANDIDATE",
-      "invariantSummary": "Entity scope is limited to approved legal, institutional, asset or abstract-system records; merge/split is reviewable, evidenced and versioned.",
-      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+      "candidateRoot": null,
+      "disposition": "RESTRICTED_SOURCE_TRACE_ONLY",
+      "invariantSummary": "M2-D is retained as a restricted source reference only. No operational entity-resolution aggregate, merge/split lifecycle, data product or write ownership is proposed.",
+      "ownershipStatus": "NOT_ELIGIBLE_FOR_AGGREGATE_APPROVAL"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-02",
