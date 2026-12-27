@@ -4,7 +4,7 @@
   "status": "PROPOSED_ENGINEERING_RECONCILIATION",
   "authorityModel": {
     "sourceFacts": "Preserved in source-register/ddd-context-source-variants.json and the existing 15-root aggregate proposal.",
-    "engineeringInterpretation": "The 26 candidate service profiles define service-level write-boundary candidates; they do not prove that every named object is a valid DDD aggregate root.",
+    "engineeringInterpretation": "The 28 candidate service profiles define service-level write-boundary candidates; they do not prove that every named object is a valid DDD aggregate root.",
     "approval": "No new aggregate owner, bounded context, service boundary, or policy authority is approved by this catalogue.",
     "contextRule": "DA1 and DM1 remain separate six-context source variants. The seven-context L1-L7 crosswalk remains an engineering candidate, not a source fact.",
     "f0Rule": "F0 is technical cross-cutting infrastructure and owns no business aggregate by default."
@@ -290,8 +290,8 @@
     {
       "root": "EntityRecord",
       "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
-      "serviceMapping": "KAFIL-SVC-FUS-01",
-      "reconciliation": "ALIGNED"
+      "serviceMapping": "KAFIL-SVC-FUS-01 source trace only; no operational aggregate",
+      "reconciliation": "LEGACY_ROOT_CLAIM_PRESERVED_SERVICE_BOUNDARY_RESTRICTED"
     },
     {
       "root": "EvidencePackage",
