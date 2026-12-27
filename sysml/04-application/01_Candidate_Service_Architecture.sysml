@@ -1,6 +1,7 @@
 package KAFIL_Application_Architecture {
     public import KAFIL_Functional_Architecture::*;
     public import KAFIL_Data_Contracts::*;
+    public import KAFIL_Domain_Model::*;
 
     // API/event interfaces reuse canonical data-contract definitions.
     port def KAFIL_SynchronousApiPort {
