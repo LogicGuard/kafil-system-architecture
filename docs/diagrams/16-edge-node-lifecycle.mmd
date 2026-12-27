@@ -1,0 +1,20 @@
+stateDiagram-v2
+  [*] --> REGISTERED
+  REGISTERED --> PROVISIONING: authorized enrollment
+  PROVISIONING --> ENROLLED: unique node identity issued
+  ENROLLED --> ATTESTED: posture evidence accepted
+  ENROLLED --> QUARANTINED: attestation rejected
+  ATTESTED --> ACTIVE: signed policy and workload validated
+  ACTIVE --> DEGRADED: network / resource / dependency degradation
+  ACTIVE --> QUARANTINED: identity / integrity / security failure
+  DEGRADED --> DISCONNECTED: central channel lost
+  DEGRADED --> REJOINING: authenticated connectivity restored
+  DISCONNECTED --> REJOINING: authenticated connectivity restored
+  DISCONNECTED --> QUARANTINED: policy lease / clock / trust invalid
+  REJOINING --> ACTIVE: re-attestation + policy + queue checks pass
+  REJOINING --> QUARANTINED: revalidation fails
+  ACTIVE --> MAINTENANCE: authorized maintenance
+  QUARANTINED --> MAINTENANCE: security review / recovery approval
+  MAINTENANCE --> PROVISIONING: re-image / re-enroll
+  MAINTENANCE --> RETIRED: authorized decommission
+  RETIRED --> [*]
