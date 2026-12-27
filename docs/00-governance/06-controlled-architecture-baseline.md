@@ -173,6 +173,7 @@ Every future architecture statement must carry one of these states:
 - `CONFLICT`
 - `MISSING_SOURCE`
 - `NOT_DESIGNED`
+- `PROPOSED_INTERNAL_DESIGN_DRAFT`
 - `RESTRICTED_IMPLEMENTATION`
 
 A technology is not “selected” until the decision, version, deployment role, operational owner, alternatives and rationale are recorded. A component is not “implemented” until a code path exists. It is not “tested” until reproducible test evidence exists. It is not “integrated” until an end-to-end interface test exists. It is not “operationally qualified” until site/runtime acceptance evidence exists.
