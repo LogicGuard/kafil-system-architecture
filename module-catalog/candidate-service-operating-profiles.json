@@ -43,9 +43,7 @@
         "IngestionCompleted"
       ],
       "consumedLogicalEvents": [],
-      "candidateDependencies": [
-        "external approved source adapters"
-      ],
+      "candidateDependencies": [],
       "runtimeProfile": "ingestion API / event producer",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
@@ -55,7 +53,10 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "externalDependencies": [
+        "Approved source systems and authorized provider adapters"
+      ]
     },
     {
       "serviceId": "KAFIL-SVC-COL-02",
@@ -81,9 +82,7 @@
         "ObservationBatchPublished"
       ],
       "consumedLogicalEvents": [],
-      "candidateDependencies": [
-        "approved economic and trade datasets"
-      ],
+      "candidateDependencies": [],
       "runtimeProfile": "batch/stream producer",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
@@ -93,7 +92,10 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "externalDependencies": [
+        "Approved licensed/public aggregate economic and trade datasets"
+      ]
     },
     {
       "serviceId": "KAFIL-SVC-FUS-01",
@@ -119,7 +121,7 @@
         "ObservationBatchPublished"
       ],
       "candidateDependencies": [
-        "FUS-05"
+        "KAFIL-SVC-FUS-05"
       ],
       "runtimeProfile": "stateful domain API",
       "persistenceSelection": "TBD",
@@ -160,8 +162,8 @@
         "ObservationBatchPublished"
       ],
       "candidateDependencies": [
-        "FUS-01",
-        "FUS-05"
+        "KAFIL-SVC-FUS-01",
+        "KAFIL-SVC-FUS-05"
       ],
       "runtimeProfile": "stateful graph read/write boundary",
       "persistenceSelection": "TBD",
@@ -197,8 +199,8 @@
         "ObservationBatchPublished"
       ],
       "candidateDependencies": [
-        "COL-02",
-        "FUS-05"
+        "KAFIL-SVC-COL-02",
+        "KAFIL-SVC-FUS-05"
       ],
       "runtimeProfile": "batch analytical worker",
       "persistenceSelection": "TBD",
@@ -236,9 +238,9 @@
         "ObservationBatchPublished"
       ],
       "candidateDependencies": [
-        "COL-01",
-        "COL-02",
-        "FUS-05"
+        "KAFIL-SVC-COL-01",
+        "KAFIL-SVC-COL-02",
+        "KAFIL-SVC-FUS-05"
       ],
       "runtimeProfile": "async compute worker",
       "persistenceSelection": "TBD",
@@ -276,10 +278,10 @@
         "TradeFlowReconciled"
       ],
       "candidateDependencies": [
-        "FUS-01",
-        "FUS-02",
-        "FUS-03",
-        "FUS-04"
+        "KAFIL-SVC-FUS-01",
+        "KAFIL-SVC-FUS-02",
+        "KAFIL-SVC-FUS-03",
+        "KAFIL-SVC-FUS-04"
       ],
       "runtimeProfile": "durable append-oriented domain API",
       "persistenceSelection": "TBD",
@@ -318,8 +320,8 @@
         "EntitySnapshotPublished"
       ],
       "candidateDependencies": [
-        "FUS-05",
-        "FUS-01"
+        "KAFIL-SVC-FUS-05",
+        "KAFIL-SVC-FUS-01"
       ],
       "runtimeProfile": "async analytics + query API",
       "persistenceSelection": "TBD",
@@ -358,8 +360,8 @@
         "AnalysisPackagePublished"
       ],
       "candidateDependencies": [
-        "FUS-05",
-        "KNW-01"
+        "KAFIL-SVC-FUS-05",
+        "KAFIL-SVC-KNW-01"
       ],
       "runtimeProfile": "batch/stream analytics",
       "persistenceSelection": "TBD",
@@ -399,9 +401,9 @@
         "KnowledgeProductPublished"
       ],
       "candidateDependencies": [
-        "FUS-05",
-        "KNW-01",
-        "KNW-02"
+        "KAFIL-SVC-FUS-05",
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-KNW-02"
       ],
       "runtimeProfile": "scoped analytical service",
       "persistenceSelection": "TBD",
@@ -440,9 +442,9 @@
         "RiskAssessmentPublished"
       ],
       "candidateDependencies": [
-        "KNW-01",
-        "KNW-03",
-        "OPS-02"
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-KNW-03",
+        "KAFIL-SVC-OPS-02"
       ],
       "runtimeProfile": "stateful workflow/API",
       "persistenceSelection": "TBD",
@@ -484,9 +486,9 @@
         "PolicyDecisionRecorded"
       ],
       "candidateDependencies": [
-        "KNW-01",
-        "KNW-03",
-        "OPS-02"
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-KNW-03",
+        "KAFIL-SVC-OPS-02"
       ],
       "runtimeProfile": "async deterministic evaluation worker",
       "persistenceSelection": "TBD",
@@ -524,9 +526,9 @@
         "OptionsEvaluated"
       ],
       "candidateDependencies": [
-        "FUS-05",
-        "KNW-01",
-        "DEC-02"
+        "KAFIL-SVC-FUS-05",
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-DEC-02"
       ],
       "runtimeProfile": "stateless read/compute API",
       "persistenceSelection": "TBD",
@@ -564,9 +566,9 @@
         "DecisionContextApproved"
       ],
       "candidateDependencies": [
-        "DEC-01",
-        "OPS-02",
-        "OPS-04"
+        "KAFIL-SVC-DEC-01",
+        "KAFIL-SVC-OPS-02",
+        "KAFIL-SVC-OPS-04"
       ],
       "runtimeProfile": "durable append-oriented domain API",
       "persistenceSelection": "TBD",
@@ -609,11 +611,11 @@
         "SimulationResultPublished"
       ],
       "candidateDependencies": [
-        "DEC-04",
-        "SIM-01",
-        "SIM-02",
-        "SIM-03",
-        "SIM-04"
+        "KAFIL-SVC-DEC-04",
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-SIM-02",
+        "KAFIL-SVC-SIM-03",
+        "KAFIL-SVC-SIM-04"
       ],
       "runtimeProfile": "async planning orchestration",
       "persistenceSelection": "TBD",
@@ -650,7 +652,7 @@
         "PlanEvaluated"
       ],
       "candidateDependencies": [
-        "PLN-01"
+        "KAFIL-SVC-PLN-01"
       ],
       "runtimeProfile": "transactional planning API + worker",
       "persistenceSelection": "TBD",
@@ -688,9 +690,9 @@
         "ScenarioSetPublished"
       ],
       "candidateDependencies": [
-        "PLN-01",
-        "OPS-02",
-        "F0-SCHEMA"
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-SVC-OPS-02",
+        "KAFIL-F0-SVC-02"
       ],
       "runtimeProfile": "model registry + controlled worker",
       "persistenceSelection": "TBD",
@@ -729,9 +731,9 @@
         "ModelVersionPublished"
       ],
       "candidateDependencies": [
-        "SIM-01",
-        "PLN-01",
-        "F0-EVENT"
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-F0-SVC-01"
       ],
       "runtimeProfile": "isolated async compute",
       "persistenceSelection": "TBD",
@@ -770,9 +772,9 @@
         "ModelVersionPublished"
       ],
       "candidateDependencies": [
-        "SIM-01",
-        "PLN-01",
-        "F0-EVENT"
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-F0-SVC-01"
       ],
       "runtimeProfile": "isolated compute pool",
       "persistenceSelection": "TBD",
@@ -810,9 +812,9 @@
         "ModelVersionPublished"
       ],
       "candidateDependencies": [
-        "SIM-01",
-        "PLN-01",
-        "F0-EVENT"
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-F0-SVC-01"
       ],
       "runtimeProfile": "async graph compute",
       "persistenceSelection": "TBD",
@@ -849,9 +851,9 @@
         "ModelVersionPublished"
       ],
       "candidateDependencies": [
-        "SIM-01",
-        "PLN-01",
-        "F0-EVENT"
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-F0-SVC-01"
       ],
       "runtimeProfile": "strongly isolated simulation sandbox",
       "persistenceSelection": "TBD",
@@ -893,10 +895,10 @@
         "HumanApprovalRecorded"
       ],
       "candidateDependencies": [
-        "DEC-01",
-        "DEC-04",
-        "OPS-02",
-        "OPS-04"
+        "KAFIL-SVC-DEC-01",
+        "KAFIL-SVC-DEC-04",
+        "KAFIL-SVC-OPS-02",
+        "KAFIL-SVC-OPS-04"
       ],
       "runtimeProfile": "stateful workflow engine",
       "persistenceSelection": "TBD",
@@ -932,9 +934,9 @@
         "PolicyBundlePublished"
       ],
       "candidateDependencies": [
-        "F0-IAM",
-        "F0-SCHEMA",
-        "F0-AUDIT"
+        "KAFIL-F0-SVC-07",
+        "KAFIL-F0-SVC-02",
+        "KAFIL-F0-SVC-08"
       ],
       "runtimeProfile": "policy evaluation API; fail closed",
       "persistenceSelection": "TBD",
@@ -973,11 +975,11 @@
         "DecisionRecorded"
       ],
       "candidateDependencies": [
-        "OPS-01",
-        "OPS-05",
-        "KNW-01",
-        "DEC-01",
-        "DEC-04"
+        "KAFIL-SVC-OPS-01",
+        "KAFIL-SVC-OPS-05",
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-DEC-01",
+        "KAFIL-SVC-DEC-04"
       ],
       "runtimeProfile": "web app and read model",
       "persistenceSelection": "TBD",
@@ -1018,10 +1020,10 @@
         "IncidentClosed"
       ],
       "candidateDependencies": [
-        "OPS-01",
-        "OPS-05",
-        "DEC-04",
-        "F0-AUDIT"
+        "KAFIL-SVC-OPS-01",
+        "KAFIL-SVC-OPS-05",
+        "KAFIL-SVC-DEC-04",
+        "KAFIL-F0-SVC-08"
       ],
       "runtimeProfile": "durable append-only event/audit service",
       "persistenceSelection": "TBD",
@@ -1062,9 +1064,9 @@
         "DataQualitySignal"
       ],
       "candidateDependencies": [
-        "OPS-01",
-        "OPS-04",
-        "F0-OBS"
+        "KAFIL-SVC-OPS-01",
+        "KAFIL-SVC-OPS-04",
+        "KAFIL-F0-SVC-08"
       ],
       "runtimeProfile": "event-driven operational workflow",
       "persistenceSelection": "TBD",
