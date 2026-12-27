@@ -1,0 +1,14 @@
+%% DGM-033 — M2-C Payment Rail Capacity & Resilience
+%% Status: Proposed guarded module design; no technology selection or implementation.
+flowchart LR
+  SRC["Public / authorized rail statistics"] --> AUTH["Source & purpose guard"]
+  AUTH --> NORM["M2C-C02 Rail Metric Normalizer"]
+  NORM --> MODEL["M2C-C03 Published Network Model"]
+  MODEL --> RES["M2C-C04 Aggregate Capacity & Resilience"]
+  RES --> PUB["M2C-C05 Rail Resilience Summary"]
+  PUB --> L3["F0 → L3/L5"]
+  LIMIT["No bypass routes, sanctions evasion, operational routing or exploit maps."]
+  LIMIT -.-> RES
+classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+classDef control fill:#f1eef8,stroke:#71628e,color:#3a3150;
+classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
