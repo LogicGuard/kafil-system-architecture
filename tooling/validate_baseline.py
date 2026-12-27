@@ -392,13 +392,25 @@ def main() -> int:
         expected_conformance_counts = {
             "MIXED_MODULE_GATES": 0,
             "RESTRICTED_SOURCE_TRACE_ONLY": 8,
-            "HOMOGENEOUS_GATE_MATCH": 25,
-            "SERVICE_MODULE_GATE_LABEL_MISMATCH": 5,
+            "HOMOGENEOUS_GATE_MATCH": 28,
+            "SERVICE_GATE_ADDS_CONTROL": 2,
+            "SERVICE_GATE_WEAKENING_OR_UNRESOLVED": 0,
         }
         for status in expected_conformance_counts:
             conformance_counts.setdefault(status, 0)
         check(conformance_counts == expected_conformance_counts,
               f"Unexpected service/module gate conformance counts: {conformance_counts}")
+        add_control_rows = [row for row in service_gate_conformance
+                            if row.get("conformance_status") == "SERVICE_GATE_ADDS_CONTROL"]
+        check({row.get("candidate_service_id") for row in add_control_rows} ==
+              {"KAFIL-SVC-DEC-01", "KAFIL-SVC-SIM-05"} and
+              all(row.get("gate_combination_rule") == "SERVICE_ADDS_DOCUMENTED_RESTRICTION"
+                  and bool(row.get("service_level_controls")) for row in add_control_rows),
+              "Stricter service-level gate differences must have explicit, approved control deltas")
+        check(not any(row.get("conformance_status") == "SERVICE_GATE_WEAKENING_OR_UNRESOLVED"
+                      for row in service_gate_conformance),
+              "A service gate may not weaken or leave unresolved any source-module gate")
+
         check(len(service_dependency_rows) == 38 and
               {row.get("service_id") for row in service_dependency_rows} == candidate_ids,
               "Service dependency matrix must have exactly one row for each of the 38 candidates")
