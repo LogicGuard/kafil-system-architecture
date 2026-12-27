@@ -1,8 +1,8 @@
 {
   "registerId": "KAFIL-EDGE-ALLOC-0001",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "PROPOSED_EDGE_CAPABILITY_ALLOCATION",
-  "sourceServiceCount": 35,
+  "sourceServiceCount": 38,
   "edgeServiceProfiles": [
     {
       "serviceId": "KAFIL-SVC-COL-01",
@@ -116,12 +116,12 @@
     },
     {
       "serviceId": "KAFIL-SVC-DEC-02",
-      "name": "Option Evaluation & Risk",
-      "sourceModules": "M5;M4-A;M4-B;M4-C;M4-E",
+      "name": "Restricted Option Design & Course-of-Action Scope — Source Trace Only",
+      "sourceModules": "M5;M4-A",
       "edgeMode": "CENTRAL_ONLY",
       "eligibility": "NOT_ALLOCATED",
-      "allowedScope": "Option evaluation remains in the centrally governed decision domain.",
-      "constraints": "No local option execution or coercive optimization.",
+      "allowedScope": "Restricted source trace only; no operational option generation, scoring or decision-support path.",
+      "constraints": "No course-of-action design, operational option generation or risk scoring.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
@@ -216,12 +216,12 @@
     },
     {
       "serviceId": "KAFIL-SVC-OPS-01",
-      "name": "Workflow Coordination",
-      "sourceModules": "M9;M7-A;M7-C;M7-F",
+      "name": "Restricted Mosaic & Second-Order Coordination — Source Trace Only",
+      "sourceModules": "M7-A;M7-C",
       "edgeMode": "CENTRAL_ONLY",
       "eligibility": "NOT_ALLOCATED",
-      "allowedScope": "Workflow authority and state transitions remain central.",
-      "constraints": "Edge may raise health/status events but cannot command or resume workflows.",
+      "allowedScope": "Restricted source trace only; no operational workflow or adversary-perspective execution.",
+      "constraints": "No autonomous command, adversary modeling or operational workflow engine.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
@@ -352,6 +352,36 @@
       "eligibility": "NOT_ALLOCATED",
       "allowedScope": "No Edge deployment or local data copy is proposed pending domain/security review and source-contract qualification.",
       "constraints": "Authorized defensive scope only; owned or explicitly authorized systems; remediation-oriented output; no exploit execution.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-05",
+      "name": "Governed Multi-Criteria Option Evaluation",
+      "sourceModules": "M4-B;M4-C;M4-E",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge deployment or local data copy is proposed pending domain/security review and source-contract qualification.",
+      "constraints": "Advisory deterministic scorecards only; no option authorship, autonomous approval or execution.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-06",
+      "name": "Human-Governed Team Exercise Coordination",
+      "sourceModules": "M7-F",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge deployment or local data copy is proposed pending domain/security review and source-contract qualification.",
+      "constraints": "Human-authorized exercise coordination only; HOLD/STOP, separation of duties and no autonomous operational command.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-07",
+      "name": "Authorized Defensive Exercise Validation",
+      "sourceModules": "M9",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge deployment or local data copy is proposed pending domain/security review and source-contract qualification.",
+      "constraints": "Authorized tabletop/defensive validation only; remediation reports; no exploit execution or third-party reconnaissance.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     }
   ],
