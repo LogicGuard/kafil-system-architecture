@@ -728,17 +728,16 @@
   "systemDefinitionProgress": {
     "completedDrafts": [
       "KAFIL-SYS-DOM-001",
+      "KAFIL-SYS-DOM-002",
       "KAFIL-SYS-PLT-001"
     ],
     "acceptedSystemDefinitions": [],
     "remainingSystemDefinitions": [
-      "KAFIL-SYS-DOM-002",
       "KAFIL-SYS-DOM-003",
       "KAFIL-SYS-DOM-004",
       "KAFIL-SYS-DOM-005",
       "KAFIL-SYS-DOM-006",
       "KAFIL-SYS-DOM-007",
-      "KAFIL-SYS-PLT-001",
       "KAFIL-SYS-PLT-002",
       "KAFIL-SYS-PLT-003",
       "KAFIL-SYS-PLT-004",
@@ -747,7 +746,7 @@
       "KAFIL-SYS-EDG-001",
       "KAFIL-SYS-EDG-002"
     ],
-    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified. F0 now has a proposed six-component internal logical design and 12 logical interfaces; source variants remain preserved, ESV is conditional and no technology is selected.",
+    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified. F0 now has a proposed six-component internal logical design and 12 logical interfaces; source variants remain preserved, ESV is conditional and no technology is selected. Seven guarded L2 module design sheets are now registered alongside the four L1 drafts; the three restricted L2 modules remain not designed. FUS-02 is still service-gated RESTRICTED_REDESIGN and cannot be treated as approved for deployment.",
     "edgeTechnologyDrafts": [
       "KAFIL-SYS-EDG-002"
     ],
@@ -755,10 +754,17 @@
       "KAFIL-MOD-L1-006",
       "KAFIL-MOD-L1-007",
       "KAFIL-MOD-L1-008",
-      "KAFIL-MOD-L1-010"
+      "KAFIL-MOD-L1-010",
+      "KAFIL-MOD-L2-001",
+      "KAFIL-MOD-L2-002",
+      "KAFIL-MOD-L2-004",
+      "KAFIL-MOD-L2-005",
+      "KAFIL-MOD-L2-007",
+      "KAFIL-MOD-L2-009",
+      "KAFIL-MOD-L2-010"
     ],
-    "moduleDesignDraftCount": 4,
-    "modulesRemainingNotDesigned": 65,
+    "moduleDesignDraftCount": 11,
+    "modulesRemainingNotDesigned": 58,
     "f0DesignDrafts": [
       "KAFIL-SYS-PLT-001"
     ]
