@@ -64,6 +64,7 @@ def main() -> int:
     source_req = read_json("requirements/source-requirements-catalog.json")
     manifest = read_json("sysml/model-manifest.json")
     aggregate_catalog = read_json("module-catalog/ddd-aggregate-catalog.json")
+    service_profiles = read_json("module-catalog/candidate-service-operating-profiles.json")
     ontology = read_json("source-register/legacy-ontology-import.json")
     ddd_variants = read_json("source-register/ddd-context-source-variants.json")
     f0_variants = read_json("source-register/f0-source-variants.json")
@@ -107,6 +108,26 @@ def main() -> int:
         check(all(row.get("canonical_module_id") for row in crosswalk),
               "A crosswalk row is missing canonical module identity")
         print(f"PASS service decomposition: {len(services)} candidates; {len(crosswalk)} crosswalk rows")
+
+    # Candidate service operating profiles and dependency resolution.
+    if service_profiles and service_catalog:
+        profiles = service_profiles.get("services", [])
+        f0_profiles = service_profiles.get("f0Capabilities", [])
+        known_ids = {x.get("serviceId") for x in profiles + f0_profiles}
+        check(len(profiles) == 26, f"Expected 26 service operating profiles; found {len(profiles)}")
+        check(len(f0_profiles) == 8, f"Expected 8 F0 operating profiles; found {len(f0_profiles)}")
+        check(service_profiles.get("counts", {}).get("mappedModules") == 68,
+              "Service operating profile must state 68 mapped modules")
+        unresolved = [
+            (service.get("serviceId"), dependency)
+            for service in profiles
+            for dependency in service.get("candidateDependencies", [])
+            if dependency not in known_ids
+        ]
+        check(not unresolved, f"Unresolved candidate service dependencies: {unresolved}")
+        check(all(service.get("serviceOwner") == "TBD" for service in profiles),
+              "Candidate service owner must remain TBD until organizational assignment")
+        print(f"PASS service profiles: {len(profiles)} candidate services; {len(f0_profiles)} F0 capabilities; dependencies resolved")
 
     # Enriched module catalogue.
     if enriched:
@@ -209,12 +230,57 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 19, f"Expected 19 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 22, f"Expected 22 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
     except Exception as exc:
         ERRORS.append(f"JSON Schema validation failed: {exc}")
+
+    # OpenAPI and AsyncAPI documents: YAML syntax and baseline structure only.
+    try:
+        import yaml
+        openapi_path = ROOT / "interfaces/openapi/kafil-platform.openapi.yaml"
+        asyncapi_path = ROOT / "interfaces/asyncapi/kafil-events.asyncapi.yaml"
+        openapi_doc = yaml.safe_load(openapi_path.read_text(encoding="utf-8")) if openapi_path.is_file() else None
+        asyncapi_doc = yaml.safe_load(asyncapi_path.read_text(encoding="utf-8")) if asyncapi_path.is_file() else None
+        check(isinstance(openapi_doc, dict), "OpenAPI document missing or not a YAML mapping")
+        check(openapi_doc.get("openapi") == "3.1.0", "OpenAPI document must declare 3.1.0")
+        check(len(openapi_doc.get("paths", {})) >= 15, "OpenAPI logical contract has fewer than 15 paths")
+        check("bearerAuth" in openapi_doc.get("components", {}).get("securitySchemes", {}),
+              "OpenAPI bearerAuth placeholder is missing")
+        check(isinstance(asyncapi_doc, dict), "AsyncAPI document missing or not a YAML mapping")
+        check(asyncapi_doc.get("asyncapi") == "3.0.0", "AsyncAPI document must declare 3.0.0")
+        check(len(asyncapi_doc.get("channels", {})) == 13,
+              f"Expected 13 logical event channels; found {len(asyncapi_doc.get('channels', {}))}")
+        check(len(asyncapi_doc.get("operations", {})) >= 13,
+              "AsyncAPI document must define at least 13 publish operations")
+
+        # Validate all external local schema references resolve relative to their contract file.
+        for contract_path, contract_doc in [
+            (openapi_path, openapi_doc),
+            (asyncapi_path, asyncapi_doc),
+        ]:
+            refs: list[str] = []
+            def collect_refs(value: Any) -> None:
+                if isinstance(value, dict):
+                    for key, child in value.items():
+                        if key == "$ref" and isinstance(child, str) and child.startswith("../"):
+                            refs.append(child.split("#", 1)[0])
+                        else:
+                            collect_refs(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        collect_refs(child)
+            collect_refs(contract_doc)
+            for ref in refs:
+                target = (contract_path.parent / ref).resolve()
+                check(target.is_file(), f"Unresolved local contract reference: {contract_path.relative_to(ROOT)} -> {ref}")
+        print(f"PASS interface YAML: OpenAPI {len(openapi_doc.get('paths', {}))} paths; AsyncAPI {len(asyncapi_doc.get('channels', {}))} channels")
+    except ImportError:
+        ERRORS.append("Missing PyYAML dependency; install tooling/requirements-dev.txt")
+    except Exception as exc:
+        ERRORS.append(f"Interface YAML validation failed: {exc}")
 
     # DDD aggregate catalogue.
     if aggregate_catalog:
@@ -256,7 +322,7 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 5, f"Expected at least 5 Mermaid views; found {len(diagram_files)}")
+    check(len(diagram_files) >= 8, f"Expected at least 8 Mermaid views; found {len(diagram_files)}")
     check(issue_count == 23, f"Expected 23 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
