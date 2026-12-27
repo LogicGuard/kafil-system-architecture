@@ -1,0 +1,75 @@
+%% DGM-000 — KAFIL controlled working architecture baseline
+%% Status: CONTROLLED WORKING BASELINE
+%% This view freezes only owner decisions and source-aligned functional architecture.
+%% It does not define internal systems/modules, final services, physical deployment or Edge technology.
+flowchart TB
+  EXT["External actors, approved data sources and enterprise systems<br/>Context catalogue remains preliminary"]
+
+  subgraph KAFIL["KAFIL PLATFORM — SYSTEM BOUNDARY (OWNER DECISION)"]
+    direction TB
+
+    subgraph FUNC["FUNCTIONAL ARCHITECTURE — SOURCE-ALIGNED BASELINE"]
+      direction TB
+      L1["L1 · COLLECTION"]
+      L2["L2 · FUSION"]
+      L3["L3 · KNOWLEDGE"]
+      L4["L4 · DECISION"]
+      L5["L5 · PLANNING"]
+      L6["L6 · SIMULATION"]
+      L7["L7 · COMMAND & CONTROL"]
+      L1 --> L2 --> L3 --> L4 --> L5 --> L6 --> L7
+      L7 -. "governed request / feedback / status" .-> L1
+      L7 -.-> L2
+      L7 -.-> L3
+      L7 -.-> L4
+      L7 -.-> L5
+      L7 -.-> L6
+    end
+
+    F0[["F0 · COMMON DATA FABRIC<br/>Horizontal shared capability · not L8"]]
+    F0 -.-> L1
+    F0 -.-> L2
+    F0 -.-> L3
+    F0 -.-> L4
+    F0 -.-> L5
+    F0 -.-> L6
+    F0 -.-> L7
+
+    CROSS["Cross-cutting governance constraints<br/>Identity · authorization · privacy · security · audit<br/>Human approval · HOLD / STOP · provenance"]
+    CROSS -. "applies across platform" .-> FUNC
+
+    STYLE["Architecture / deployment decisions<br/>Platform boundary · On-premises · Microservices"]
+  end
+
+  subgraph EDGE["FEDERATED EDGE — PROPOSED LOGICAL REFERENCE ONLY"]
+    direction TB
+    EDGE1["Candidate site gateway / node roles"]
+    EDGE2["Candidate local data, approved inference,<br/>bounded buffer and controlled synchronization"]
+    EDGE1 --> EDGE2
+    EDGE_NOTE["Technology, hardware, OS, runtime,<br/>network, trust anchor and site profiles: NOT DESIGNED"]
+  end
+
+  EXT -->|"authorized data / governed interfaces"| L1
+  KAFIL <-->|"proposed controlled federation interface"| EDGE2
+
+  subgraph TBD["NOT YET DESIGNED — NEXT ARCHITECTURE WORK"]
+    direction LR
+    SYS["System / subsystem decomposition"]
+    MOD["Internal design of 69 source modules"]
+    F0D["F0 internal components and ownership"]
+    TECH["Platform technology and deployment realization"]
+    EDGET["Edge hardware + software + network technology"]
+    IFACE["Complete interface / behavior / verification control"]
+  end
+
+  KAFIL -.-> TBD
+  EDGE -.-> EDGET
+
+  classDef frozen fill:#e7f3f1,stroke:#167c75,color:#123d3a,stroke-width:2px;
+  classDef proposed fill:#fff4df,stroke:#bb8a35,color:#5b4218,stroke-dasharray:5 4;
+  classDef todo fill:#f1f2f4,stroke:#7b8490,color:#343a40,stroke-dasharray:3 3;
+  classDef neutral fill:#ffffff,stroke:#68737d,color:#263238;
+  class L1,L2,L3,L4,L5,L6,L7,F0,STYLE frozen;
+  class EDGE1,EDGE2,EDGE_NOTE proposed;
+  class SYS,MOD,F0D,TECH,EDGET,IFACE todo;
+  class EXT,CROSS neutral;
