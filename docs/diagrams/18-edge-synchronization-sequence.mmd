@@ -1,0 +1,33 @@
+sequenceDiagram
+  autonumber
+  participant EDGE as Edge Node
+  participant POL as Local Policy Agent
+  participant BUF as Encrypted Local Buffer
+  participant GW as Central Sync Gateway
+  participant OWN as Domain Owner
+  participant AUD as Audit / Lineage
+
+  EDGE->>POL: Check source, purpose, output class and lease
+  POL-->>EDGE: Allow only signed scoped policy
+  EDGE->>BUF: Create sequence-bound sync batch
+  BUF->>BUF: Digest, encrypt and sign manifest
+  EDGE->>GW: Submit batch over mTLS
+  GW->>GW: Verify node identity, signature, sequence and scope
+  alt Transport rejected
+    GW-->>EDGE: Reject / quarantine receipt
+    GW->>AUD: Record rejection and reason
+  else Transport accepted
+    GW->>AUD: Record durable receipt and batch digest
+    GW-->>EDGE: Durable receipt reference
+    GW->>OWN: Submit payload for domain validation
+    OWN->>OWN: Schema, purpose, quality and idempotency checks
+    alt Domain accepted
+      OWN->>AUD: Record data product acceptance
+      OWN-->>GW: ACCEPTED
+    else Domain rejected or conflict
+      OWN->>AUD: Record quarantine / conflict
+      OWN-->>GW: QUARANTINED / REJECTED
+    end
+    GW-->>EDGE: Final disposition and acknowledged sequence
+  end
+  Note over EDGE,GW: At-least-once delivery; idempotency and receipts provide business-level deduplication
