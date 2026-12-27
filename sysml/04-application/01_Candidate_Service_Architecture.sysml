@@ -1,27 +1,11 @@
 package KAFIL_Application_Architecture {
     public import KAFIL_Functional_Architecture::*;
+    public import KAFIL_Data_Contracts::*;
 
-    // Generic event-envelope and service boundary semantics.
-    item def KAFIL_DomainEvent;
-    item def SourceRecordRegistered :> KAFIL_DomainEvent;
-    item def IngestionCompleted :> KAFIL_DomainEvent;
-    item def EvidencePackagePublished :> KAFIL_DomainEvent;
-    item def EntitySnapshotPublished :> KAFIL_DomainEvent;
-    item def AnalysisPackagePublished :> KAFIL_DomainEvent;
-    item def DecisionContextApproved :> KAFIL_DomainEvent;
-    item def SimulationRequested :> KAFIL_DomainEvent;
-    item def SimulationCompleted :> KAFIL_DomainEvent;
-    item def SimulationResultPublished :> KAFIL_DomainEvent;
-    item def WorkflowCommandRequested :> KAFIL_DomainEvent;
-    item def WorkflowStateChanged :> KAFIL_DomainEvent;
-    item def AlertRaised :> KAFIL_DomainEvent;
-    item def AlertResolved :> KAFIL_DomainEvent;
-
-    item def KAFIL_ApiRequest;
-    item def KAFIL_ApiResponse;
+    // API/event interfaces reuse canonical data-contract definitions.
     port def KAFIL_SynchronousApiPort {
-        in item request : KAFIL_ApiRequest;
-        out item response : KAFIL_ApiResponse;
+        in item request : KAFILApiRequest;
+        out item response : KAFILApiResponse;
     }
     interface def KAFIL_SynchronousApiInterface {
         end provider : KAFIL_SynchronousApiPort;
@@ -31,10 +15,10 @@ package KAFIL_Application_Architecture {
     }
 
     port def KAFIL_EventPublisherPort {
-        out item domainEvent : KAFIL_DomainEvent;
+        out item domainEvent : KAFILDomainEvent;
     }
     port def KAFIL_EventSubscriberPort {
-        in item domainEvent : KAFIL_DomainEvent;
+        in item domainEvent : KAFILDomainEvent;
     }
     interface def KAFIL_EventExchange {
         end publisher : KAFIL_EventPublisherPort;
