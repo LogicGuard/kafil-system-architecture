@@ -13,6 +13,8 @@
 | LA-SYSDEC | [07-system-decomposition-architecture.md](07-system-decomposition-architecture.md) | Proposed 3-partition / 15-logical-system decomposition and module allocation |
 | LA-SYSDEF-TPL | [08-system-definition-sheet-template.md](08-system-definition-sheet-template.md) | Controlled template for the detailed definition of each logical system |
 | LA-SYS-DOM-001 | [systems/SYS-DOM-001-source-acquisition-registration.md](systems/SYS-DOM-001-source-acquisition-registration.md) | First detailed logical system definition and 11-component internal design draft |
+| LA-SYS-DOM-002 | [systems/SYS-DOM-002-data-integration-evidence.md](systems/SYS-DOM-002-data-integration-evidence.md) | Proposed L2 internal architecture with 12 logical components and 12 interface classes |
+| LA-SYS-PLT-001 | [systems/SYS-PLT-001-common-data-fabric.md](systems/SYS-PLT-001-common-data-fabric.md) | Proposed F0 six-component horizontal fabric, source crosswalk and 12 interface classes |
 | LA-MOD-L1-GUARDED | [../../module-catalog/internal-designs/README.md](../../module-catalog/internal-designs/README.md) | Four proposed internal design sheets for guarded L1 modules M1-E, M1-F, M1-G and M1-I |
 
 ## Architecture rules
