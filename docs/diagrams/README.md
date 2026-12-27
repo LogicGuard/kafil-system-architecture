@@ -29,10 +29,11 @@ These diagrams are controlled engineering views. Each view is explicitly classif
 | DGM-020 | System Decomposition | `20-system-decomposition.mmd` | Proposed 3-partition / 15-logical-system candidate architecture; not accepted boundaries |
 | DGM-021 | Module-to-System Allocation | `21-module-to-system-allocation.mmd` | Provisional source-layer traceability allocation; all 69 module internal designs remain NOT_DESIGNED |
 | DGM-022 | SYS-DOM-001 Internal Architecture | `22-source-acquisition-internal-architecture.mmd` | Proposed 11-component logical structure; physical technology and service boundaries not selected |
+| DGM-023 | Edge Technology Stack | `23-edge-technology-stack.mmd` | Proposed technology reference and profile allocation; no hardware, OS, runtime or product selected |
 
 ## Source atlas versus controlled architecture views
 
-The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 23 Mermaid views above (DGM-000 through DGM-022) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
+The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 24 Mermaid views above (DGM-000 through DGM-023) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
 
 ## Mandatory interpretation rules
 
