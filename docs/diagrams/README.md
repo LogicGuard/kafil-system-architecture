@@ -15,3 +15,10 @@ All diagrams are `ENGINEERING_DERIVED` views. They do not replace the 133 source
 ## Control note
 
 The DDD map is still proposed because two different six-context models occur in the source material. L7 feedback is shown as governed workflow/status, not unrestricted execution. Restricted source capabilities are not converted into operational workflows.
+
+| Edge Federation Topology | `14-edge-federated-topology.mmd` | Central platform and separately trusted Edge sites |
+| Edge Node Components | `15-edge-node-component-architecture.mmd` | Local gateway, policy, inference, buffer, sync and security agents |
+| Edge Node Lifecycle | `16-edge-node-lifecycle.mmd` | Enrollment, attestation, operation, disconnection, quarantine and retirement |
+| Edge Model Release | `17-edge-model-release-lifecycle.mmd` | Approved, signed, staged, shadow, canary and rollback lifecycle |
+| Edge Synchronization | `18-edge-synchronization-sequence.mmd` | Signed store-and-forward batch and central reconciliation |
+| Edge Model Deployment | `19-edge-model-deployment.mmd` | Model approval and node activation guardrails |
