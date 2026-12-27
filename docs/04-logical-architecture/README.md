@@ -6,12 +6,13 @@
 |---|---|---|
 | LA-BASE | [01-logical-architecture-baseline.md](01-logical-architecture-baseline.md) | Logical architecture views and L1–L7 responsibilities |
 | LA-DDD | [02-ddd-context-map.md](02-ddd-context-map.md) | DA1/DM1 reconciliation and candidate context/layer crosswalk |
-| LA-SVC | [03-candidate-microservice-decomposition.md](03-candidate-microservice-decomposition.md) | 26 candidate service families and F0 capabilities |
+| LA-SVC | [03-candidate-microservice-decomposition.md](03-candidate-microservice-decomposition.md) | 28 candidate service families and F0 capabilities |
 | LA-SOURCE | [04-bounded-context-source-reconciliation.md](04-bounded-context-source-reconciliation.md) | Source conflict register and context acceptance gate |
 | LA-OWNERSHIP | [05-service-dependency-and-data-ownership.md](05-service-dependency-and-data-ownership.md) | Candidate service dependencies, write ownership and outputs |
 | LA-DOMAIN | [06-domain-model-realization-and-ownership.md](06-domain-model-realization-and-ownership.md) | Aggregate/service ownership reconciliation and central authority boundaries |
 | LA-SYSDEC | [07-system-decomposition-architecture.md](07-system-decomposition-architecture.md) | Proposed 3-partition / 15-logical-system decomposition and module allocation |
 | LA-SYSDEF-TPL | [08-system-definition-sheet-template.md](08-system-definition-sheet-template.md) | Controlled template for the detailed definition of each logical system |
+| LA-GATE | [09-service-module-gate-conformance.md](09-service-module-gate-conformance.md) | Crosswalk audit of service gates, module gates and restricted producer dependencies |
 | LA-SYS-DOM-001 | [systems/SYS-DOM-001-source-acquisition-registration.md](systems/SYS-DOM-001-source-acquisition-registration.md) | First detailed logical system definition and 11-component internal design draft |
 | LA-SYS-DOM-002 | [systems/SYS-DOM-002-data-integration-evidence.md](systems/SYS-DOM-002-data-integration-evidence.md) | Proposed L2 internal architecture with 12 logical components and 12 interface classes |
 | LA-SYS-PLT-001 | [systems/SYS-PLT-001-common-data-fabric.md](systems/SYS-PLT-001-common-data-fabric.md) | Proposed F0 six-component horizontal fabric, source crosswalk and 12 interface classes |
