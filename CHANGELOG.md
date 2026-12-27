@@ -94,3 +94,8 @@ All notable architecture-baseline changes are recorded here. Entries describe re
 - Added domain-model realization and aggregate ownership reconciliation, ADR-010 (proposed), and domain event / cross-context process model.
 - Extended static CI to check all 26 ownership mappings, the 15 legacy roots, governance concepts, ESV read-only semantics and the PolicyBundle conflict.
 - No aggregate owner, final bounded-context map, physical store, service deployment or policy-authority implementation is claimed as approved or deployed.
+
+### Event contract coverage
+- Compared the 37 distinct logical events produced by the 26 candidate service profiles with the 20 current AsyncAPI channels (13 domain + 7 Edge).
+- Identified 11 mapped service-produced events, 26 not-yet-contracted names, and two existing AsyncAPI domain messages without a candidate service producer mapping.
+- Added a machine-readable event-contract gap register and static CI checks; no new topics or payload schemas were invented.
