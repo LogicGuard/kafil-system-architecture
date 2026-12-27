@@ -29,6 +29,8 @@
 | OPEN-021 | Operational diagram rendering | Diagram atlas has 133 specifications; current imported cards are not proof that all are rendered or validated | Track source spec, detailed design, render and validation as separate states | Generate views from approved SysML/architecture baseline and verify each output |
 | OPEN-022 | Source data schema variability | Legacy data models use different terms for Entity, Event, Evidence, Claim, ESV, COA/Option, Decision and Scenario | Canonical data contracts started; semantic definitions incomplete | Complete glossary, aggregates, field semantics and schema ownership |
 
+| OPEN-023 | Dual module catalogues disagree | `deliveryDocumentData.ts` and `architecture.ts` both define module fields; 42 matched records differ in at least one field, and 27 modules have no detailed input/output record in the latter source | Preserve both source values in enriched catalogue; do not overwrite | Resolve field-by-field with source revision, owner decision and canonical semantics |
+
 ## Arithmetic reference
 
 For a 30-day month:
