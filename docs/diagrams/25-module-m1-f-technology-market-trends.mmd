@@ -1,0 +1,19 @@
+%% DGM-025 — M1-F Technology Market & Patent Trend Monitor
+%% Status: Proposed guarded module internal design; sector/public trend analysis only.
+flowchart LR
+  SRC["Authorized public patent / commercial records"] --> AUTH["Source & purpose authorization"]
+  AUTH --> NORM["M1F-C02<br/>Patent & Transaction Normalizer"]
+  ADAPT["M1F-C01<br/>Public/Commercial Adapter"] --> NORM
+  NORM --> TAX["M1F-C03<br/>Sector Taxonomy Mapper"]
+  TAX --> AGG["M1F-C04<br/>Technology Trend Aggregator"]
+  AGG --> RES["M1F-C05<br/>Dependency Resilience Analyzer"]
+  RES --> PUB["M1F-C06<br/>Technology Trend Product Publisher"]
+  PUB --> F0["F0 / L2<br/>Evidence-backed trend product"]
+  LIMIT["No person/beneficial-owner tracking.<br/>No sensitive supply-chain exploitation mapping,<br/>target selection or procurement playbook."]
+  LIMIT -.-> RES
+  classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+  classDef ctrl fill:#f1eef8,stroke:#71628e,color:#3a3150;
+  classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
+  class SRC,F0 ctrl;
+  class AUTH,ADAPT,NORM,TAX,AGG,RES,PUB work;
+  class LIMIT guard;
