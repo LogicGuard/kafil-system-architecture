@@ -1,8 +1,8 @@
 {
   "registerId": "KAFIL-EDGE-ALLOC-0001",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "PROPOSED_EDGE_CAPABILITY_ALLOCATION",
-  "sourceServiceCount": 32,
+  "sourceServiceCount": 35,
   "edgeServiceProfiles": [
     {
       "serviceId": "KAFIL-SVC-COL-01",
@@ -86,22 +86,22 @@
     },
     {
       "serviceId": "KAFIL-SVC-KNW-02",
-      "name": "Pattern & Trend Knowledge",
-      "sourceModules": "M3-C;M3-D;M3-I",
+      "name": "Restricted Pattern Library — Source Trace Only",
+      "sourceModules": "M3-D",
       "edgeMode": "CENTRAL_ONLY",
       "eligibility": "NOT_ALLOCATED",
-      "allowedScope": "Mixed restricted/guarded source boundary; no Edge inference until split and re-review.",
-      "constraints": "No model execution or local pattern inference under the current mixed boundary.",
+      "allowedScope": "Restricted source trace only; no Edge pattern library or inference.",
+      "constraints": "No evasion playbooks, pattern library execution or operational inference.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
       "serviceId": "KAFIL-SVC-KNW-03",
-      "name": "Systemic Risk & Resilience Analysis",
-      "sourceModules": "M3-E;M3-F;M3-G;M3-H",
+      "name": "Restricted Adversarial & Threat Analysis — Source Trace Only",
+      "sourceModules": "M3-E;M3-F;M3-G",
       "edgeMode": "CENTRAL_ONLY",
       "eligibility": "NOT_ALLOCATED",
-      "allowedScope": "Institutional/systemic risk synthesis remains central pending governance and privacy review.",
-      "constraints": "No broad local risk profiling.",
+      "allowedScope": "Restricted source trace only; no adversary modeling, threat scoring or doctrine inference.",
+      "constraints": "No operational adversary modeling, person-level threat score or tactics.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     },
     {
@@ -322,6 +322,36 @@
       "eligibility": "NOT_ALLOCATED",
       "allowedScope": "Coarse-grained aggregate resilience indicators only; no local operational geography or Edge copy.",
       "constraints": "No precise vulnerable-point coordinates, operational timing or disruption optimization.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-04",
+      "name": "Governed Theory & Invariant Extraction",
+      "sourceModules": "M3-C",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge deployment or local data copy is proposed pending domain/security review and source-contract qualification.",
+      "constraints": "Aggregate, non-personal, purpose-bound analytical product only; source contracts, model and data classification remain TBD.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-05",
+      "name": "Long-Horizon Trend Analysis",
+      "sourceModules": "M3-I",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge deployment or local data copy is proposed pending domain/security review and source-contract qualification.",
+      "constraints": "Aggregate, non-personal, purpose-bound analytical product only; source contracts, model and data classification remain TBD.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-06",
+      "name": "Authorized Defensive Vulnerability Assessment",
+      "sourceModules": "M3-H",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "No Edge deployment or local data copy is proposed pending domain/security review and source-contract qualification.",
+      "constraints": "Authorized defensive scope only; owned or explicitly authorized systems; remediation-oriented output; no exploit execution.",
       "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
     }
   ],
