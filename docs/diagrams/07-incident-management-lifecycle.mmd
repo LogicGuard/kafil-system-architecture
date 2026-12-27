@@ -1,0 +1,18 @@
+flowchart TB
+  GOV["Govern / Identify / Protect<br/>Policy · Asset & Dependency Inventory · Safeguards"]
+  DET["Detect<br/>Monitoring · Event Correlation · Triage"]
+  TRI["Triage & Declare<br/>Impact · Scope · Severity · Authority"]
+  RESP["Respond<br/>Coordinate · Preserve Evidence · Approved Containment"]
+  REC["Recover<br/>Restore · Validate Integrity · Monitor"]
+  PIR["Post-Incident Review<br/>Lessons · Corrective Actions"]
+  GOV --> DET
+  DET --> TRI
+  TRI -->|"declared incident"| RESP
+  TRI -->|"false positive / service alert"| DET
+  RESP --> REC
+  REC --> PIR
+  PIR --> GOV
+  HOLD["Policy / Safety HOLD<br/>No unapproved consequential action"]
+  TRI -.-> HOLD
+  RESP -.-> HOLD
+  HOLD -->|"authorized human review"| TRI
