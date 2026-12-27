@@ -1,0 +1,27 @@
+flowchart LR
+  subgraph BC["Proposed Bounded Context Candidates — not yet accepted"]
+    COL["BC-COL<br/>Collection"]
+    FUS["BC-FUS<br/>Fusion"]
+    KNW["BC-KNW<br/>Knowledge"]
+    DEC["BC-DEC<br/>Decision Governance"]
+    PLN["BC-PLN<br/>Planning"]
+    SIM["BC-SIM<br/>Simulation"]
+    OPS["BC-OPS<br/>Operations & Coordination"]
+  end
+
+  COL -->|"SourceRecordRegistered"| FUS
+  FUS -->|"EvidencePackagePublished / EntitySnapshotPublished"| KNW
+  KNW -->|"AnalysisPackagePublished"| DEC
+  DEC -->|"DecisionContextApproved"| PLN
+  PLN -->|"SimulationRequested"| SIM
+  SIM -->|"SimulationResultPublished"| PLN
+  SIM -->|"validated outcome package"| DEC
+  OPS -.->|"workflow orchestration via contracts"| COL
+  OPS -.-> FUS
+  OPS -.-> KNW
+  OPS -.-> DEC
+  OPS -.-> PLN
+  OPS -.-> SIM
+
+  F0[("F0 · Horizontal platform capabilities<br/>event backbone · schema · catalog/lineage · ESV data product · evidence integrity · API gateway · identity/policy · observability")]
+  F0 -.-> BC
