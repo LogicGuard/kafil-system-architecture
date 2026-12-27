@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:decision-case:1.0.0",
+  "title": "KAFIL Human-Governed Decision Case",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decisionCaseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "caseVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "economic_resilience",
+        "business_continuity",
+        "public_policy_analysis",
+        "infrastructure_resilience",
+        "enterprise_compliance"
+      ]
+    },
+    "ownerReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analysisPackageReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidencePackageReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "optionSetReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "policyEvaluationReference": {
+      "type": "string"
+    },
+    "reviewState": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "under_review",
+        "approved",
+        "rejected",
+        "held",
+        "archived"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "auditCorrelationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "decisionCaseId",
+    "caseVersion",
+    "title",
+    "purpose",
+    "ownerReference",
+    "analysisPackageReferences",
+    "evidencePackageReferences",
+    "constraints",
+    "reviewState",
+    "createdAt",
+    "updatedAt",
+    "auditCorrelationId",
+    "classification"
+  ]
+}
