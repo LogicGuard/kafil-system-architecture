@@ -108,3 +108,19 @@ All notable architecture-baseline changes are recorded here. Entries describe re
 - Added PostgreSQL runtime configuration, SQLite API tests, Dockerfile, local Compose profile and initial Alembic migration.
 - Added a dedicated GitHub Actions workflow for service tests.
 - Status remains prototype; cryptographic identity verification, policy integration, broker publisher, telemetry, retention and recovery qualification are not complete.
+
+
+## 2026-12-27 — Service/module gate conformance and FUS boundary proposal
+
+### Service decomposition reconciliation
+- Audited every candidate service against all mapped source-module implementation gates.
+- Recorded the governing intersection rule: service-level status cannot widen any source-module gate; mixed-gate candidate services remain non-deployable pending boundary review.
+- Proposed FUS split: FUS-01/M2-D and FUS-02/M2-A/M2-F retained as restricted source-trace placeholders; new FUS-06 maps M2/M2-E to an aggregate network/temporal read-model candidate; new FUS-07 maps M2-C to aggregate payment-rail resilience analytics.
+- Updated module-to-service and module-to-system mappings, candidate service profiles, data-ownership reconciliation, service dependency and SLO registers, Edge allocation, event gap status and SysML candidate model.
+- Removed FUS-01 / EntitySnapshotPublished as an approved consumer dependency from FUS-05 and KNW-01. The AsyncAPI name remains for traceability only; no ESV producer is approved.
+- Added a machine-readable 28-service conformance register and architecture report. Current result: 6 mixed-gate service boundaries, 5 service/module gate-label mismatches, 2 restricted source-trace placeholders and 15 homogeneous gate matches.
+- Added proposed ADR-011 and OPEN-050/051 to track outstanding global boundary and producer dependency work.
+
+### Validation limits
+- These are candidate architecture artifacts only; no new service is approved, implemented, deployed or integrated by this update.
+- SysML parser validation remains NOT_PARSER_VALIDATED. OpenAPI/AsyncAPI contract validation, provider/consumer tests, deployment and performance evidence remain separate gates.
