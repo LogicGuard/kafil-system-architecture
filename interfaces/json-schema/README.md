@@ -17,6 +17,9 @@ Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and 
 - `plan-alternative.schema.json`
 - `simulation-run.schema.json`
 - `simulation-result.schema.json`
+- `analysis-package.schema.json`
+- `decision-case.schema.json`
+- `approval-record.schema.json`
 - `operational-alert.schema.json`
 - `operational-incident.schema.json`
 - `workflow-instance.schema.json`
@@ -24,9 +27,6 @@ Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and 
 - `service-catalog-entry.schema.json`
 - `model-card.schema.json`
 - `service-slo-profile.schema.json`
-- `analysis-package.schema.json`
-- `decision-case.schema.json`
-- `approval-record.schema.json`
 
 ## Contract rules
 
@@ -42,6 +42,7 @@ Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and 
 10. Entity and temporal relation schemas exclude natural-person identification from the operational baseline.
 11. Approval records are bound to an exact subject version, authority scope, authentication event and policy decision.
 12. Analysis packages carry supporting evidence, assumptions, limitations, confidence and uncertainty.
+13. Service SLO profiles distinguish proposed objectives from measured evidence and formal approval.
 
 ## Important limits
 
