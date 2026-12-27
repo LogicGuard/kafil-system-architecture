@@ -41,7 +41,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - A proposed 3-partition decomposition has been recorded: Domain Capability, Platform Foundation and Federated Edge.
 - 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units.
 - All 69 source modules have a provisional primary system traceability link. Four guarded L1 modules (M1-E, M1-F, M1-G and M1-I) have proposed internal-design drafts; the other 65 remain NOT_DESIGNED.
-- A dedicated module internal-design register, four L1 design sheets and diagrams, one SysML module-structure package, system interface register and controlled design templates are available.
+- A dedicated module internal-design register, four L1 and seven L2 design sheets and diagrams, two SysML module-structure packages, system interface register and controlled design templates are available.
 - The system-level logical interface register contains 10 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
 
 ### Application, domain and data architecture
@@ -79,13 +79,13 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 21 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
-- 30 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
+- 22 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
+- 37 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
 
 ### Architecture governance
-- Architecture issue register currently tracks 48 open issues.
+- Architecture issue register currently tracks 49 open issues.
 - ADR-006 through ADR-009 define proposed Edge decisions; they are not yet approved by the System Owner.
 - No production service, Edge site, hardware platform or numerical performance target is claimed as implemented or verified.
 
@@ -117,7 +117,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - `docs/08-deployment-infrastructure/` — on-prem topology, Edge site qualification, hardware, network, sync and DevSecOps
 - `docs/09-operational-architecture/` — governed workflows, service operations, incident, on-call and Edge runbooks
 - `docs/10-verification-validation/` — system V&V, quality attributes, SLOs and Edge test campaign
-- `docs/diagrams/` — 19 curated Mermaid architecture views
+- `docs/diagrams/` — 37 curated Mermaid architecture views
 - `interfaces/` — 30 JSON Schema drafts, OpenAPI and AsyncAPI contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service/Edge crosswalks
 - `requirements/` — system, derived architecture and source requirement inventories
