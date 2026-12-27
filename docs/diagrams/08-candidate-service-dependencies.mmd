@@ -19,8 +19,11 @@ flowchart LR
   end
   subgraph L3["BC-KNW · Knowledge"]
     K1["KNW-01 Hypothesis / Causal"]
-    K2["KNW-02 Pattern / Trend"]
-    K3["KNW-03 Systemic Risk"]
+    K2["KNW-02 Restricted Pattern Library · Source Trace"]
+    K3["KNW-03 Restricted Adversarial/Threat · Source Trace"]
+    K4["KNW-04 Governed Theory / Invariant Extraction"]
+    K5["KNW-05 Long-Horizon Trend Analysis"]
+    K6["KNW-06 Authorized Defensive Vulnerability Assessment"]
   end
   subgraph L4["BC-DEC · Decision"]
     D1["DEC-01 Decision Case"]
@@ -59,8 +62,9 @@ flowchart LR
   F3 --> F5
   F4 --> F5
   F5 --> K1
-  F5 --> K2
-  K1 --> K3
+  F5 -. evidence contract pending .-> K4
+  F5 -. evidence contract pending .-> K5
+  F5 -. authorized scope + evidence contract pending .-> K6
   K1 --> D1
   K3 --> D2
   K1 --> D3
