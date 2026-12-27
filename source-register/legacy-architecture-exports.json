@@ -1,0 +1,104 @@
+{
+  "inventoryId": "KAFIL-REG-LEGACY-ARCH-EXPORTS-0001",
+  "version": "1.0.0",
+  "source": {
+    "repository": "LogicGuard/kafil.arch",
+    "ref": "main",
+    "path": "src/engine/architecture.ts",
+    "blobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368"
+  },
+  "status": "SOURCE_EXPORT_INVENTORY",
+  "exports": [
+    {
+      "name": "MULTI_INT_STREAMS",
+      "count": 9,
+      "subject": "Source data stream taxonomy",
+      "status": "SOURCE_PRESERVED_REQUIRES_PRIVACY_AND_LEGAL_SCOPE_REVIEW"
+    },
+    {
+      "name": "ARCHITECTURE_LAYERS",
+      "count": 8,
+      "subject": "F0 plus L1-L7 layer specifications",
+      "status": "SOURCE_PRESERVED; F0 and vertical-layer semantics reconciled separately"
+    },
+    {
+      "name": "MOSAIC_CELLS",
+      "count": 14,
+      "subject": "Source Mosaic C2 cell catalogue",
+      "status": "SOURCE_PRESERVED_RESTRICTED_REDESIGN"
+    },
+    {
+      "name": "MCDM_FILTERS",
+      "count": 6,
+      "subject": "Multi-criteria evaluation filter definitions",
+      "status": "SOURCE_PRESERVED_REQUIRES_SAFE_OPTION_EVALUATION_REDESIGN"
+    },
+    {
+      "name": "SAMPLE_COAS",
+      "count": 4,
+      "subject": "Sample courses of action",
+      "status": "SOURCE_PRESERVED_RESTRICTED_REDESIGN; no operational action workflows"
+    },
+    {
+      "name": "ROADMAP_PHASES",
+      "count": 7,
+      "subject": "Source software delivery roadmap phases",
+      "status": "SOURCE_PRESERVED; target claims unverified"
+    },
+    {
+      "name": "TECH_STACK_LAYERS",
+      "count": 10,
+      "subject": "Technology alternatives and stack layer references",
+      "status": "SOURCE_PRESERVED_CANDIDATES_NOT_SELECTED"
+    },
+    {
+      "name": "MLS_LEVELS",
+      "count": 4,
+      "subject": "Source data classification model",
+      "status": "SOURCE_PRESERVED; not equivalent to an approved classification policy"
+    },
+    {
+      "name": "COMPETITOR_BENCHMARK",
+      "count": 6,
+      "subject": "Source competitor comparison records",
+      "status": "UNVERIFIED_ASSERTIONS_NOT_ACCEPTED_AS_FACTS"
+    },
+    {
+      "name": "STAKEHOLDER_ROLES",
+      "count": 7,
+      "subject": "Source stakeholder role records",
+      "status": "SOURCE_PRESERVED_REQUIRES_ROLE_AND_ACCESS_REDESIGN"
+    },
+    {
+      "name": "REQUIREMENT_CATEGORIES",
+      "count": 8,
+      "subject": "Source information and operational requirement groupings",
+      "status": "GROUPING_ONLY; individual requirements need source-level import and review"
+    },
+    {
+      "name": "DAILY_CYCLE_STEPS",
+      "count": 8,
+      "subject": "Source operational cycle schedule",
+      "status": "SOURCE_PRESERVED; operational procedures require scope review"
+    },
+    {
+      "name": "SLA_METRICS",
+      "count": 6,
+      "subject": "Source SLA/target cards",
+      "status": "UNVERIFIED_TARGETS_UNTIL_MEASURED"
+    },
+    {
+      "name": "RISK_MATRIX",
+      "count": 5,
+      "subject": "Source architecture and delivery risks",
+      "status": "SOURCE_PRESERVED_REQUIRES_RESCORING"
+    },
+    {
+      "name": "PROJECT_TEAM",
+      "count": 7,
+      "subject": "Source proposed project team role/count",
+      "status": "SOURCE_PRESERVED_NOT_APPROVED_STAFFING"
+    }
+  ],
+  "note": "Counts are the number of top-level records in each source array. They are source inventory counts, not validated requirements, roles, performance metrics or selected technologies."
+}
