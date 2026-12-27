@@ -44,9 +44,9 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 | `KAFIL-SVC-SIM-04` Network & Strategic Scenario Analysis | BC-SIM | L6 | M6-H, M6-I | `GUARDED_HIGH_LEVEL` |
 | `KAFIL-SVC-SIM-05` Multi-Agent Simulation Sandbox | BC-SIM | L6 | M6-E | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-OPS-01` Restricted Mosaic & Second-Order Coordination — Source Trace Only | BC-OPS | L7 | M7-A, M7-C | `RESTRICTED_REDESIGN` |
-| `KAFIL-SVC-OPS-02` Policy & Guardrail Runtime | BC-OPS | L7 | M7-B | `ALLOWED_WITH_GUARDS` |
-| `KAFIL-SVC-OPS-03` Operator Workspace | BC-OPS | L7 | M7-E | `ALLOWED_WITH_GUARDS` |
-| `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | M7-G, M7-I | `ALLOWED_WITH_GUARDS` |
+| `KAFIL-SVC-OPS-02` Policy & Guardrail Runtime | BC-OPS | L7 | M7-B | `GUARDED_HUMAN_GOVERNED` |
+| `KAFIL-SVC-OPS-03` Operator Workspace | BC-OPS | L7 | M7-E | `GUARDED_HUMAN_GOVERNED` |
+| `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | M7-G, M7-I | `GUARDED_HUMAN_GOVERNED` |
 | `KAFIL-SVC-OPS-05` Alert & Incident Management | BC-OPS | L7 | M7-H | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-OPS-06` Human-Governed Team Exercise Coordination | BC-OPS | L7 | M7-F | `GUARDED_HUMAN_GOVERNED` |
 | `KAFIL-SVC-OPS-07` Authorized Defensive Exercise Validation | BC-OPS | L7 | M9 | `AUTHORIZED_DEFENSIVE_ONLY` |
