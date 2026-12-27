@@ -85,6 +85,9 @@ def main() -> int:
     system_interface_register = read_csv("system-catalog/system-interface-register.csv")
     sys_dom_001_components = read_csv("system-catalog/SYS-DOM-001-component-register.csv")
     sys_dom_001_interfaces = read_csv("system-catalog/SYS-DOM-001-interface-register.csv")
+    edge_technology_decisions = read_csv("system-catalog/edge-technology-decision-register.csv")
+    edge_profile_technology = read_csv("system-catalog/edge-profile-technology-allocation.csv")
+    edge_component_technology = read_csv("system-catalog/edge-component-technology-mapping.csv")
 
     # Canonical module catalogue.
     if module_catalog:
@@ -179,6 +182,56 @@ def main() -> int:
               "SYS-DOM-001 physical interface transports must remain NOT_SELECTED")
         print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; {len(module_design_register)} modules NOT_DESIGNED; {len(system_interface_register)} platform interfaces")
         print(f"PASS SYS-DOM-001: {len(sys_dom_001_components)} proposed logical components; {len(sys_dom_001_interfaces)} logical interfaces; technology NOT_SELECTED")
+
+    # Edge technology architecture: candidate-only decision and allocation controls.
+    if system_decomposition:
+        edge_system = next((x for x in system_decomposition.get("systems", [])
+                            if x.get("systemId") == "KAFIL-SYS-EDG-002"), {})
+        check(edge_system.get("technologyArchitectureStatus") == "PROPOSED_REFERENCE_NO_SELECTION",
+              "Edge technology architecture must remain a proposed reference with no selection")
+        check(edge_system.get("technologySelectionStatus") == "NOT_SELECTED",
+              "Edge technology selection must remain NOT_SELECTED")
+        check(edge_system.get("siteQualificationStatus") == "NOT_QUALIFIED",
+              "Edge site qualification must remain NOT_QUALIFIED")
+        check(edge_system.get("technologyDecisionCount") == 22,
+              "Edge system catalogue must record 22 technology decision candidates")
+        check(edge_system.get("siteProfileCount") == 5,
+              "Edge system catalogue must record five candidate site profiles")
+        check(edge_system.get("mappedLogicalEdgeComponentCount") == 14,
+              "Edge system catalogue must map 14 logical Edge components")
+        check(len(edge_technology_decisions) == 22,
+              f"Expected 22 Edge technology decision rows; found {len(edge_technology_decisions)}")
+        edge_decision_ids = [x.get("decision_id") for x in edge_technology_decisions]
+        check(len(set(edge_decision_ids)) == 22, "Edge technology decision IDs are not unique")
+        check(all(x.get("decision_status") == "CANDIDATE_NOT_SELECTED" for x in edge_technology_decisions),
+              "All Edge technology decisions must remain CANDIDATE_NOT_SELECTED")
+        check(all(x.get("evidence_status") not in {"SELECTED", "QUALIFIED", "VERIFIED"} for x in edge_technology_decisions),
+              "Edge technology evidence must not imply selection or qualification")
+        check(len(edge_profile_technology) == 5,
+              f"Expected five Edge site profile technology rows; found {len(edge_profile_technology)}")
+        check(len({x.get("profile_id") for x in edge_profile_technology}) == 5,
+              "Edge site profile IDs are not unique")
+        check(all(x.get("selection_status") == "CANDIDATE_PROFILE_NOT_QUALIFIED" for x in edge_profile_technology),
+              "Every Edge profile must remain unqualified")
+        check(len(edge_component_technology) == 14,
+              f"Expected 14 Edge component technology mappings; found {len(edge_component_technology)}")
+        expected_edge_components = {f"EDGE-C{x:02d}" for x in range(1, 15)}
+        check({x.get("edge_component_id") for x in edge_component_technology} == expected_edge_components,
+              "Edge component technology mapping must cover EDGE-C01 through EDGE-C14 exactly")
+        check(all(x.get("technology_selection_status") == "NOT_SELECTED" for x in edge_component_technology),
+              "Edge component technology selections must remain NOT_SELECTED")
+        check(all(x.get("verification_status") == "NOT_VERIFIED" for x in edge_component_technology),
+              "Edge component mappings must remain NOT_VERIFIED")
+        check(any(x.get("package") == "KAFIL_Edge_Technology_Architecture" for x in manifest.get("packages", [])),
+              "Edge technology SysML package missing from manifest")
+        check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
+              "Edge technology package registration must not imply SysML parser validation")
+        tech_doc = read_text("docs/08-deployment-infrastructure/16-edge-technology-architecture.md")
+        check("NO PRODUCT OR HARDWARE SELECTED" in tech_doc,
+              "Edge technology document must explicitly state no product/hardware selected")
+        check((ROOT / "docs/diagrams/23-edge-technology-stack.mmd").is_file(),
+              "DGM-023 Edge technology stack diagram is missing")
+        print(f"PASS Edge technology reference: {len(edge_technology_decisions)} unselected candidates; {len(edge_profile_technology)} unqualified profiles; {len(edge_component_technology)} logical component mappings")
 
     # Candidate microservice decomposition.
     crosswalk = read_csv("module-catalog/module-to-service-crosswalk.csv")
@@ -572,8 +625,8 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 23, f"Expected at least 23 Mermaid views; found {len(diagram_files)}")
-    check(issue_count >= 35, f"Expected at least 35 architecture issue records; found {issue_count}")
+    check(len(diagram_files) >= 24, f"Expected at least 24 Mermaid views; found {len(diagram_files)}")
+    check(issue_count >= 40, f"Expected at least 40 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
     print("\nSysML parser validation: NOT RUN (separate required validation stage)")
