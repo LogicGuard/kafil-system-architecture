@@ -65,6 +65,7 @@ def main() -> int:
     manifest = read_json("sysml/model-manifest.json")
     aggregate_catalog = read_json("module-catalog/ddd-aggregate-catalog.json")
     service_profiles = read_json("module-catalog/candidate-service-operating-profiles.json")
+    service_slo_rows = read_csv("traceability/service-slo-register.csv")
     ontology = read_json("source-register/legacy-ontology-import.json")
     ddd_variants = read_json("source-register/ddd-context-source-variants.json")
     f0_variants = read_json("source-register/f0-source-variants.json")
@@ -127,7 +128,10 @@ def main() -> int:
         check(not unresolved, f"Unresolved candidate service dependencies: {unresolved}")
         check(all(service.get("serviceOwner") == "TBD" for service in profiles),
               "Candidate service owner must remain TBD until organizational assignment")
-        print(f"PASS service profiles: {len(profiles)} candidate services; {len(f0_profiles)} F0 capabilities; dependencies resolved")
+        check(len(service_slo_rows) == 26, f"Expected 26 service SLO rows; found {len(service_slo_rows)}")
+        check(all(row.get("evidence_status") == "NOT_MEASURED" and row.get("approval_status") == "NOT_APPROVED" for row in service_slo_rows),
+              "Service SLOs must remain unmeasured and unapproved until evidence exists")
+        print(f"PASS service profiles: {len(profiles)} candidate services; {len(f0_profiles)} F0 capabilities; dependencies resolved; {len(service_slo_rows)} SLO placeholders")
 
     # Enriched module catalogue.
     if enriched:
@@ -239,7 +243,7 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 22, f"Expected 22 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 23, f"Expected 23 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
@@ -331,7 +335,7 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 10, f"Expected at least 10 Mermaid views; found {len(diagram_files)}")
+    check(len(diagram_files) >= 11, f"Expected at least 11 Mermaid views; found {len(diagram_files)}")
     check(issue_count == 23, f"Expected 23 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
