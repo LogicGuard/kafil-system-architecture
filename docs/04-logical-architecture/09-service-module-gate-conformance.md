@@ -43,7 +43,7 @@ The former mixed FUS-02 has been replaced in the candidate registers by three tr
 
 FUS-06 and FUS-07 remain `CANDIDATE_NOT_APPROVED`. Their module designs are drafts, not service approvals. FUS-06 reuses the already-named logical event `GraphProjectionPublished`; it is not yet a mapped AsyncAPI channel or live feed. FUS-07 has no logical event assigned. Neither service is an ESV producer by this proposal.
 
-FUS-01 remains a restricted trace placeholder for M2-D. `EntitySnapshotPublished` remains a candidate event/channel for source traceability, but it has no authorized consumer profile. FUS-01 is not authorized to produce ESV.
+FUS-01 remains a restricted trace placeholder for M2-D. The legacy `EntityRecord` aggregate claim is preserved in the DDD source crosswalk but explicitly not reconciled as an operational aggregate under FUS-01. `EntitySnapshotPublished` remains a held candidate event/channel name for source traceability only; it has no authorized consumer profile, operational producer or ESV authority.
 
 ## 4. Restricted upstream dependency gaps
 
