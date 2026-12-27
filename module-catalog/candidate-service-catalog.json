@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-CAT-SERVICES-0001",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "CANDIDATE_DECOMPOSITION",
   "rules": [
     "Modules are not services.",
@@ -18,7 +18,7 @@
   "services": [
     {
       "candidateServiceId": "KAFIL-SVC-COL-01",
-      "name": "Source Intake & Registration",
+      "name": "Restricted Policy & Designation Monitoring — Source Trace Only",
       "proposedBoundedContext": "BC-COL",
       "primaryFunctionalLayer": "L1",
       "sourceModuleIds": [
@@ -26,53 +26,39 @@
         "M1-A",
         "M1-B",
         "M1-C",
-        "M1-I",
         "M1-J",
         "M1-K"
       ],
-      "responsibility": "Register approved source feeds and create provenance-bearing ingestion records.",
-      "candidateOwnedData": [
-        "SourceRecord",
-        "IngestionJob",
-        "SourceAuthorizationReference"
-      ],
-      "candidateEvents": [
-        "SourceRecordRegistered",
-        "IngestionCompleted"
-      ],
-      "deploymentProfile": "Stateless workers plus durable job metadata",
+      "responsibility": "Restricted political/designation and related monitoring modules are preserved as source references only; no operational monitoring, prediction, profile, ingestion feed or runtime is defined.",
+      "candidateOwnedData": [],
+      "candidateEvents": [],
+      "deploymentProfile": "NOT_APPLICABLE_RESTRICTED_SOURCE_TRACE_ONLY",
       "implementationGate": "RESTRICTED_REDESIGN",
-      "implementationBoundary": "Authorized public/contracted sources; aggregate policy and regulatory monitoring only.",
+      "implementationBoundary": "RESTRICTED_REDESIGN; source traceability only; no operational realization.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
-      "status": "CANDIDATE_NOT_APPROVED"
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "candidateServiceId": "KAFIL-SVC-COL-02",
-      "name": "Trade & Economic Observation",
+      "name": "Restricted Maritime & Crypto Observation — Source Trace Only",
       "proposedBoundedContext": "BC-COL",
       "primaryFunctionalLayer": "L1",
       "sourceModuleIds": [
         "M1-D",
-        "M1-E",
-        "M1-F",
-        "M1-G",
         "M1-H"
       ],
-      "responsibility": "Normalize aggregate trade, logistics, technology-market and macro-economic observations.",
-      "candidateOwnedData": [
-        "ObservationRecord",
-        "ObservationBatch"
-      ],
-      "candidateEvents": [
-        "ObservationBatchPublished"
-      ],
-      "deploymentProfile": "Stateless processing; source-specific adapters",
+      "responsibility": "M1-D and M1-H remain restricted source references only; no vessel/wallet tracing, entity attribution, operational observation feed, endpoint or runtime is defined.",
+      "candidateOwnedData": [],
+      "candidateEvents": [],
+      "deploymentProfile": "NOT_APPLICABLE_RESTRICTED_SOURCE_TRACE_ONLY",
       "implementationGate": "RESTRICTED_REDESIGN",
-      "implementationBoundary": "Aggregate economic, trade and resilience indicators; no covert or targeted tracking.",
+      "implementationBoundary": "RESTRICTED_REDESIGN; source traceability only; no operational realization.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
-      "status": "CANDIDATE_NOT_APPROVED"
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "candidateServiceId": "KAFIL-SVC-FUS-01",
@@ -715,6 +701,92 @@
       "apiSchema": "NOT_DEFINED",
       "status": "CANDIDATE_NOT_APPROVED",
       "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-COL-03",
+      "name": "Global Standards & Regulatory Change Monitor",
+      "proposedBoundedContext": "BC-COL",
+      "primaryFunctionalLayer": "L1",
+      "sourceModuleIds": [
+        "M1-I"
+      ],
+      "responsibility": "Monitor publicly available or contractually authorized standards and regulatory changes; publish versioned, source-linked change summaries and effective dates. No person designation prediction, targeted profiling, legal determination or enforcement action.",
+      "candidateOwnedData": [
+        "StandardsDeltaProduct"
+      ],
+      "candidateEvents": [],
+      "deploymentProfile": "CENTRAL_ANALYTICAL_PRODUCT_GENERATION; exact runtime and interface TBD",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Monitor publicly available or contractually authorized standards and regulatory changes; publish versioned, source-linked change summaries and effective dates. No person designation prediction, targeted profiling, legal determination or enforcement action.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_GUARDED_ANALYTICAL_PRODUCT_PENDING_OWNER_AND_CONTRACT_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-COL-04",
+      "name": "Sales Channel Aggregate Analytics",
+      "proposedBoundedContext": "BC-COL",
+      "primaryFunctionalLayer": "L1",
+      "sourceModuleIds": [
+        "M1-E"
+      ],
+      "responsibility": "Produce sector/channel-level sales volume, price and trend aggregates from authorized commercial datasets. No customer/person/account identifiers, vessel or shipment tracking, individual behavior profiling or channel disruption recommendations.",
+      "candidateOwnedData": [
+        "SalesChannelAggregate",
+        "ChannelHealthIndicator"
+      ],
+      "candidateEvents": [],
+      "deploymentProfile": "CENTRAL_ANALYTICAL_PRODUCT_GENERATION; exact runtime and interface TBD",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Produce sector/channel-level sales volume, price and trend aggregates from authorized commercial datasets. No customer/person/account identifiers, vessel or shipment tracking, individual behavior profiling or channel disruption recommendations.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_GUARDED_ANALYTICAL_PRODUCT_PENDING_OWNER_AND_CONTRACT_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-COL-05",
+      "name": "Technology Market & Patent Trend Monitor",
+      "proposedBoundedContext": "BC-COL",
+      "primaryFunctionalLayer": "L1",
+      "sourceModuleIds": [
+        "M1-F"
+      ],
+      "responsibility": "Analyze public patents, publications and authorized commercial aggregates at sector/technology-class level. No person/owner tracing, exploitability ranking, target lists, covert supply-chain collection or procurement/bypass instructions.",
+      "candidateOwnedData": [
+        "TechnologyTrendAggregate",
+        "SectorDependencyIndicator"
+      ],
+      "candidateEvents": [],
+      "deploymentProfile": "CENTRAL_ANALYTICAL_PRODUCT_GENERATION; exact runtime and interface TBD",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Analyze public patents, publications and authorized commercial aggregates at sector/technology-class level. No person/owner tracing, exploitability ranking, target lists, covert supply-chain collection or procurement/bypass instructions.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_GUARDED_ANALYTICAL_PRODUCT_PENDING_OWNER_AND_CONTRACT_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-COL-06",
+      "name": "Economic Infrastructure Resilience Indicators",
+      "proposedBoundedContext": "BC-COL",
+      "primaryFunctionalLayer": "L1",
+      "sourceModuleIds": [
+        "M1-G"
+      ],
+      "responsibility": "Publish coarse-grained, aggregate economic and infrastructure dependency/resilience indicators from approved public or contracted data. No precise vulnerable-point coordinates, operational timing, individual/vehicle tracking or disruption optimization.",
+      "candidateOwnedData": [
+        "InfrastructureResilienceIndicator"
+      ],
+      "candidateEvents": [],
+      "deploymentProfile": "CENTRAL_ANALYTICAL_PRODUCT_GENERATION; exact runtime and interface TBD",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Publish coarse-grained, aggregate economic and infrastructure dependency/resilience indicators from approved public or contracted data. No precise vulnerable-point coordinates, operational timing, individual/vehicle tracking or disruption optimization.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_GUARDED_ANALYTICAL_PRODUCT_PENDING_OWNER_AND_CONTRACT_REVIEW"
     }
   ],
   "f0Capabilities": [
