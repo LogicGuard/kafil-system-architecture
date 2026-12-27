@@ -26,8 +26,11 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 | `KAFIL-SVC-FUS-06` Aggregate Network & Temporal Projection | BC-FUS | L2 | M2, M2-E | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-FUS-07` Payment Rail Capacity & Resilience Analytics | BC-FUS | L2 | M2-C | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-KNW-01` Hypothesis & Causal Analysis | BC-KNW | L3 | M3-A, M3-B, M3-J | `ALLOWED_WITH_GUARDS` |
-| `KAFIL-SVC-KNW-02` Pattern & Trend Knowledge | BC-KNW | L3 | M3-C, M3-D, M3-I | `RESTRICTED_REDESIGN` |
-| `KAFIL-SVC-KNW-03` Systemic Risk & Resilience Analysis | BC-KNW | L3 | M3-E, M3-F, M3-G, M3-H | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-KNW-02` Restricted Pattern Library — Source Trace Only | BC-KNW | L3 | M3-D | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-KNW-03` Restricted Adversarial & Threat Analysis — Source Trace Only | BC-KNW | L3 | M3-E, M3-F, M3-G | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-KNW-04` Governed Theory & Invariant Extraction | BC-KNW | L3 | M3-C | `ALLOWED_WITH_GUARDS` |
+| `KAFIL-SVC-KNW-05` Long-Horizon Trend Analysis | BC-KNW | L3 | M3-I | `ALLOWED_WITH_GUARDS` |
+| `KAFIL-SVC-KNW-06` Authorized Defensive Vulnerability Assessment | BC-KNW | L3 | M3-H | `AUTHORIZED_DEFENSIVE_ONLY` |
 | `KAFIL-SVC-DEC-01` Decision Case & Workbench | BC-DEC | L4 | M7, M4-G | `GUARDED_HUMAN_GOVERNED` |
 | `KAFIL-SVC-DEC-02` Option Evaluation & Risk | BC-DEC | L4 | M5, M4-A, M4-B, M4-C, M4-E | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-DEC-03` Decision Explainability | BC-DEC | L4 | M4-D | `ALLOWED_WITH_GUARDS` |
@@ -45,13 +48,17 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 | `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | M7-G, M7-I | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-OPS-05` Alert & Incident Management | BC-OPS | L7 | M7-H | `RESTRICTED_REDESIGN` |
 
-**Coverage:** 68 of 69 source modules are mapped to 32 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
+**Coverage:** 68 of 69 source modules are mapped to 35 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
 
 ## 3. Collection boundary decision
 
 COL-01 and COL-02 are retained as restricted source-trace placeholders with no operational endpoints, event publishers, data stores, or Edge placement. M1-I, M1-E, M1-F and M1-G are moved to COL-03 through COL-06 as independent aggregate/read-model candidates. These four candidates have no approved source, schema, consumer, event or runtime contracts. The existing Source Intake prototype is not evidence that the restricted COL-01/COL-02 source modules have an operational service boundary.
 
-## 4. Cross-cutting F0 service candidates
+## 4. Knowledge boundary decision
+
+KNW-02 is a restricted source-trace placeholder for M3-D; KNW-03 is a restricted source-trace placeholder for M3-E/M3-F/M3-G. Neither exposes an operational pattern library, adversary model, doctrine inference, risk score, event producer or runtime. M3-C, M3-I and M3-H are separated into KNW-04, KNW-05 and KNW-06 respectively. KNW-04/05 are guarded aggregate analytical products; KNW-06 is strictly authorized defensive assessment for owned or explicitly authorized scope. All three are candidate-only, with product, source, schema and consumer contracts TBD.
+
+## 5. Cross-cutting F0 service candidates
 
 | Candidate capability | Responsibility | Status |
 |---|---|---|
@@ -66,7 +73,7 @@ COL-01 and COL-02 are retained as restricted source-trace placeholders with no o
 
 F0 provides horizontal platform capabilities. It must not become an ownerless shared database or a single service that owns every domain's business data.
 
-## 5. Service boundary rules
+## 6. Service boundary rules
 
 A candidate may be split or merged only after evaluating:
 - bounded context and domain language;
