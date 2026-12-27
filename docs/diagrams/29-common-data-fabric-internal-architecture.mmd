@@ -1,0 +1,63 @@
+%% DGM-029 — KAFIL Common Data Fabric internal logical architecture
+%% Status: Proposed six-component F0 decomposition; no service, broker, registry or store selected.
+flowchart TB
+  subgraph DOMAIN["L1–L7 DOMAIN SYSTEMS — AUTHORITATIVE FACT OWNERS"]
+    direction LR
+    L1["SYS-DOM-001<br/>Collection / Source"]
+    L2["SYS-DOM-002<br/>Fusion / Evidence"]
+    L3["SYS-DOM-003<br/>Knowledge"]
+    L4["SYS-DOM-004<br/>Decision"]
+    L5["SYS-DOM-005<br/>Planning"]
+    L6["SYS-DOM-006<br/>Simulation"]
+    L7["SYS-DOM-007<br/>Operations / Workflow"]
+  end
+  subgraph F0["SYS-PLT-001 · F0 COMMON DATA FABRIC — HORIZONTAL, NOT L8"]
+    direction LR
+    C01["F0-C01<br/>Event Backbone"]
+    C02["F0-C02<br/>Schema Registry &<br/>Contract Governance"]
+    C03["F0-C03<br/>Data Product Catalogue<br/>& Lineage Index"]
+    C04["F0-C04<br/>Versioned Product<br/>Distribution / Read Serving"]
+    C05["F0-C05<br/>Integrity Infrastructure<br/>Adapter"]
+    C06["F0-C06<br/>Trust & Policy<br/>Enforcement Adapter"]
+    C02 --> C01
+    C02 --> C03
+    C03 --> C04
+    C05 --- C03
+    C06 -.-> C01
+    C06 -.-> C04
+  end
+  subgraph ADJ["ADJACENT PLATFORM AUTHORITIES — NOT INSIDE F0"]
+    direction LR
+    IAM["SYS-PLT-002<br/>Identity & Trust"]
+    GOV["SYS-PLT-003<br/>Policy / Privacy / Classification"]
+    API["SYS-PLT-005<br/>API / Integration Gateway"]
+    OPS["SYS-PLT-006<br/>Runtime / Observability"]
+  end
+  L1 -->|"committed outbox facts"| C01
+  L2 -->|"versioned facts/products"| C01
+  L3 -->|"versioned facts/products"| C01
+  L4 -->|"approved domain facts"| C01
+  L5 -->|"plan facts/products"| C01
+  L6 -->|"simulation facts/products"| C01
+  L7 -->|"workflow / alert facts"| C01
+  C01 -->|"authorized subscriptions"| DOMAIN
+  DOMAIN -->|"product descriptors / lineage refs"| C03
+  DOMAIN -->|"approved immutable product versions"| C04
+  DOMAIN -->|"integrity primitive requests"| C05
+  IAM -.-> C06
+  GOV -.-> C06
+  C04 <-->|"external API mediation"| API
+  C01 -->|"minimized telemetry / audit refs"| OPS
+  C03 -->|"catalogue governance metadata"| GOV
+  ESV["ESV: immutable read-only product candidate<br/>Owner pending ADR-003; producer FUS-01 is RESTRICTED_REDESIGN"]
+  ESV -.->|"not active; conditional serving only"| C04
+  LIMIT["F0 does not own domain write models.<br/>Event delivery is at-least-once candidate; consumers must be idempotent.<br/>No F0-owned ESV store or active ESV publisher.<br/>Six legacy F0 engines remain unnamed / unrecovered."]
+  LIMIT -.-> F0
+  classDef domain fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+  classDef fabric fill:#e8f0f7,stroke:#426b8d,color:#1f354d,stroke-width:2px;
+  classDef adjacent fill:#f1eef8,stroke:#75658d,color:#3d3351;
+  classDef caveat fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
+  class L1,L2,L3,L4,L5,L6,L7 domain;
+  class C01,C02,C03,C04,C05,C06 fabric;
+  class IAM,GOV,API,OPS adjacent;
+  class ESV,LIMIT caveat;
