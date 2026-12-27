@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-DDD-OWNERSHIP-RECONCILIATION-0001",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "status": "PROPOSED_ENGINEERING_RECONCILIATION",
   "authorityModel": {
     "sourceFacts": "Preserved in source-register/ddd-context-source-variants.json and the existing 15-root aggregate proposal.",
@@ -10,34 +10,34 @@
     "f0Rule": "F0 is technical cross-cutting infrastructure and owns no business aggregate by default."
   },
   "counts": {
-    "candidateServices": 28,
-    "serviceBoundaryCandidates": 28,
-    "clearAggregateRootCandidates": 21,
-    "readModelOrDataProductReview": 4,
+    "candidateServices": 32,
+    "serviceBoundaryCandidates": 32,
+    "clearAggregateRootCandidates": 19,
+    "readModelOrDataProductReview": 8,
     "ownershipConflicts": 1,
     "legacyContextAggregateRoots": 15,
     "legacyCrossCuttingGovernanceCandidates": 3,
     "esvProducts": 1,
-    "restrictedSourceTraceOnly": 2
+    "restrictedSourceTraceOnly": 4
   },
   "serviceLevelOwnershipCandidates": [
     {
       "serviceId": "KAFIL-SVC-COL-01",
       "contextId": "BC-COL",
       "layer": "L1",
-      "candidateRoot": "SourceRecord",
-      "disposition": "AGGREGATE_ROOT_CANDIDATE",
-      "invariantSummary": "One source namespace/reference/revision is unique; authorization purpose and provenance are bound to the record; corrections create new versions.",
-      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+      "candidateRoot": null,
+      "disposition": "RESTRICTED_SOURCE_TRACE_ONLY",
+      "invariantSummary": "M1 and M1-A and M1-B and M1-C and M1-J and M1-K are retained as restricted source references only. No operational aggregate, domain data product, write lifecycle or event producer is defined.",
+      "ownershipStatus": "NOT_ELIGIBLE_FOR_AGGREGATE_APPROVAL"
     },
     {
       "serviceId": "KAFIL-SVC-COL-02",
       "contextId": "BC-COL",
       "layer": "L1",
-      "candidateRoot": "ObservationBatch",
-      "disposition": "AGGREGATE_ROOT_CANDIDATE",
-      "invariantSummary": "Batch scope, period, units, schema version and source provenance are explicit; invalid or incomplete batches cannot be published as valid.",
-      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+      "candidateRoot": null,
+      "disposition": "RESTRICTED_SOURCE_TRACE_ONLY",
+      "invariantSummary": "M1-D and M1-H are retained as restricted source references only. No operational aggregate, domain data product, write lifecycle or event producer is defined.",
+      "ownershipStatus": "NOT_ELIGIBLE_FOR_AGGREGATE_APPROVAL"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-01",
@@ -272,14 +272,68 @@
       "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
       "invariantSummary": "An aggregate payment-rail resilience product binds metric, institutional scope, period, units, method, source provenance, quality, freshness and uncertainty; it excludes transaction-level and person-level records and has no payment routing/control authority.",
       "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-03",
+      "contextId": "BC-COL",
+      "layer": "L1",
+      "candidateRoot": "StandardsDeltaProduct",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Monitor publicly available or contractually authorized standards and regulatory changes; publish versioned, source-linked change summaries and effective dates. No person designation prediction, targeted profiling, legal determination or enforcement action.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-04",
+      "contextId": "BC-COL",
+      "layer": "L1",
+      "candidateRoot": "SalesChannelAggregate",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Produce sector/channel-level sales volume, price and trend aggregates from authorized commercial datasets. No customer/person/account identifiers, vessel or shipment tracking, individual behavior profiling or channel disruption recommendations.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-04",
+      "contextId": "BC-COL",
+      "layer": "L1",
+      "candidateRoot": "ChannelHealthIndicator",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Produce sector/channel-level sales volume, price and trend aggregates from authorized commercial datasets. No customer/person/account identifiers, vessel or shipment tracking, individual behavior profiling or channel disruption recommendations.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-05",
+      "contextId": "BC-COL",
+      "layer": "L1",
+      "candidateRoot": "TechnologyTrendAggregate",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Analyze public patents, publications and authorized commercial aggregates at sector/technology-class level. No person/owner tracing, exploitability ranking, target lists, covert supply-chain collection or procurement/bypass instructions.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-05",
+      "contextId": "BC-COL",
+      "layer": "L1",
+      "candidateRoot": "SectorDependencyIndicator",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Analyze public patents, publications and authorized commercial aggregates at sector/technology-class level. No person/owner tracing, exploitability ranking, target lists, covert supply-chain collection or procurement/bypass instructions.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-06",
+      "contextId": "BC-COL",
+      "layer": "L1",
+      "candidateRoot": "InfrastructureResilienceIndicator",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Publish coarse-grained, aggregate economic and infrastructure dependency/resilience indicators from approved public or contracted data. No precise vulnerable-point coordinates, operational timing, individual/vehicle tracking or disruption optimization.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
     }
   ],
   "legacyContextAggregateCrosswalk": [
     {
       "root": "SourceRecord",
       "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
-      "serviceMapping": "KAFIL-SVC-COL-01",
-      "reconciliation": "ALIGNED"
+      "serviceMapping": "KAFIL-SVC-COL-01 source trace only; no operational aggregate",
+      "reconciliation": "LEGACY_ROOT_CLAIM_PRESERVED_SERVICE_BOUNDARY_RESTRICTED"
     },
     {
       "root": "IngestionJob",
