@@ -1,0 +1,179 @@
+{
+  "architectureId": "KAFIL-F0-ARCHITECTURE-0001",
+  "version": "0.1.0",
+  "date": "2026-12-27",
+  "status": "PROPOSED_INTERNAL_LOGICAL_ARCHITECTURE",
+  "systemId": "KAFIL-SYS-PLT-001",
+  "sourceRegister": "source-register/f0-source-variants.json",
+  "invariant": "F0 is a horizontal common data fabric across L1-L7; it is not L8 and is not the owner of domain business write models.",
+  "sourceVariantsPreserved": [
+    {
+      "variantId": "F0-ARCH-2",
+      "recordCount": 2,
+      "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
+      "status": "SOURCE_PRESERVED"
+    },
+    {
+      "variantId": "F0-ENGINES-PLUS-LEDGER",
+      "recordCount": 7,
+      "namedEngineCount": 6,
+      "ledgerCount": 1,
+      "status": "DETAIL_RECOVERY_REQUIRED",
+      "recoveryHandles": [
+        "UNRECOVERED-ENGINE-01",
+        "UNRECOVERED-ENGINE-02",
+        "UNRECOVERED-ENGINE-03",
+        "UNRECOVERED-ENGINE-04",
+        "UNRECOVERED-ENGINE-05",
+        "UNRECOVERED-ENGINE-06",
+        "UNRECOVERED-EVIDENCE-LEDGER"
+      ]
+    },
+    {
+      "variantId": "F0-CANDIDATE-CAPABILITIES",
+      "recordCount": 8,
+      "status": "PROPOSED_NOT_ACCEPTED"
+    }
+  ],
+  "sourceCounts": {
+    "legacyTwoComponentVariant": 2,
+    "unnamedEnginesPlusLedger": 7,
+    "engineeringCapabilityCandidates": 8
+  },
+  "proposedLogicalComponents": [
+    {
+      "componentId": "F0-C01",
+      "name": "Event Backbone",
+      "plane": "EVENT_DATA_PLANE",
+      "status": "PROPOSED_LOGICAL_COMPONENT",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "componentId": "F0-C02",
+      "name": "Schema Registry & Contract Governance",
+      "plane": "CONTRACT_CONTROL_PLANE",
+      "status": "PROPOSED_LOGICAL_COMPONENT",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "componentId": "F0-C03",
+      "name": "Data Product Catalogue & Lineage Index",
+      "plane": "METADATA_CONTROL_PLANE",
+      "status": "PROPOSED_LOGICAL_COMPONENT",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "componentId": "F0-C04",
+      "name": "Versioned Product Distribution & Read Serving",
+      "plane": "DATA_PRODUCT_DISTRIBUTION",
+      "status": "PROPOSED_LOGICAL_COMPONENT",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "componentId": "F0-C05",
+      "name": "Integrity Infrastructure Adapter",
+      "plane": "INTEGRITY_INFRASTRUCTURE",
+      "status": "PROPOSED_LOGICAL_COMPONENT",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "componentId": "F0-C06",
+      "name": "Trust & Policy Enforcement Adapter",
+      "plane": "SECURITY_INTEGRATION_ADAPTER",
+      "status": "PROPOSED_LOGICAL_COMPONENT",
+      "technologyStatus": "NOT_SELECTED"
+    }
+  ],
+  "adjacentCapabilityAllocation": [
+    {
+      "capability": "API & Integration Gateway",
+      "ownerSystemCandidate": "KAFIL-SYS-PLT-005",
+      "relationship": "EXTERNAL_TO_F0"
+    },
+    {
+      "capability": "Identity & Policy Authority",
+      "ownerSystemCandidates": [
+        "KAFIL-SYS-PLT-002",
+        "KAFIL-SYS-PLT-003"
+      ],
+      "relationship": "EXTERNAL_AUTHORITY; F0_CONSUMES_DECISIONS"
+    },
+    {
+      "capability": "Observability & Audit Pipeline",
+      "ownerSystemCandidates": [
+        "KAFIL-SYS-PLT-006",
+        "KAFIL-SYS-PLT-003"
+      ],
+      "relationship": "EXTERNAL_TO_F0; F0_EMITS_TELEMETRY"
+    }
+  ],
+  "ESVDisposition": {
+    "sourceF0Element": "F0-B Entity-State Store",
+    "engineeringCandidate": "ESV Data Product",
+    "candidateProducer": "KAFIL-SVC-FUS-01 / BC-FUS",
+    "candidateProducerGate": "RESTRICTED_REDESIGN",
+    "dataSemantics": "IMMUTABLE_VERSIONED_READ_ONLY_PRODUCT",
+    "ownerStatus": "PROPOSED_PENDING_ADR_003",
+    "currentDisposition": "NO_ACTIVE_ESV_PRODUCER_OR_F0_OWNED_ESV_STORE",
+    "conditionalF0Role": "Catalog/distribution/read-serving only after domain owner, legal data scope and ADR-003 acceptance."
+  },
+  "integrityDisposition": {
+    "sourceVariant": "Six engines plus evidence ledger",
+    "domainCandidate": "KAFIL-SVC-FUS-05 / Evidence & Lineage",
+    "domainObjectOwnerCandidate": "SYS-DOM-002 / FUS-05",
+    "infrastructureRole": "F0-C05 supplies technical canonicalization/hash/Merkle/signature-verification and protected-store adapter primitives.",
+    "prohibition": "F0 does not own EvidencePackage or domain IntegrityReceipt lifecycle by default."
+  },
+  "eventSemantics": {
+    "deliveryCandidate": "AT_LEAST_ONCE",
+    "consumerRequirement": "IDEMPOTENT_HANDLERS_AND_LOCAL_DEDUPLICATION",
+    "orderingCandidate": "ORDERED_PER_PRODUCER_DEFINED_PARTITION_KEY_ONLY; GLOBAL_ORDER_NOT_GUARANTEED",
+    "sourceOfTruth": "PRODUCER_DOMAIN_WRITE_MODEL",
+    "replay": "EXPLICITLY_AUTHORIZED_AND_AUDITED",
+    "commandsVersusFacts": "COMMANDS/REQUESTS MUST NOT BE_MISLABELLED_AS_COMPLETED_DOMAIN_FACT_EVENTS.",
+    "eventCoverageCurrent": {
+      "candidateProducedEventNames": 37,
+      "mappedToAsyncApi": 11,
+      "notMapped": 26,
+      "asyncApiDomainMessagesWithoutProducerMapping": 2
+    },
+    "note": "These are current contract coverage counts, not broker topic counts or provisioned infrastructure."
+  },
+  "dataOwnershipRules": [
+    "F0 owns fabric technical metadata and delivery state only; domain producers own authoritative facts and transactional state.",
+    "Domain producer transaction outbox is written with the producer's own business transaction; F0 is not a distributed transaction coordinator.",
+    "Event backbone is not an authoritative database and replay does not change domain facts.",
+    "Schema registry stores schema/contract metadata; it does not own payload meaning or authorize data purpose.",
+    "Catalog and lineage index stores references/declared metadata; domain owners retain factual source lineage.",
+    "Data products are immutable and versioned; only their owner can publish a new version or correction.",
+    "ESV remains pending ADR-003; F0 does not create or populate an ESV store until the owner and producer are accepted.",
+    "F0 integrity primitives do not replace the EvidencePackage/IntegrityReceipt domain lifecycle.",
+    "Identity/policy authorities, API gateway, operational observability and protected audit pipeline remain adjacent platform systems.",
+    "F0 adds zero entries to the 69 vertical source module catalogue."
+  ],
+  "technologyStatus": {
+    "eventBroker": "NOT_SELECTED",
+    "schemaRegistryProduct": "NOT_SELECTED",
+    "catalogueStorage": "NOT_SELECTED",
+    "productDistributionStore": "NOT_SELECTED",
+    "integrityStoreOrKMS": "NOT_SELECTED",
+    "apiGateway": "OWNED_BY_PLT_005_NOT_SELECTED",
+    "identityProviderAndPolicyEngine": "OWNED_BY_PLT_002_003_NOT_SELECTED",
+    "observabilityAndAuditProducts": "OWNED_BY_PLT_006_003_NOT_SELECTED"
+  },
+  "openDesignGaps": [
+    "The six engines in the legacy F0 source batch have no recovered names or definitions.",
+    "F0-B Entity-State Store and ESV product semantics are not yet reconciled; ESV candidate producer FUS-01 is restricted.",
+    "Evidence Integrity Ledger overlaps F0 infrastructure and FUS-05 domain Evidence & Lineage; split responsibility needs owner acceptance.",
+    "Event envelope lacks explicit aggregate ID/version, partition-key and replay-authorization semantics in the current JSON Schema.",
+    "26 of 37 candidate service-produced event names are not represented in AsyncAPI; two domain messages still lack a producer mapping.",
+    "Event-versus-command semantics for SimulationRequested remain unresolved.",
+    "Topic/channel partitioning, retention, replay, DLQ, consumer groups, identity binding and broker QoS are not designed or selected.",
+    "Schema compatibility modes, approval roles, deprecation/retirement and consumer migration policies are not approved.",
+    "F0 data-product catalogue metadata model and domain lineage reference semantics are not validated.",
+    "No F0 service, broker, schema registry, catalogue, product store or integrity runtime is implemented or provisioned."
+  ],
+  "acceptanceStatus": "NOT_ACCEPTED",
+  "verificationStatus": "NOT_RUN",
+  "sysmlParserStatus": "NOT_PARSER_VALIDATED"
+}
