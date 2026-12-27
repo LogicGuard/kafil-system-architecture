@@ -377,11 +377,14 @@ def main() -> int:
             }
             check(profile_events == expected_profile_events,
                   "Event coverage register and service-produced event names do not match")
-            check(domain_messages | edge_messages == set(asyncapi_doc.get("channels", {}).keys()) and
-                  len(domain_messages) == 13 and len(edge_messages) == 7,
+            domain_channel_keys = set(event_gap_register.get("baseline", {}).get("asyncApiDomainChannelKeys", []))
+            edge_channel_keys = set(event_gap_register.get("baseline", {}).get("asyncApiEdgeChannelKeys", []))
+            check(domain_channel_keys | edge_channel_keys == set(asyncapi_doc.get("channels", {}).keys()) and
+                  len(domain_channel_keys) == 13 and len(edge_channel_keys) == 7,
                   "Event coverage register does not match the 20 AsyncAPI channel keys")
-            check(domain_messages == message_names - edge_messages,
-                  "AsyncAPI domain message register does not match components/messages")
+            check(domain_messages | edge_messages == message_names and
+                  len(domain_messages) == 13 and len(edge_messages) == 7,
+                  "AsyncAPI message register does not match components/messages")
             check(expected_matched == profile_events & domain_messages,
                   "Matched event coverage set is inconsistent")
             check(expected_unmapped == profile_events - domain_messages and len(expected_unmapped) == 26,
