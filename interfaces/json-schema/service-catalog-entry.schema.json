@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:service-catalog-entry:1.0.0",
+  "title": "KAFIL Service Catalogue Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "serviceId": {
+      "type": "string",
+      "pattern": "^KAFIL-SVC-[A-Z]{3}-[0-9]{2}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boundedContextId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "serviceOwnerRef": {
+      "type": "string"
+    },
+    "technicalOwnerRef": {
+      "type": "string"
+    },
+    "lifecycleStatus": {
+      "type": "string",
+      "enum": [
+        "candidate",
+        "approved",
+        "implemented",
+        "deprecated"
+      ]
+    },
+    "sourceModuleIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "apiContractRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "eventContractRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dependencyRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dataClassification": {
+      "type": "string"
+    },
+    "retentionPolicyRef": {
+      "type": "string"
+    },
+    "runbookRef": {
+      "type": "string"
+    },
+    "sloProfileRef": {
+      "type": "string"
+    },
+    "recoveryProfileRef": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "serviceId",
+    "name",
+    "boundedContextId",
+    "lifecycleStatus",
+    "sourceModuleIds"
+  ]
+}
