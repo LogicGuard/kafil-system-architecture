@@ -1,0 +1,83 @@
+{
+  "catalogId": "KAFIL-DDD-AGGREGATE-CATALOG-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED",
+  "contextCandidates": [
+    {
+      "contextId": "BC-COL",
+      "aggregateRoots": [
+        "SourceRecord",
+        "IngestionJob"
+      ],
+      "ownerStatus": "PROPOSED"
+    },
+    {
+      "contextId": "BC-FUS",
+      "aggregateRoots": [
+        "EntityRecord",
+        "EvidencePackage"
+      ],
+      "dataProducts": [
+        "EntityStateSnapshot"
+      ],
+      "ownerStatus": "PROPOSED"
+    },
+    {
+      "contextId": "BC-KNW",
+      "aggregateRoots": [
+        "AnalysisCase",
+        "CausalModel"
+      ],
+      "ownerStatus": "PROPOSED"
+    },
+    {
+      "contextId": "BC-DEC",
+      "aggregateRoots": [
+        "DecisionCase",
+        "DecisionRecord"
+      ],
+      "ownerStatus": "PROPOSED"
+    },
+    {
+      "contextId": "BC-PLN",
+      "aggregateRoots": [
+        "ScenarioSet",
+        "PlanAlternative"
+      ],
+      "ownerStatus": "PROPOSED"
+    },
+    {
+      "contextId": "BC-SIM",
+      "aggregateRoots": [
+        "ModelVersion",
+        "SimulationRun"
+      ],
+      "ownerStatus": "PROPOSED"
+    },
+    {
+      "contextId": "BC-OPS",
+      "aggregateRoots": [
+        "WorkflowInstance",
+        "Alert",
+        "Incident"
+      ],
+      "ownerStatus": "PROPOSED"
+    }
+  ],
+  "crossCuttingGovernance": {
+    "aggregateRoots": [
+      "AccessPolicy",
+      "AuditRecord",
+      "ClassificationPolicy"
+    ],
+    "ownerStatus": "PROPOSED",
+    "note": "F0 is not the domain owner by default; governance and platform technical service ownership must be separated."
+  },
+  "constraints": [
+    "Each aggregate root has one authoritative write owner.",
+    "Cross-context references use IDs and immutable versions.",
+    "ESV owner Fusion remains pending ADR-003.",
+    "Natural-person entity records are excluded from baseline operational scope.",
+    "Consequential decisions require human approval and audit."
+  ]
+}
