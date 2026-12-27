@@ -80,6 +80,13 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - ADR-006 through ADR-009 define proposed Edge decisions; they are not yet approved by the System Owner.
 - No production service, Edge site, hardware platform or numerical performance target is claimed as implemented or verified.
 
+## Executable implementation status
+
+- `implementation/` now contains the first runnable vertical-slice prototype: Source Intake.
+- The service includes a FastAPI API, SQLAlchemy persistence model, PostgreSQL runtime target, SQLite API tests, idempotency, transactional outbox and an initial Alembic migration.
+- Source Intake CI is defined separately from architecture-baseline CI. Its execution result must be checked before treating the test suite as passed.
+- The service is not production-ready: trusted-gateway headers are not cryptographic authentication; OIDC/JWT, policy integration, outbox publishing, broker conformance, telemetry, retention enforcement and recovery qualification remain open.
+
 ## Repository map
 
 - `architecture-decisions/` — ADR-001 through ADR-009
