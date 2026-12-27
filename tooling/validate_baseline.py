@@ -338,7 +338,7 @@ def main() -> int:
     crosswalk = read_csv("module-catalog/module-to-service-crosswalk.csv")
     if service_catalog:
         services = service_catalog.get("services", [])
-        check(len(services) == 38, f"Expected 32 candidate service families; found {len(services)}")
+        check(len(services) == 38, f"Expected 38 candidate service families; found {len(services)}")
         check(service_catalog.get("sourceModules") == 69, "Service catalogue source module count must be 69")
         check(service_catalog.get("mappedSourceModuleCount") == 68, "Expected 68 mapped source modules")
         check(len(service_catalog.get("excludedFromOperationalImplementation", [])) == 1,
@@ -364,7 +364,7 @@ def main() -> int:
         profiles = service_profiles.get("services", [])
         f0_profiles = service_profiles.get("f0Capabilities", [])
         known_ids = {x.get("serviceId") for x in profiles + f0_profiles}
-        check(len(profiles) == 38, f"Expected 32 service operating profiles; found {len(profiles)}")
+        check(len(profiles) == 38, f"Expected 38 service operating profiles; found {len(profiles)}")
         check(len(f0_profiles) == 8, f"Expected 8 F0 operating profiles; found {len(f0_profiles)}")
         check(service_profiles.get("counts", {}).get("mappedModules") == 68,
               "Service operating profile must state 68 mapped modules")
@@ -377,11 +377,11 @@ def main() -> int:
         check(not unresolved, f"Unresolved candidate service dependencies: {unresolved}")
         check(all(service.get("serviceOwner") == "TBD" for service in profiles),
               "Candidate service owner must remain TBD until organizational assignment")
-        check(len(service_slo_rows) == 38, f"Expected 32 service SLO rows; found {len(service_slo_rows)}")
+        check(len(service_slo_rows) == 38, f"Expected 38 service SLO rows; found {len(service_slo_rows)}")
         check(all(row.get("evidence_status") == "NOT_MEASURED" and row.get("approval_status") == "NOT_APPROVED" for row in service_slo_rows),
               "Service SLOs must remain unmeasured and unapproved until evidence exists")
         check(len(service_gate_conformance) == 38,
-              f"Expected 32 service/module gate conformance rows; found {len(service_gate_conformance)}")
+              f"Expected 38 service/module gate conformance rows; found {len(service_gate_conformance)}")
         conformance_ids = {row.get("candidate_service_id") for row in service_gate_conformance}
         check(conformance_ids == candidate_ids,
               "Service/module gate conformance register does not match the candidate service catalogue")
@@ -397,7 +397,7 @@ def main() -> int:
         }, f"Unexpected service/module gate conformance counts: {conformance_counts}")
         check(len(service_dependency_rows) == 38 and
               {row.get("service_id") for row in service_dependency_rows} == candidate_ids,
-              "Service dependency matrix must have exactly one row for each of the 28 candidates")
+              "Service dependency matrix must have exactly one row for each of the 38 candidates")
         crosswalk_by_source = {row.get("source_module_id"): row for row in crosswalk}
         expected_fus_mapping = {
             "M2": "KAFIL-SVC-FUS-06",
