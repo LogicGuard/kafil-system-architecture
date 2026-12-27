@@ -17,58 +17,71 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 
 ## Engineering status (2026-12-27)
 
-- 69/69 source modules imported with original identifiers and provenance.
-- Seven-layer functional SysML structure created; F0 is modeled horizontally.
-- 17 top-level system requirements modeled and allocated to architecture views.
-- System-context SysML model created.
-- 26 candidate service families map 68 modules; one source capability is explicitly excluded from operational service decomposition.
+- 69/69 source modules imported with unique canonical IDs and original source identifiers.
+- 133/133 diagram specifications imported across 15 source categories.
+- Partial interface details available for 42 modules; 27 modules have no detailed input/output record in the legacy architecture source.
+- The two source module catalogues disagree in at least one field for all 42 matched records; both versions are preserved with a discrepancy register.
+- 17 top-level derived system requirements modeled and allocated to verification cases.
+- Source code states a 90-requirement total (50 IR + 40 OR), but all 90 fully expanded requirement statements are not present in the recovered model data. Eight explicit legacy requirement examples are recorded separately.
+- 26 candidate service families map 68 modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
 - Eight F0 cross-cutting service candidates are tracked separately.
-- Initial event and synchronous API ports/interfaces modeled.
-- On-premises deployment, data ownership, security, integration and verification baselines documented.
-- SysML textual files are **not parser-validated yet**. No production service or performance target is claimed as implemented or verified.
+- SysML structure, context, requirements, data contracts, application interfaces, behavior and verification-case definitions created.
+- Eight initial JSON Schemas drafted for data/event contracts.
+- On-premises deployment, data ownership, security, privacy, integration and quality-attribute baselines documented.
+- Architecture issue register currently tracks 23 open items.
+- **SysML parser validation has not yet been executed.** No production service or performance target is claimed as implemented or verified.
 
 ## Repository map
 
-- `architecture-decisions/` — Architecture Decision Records
-- `docs/00-governance/` — engineering baseline, modeling rules and identifiers
-- `docs/01-system-context/` — system boundary, actors and external interactions
-- `docs/03-functional-architecture/` — L1–L7 functional architecture
+- `architecture-decisions/` — ADR-001 through ADR-005
+- `docs/00-governance/` — baseline, modeling rules and identifiers
+- `docs/01-system-context/` — system boundary and context
+- `docs/03-functional-architecture/` — L1–L7 functional architecture and atlas index
 - `docs/04-logical-architecture/` — logical architecture, DDD context map and service decomposition
-- `docs/05-data-architecture/` — data ownership, data products and integration patterns
+- `docs/05-data-architecture/` — ownership, data products, integration, classification and retention
 - `docs/07-security-governance/` — security, privacy, safety and governance controls
-- `docs/08-deployment-infrastructure/` — on-premises deployment, environments and network segmentation
-- `docs/10-verification-validation/` — verification and validation plan
-- `module-catalog/` — source-preserving 69-module catalogue, candidate service catalogue and crosswalks
-- `requirements/` — system requirements baseline
-- `source-register/` — provenance and recovery status of source artifacts
+- `docs/08-deployment-infrastructure/` — on-premises deployment and network segmentation
+- `docs/09-operational-architecture/` — behavioral workflow baseline
+- `docs/10-verification-validation/` — validation plan, verification cases and quality attributes
+- `docs/diagrams/` — controlled Mermaid architecture views
+- `interfaces/json-schema/` — versioned JSON Schema drafts
+- `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service crosswalks
+- `requirements/` — derived system and source requirement inventories
+- `source-register/` — source lineage, diagram atlas and archived legacy snapshots
 - `sysml/` — textual SysML v2 source models
-- `traceability/` — requirement, module and service traceability
+- `traceability/` — requirements, modules, services and diagrams
+- `validation/` — issue register and evidence tracking
 
-## Key engineering artifacts
+## Primary engineering artifacts
 
 | Purpose | Artifact |
 |---|---|
 | Full 69-module source catalogue | [69-module-source-catalog.json](module-catalog/69-module-source-catalog.json) |
-| Module implementation gates | [implementation-boundary-matrix.md](module-catalog/implementation-boundary-matrix.md) |
-| Candidate service catalogue | [candidate-service-catalog.json](module-catalog/candidate-service-catalog.json) |
+| 69-module enriched catalogue | [69-module-enriched-catalog.json](module-catalog/69-module-enriched-catalog.json) |
+| Candidate microservice catalogue | [candidate-service-catalog.json](module-catalog/candidate-service-catalog.json) |
 | Module-to-service crosswalk | [module-to-service-crosswalk.csv](module-catalog/module-to-service-crosswalk.csv) |
-| Seven-layer SysML structure | [01_Functional_Architecture.sysml](sysml/02-structure/01_Functional_Architecture.sysml) |
+| Implementation boundary matrix | [implementation-boundary-matrix.md](module-catalog/implementation-boundary-matrix.md) |
+| 133 source diagram specifications | [diagram-atlas-133.json](source-register/diagram-atlas-133.json) |
+| Source discrepancy register | [module-source-discrepancies.csv](traceability/module-source-discrepancies.csv) |
 | System requirements SysML | [01_System_Requirements.sysml](sysml/03-requirements/01_System_Requirements.sysml) |
-| System context SysML | [01_System_Context.sysml](sysml/01-context/01_System_Context.sysml) |
-| Candidate service SysML | [01_Candidate_Service_Architecture.sysml](sysml/04-application/01_Candidate_Service_Architecture.sysml) |
-| Requirement traceability | [requirements-to-architecture.csv](traceability/requirements-to-architecture.csv) |
-| Verification plan | [01-architecture-validation-plan.md](docs/10-verification-validation/01-architecture-validation-plan.md) |
+| Functional SysML model | [01_Functional_Architecture.sysml](sysml/02-structure/01_Functional_Architecture.sysml) |
+| Application/service SysML model | [01_Candidate_Service_Architecture.sysml](sysml/04-application/01_Candidate_Service_Architecture.sysml) |
+| Behavioral SysML model | [01_Governed_Workflow_State_Machines.sysml](sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml) |
+| Verification-case SysML | [01_Verification_Cases.sysml](sysml/07-verification/01_Verification_Cases.sysml) |
+| JSON Schema drafts | [interfaces/json-schema](interfaces/json-schema) |
+| Architecture issue register | [architecture-issue-register.md](validation/architecture-issue-register.md) |
 
-## Repository principles
+## Engineering principles
 
-1. Preserve source capabilities, identifiers, diagrams, and requirements; do not silently delete or rename source material.
-2. Keep source statements distinct from engineering interpretations and newly approved decisions.
-3. Every requirement and model element should have a stable identifier and traceable provenance.
-4. Distinguish a functional module from a deployable microservice.
-5. Mark performance figures as targets or unverified claims until measured.
-6. Validate SysML models with a conformant SysML v2 parser before baseline release.
-7. Apply privacy, legal, safety, and human-oversight gates to implementation. Preserve restricted source capability records without turning them into actionable harmful workflows.
+1. Preserve source statements, identifiers and diagram specifications; do not silently delete or normalize disagreements.
+2. Keep source facts distinct from derived engineering interpretations and accepted decisions.
+3. Distinguish functional layers, DDD bounded contexts, modules and deployable services.
+4. F0 is horizontal and does not own all domain data.
+5. Every requirement and model element should have stable identity and source/verification traceability.
+6. Treat performance figures as stated targets, unverified claims or validated measurements.
+7. Validate SysML with a version-pinned conformant parser before baseline release.
+8. Apply privacy, legal, safety and human-oversight gates to all implementation work.
 
 ## Change control
 
-Use focused commits. Do not overwrite source-derived statements with interpretations. Record material architectural changes as ADRs and update traceability links.
+Use focused commits. Accepted decisions change only through an explicit ADR revision. Source-derived statements remain separately traceable. Verification status must be backed by committed evidence.
