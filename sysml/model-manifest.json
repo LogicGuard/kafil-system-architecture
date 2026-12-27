@@ -1,0 +1,85 @@
+{
+  "manifestId": "KAFIL-SYSML-MANIFEST-0001",
+  "version": "1.0.0",
+  "language": "OMG SysML v2.0 textual notation",
+  "languageReference": "https://www.omg.org/spec/SysML/2.0",
+  "parserValidationStatus": "NOT_PARSER_VALIDATED",
+  "toolchain": {
+    "parser": null,
+    "version": null,
+    "validationRunId": null
+  },
+  "packages": [
+    {
+      "package": "KAFIL_Core",
+      "path": "sysml/00-core/00_KAFIL_Core.sysml",
+      "dependsOn": [],
+      "purpose": "Shared core vocabulary and provenance/correlation types."
+    },
+    {
+      "package": "KAFIL_Functional_Architecture",
+      "path": "sysml/02-structure/01_Functional_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Core"
+      ],
+      "purpose": "Seven functional layers, 69 source module parts and F0 horizontal fabric."
+    },
+    {
+      "package": "KAFIL_Data_Contracts",
+      "path": "sysml/05-interfaces/01_Canonical_Data_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_Core"
+      ],
+      "purpose": "Canonical logical data product and domain event types."
+    },
+    {
+      "package": "KAFIL_System_Requirements",
+      "path": "sysml/03-requirements/01_System_Requirements.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture"
+      ],
+      "purpose": "17 derived top-level system requirement definitions."
+    },
+    {
+      "package": "KAFIL_System_Context",
+      "path": "sysml/01-context/01_System_Context.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture"
+      ],
+      "purpose": "Human roles, external actors and platform context interactions."
+    },
+    {
+      "package": "KAFIL_Application_Architecture",
+      "path": "sysml/04-application/01_Candidate_Service_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Candidate services grouped by proposed bounded contexts, typed event ports and API interfaces."
+    },
+    {
+      "package": "KAFIL_Behavior_Architecture",
+      "path": "sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml",
+      "dependsOn": [
+        "KAFIL_Application_Architecture"
+      ],
+      "purpose": "Governed workflow, lawful option and operational alert state machines."
+    },
+    {
+      "package": "KAFIL_Verification_Architecture",
+      "path": "sysml/07-verification/01_Verification_Cases.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_System_Requirements",
+        "VerificationCases library"
+      ],
+      "purpose": "Six verification case definitions that collectively verify the 17 derived system requirements."
+    }
+  ],
+  "notes": [
+    "Package dependencies are intended load order; validate exact name resolution with the selected SysML v2 parser.",
+    "The VerificationCases library package is an OMG SysML standard library dependency and is not copied into this repository.",
+    "Source-derived and engineering-derived model elements are distinguished in comments, source register, and requirements IDs.",
+    "Candidate DDD contexts and candidate services remain proposed; this manifest does not approve their deployment."
+  ]
+}
