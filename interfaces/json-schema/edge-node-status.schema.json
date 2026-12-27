@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:edge-node-status:1.0.0",
+  "title": "KAFIL Edge Node Status",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "siteId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ownerReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deploymentProfile": {
+      "type": "string",
+      "enum": [
+        "EDGE-GW",
+        "EDGE-CPU",
+        "EDGE-AI",
+        "EDGE-HA",
+        "EDGE-DISCONNECTED"
+      ]
+    },
+    "lifecycleState": {
+      "type": "string",
+      "enum": [
+        "REGISTERED",
+        "PROVISIONING",
+        "ENROLLED",
+        "ATTESTED",
+        "ACTIVE",
+        "DEGRADED",
+        "DISCONNECTED",
+        "REJOINING",
+        "QUARANTINED",
+        "MAINTENANCE",
+        "RETIRED"
+      ]
+    },
+    "connectivityState": {
+      "type": "string",
+      "enum": [
+        "CONNECTED",
+        "DEGRADED",
+        "DISCONNECTED",
+        "REJOINING",
+        "QUARANTINED"
+      ]
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lastHeartbeatAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attestationStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_CHECKED",
+        "PENDING",
+        "ACCEPTED",
+        "REJECTED",
+        "EXPIRED"
+      ]
+    },
+    "attestationReference": {
+      "type": "string"
+    },
+    "softwareBaseline": {
+      "type": "string"
+    },
+    "runtimeVersion": {
+      "type": "string"
+    },
+    "policyBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bundleId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validityState": {
+          "type": "string",
+          "enum": [
+            "VALID",
+            "EXPIRING",
+            "EXPIRED",
+            "REVOKED",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "bundleId",
+        "version",
+        "digest",
+        "expiresAt",
+        "validityState"
+      ]
+    },
+    "activeModels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "modelId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "artifactDigest": {
+            "type": "string"
+          },
+          "validityState": {
+            "type": "string",
+            "enum": [
+              "VALID",
+              "EXPIRING",
+              "EXPIRED",
+              "REVOKED",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "modelId",
+          "version",
+          "artifactDigest",
+          "validityState"
+        ]
+      }
+    },
+    "localStorage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capacityBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "usedBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "queueBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "oldestQueueAgeSeconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "capacityBytes",
+        "usedBytes",
+        "queueBytes"
+      ]
+    },
+    "resourceUsage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cpuPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "memoryPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "acceleratorPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "temperatureC": {
+          "type": "number"
+        }
+      }
+    },
+    "syncStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lastSuccessfulSyncAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastAcknowledgedSequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pendingBatchCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "oldestPendingAgeSeconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "clockStatus": {
+      "type": "string",
+      "enum": [
+        "TRUSTED",
+        "DRIFTED",
+        "UNCERTAIN",
+        "UNAVAILABLE"
+      ]
+    },
+    "quarantineReason": {
+      "type": "string"
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "nodeId",
+    "siteId",
+    "ownerReference",
+    "deploymentProfile",
+    "lifecycleState",
+    "connectivityState",
+    "observedAt",
+    "attestationStatus",
+    "policyBundle",
+    "activeModels",
+    "localStorage",
+    "clockStatus",
+    "classification"
+  ]
+}
