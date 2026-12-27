@@ -5,11 +5,13 @@ flowchart LR
     C2["COL-02 Economic Observations"]
   end
   subgraph L2["BC-FUS · Fusion"]
-    F1["FUS-01 Entity Resolution"]
-    F2["FUS-02 Temporal / Graph Fusion"]
+    F1["FUS-01 Restricted · M2-D source trace"]
+    F2["FUS-02 Restricted · M2-A / M2-F source trace"]
     F3["FUS-03 Trade Flow"]
     F4["FUS-04 Multimodal Fusion"]
     F5["FUS-05 Evidence & Lineage"]
+    F6["FUS-06 Aggregate Network / Temporal Projection"]
+    F7["FUS-07 Payment Rail Capacity / Resilience"]
   end
   subgraph L3["BC-KNW · Knowledge"]
     K1["KNW-01 Hypothesis / Causal"]
@@ -42,14 +44,11 @@ flowchart LR
   end
   F0[("F0 · Event / Schema / IAM / Lineage / Audit / API / Observability")]
 
-  C1 --> F1
-  C1 --> F4
-  C2 --> F2
-  C2 --> F3
-  C2 --> F4
-  F1 --> F2
-  F1 --> F5
-  F2 --> F5
+  C1 -. blocked: COL-01 mixed/restricted .-> F4
+  C2 -. blocked: COL-02 mixed/restricted .-> F3
+  C2 -. blocked: COL-02 mixed/restricted .-> F4
+  C2 -. no approved feed .-> F6
+  F6 -. proposed GraphProjectionPublished; contract pending .-> F5
   F3 --> F5
   F4 --> F5
   F5 --> K1
@@ -84,3 +83,6 @@ flowchart LR
   F0 -.-> L5
   F0 -.-> L6
   F0 -.-> L7
+
+
+%% FUS-01/FUS-02 have no operational ports or enabled edges; restricted placeholders are shown only for traceability.
