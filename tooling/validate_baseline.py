@@ -64,6 +64,7 @@ def main() -> int:
     source_req = read_json("requirements/source-requirements-catalog.json")
     manifest = read_json("sysml/model-manifest.json")
     aggregate_catalog = read_json("module-catalog/ddd-aggregate-catalog.json")
+    ownership_reconciliation = read_json("module-catalog/ddd-ownership-reconciliation.json")
     service_profiles = read_json("module-catalog/candidate-service-operating-profiles.json")
     service_slo_rows = read_csv("traceability/service-slo-register.csv")
     derived_requirements = read_csv("requirements/derived-architecture-requirements.csv")
@@ -369,6 +370,56 @@ def main() -> int:
         check(len(aggregate_names) >= 15, "Aggregate catalogue appears incomplete")
         check(aggregate_catalog.get("status") == "PROPOSED",
               "DDD aggregate ownership must remain proposed pending domain review")
+
+    # DDD aggregate catalogue and service-level ownership reconciliation.
+    if aggregate_catalog:
+        contexts = aggregate_catalog.get("contextCandidates", [])
+        aggregate_names = [name for context in contexts for name in context.get("aggregateRoots", [])]
+        check(len(contexts) == 7, f"Expected 7 proposed context candidates; found {len(contexts)}")
+        check(len(aggregate_names) >= 15, "Aggregate catalogue appears incomplete")
+        check(aggregate_catalog.get("status") == "PROPOSED",
+              "DDD aggregate ownership must remain proposed pending domain review")
+
+    if ownership_reconciliation and service_profiles:
+        candidates = ownership_reconciliation.get("serviceLevelOwnershipCandidates", [])
+        candidate_ids = [x.get("serviceId") for x in candidates]
+        profile_ids = [x.get("serviceId") for x in service_profiles.get("services", [])]
+        dispositions = [x.get("disposition") for x in candidates]
+        expected_dispositions = {
+            "AGGREGATE_ROOT_CANDIDATE": 22,
+            "READ_MODEL_OR_DATA_PRODUCT_REVIEW": 3,
+            "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY": 1,
+        }
+        actual_dispositions = {key: dispositions.count(key) for key in expected_dispositions}
+        check(len(candidates) == 26, f"Expected 26 service-level ownership candidates; found {len(candidates)}")
+        check(len(set(candidate_ids)) == 26, "DDD ownership service IDs are not unique")
+        check(set(candidate_ids) == set(profile_ids),
+              "DDD ownership catalogue and candidate service profile IDs do not match")
+        check(actual_dispositions == expected_dispositions,
+              f"DDD ownership disposition counts mismatch: {actual_dispositions}")
+        profile_by_id = {x.get("serviceId"): x for x in service_profiles.get("services", [])}
+        for item in candidates:
+            profile = profile_by_id.get(item.get("serviceId"), {})
+            check(item.get("candidateRoot") in profile.get("aggregateRoots", []),
+                  f"Ownership candidate does not match service profile root: {item.get('serviceId')}")
+            check(bool(item.get("invariantSummary")),
+                  f"Aggregate candidate missing invariant summary: {item.get('serviceId')}")
+        legacy_roots = ownership_reconciliation.get("legacyContextAggregateCrosswalk", [])
+        check(len(legacy_roots) == 15, f"Expected 15 legacy context aggregate roots; found {len(legacy_roots)}")
+        check(len({x.get("root") for x in legacy_roots}) == 15,
+              "Legacy aggregate root crosswalk contains duplicate root names")
+        governance = ownership_reconciliation.get("crossCuttingGovernanceReconciliation", [])
+        check({x.get("concept") for x in governance} == {"AccessPolicy", "ClassificationPolicy", "AuditRecord"},
+              "Cross-cutting governance candidates are incomplete")
+        esv = ownership_reconciliation.get("dataProducts", [])
+        check(len(esv) == 1 and esv[0].get("product") == "EntityStateSnapshot (ESV)" and
+              esv[0].get("readSemantics") == "GOVERNED_READ_ONLY",
+              "ESV must remain a separate governed read-only data product")
+        policy = next((x for x in candidates if x.get("candidateRoot") == "PolicyBundle"), None)
+        check(policy is not None and
+              policy.get("disposition") == "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY",
+              "PolicyBundle central-authority conflict must remain explicit")
+        print("PASS DDD ownership: 26 service candidates reconciled; 15 legacy roots preserved; governance and ESV separated")
 
     # Legacy ontology and source-variant registers.
     if ontology:
