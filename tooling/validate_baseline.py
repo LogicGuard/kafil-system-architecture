@@ -79,6 +79,10 @@ def main() -> int:
     ontology = read_json("source-register/legacy-ontology-import.json")
     ddd_variants = read_json("source-register/ddd-context-source-variants.json")
     f0_variants = read_json("source-register/f0-source-variants.json")
+    system_decomposition = read_json("system-catalog/system-decomposition.json")
+    module_system_allocation = read_csv("traceability/module-to-system-allocation.csv")
+    module_design_register = read_csv("module-catalog/module-internal-design-register.csv")
+    system_interface_register = read_csv("system-catalog/system-interface-register.csv")
 
     # Canonical module catalogue.
     if module_catalog:
@@ -94,6 +98,59 @@ def main() -> int:
         check(actual == expected, f"Layer counts mismatch: {actual}")
         check(all(m.get("sourceId") for m in modules), "A module is missing its original source ID")
         print(f"PASS modules: {len(modules)}; layer counts: {actual}")
+
+    # Proposed system decomposition and module internal-design readiness.
+    if system_decomposition:
+        systems = system_decomposition.get("systems", [])
+        partitions = system_decomposition.get("partitions", [])
+        system_ids = [x.get("systemId") for x in systems]
+        check(len(systems) == 15, f"Expected 15 proposed logical system candidates; found {len(systems)}")
+        check(len(set(system_ids)) == 15, "System candidate IDs are not unique")
+        check(len(partitions) == 3, f"Expected 3 architecture partitions; found {len(partitions)}")
+        check(system_decomposition.get("status") == "PROPOSED_LOGICAL_SYSTEM_DECOMPOSITION",
+              "System decomposition must remain proposed pending owner acceptance")
+        check(system_decomposition.get("acceptedContext", {}).get("commonDataFabric") == "F0_HORIZONTAL_NOT_LAYER_8",
+              "F0 must remain a horizontal capability, not a functional layer")
+        check(len(module_system_allocation) == 69,
+              f"Expected 69 module-to-system allocation rows; found {len(module_system_allocation)}")
+        alloc_ids = [x.get("canonical_module_id") for x in module_system_allocation]
+        check(len(set(alloc_ids)) == 69, "Module-to-system allocation has duplicate canonical IDs")
+        check(set(alloc_ids) == {x.get("canonicalId") for x in module_catalog.get("modules", [])},
+              "Module-to-system allocation does not cover the canonical source catalogue exactly")
+        check(all(x.get("primary_system_candidate_id") in set(system_ids) for x in module_system_allocation),
+              "A module allocation references an unknown system candidate")
+        check(sum(1 for x in module_system_allocation if x.get("candidate_service_id") not in {"", "EXCLUDED-OPERATIONAL-SCOPE"}) == 68,
+              "Expected 68 candidate-service links in the system allocation matrix")
+        excluded = [x for x in module_system_allocation if x.get("system_allocation_status") == "SOURCE_TRACEABILITY_ONLY"]
+        check(len(excluded) == 1 and excluded[0].get("source_module_id") == "M7-D",
+              "M7-D must remain the single source-trace-only module allocation")
+        gate_counts = {}
+        for row in module_system_allocation:
+            gate = row.get("implementation_gate")
+            gate_counts[gate] = gate_counts.get(gate, 0) + 1
+        check(gate_counts == system_decomposition.get("moduleAllocationSummary", {}).get("implementationGateCounts"),
+              "System decomposition gate counts do not match the module allocation register")
+        check(len(module_design_register) == 69,
+              f"Expected 69 module internal-design register rows; found {len(module_design_register)}")
+        check({x.get("canonical_module_id") for x in module_design_register} == set(alloc_ids),
+              "Module internal-design register does not match the source module IDs")
+        check(all(x.get("internal_design_status") == "NOT_DESIGNED" for x in module_design_register),
+              "All module internal design records must remain NOT_DESIGNED until design sheets are completed")
+        check(all(x.get("technology_status") == "NOT_SELECTED" for x in module_design_register),
+              "Module technology selections must remain NOT_SELECTED until ADR approval")
+        check(len(system_interface_register) == 10,
+              f"Expected 10 logical system-interface records; found {len(system_interface_register)}")
+        check(len({x.get("interface_id") for x in system_interface_register}) == 10,
+              "System interface register IDs are not unique")
+        check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in system_interface_register),
+              "System interface register must not imply physical/interface design completion")
+        check(all(x.get("protocol_or_transport") == "NOT_SELECTED" for x in system_interface_register),
+              "System interface transport must remain NOT_SELECTED")
+        check(any(x.get("package") == "KAFIL_System_Decomposition" for x in manifest.get("packages", [])),
+              "System Decomposition SysML package is missing from the manifest")
+        check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
+              "Registering a SysML package must not imply parser validation")
+        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; {len(module_design_register)} modules NOT_DESIGNED; {len(system_interface_register)} logical interfaces")
 
     # Candidate microservice decomposition.
     crosswalk = read_csv("module-catalog/module-to-service-crosswalk.csv")
@@ -487,8 +544,8 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 19, f"Expected at least 19 Mermaid views; found {len(diagram_files)}")
-    check(issue_count == 31, f"Expected 31 architecture issue records; found {issue_count}")
+    check(len(diagram_files) >= 22, f"Expected at least 22 Mermaid views; found {len(diagram_files)}")
+    check(issue_count >= 35, f"Expected at least 35 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
     print("\nSysML parser validation: NOT RUN (separate required validation stage)")
