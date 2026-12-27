@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:service-slo-profile:1.0.0",
+  "title": "KAFIL Service SLI/SLO Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "serviceId": {
+      "type": "string",
+      "pattern": "^KAFIL-SVC-[A-Z]{3}-[0-9]{2}$"
+    },
+    "profileVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "serviceOwnerReference": {
+      "type": "string"
+    },
+    "criticalityTier": {
+      "type": "string",
+      "enum": [
+        "tier-0",
+        "tier-1",
+        "tier-2",
+        "tier-3",
+        "unassigned"
+      ]
+    },
+    "measurementWindow": {
+      "type": "string"
+    },
+    "availabilitySliDefinition": {
+      "type": "string"
+    },
+    "availabilitySlo": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "latencySliDefinition": {
+      "type": "string"
+    },
+    "latencyP95Ms": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "latencyP99Ms": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "errorRateSliDefinition": {
+      "type": "string"
+    },
+    "errorRateSlo": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 1
+    },
+    "throughputWorkloadProfileReference": {
+      "type": "string"
+    },
+    "freshnessSliDefinition": {
+      "type": "string"
+    },
+    "freshnessObjectiveSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "rtoSeconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "rpoSeconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "errorBudgetPolicyReference": {
+      "type": "string"
+    },
+    "dependencyAttributionPolicy": {
+      "type": "string"
+    },
+    "dashboardReference": {
+      "type": "string"
+    },
+    "testEvidenceReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "TBD",
+        "PROPOSED",
+        "APPROVED",
+        "MEASURED",
+        "RETIRED"
+      ]
+    },
+    "approvedBy": {
+      "type": "string"
+    },
+    "approvedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewDate": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "serviceId",
+    "profileVersion",
+    "criticalityTier",
+    "status"
+  ]
+}
