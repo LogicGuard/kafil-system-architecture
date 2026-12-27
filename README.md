@@ -21,7 +21,8 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - 133/133 diagram specifications imported across 15 source categories.
 - Partial interface details available for 42 modules; 27 modules have no detailed input/output record in the legacy architecture source.
 - The two source module catalogues disagree in at least one field for all 42 matched records; both versions are preserved with a discrepancy register.
-- 17 top-level derived system requirements modeled and allocated to six SysML verification cases.
+- 17 top-level system requirements modeled and allocated to six SysML verification cases.
+- 16 proposed engineering-derived architecture requirements linked to parent requirements and verification methods, maintained separately from source requirements.
 - Source code states a 90-requirement total (50 IR + 40 OR), but all 90 fully expanded requirement statements are not present in the recovered model data. Eight explicit legacy requirement examples are recorded separately.
 - 26 candidate service families map 68 modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
 - Candidate operating profiles define proposed aggregate ownership, logical events and service dependencies; owner, persistence, criticality and SLO remain TBD.
@@ -56,7 +57,7 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - `docs/diagrams/` — 13 controlled Mermaid architecture views
 - `interfaces/` — JSON Schema, OpenAPI and AsyncAPI logical contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service crosswalks
-- `requirements/` — derived system and source requirement inventories
+- `requirements/` — system, derived architecture and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
 - `sysml/` — textual SysML v2 source models
 - `traceability/` — requirements, modules, services and diagrams
@@ -77,6 +78,8 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 | 133 source diagram specifications | [diagram-atlas-133.json](source-register/diagram-atlas-133.json) |
 | Source discrepancy register | [module-source-discrepancies.csv](traceability/module-source-discrepancies.csv) |
 | System requirements SysML | [01_System_Requirements.sysml](sysml/03-requirements/01_System_Requirements.sysml) |
+| Derived architecture requirements | [02_Derived_Architecture_Requirements.sysml](sysml/03-requirements/02_Derived_Architecture_Requirements.sysml) |
+| Requirements index | [README.md](requirements/README.md) |
 | Functional SysML model | [01_Functional_Architecture.sysml](sysml/02-structure/01_Functional_Architecture.sysml) |
 | Domain SysML model | [02_Domain_Model.sysml](sysml/05-interfaces/02_Domain_Model.sysml) |
 | Application/service SysML model | [01_Candidate_Service_Architecture.sysml](sysml/04-application/01_Candidate_Service_Architecture.sysml) |
