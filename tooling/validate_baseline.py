@@ -88,6 +88,10 @@ def main() -> int:
     edge_technology_decisions = read_csv("system-catalog/edge-technology-decision-register.csv")
     edge_profile_technology = read_csv("system-catalog/edge-profile-technology-allocation.csv")
     edge_component_technology = read_csv("system-catalog/edge-component-technology-mapping.csv")
+    f0_architecture = read_json("system-catalog/f0-architecture-reconciliation.json")
+    f0_components = read_csv("system-catalog/F0-component-register.csv")
+    f0_interfaces = read_csv("system-catalog/F0-interface-register.csv")
+    f0_source_crosswalk = read_csv("traceability/f0-source-to-canonical-crosswalk.csv")
 
     # Canonical module catalogue.
     if module_catalog:
@@ -255,6 +259,61 @@ def main() -> int:
         check((ROOT / "docs/diagrams/23-edge-technology-stack.mmd").is_file(),
               "DGM-023 Edge technology stack diagram is missing")
         print(f"PASS Edge technology reference: {len(edge_technology_decisions)} unselected candidates; {len(edge_profile_technology)} unqualified profiles; {len(edge_component_technology)} logical component mappings")
+
+    # F0 source preservation, ownership and proposed internal architecture.
+    if f0_architecture:
+        check(f0_architecture.get("systemId") == "KAFIL-SYS-PLT-001",
+              "F0 architecture must belong to SYS-PLT-001")
+        check(f0_architecture.get("invariant", "").find("not L8") >= 0,
+              "F0 must remain horizontal and must not become L8")
+        counts = f0_architecture.get("sourceCounts", {})
+        check(counts == {"legacyTwoComponentVariant": 2, "unnamedEnginesPlusLedger": 7, "engineeringCapabilityCandidates": 8},
+              "F0 source variant counts must remain 2 / 7 / 8")
+        variants = f0_architecture.get("sourceVariantsPreserved", [])
+        check({x.get("variantId") for x in variants} == {"F0-ARCH-2", "F0-ENGINES-PLUS-LEDGER", "F0-CANDIDATE-CAPABILITIES"},
+              "F0 source variants are not all preserved")
+        engines = next((x for x in variants if x.get("variantId") == "F0-ENGINES-PLUS-LEDGER"), {})
+        handles = engines.get("recoveryHandles", [])
+        check(sum(1 for x in handles if x.startswith("UNRECOVERED-ENGINE-")) == 6,
+              "Exactly six unnamed F0 engines must remain represented by recovery placeholders")
+        check(len(f0_components) == 6,
+              f"Expected six proposed F0 logical components; found {len(f0_components)}")
+        f0_component_ids = [x.get("component_id") for x in f0_components]
+        check(set(f0_component_ids) == {f"F0-C0{i}" for i in range(1,7)},
+              "F0 component register must cover F0-C01 through F0-C06 exactly")
+        check(all(x.get("status") == "PROPOSED_LOGICAL_COMPONENT" for x in f0_components),
+              "F0 components must remain proposed logical elements")
+        check(all(x.get("technology_status") == "NOT_SELECTED" for x in f0_components),
+              "F0 technology choices must remain NOT_SELECTED")
+        check(len(f0_interfaces) == 12,
+              f"Expected 12 logical F0 interfaces; found {len(f0_interfaces)}")
+        check(len({x.get("interface_id") for x in f0_interfaces}) == 12,
+              "F0 interface IDs are not unique")
+        check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in f0_interfaces),
+              "F0 interfaces must remain logical-only and not fully designed")
+        check(len(f0_source_crosswalk) == 17,
+              f"Expected 17 F0 source/capability crosswalk records; found {len(f0_source_crosswalk)}")
+        check(sum(1 for x in f0_source_crosswalk if x.get("source_variant_id") == "F0-ENGINES-PLUS-LEDGER" and x.get("source_element_id_or_recovery_handle", "").startswith("UNRECOVERED-ENGINE-")) == 6,
+              "All six unnamed F0 engines must remain unresolved and separately visible")
+        check(sum(1 for x in f0_source_crosswalk if x.get("source_variant_id") == "F0-CANDIDATE-CAPABILITIES") == 8,
+              "All eight F0 engineering capability candidates must be crosswalked")
+        check(f0_architecture.get("ESVDisposition", {}).get("currentDisposition") == "NO_ACTIVE_ESV_PRODUCER_OR_F0_OWNED_ESV_STORE",
+              "F0 must not claim an active ESV producer/store before ADR-003")
+        check(f0_architecture.get("ESVDisposition", {}).get("candidateProducerGate") == "RESTRICTED_REDESIGN",
+              "ESV candidate producer FUS-01 restriction must be visible")
+        ev = f0_architecture.get("eventSemantics", {}).get("eventCoverageCurrent", {})
+        check(ev == {"candidateProducedEventNames": 37, "mappedToAsyncApi": 11, "notMapped": 26, "asyncApiDomainMessagesWithoutProducerMapping": 2},
+              "F0 event coverage gap counts differ from the controlled event-gap register")
+        f0system = next((x for x in system_decomposition.get("systems", []) if x.get("systemId") == "KAFIL-SYS-PLT-001"), {})
+        check(f0system.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+              "F0 detailed system design must remain a proposal")
+        check(f0system.get("logicalComponentCount") == 6 and f0system.get("logicalInterfaceCount") == 12,
+              "F0 system catalogue component/interface counts do not match")
+        check(any(x.get("package") == "KAFIL_Common_Data_Fabric_Architecture" for x in manifest.get("packages", [])),
+              "F0 SysML package is missing from the manifest")
+        check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
+              "F0 SysML registration must not imply parser validation")
+        print(f"PASS F0: 3 source variants (2/7/8); {len(f0_components)} proposed components; {len(f0_interfaces)} logical interfaces; {len(f0_source_crosswalk)} source crosswalk rows")
 
     # Candidate microservice decomposition.
     crosswalk = read_csv("module-catalog/module-to-service-crosswalk.csv")
@@ -648,8 +707,8 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
-    check(len(diagram_files) >= 28, f"Expected at least 28 Mermaid views; found {len(diagram_files)}")
-    check(issue_count >= 41, f"Expected at least 41 architecture issue records; found {issue_count}")
+    check(len(diagram_files) >= 30, f"Expected at least 30 Mermaid views; found {len(diagram_files)}")
+    check(issue_count >= 48, f"Expected at least 48 architecture issue records; found {issue_count}")
     print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
 
     print("\nSysML parser validation: NOT RUN (separate required validation stage)")
