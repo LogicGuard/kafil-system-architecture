@@ -138,3 +138,10 @@ All notable architecture-baseline changes are recorded here. Entries describe re
 - Moved M3-C, M3-I and M3-H into KNW-04, KNW-05 and KNW-06 respectively; KNW-06 is explicitly authorized defensive-only for owned or explicitly authorized scope.
 - Removed KNW-03 risk event/dependency paths from Decision consumers; the new Knowledge candidates remain read-model products with no live output contract.
 - Updated source crosswalks, DDD ownership, SLO/Edge/ SysML, event gap and static CI expectations. Candidate service count is now 35.
+
+
+## 2026-12-27 — Decision and Operations service-boundary reconciliation
+- DEC-02 now retains M5/M4-A as restricted source trace only; DEC-05 maps M4-B/M4-C/M4-E to guarded, human-reviewed multi-criteria evaluation scorecards.
+- OPS-01 now retains M7-A/M7-C as restricted source trace only; OPS-06 maps M7-F to human-governed team exercise coordination and OPS-07 maps M9 to authorized defensive tabletop/validation reporting.
+- Held generic WorkflowStateChanged from restricted OPS-01; ExerciseCompleted is a candidate OPS-06 event with no live contract. DEC-03 now depends on DEC-05 for the candidate OptionsEvaluated result.
+- Updated module/system/service crosswalks, DDD ownership, dependencies, Edge, SLO, SysML, CI and documentation. Candidate service count is 38; no new candidate is approved or deployed.
