@@ -213,93 +213,93 @@ package KAFIL_Functional_Architecture {
     part def KAFIL_MOD_L7_010 :> KAFIL_Functional_Layer;
 
     part def L1_Collection :> KAFIL_Functional_Layer {
-        part 001 : KAFIL_MOD_L1_001; // source M1
-        part 002 : KAFIL_MOD_L1_002; // source M1-A
-        part 003 : KAFIL_MOD_L1_003; // source M1-B
-        part 004 : KAFIL_MOD_L1_004; // source M1-C
-        part 005 : KAFIL_MOD_L1_005; // source M1-D
-        part 006 : KAFIL_MOD_L1_006; // source M1-E
-        part 007 : KAFIL_MOD_L1_007; // source M1-F
-        part 008 : KAFIL_MOD_L1_008; // source M1-G
-        part 009 : KAFIL_MOD_L1_009; // source M1-H
-        part 010 : KAFIL_MOD_L1_010; // source M1-I
-        part 011 : KAFIL_MOD_L1_011; // source M1-J
-        part 012 : KAFIL_MOD_L1_012; // source M1-K
+        part module_001 : KAFIL_MOD_L1_001; // source M1
+        part module_002 : KAFIL_MOD_L1_002; // source M1-A
+        part module_003 : KAFIL_MOD_L1_003; // source M1-B
+        part module_004 : KAFIL_MOD_L1_004; // source M1-C
+        part module_005 : KAFIL_MOD_L1_005; // source M1-D
+        part module_006 : KAFIL_MOD_L1_006; // source M1-E
+        part module_007 : KAFIL_MOD_L1_007; // source M1-F
+        part module_008 : KAFIL_MOD_L1_008; // source M1-G
+        part module_009 : KAFIL_MOD_L1_009; // source M1-H
+        part module_010 : KAFIL_MOD_L1_010; // source M1-I
+        part module_011 : KAFIL_MOD_L1_011; // source M1-J
+        part module_012 : KAFIL_MOD_L1_012; // source M1-K
     }
 
     part def L2_Fusion :> KAFIL_Functional_Layer {
-        part 001 : KAFIL_MOD_L2_001; // source M2
-        part 002 : KAFIL_MOD_L2_002; // source M4
-        part 003 : KAFIL_MOD_L2_003; // source M2-A
-        part 004 : KAFIL_MOD_L2_004; // source M2-B
-        part 005 : KAFIL_MOD_L2_005; // source M2-C
-        part 006 : KAFIL_MOD_L2_006; // source M2-D
-        part 007 : KAFIL_MOD_L2_007; // source M2-E
-        part 008 : KAFIL_MOD_L2_008; // source M2-F
-        part 009 : KAFIL_MOD_L2_009; // source M2-G
-        part 010 : KAFIL_MOD_L2_010; // source M2-H
+        part module_001 : KAFIL_MOD_L2_001; // source M2
+        part module_002 : KAFIL_MOD_L2_002; // source M4
+        part module_003 : KAFIL_MOD_L2_003; // source M2-A
+        part module_004 : KAFIL_MOD_L2_004; // source M2-B
+        part module_005 : KAFIL_MOD_L2_005; // source M2-C
+        part module_006 : KAFIL_MOD_L2_006; // source M2-D
+        part module_007 : KAFIL_MOD_L2_007; // source M2-E
+        part module_008 : KAFIL_MOD_L2_008; // source M2-F
+        part module_009 : KAFIL_MOD_L2_009; // source M2-G
+        part module_010 : KAFIL_MOD_L2_010; // source M2-H
     }
 
     part def L3_Knowledge :> KAFIL_Functional_Layer {
-        part 001 : KAFIL_MOD_L3_001; // source M3-A
-        part 002 : KAFIL_MOD_L3_002; // source M3-B
-        part 003 : KAFIL_MOD_L3_003; // source M3-C
-        part 004 : KAFIL_MOD_L3_004; // source M3-D
-        part 005 : KAFIL_MOD_L3_005; // source M3-E
-        part 006 : KAFIL_MOD_L3_006; // source M3-F
-        part 007 : KAFIL_MOD_L3_007; // source M3-G
-        part 008 : KAFIL_MOD_L3_008; // source M3-H
-        part 009 : KAFIL_MOD_L3_009; // source M3-I
-        part 010 : KAFIL_MOD_L3_010; // source M3-J
+        part module_001 : KAFIL_MOD_L3_001; // source M3-A
+        part module_002 : KAFIL_MOD_L3_002; // source M3-B
+        part module_003 : KAFIL_MOD_L3_003; // source M3-C
+        part module_004 : KAFIL_MOD_L3_004; // source M3-D
+        part module_005 : KAFIL_MOD_L3_005; // source M3-E
+        part module_006 : KAFIL_MOD_L3_006; // source M3-F
+        part module_007 : KAFIL_MOD_L3_007; // source M3-G
+        part module_008 : KAFIL_MOD_L3_008; // source M3-H
+        part module_009 : KAFIL_MOD_L3_009; // source M3-I
+        part module_010 : KAFIL_MOD_L3_010; // source M3-J
     }
 
     part def L4_Decision :> KAFIL_Functional_Layer {
-        part 001 : KAFIL_MOD_L4_001; // source M5
-        part 002 : KAFIL_MOD_L4_002; // source M7
-        part 003 : KAFIL_MOD_L4_003; // source M4-A
-        part 004 : KAFIL_MOD_L4_004; // source M4-B
-        part 005 : KAFIL_MOD_L4_005; // source M4-C
-        part 006 : KAFIL_MOD_L4_006; // source M4-D
-        part 007 : KAFIL_MOD_L4_007; // source M4-E
-        part 008 : KAFIL_MOD_L4_008; // source M4-F
-        part 009 : KAFIL_MOD_L4_009; // source M4-G
+        part module_001 : KAFIL_MOD_L4_001; // source M5
+        part module_002 : KAFIL_MOD_L4_002; // source M7
+        part module_003 : KAFIL_MOD_L4_003; // source M4-A
+        part module_004 : KAFIL_MOD_L4_004; // source M4-B
+        part module_005 : KAFIL_MOD_L4_005; // source M4-C
+        part module_006 : KAFIL_MOD_L4_006; // source M4-D
+        part module_007 : KAFIL_MOD_L4_007; // source M4-E
+        part module_008 : KAFIL_MOD_L4_008; // source M4-F
+        part module_009 : KAFIL_MOD_L4_009; // source M4-G
     }
 
     part def L5_Planning :> KAFIL_Functional_Layer {
-        part 001 : KAFIL_MOD_L5_001; // source M3
-        part 002 : KAFIL_MOD_L5_002; // source M5-A
-        part 003 : KAFIL_MOD_L5_003; // source M5-B
-        part 004 : KAFIL_MOD_L5_004; // source M5-C
-        part 005 : KAFIL_MOD_L5_005; // source M5-D
-        part 006 : KAFIL_MOD_L5_006; // source M5-E
-        part 007 : KAFIL_MOD_L5_007; // source M5-F
-        part 008 : KAFIL_MOD_L5_008; // source M5-G
+        part module_001 : KAFIL_MOD_L5_001; // source M3
+        part module_002 : KAFIL_MOD_L5_002; // source M5-A
+        part module_003 : KAFIL_MOD_L5_003; // source M5-B
+        part module_004 : KAFIL_MOD_L5_004; // source M5-C
+        part module_005 : KAFIL_MOD_L5_005; // source M5-D
+        part module_006 : KAFIL_MOD_L5_006; // source M5-E
+        part module_007 : KAFIL_MOD_L5_007; // source M5-F
+        part module_008 : KAFIL_MOD_L5_008; // source M5-G
     }
 
     part def L6_Simulation :> KAFIL_Functional_Layer {
-        part 001 : KAFIL_MOD_L6_001; // source M6-A
-        part 002 : KAFIL_MOD_L6_002; // source M6-B
-        part 003 : KAFIL_MOD_L6_003; // source M6-C
-        part 004 : KAFIL_MOD_L6_004; // source M6-D
-        part 005 : KAFIL_MOD_L6_005; // source M6-E
-        part 006 : KAFIL_MOD_L6_006; // source M6-F
-        part 007 : KAFIL_MOD_L6_007; // source M6-G
-        part 008 : KAFIL_MOD_L6_008; // source M6-H
-        part 009 : KAFIL_MOD_L6_009; // source M6-I
-        part 010 : KAFIL_MOD_L6_010; // source M6-J
+        part module_001 : KAFIL_MOD_L6_001; // source M6-A
+        part module_002 : KAFIL_MOD_L6_002; // source M6-B
+        part module_003 : KAFIL_MOD_L6_003; // source M6-C
+        part module_004 : KAFIL_MOD_L6_004; // source M6-D
+        part module_005 : KAFIL_MOD_L6_005; // source M6-E
+        part module_006 : KAFIL_MOD_L6_006; // source M6-F
+        part module_007 : KAFIL_MOD_L6_007; // source M6-G
+        part module_008 : KAFIL_MOD_L6_008; // source M6-H
+        part module_009 : KAFIL_MOD_L6_009; // source M6-I
+        part module_010 : KAFIL_MOD_L6_010; // source M6-J
     }
 
     part def L7_Command_Control :> KAFIL_Functional_Layer {
-        part 001 : KAFIL_MOD_L7_001; // source M9
-        part 002 : KAFIL_MOD_L7_002; // source M7-A
-        part 003 : KAFIL_MOD_L7_003; // source M7-B
-        part 004 : KAFIL_MOD_L7_004; // source M7-C
-        part 005 : KAFIL_MOD_L7_005; // source M7-D
-        part 006 : KAFIL_MOD_L7_006; // source M7-E
-        part 007 : KAFIL_MOD_L7_007; // source M7-F
-        part 008 : KAFIL_MOD_L7_008; // source M7-G
-        part 009 : KAFIL_MOD_L7_009; // source M7-H
-        part 010 : KAFIL_MOD_L7_010; // source M7-I
+        part module_001 : KAFIL_MOD_L7_001; // source M9
+        part module_002 : KAFIL_MOD_L7_002; // source M7-A
+        part module_003 : KAFIL_MOD_L7_003; // source M7-B
+        part module_004 : KAFIL_MOD_L7_004; // source M7-C
+        part module_005 : KAFIL_MOD_L7_005; // source M7-D
+        part module_006 : KAFIL_MOD_L7_006; // source M7-E
+        part module_007 : KAFIL_MOD_L7_007; // source M7-F
+        part module_008 : KAFIL_MOD_L7_008; // source M7-G
+        part module_009 : KAFIL_MOD_L7_009; // source M7-H
+        part module_010 : KAFIL_MOD_L7_010; // source M7-I
     }
 
     // F0 is a cross-cutting platform part, never an eighth layer.
