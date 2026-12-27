@@ -35,6 +35,13 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - The legacy source code claims 90 requirements (50 IR + 40 OR), but all 90 fully expanded source statements have not been recovered. Eight explicit legacy requirement examples are recorded separately.
 - Source requirement totals are not inflated by engineering-derived requirements.
 
+### System decomposition and module design
+- A proposed 3-partition decomposition has been recorded: Domain Capability, Platform Foundation and Federated Edge.
+- 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units.
+- All 69 source modules have a provisional primary system traceability link, while all 69 internal design statuses remain NOT_DESIGNED.
+- A dedicated module internal design register, system interface register and controlled design templates are available.
+- The system-level logical interface register contains 10 interface classes; all remain LOGICAL_ONLY_NOT_DESIGNED.
+
 ### Application, domain and data architecture
 - 26 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
 - Eight F0 cross-cutting service candidates are tracked separately.
@@ -70,8 +77,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 16 SysML packages registered in `sysml/model-manifest.json`.
-- 19 curated architecture diagrams are indexed separately from the 133 source-atlas specifications.
+- 17 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
+- 22 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
 
