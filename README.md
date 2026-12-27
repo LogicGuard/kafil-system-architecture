@@ -24,10 +24,13 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - 17 top-level derived system requirements modeled and allocated to verification cases.
 - Source code states a 90-requirement total (50 IR + 40 OR), but all 90 fully expanded requirement statements are not present in the recovered model data. Eight explicit legacy requirement examples are recorded separately.
 - 26 candidate service families map 68 modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
+- 13 ontology entities and 13 legacy SysML engineering records imported with source status explicitly unverified.
+- DA1/DM1 bounded-context conflicts and competing F0 decompositions are machine-registered and preserved.
 - Eight F0 cross-cutting service candidates are tracked separately.
 - SysML structure, context, requirements, data contracts, application interfaces, behavior and verification-case definitions created.
 - Eight initial JSON Schemas drafted for data/event contracts.
-- On-premises deployment, data ownership, security, privacy, integration and quality-attribute baselines documented.
+- On-premises deployment, data ownership, security, privacy, integration, AI/ML and quality-attribute baselines documented.
+- Service operations, NIST-aligned incident response, alert routing, on-call and RACI frameworks documented.
 - Architecture issue register currently tracks 23 open items.
 - **SysML parser validation has not yet been executed.** No production service or performance target is claimed as implemented or verified.
 
@@ -41,10 +44,10 @@ Authoritative engineering workspace for the KAFIL platform: system context, requ
 - `docs/05-data-architecture/` — ownership, data products, integration, classification and retention
 - `docs/07-security-governance/` — security, privacy, safety and governance controls
 - `docs/08-deployment-infrastructure/` — on-premises deployment and network segmentation
-- `docs/09-operational-architecture/` — behavioral workflow baseline
+- `docs/09-operational-architecture/` — behavioral workflow, service operations, incident, on-call and RACI baselines
 - `docs/10-verification-validation/` — validation plan, verification cases and quality attributes
 - `docs/diagrams/` — controlled Mermaid architecture views
-- `interfaces/json-schema/` — versioned JSON Schema drafts
+- `interfaces/json-schema/` — versioned JSON Schema drafts (data, incident, alert, service catalogue)
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service crosswalks
 - `requirements/` — derived system and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
