@@ -43,7 +43,7 @@ This is a classification of *candidate semantics*, not a claim that the 22 roots
 
 ## 4. Legacy 15-root crosswalk
 
-The 15 legacy candidates are retained in the JSON register and mapped to the 26 service profiles. Seven mappings are broadly aligned with the candidate service profiles; five require lifecycle/type reconciliation; three are aligned on service ownership but still proposed. The exact status for each item is recorded in `legacyContextAggregateCrosswalk`.
+The 15 legacy candidates are retained in the JSON register and mapped to the 26 service profiles. Eleven map directly to a named service-level candidate; four require lifecycle/type reconciliation. Every item remains proposed, and the exact status is recorded in `legacyContextAggregateCrosswalk`.
 
 Important cases:
 
