@@ -1,9 +1,9 @@
 {
   "catalogId": "KAFIL-CAT-SERVICE-PROFILES-0001",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "PROPOSED_CANDIDATE_OPERATING_PROFILES",
   "counts": {
-    "candidateServices": 32,
+    "candidateServices": 35,
     "mappedModules": 68,
     "sourceModules": 69,
     "f0Capabilities": 8
@@ -297,34 +297,20 @@
     },
     {
       "serviceId": "KAFIL-SVC-KNW-02",
-      "serviceName": "Pattern & Trend Knowledge",
+      "serviceName": "Restricted Pattern Library — Source Trace Only",
       "contextCandidate": "BC-KNW",
       "primaryLayer": "L3",
       "sourceModuleIds": [
-        "M3-C",
-        "M3-D",
-        "M3-I"
+        "M3-D"
       ],
       "implementationGate": "RESTRICTED_REDESIGN",
-      "boundary": "Defensive fraud/compliance typologies and aggregate trends only; no evasion playbooks.",
-      "aggregateRoots": [
-        "PatternRecord"
-      ],
-      "ownedDataProducts": [
-        "TrendSeries"
-      ],
-      "producedLogicalEvents": [
-        "KnowledgeProductPublished"
-      ],
-      "consumedLogicalEvents": [
-        "EvidencePackagePublished",
-        "AnalysisPackagePublished"
-      ],
-      "candidateDependencies": [
-        "KAFIL-SVC-FUS-05",
-        "KAFIL-SVC-KNW-01"
-      ],
-      "runtimeProfile": "batch/stream analytics",
+      "boundary": "M3-D is retained as a restricted source reference only. The source describes evasion typologies; no operational pattern library, playbook, evasion method, event producer, consumer or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
@@ -333,40 +319,30 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "heldCandidateEvents": [
+        "KnowledgeProductPublished"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "serviceId": "KAFIL-SVC-KNW-03",
-      "serviceName": "Systemic Risk & Resilience Analysis",
+      "serviceName": "Restricted Adversarial & Threat Analysis — Source Trace Only",
       "contextCandidate": "BC-KNW",
       "primaryLayer": "L3",
       "sourceModuleIds": [
         "M3-E",
         "M3-F",
-        "M3-G",
-        "M3-H"
+        "M3-G"
       ],
       "implementationGate": "RESTRICTED_REDESIGN",
-      "boundary": "Aggregate institutional analysis, high-level policy text analysis and authorized defensive vulnerability assessment only.",
-      "aggregateRoots": [
-        "RiskAssessment"
-      ],
-      "ownedDataProducts": [
-        "ResilienceFinding"
-      ],
-      "producedLogicalEvents": [
-        "RiskAssessmentPublished"
-      ],
-      "consumedLogicalEvents": [
-        "EvidencePackagePublished",
-        "KnowledgeProductPublished"
-      ],
-      "candidateDependencies": [
-        "KAFIL-SVC-FUS-05",
-        "KAFIL-SVC-KNW-01",
-        "KAFIL-SVC-KNW-02"
-      ],
-      "runtimeProfile": "scoped analytical service",
+      "boundary": "M3-E/M3-F/M3-G are retained as restricted source references only. No adversary operational model, doctrine inference, person-level threat score, risk publication, endpoint or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
@@ -375,7 +351,11 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "heldCandidateEvents": [
+        "RiskAssessmentPublished"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "serviceId": "KAFIL-SVC-DEC-01",
@@ -399,12 +379,10 @@
         "DecisionReviewCompleted"
       ],
       "consumedLogicalEvents": [
-        "AnalysisPackagePublished",
-        "RiskAssessmentPublished"
+        "AnalysisPackagePublished"
       ],
       "candidateDependencies": [
         "KAFIL-SVC-KNW-01",
-        "KAFIL-SVC-KNW-03",
         "KAFIL-SVC-OPS-02"
       ],
       "runtimeProfile": "stateful workflow/API",
@@ -443,12 +421,10 @@
       ],
       "consumedLogicalEvents": [
         "AnalysisPackagePublished",
-        "RiskAssessmentPublished",
         "PolicyDecisionRecorded"
       ],
       "candidateDependencies": [
         "KAFIL-SVC-KNW-01",
-        "KAFIL-SVC-KNW-03",
         "KAFIL-SVC-OPS-02"
       ],
       "runtimeProfile": "async deterministic evaluation worker",
@@ -1207,6 +1183,105 @@
       "consumedLogicalEvents": [],
       "candidateDependencies": [],
       "runtimeProfile": "central analytical product generation; source contracts, persistence and delivery path TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-04",
+      "serviceName": "Governed Theory & Invariant Extraction",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-C"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Extract explicit, auditable theories and invariants only from authorized, non-personal, aggregate institutional/economic evidence. Outputs are analytical hypotheses with evidence, method, assumptions and uncertainty; no adversary tactics, person inference or operational playbook.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "TheoryInvariantProduct"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "central analytical product generation; source and delivery contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-05",
+      "serviceName": "Long-Horizon Trend Analysis",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-I"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Generate versioned long-horizon trend products from authorized public/contracted aggregate data. Preserve forecast intervals, model version, data freshness and limitations; no individual forecasting, targeting or autonomous consequential decisions.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "LongHorizonTrendSeries"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "central analytical product generation; source and delivery contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-06",
+      "serviceName": "Authorized Defensive Vulnerability Assessment",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-H"
+      ],
+      "implementationGate": "AUTHORIZED_DEFENSIVE_ONLY",
+      "boundary": "Assess only systems and supply chains owned by the operator or explicitly authorized in writing. Produce remediation-oriented findings, scope evidence and defensive resilience measures; no exploit execution, stealth, persistence, weaponization or third-party reconnaissance.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "DefensiveVulnerabilityFinding"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "central analytical product generation; source and delivery contracts TBD",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
