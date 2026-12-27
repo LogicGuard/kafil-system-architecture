@@ -66,6 +66,7 @@ def main() -> int:
     aggregate_catalog = read_json("module-catalog/ddd-aggregate-catalog.json")
     ownership_reconciliation = read_json("module-catalog/ddd-ownership-reconciliation.json")
     service_profiles = read_json("module-catalog/candidate-service-operating-profiles.json")
+    event_gap_register = read_json("interfaces/event-contract-gap-register.json")
     service_slo_rows = read_csv("traceability/service-slo-register.csv")
     derived_requirements = read_csv("requirements/derived-architecture-requirements.csv")
     derived_verification = read_csv("traceability/derived-requirements-verification.csv")
@@ -357,6 +358,37 @@ def main() -> int:
                 target = (contract_path.parent / ref).resolve()
                 check(target.is_file(), f"Unresolved local contract reference: {contract_path.relative_to(ROOT)} -> {ref}")
         print(f"PASS interface YAML: OpenAPI {len(openapi_doc.get('paths', {}))} paths; AsyncAPI {len(asyncapi_doc.get('channels', {}))} channels")
+        # Compare service-produced domain events against AsyncAPI message coverage.
+        if event_gap_register and service_profiles:
+            profile_events = {
+                name
+                for service in service_profiles.get("services", [])
+                for name in service.get("producedLogicalEvents", [])
+            }
+            message_names = set(asyncapi_doc.get("components", {}).get("messages", {}).keys())
+            domain_messages = set(event_gap_register.get("baseline", {}).get("asyncApiDomainMessages", []))
+            edge_messages = set(event_gap_register.get("baseline", {}).get("asyncApiEdgeMessages", []))
+            expected_profile_events = set(event_gap_register.get("candidateServiceProducedEvents", []))
+            expected_matched = set(event_gap_register.get("matchedCandidateEvents", []))
+            expected_unmapped = set(event_gap_register.get("unmappedCandidateProducedEvents", []))
+            producer_gaps = {
+                x.get("event")
+                for x in event_gap_register.get("contractedDomainMessagesWithoutProfileProducerMapping", [])
+            }
+            check(profile_events == expected_profile_events,
+                  "Event coverage register and service-produced event names do not match")
+            check(domain_messages | edge_messages == set(asyncapi_doc.get("channels", {}).keys()) and
+                  len(domain_messages) == 13 and len(edge_messages) == 7,
+                  "Event coverage register does not match the 20 AsyncAPI channel keys")
+            check(domain_messages == message_names - edge_messages,
+                  "AsyncAPI domain message register does not match components/messages")
+            check(expected_matched == profile_events & domain_messages,
+                  "Matched event coverage set is inconsistent")
+            check(expected_unmapped == profile_events - domain_messages and len(expected_unmapped) == 26,
+                  "Expected 26 service-produced event names not represented in AsyncAPI")
+            check(producer_gaps == domain_messages - profile_events and len(producer_gaps) == 2,
+                  "Expected two AsyncAPI domain messages without a service producer mapping")
+            print("PASS event coverage: 37 service events; 11 mapped; 26 contract gaps; 2 producer mappings open")
     except ImportError:
         ERRORS.append("Missing PyYAML dependency; install tooling/requirements-dev.txt")
     except Exception as exc:
