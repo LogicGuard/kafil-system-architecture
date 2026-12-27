@@ -77,12 +77,12 @@ Information progression is L1→L7. Reverse command and feedback paths represent
 | Source module catalogue | 69/69 source module records imported with source IDs and canonical repository IDs | Source inventory | A complete internal design for all 69 modules |
 | Module detail | Legacy architecture source contains detailed I/O material for 42 matched modules; 27 lack that detail in the inspected source | Partial source detail | Complete module contracts, subcomponents, state, algorithms, technology and verification |
 | Diagram atlas | 133 source diagram specifications across 15 categories | Source specification inventory | 133 rendered, reconciled, validated engineering diagrams |
-| Curated diagrams | 19 Mermaid architecture views | Controlled review views | Formal SysML equivalence and validation of every view |
+| Curated diagrams | 22 Mermaid architecture views (DGM-000–DGM-021) | Controlled review views | Formal SysML equivalence and validation of every view |
 | Domain model | DA1 and DM1 source variants; seven proposed context candidates | Conflict-preserving proposal | Canonical context count, final boundaries, ownership and domain language |
 | Service decomposition | 26 candidate service families cover 68 source modules; M7-D remains recorded but outside operational decomposition | Candidate only | Accepted service boundaries, owners, runtime, persistence and operational model |
 | F0 | Multiple source variants and eight proposed capability slices | Unresolved logical decomposition | Canonical components, ownership, data stores, event backbone, schemas and selected products |
 | Data/API/event contracts | 30 JSON Schema drafts; logical OpenAPI 3.1 and AsyncAPI 3.0 contracts | Draft contracts | Provisioned endpoints/topics, conformance tooling, provider/consumer tests and production security |
-| SysML | 16 packages registered in the model manifest | Registered model inventory | Parser validation, semantic validation and verified traceability |
+| SysML | 17 packages registered in the model manifest | Registered model inventory | Parser validation, semantic validation and verified traceability |
 | On-prem deployment | Logical network and runtime views, technology trade studies and capacity methods | Reference design | Approved bill of materials, platform distribution, network configuration, capacity results and site acceptance |
 | Executable software | Source Intake vertical-slice prototype | Prototype only | Production authentication, complete interface conformance, reliable event delivery, integration and operational qualification |
 | Federated Edge | Proposed logical topology, candidate component responsibilities, Edge requirements, FMEA and interface control draft | Conceptual reference architecture | Accepted Edge architecture and every technical selection listed in Section 6 |
@@ -179,11 +179,15 @@ A technology is not “selected” until the decision, version, deployment role,
 
 ## 8. Controlled next design sequence
 
+### 8.0 Current package created
+
+The first system-decomposition proposal is now recorded in `docs/04-logical-architecture/07-system-decomposition-architecture.md`. It defines three proposed partitions and 15 logical system candidates, and links all 69 source modules to a primary candidate system for traceability. This is not a System Owner acceptance. The module design register confirms that every module's internal design remains `NOT_DESIGNED`.
+
 The next work is architecture design, not additional domain feature coding.
 
 | Sequence | Design package | Main outputs | Exit condition |
 |---:|---|---|---|
-| 1 | System Decomposition Architecture | System/subsystem catalogue, boundaries, responsibilities, modes and context interfaces | Every top-level system has an owner, purpose and explicit boundary |
+| 1 | System Decomposition Architecture | Initial proposal created in LA-SYSDEC; source-to-system allocation and interface register drafted | System Owner accepts the system boundaries, allocation and unresolved ownership issues |
 | 2 | Source Module Internal Design | 69-module disposition, internal component diagrams, module specs and source-to-system allocation | Every source module is allocated, explicitly excluded, restricted or unresolved |
 | 3 | Functional / Logical Allocation | Function-to-system and module-to-component allocations; DDD reconciliation | No hidden one-to-one assumptions between layer, context, module and service |
 | 4 | F0 Internal Architecture | Canonical capability map, data/event flow, stores, service ownership and failure model | F0 ownership and interfaces are coherent and approved |
@@ -222,6 +226,11 @@ The freeze does **not** prevent detailed system, module, platform technology or 
 - `docs/04-logical-architecture/01-logical-architecture-baseline.md`
 - `docs/04-logical-architecture/02-ddd-context-map.md`
 - `docs/04-logical-architecture/03-candidate-microservice-decomposition.md`
+- `docs/04-logical-architecture/07-system-decomposition-architecture.md`
+- `docs/04-logical-architecture/08-system-definition-sheet-template.md`
+- `system-catalog/system-decomposition.json`
+- `traceability/module-to-system-allocation.csv`
+- `module-catalog/module-internal-design-register.csv`
 - `docs/00-governance/05-architecture-conformance-audit.md`
 - `docs/06-ai-ml-architecture/05-federated-edge-intelligence-reference-architecture.md`
 - `docs/08-deployment-infrastructure/11-central-edge-interface-control-document.md`
