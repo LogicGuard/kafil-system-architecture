@@ -11,21 +11,19 @@ The effective scope of a candidate service is the intersection of its service-le
 
 ## 2. Current audit result
 
-The 28 candidate service records currently classify as follows:
+The 32 candidate service records currently classify as follows:
 
 | Conformance class | Count | Meaning |
 |---|---:|---|
-| Mixed module gates | 6 | Service contains two or more distinct module gates; entire service remains non-deployable |
+| Mixed module gates | 4 | Service contains two or more distinct module gates; entire service remains non-deployable |
 | Service/module label mismatch | 5 | Module gate set is homogeneous, but service gate differs; semantic reconciliation required |
-| Restricted source-trace placeholders | 2 | FUS-01 and FUS-02 have no operational service boundary, ports or runtime |
-| Homogeneous gate match | 15 | Gate labels are consistent, but service approval is not implied |
+| Restricted source-trace placeholders | 4 | FUS-01 and FUS-02 have no operational service boundary, ports or runtime |
+| Homogeneous gate match | 19 | Gate labels are consistent, but service approval is not implied |
 
-The six remaining mixed-gate services are:
+The four remaining mixed-gate services are:
 
 | Service | Restricted modules | Other module gate | Service gate | Disposition |
 |---|---|---|---|---|
-| COL-01 | M1, M1-A, M1-B, M1-C, M1-J, M1-K | M1-I: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
-| COL-02 | M1-D, M1-H | M1-E, M1-F, M1-G: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
 | KNW-02 | M3-D | M3-C, M3-I: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
 | KNW-03 | M3-E, M3-F, M3-G | M3-H: AUTHORIZED_DEFENSIVE_ONLY | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
 | DEC-02 | M5, M4-A | M4-B, M4-C, M4-E: ALLOWED_WITH_GUARDS | RESTRICTED_REDESIGN | Entire candidate remains non-deployable |
@@ -42,6 +40,8 @@ The former mixed FUS-02 has been replaced in the candidate registers by three tr
 - FUS-07 maps M2-C to a separate aggregate payment-rail capacity/resilience analytics boundary.
 
 FUS-06 and FUS-07 remain `CANDIDATE_NOT_APPROVED`. Their module designs are drafts, not service approvals. FUS-06 reuses the already-named logical event `GraphProjectionPublished`; it is not yet a mapped AsyncAPI channel or live feed. FUS-07 has no logical event assigned. Neither service is an ESV producer by this proposal.
+
+Collection boundary update: COL-01 retains M1/M1-A/M1-B/M1-C/M1-J/M1-K as restricted source trace only; COL-02 retains M1-D/M1-H as restricted source trace only. M1-I, M1-E, M1-F and M1-G are separated into guarded COL-03..COL-06 candidates. The corresponding source events remain held and FUS-03/FUS-04 have no authorized feed from COL-01/COL-02.
 
 FUS-01 remains a restricted trace placeholder for M2-D. The legacy `EntityRecord` aggregate claim is preserved in the DDD source crosswalk but explicitly not reconciled as an operational aggregate under FUS-01. `EntitySnapshotPublished` remains a held candidate event/channel name for source traceability only; it has no authorized consumer profile, operational producer or ESV authority.
 
