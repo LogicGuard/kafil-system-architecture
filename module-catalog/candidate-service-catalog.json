@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-CAT-SERVICES-0001",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "CANDIDATE_DECOMPOSITION",
   "rules": [
     "Modules are not services.",
@@ -267,31 +267,23 @@
     },
     {
       "candidateServiceId": "KAFIL-SVC-DEC-02",
-      "name": "Option Evaluation & Risk",
+      "name": "Restricted Option Design & Course-of-Action Scope — Source Trace Only",
       "proposedBoundedContext": "BC-DEC",
       "primaryFunctionalLayer": "L4",
       "sourceModuleIds": [
         "M5",
-        "M4-A",
-        "M4-B",
-        "M4-C",
-        "M4-E"
+        "M4-A"
       ],
-      "responsibility": "Evaluate lawful enterprise response alternatives against declared constraints, criteria and risk.",
-      "candidateOwnedData": [
-        "OptionSet",
-        "EvaluationResult",
-        "RiskAssessment"
-      ],
-      "candidateEvents": [
-        "OptionsEvaluated"
-      ],
-      "deploymentProfile": "Async evaluation workers; deterministic policy checks",
+      "responsibility": "M5 and M4-A are retained as restricted source references only. No operational option generation, course-of-action design, risk scoring, endpoint, data store, event or runtime is defined.",
+      "candidateOwnedData": [],
+      "candidateEvents": [],
+      "deploymentProfile": "NOT_APPLICABLE_RESTRICTED_SOURCE_TRACE_ONLY",
       "implementationGate": "RESTRICTED_REDESIGN",
-      "implementationBoundary": "Lawful compliance and resilience options only; no coercive, lethal, cyber-offensive or targeting options.",
+      "implementationBoundary": "RESTRICTED_REDESIGN; source traceability only; no operational realization.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
-      "status": "CANDIDATE_NOT_APPROVED"
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "candidateServiceId": "KAFIL-SVC-DEC-03",
@@ -520,31 +512,23 @@
     },
     {
       "candidateServiceId": "KAFIL-SVC-OPS-01",
-      "name": "Workflow Coordination",
+      "name": "Restricted Mosaic & Second-Order Coordination — Source Trace Only",
       "proposedBoundedContext": "BC-OPS",
       "primaryFunctionalLayer": "L7",
       "sourceModuleIds": [
-        "M9",
         "M7-A",
-        "M7-C",
-        "M7-F"
+        "M7-C"
       ],
-      "responsibility": "Coordinate governed workflows, authorized defensive exercises, collaboration and system status.",
-      "candidateOwnedData": [
-        "WorkflowInstance",
-        "ExerciseRecord",
-        "CoordinationState"
-      ],
-      "candidateEvents": [
-        "WorkflowStateChanged",
-        "ExerciseCompleted"
-      ],
-      "deploymentProfile": "Stateful workflow service with explicit state machine",
-      "implementationGate": "GUARDED_HUMAN_GOVERNED",
-      "implementationBoundary": "M9 limited to authorized defensive tabletop/validation; no autonomous operational command execution.",
+      "responsibility": "M7-A/M7-C are retained as restricted source references only. No autonomous command execution, second-order adversary modeling, workflow authority, event producer, endpoint or runtime is defined.",
+      "candidateOwnedData": [],
+      "candidateEvents": [],
+      "deploymentProfile": "NOT_APPLICABLE_RESTRICTED_SOURCE_TRACE_ONLY",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "RESTRICTED_REDESIGN; source traceability only; no operational realization.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
-      "status": "CANDIDATE_NOT_APPROVED"
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE"
     },
     {
       "candidateServiceId": "KAFIL-SVC-OPS-02",
@@ -837,6 +821,75 @@
       "apiSchema": "NOT_DEFINED",
       "status": "CANDIDATE_NOT_APPROVED",
       "boundaryDisposition": "PROPOSED_GUARDED_OR_DEFENSIVE_PRODUCT_PENDING_OWNER_AND_CONTRACT_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-DEC-05",
+      "name": "Governed Multi-Criteria Option Evaluation",
+      "proposedBoundedContext": "BC-DEC",
+      "primaryFunctionalLayer": "L4",
+      "sourceModuleIds": [
+        "M4-B",
+        "M4-C",
+        "M4-E"
+      ],
+      "responsibility": "Evaluate a separately supplied, lawful enterprise/compliance/resilience option set against explicit criteria, weights, constraints, uncertainty and evidence. Outputs are advisory scorecards for authorized human review only; the service does not generate operational courses of action, approve choices, execute actions or optimize coercive/targeting outcomes.",
+      "candidateOwnedData": [
+        "OptionEvaluationScorecard"
+      ],
+      "candidateEvents": [
+        "OptionsEvaluated"
+      ],
+      "deploymentProfile": "CENTRAL_GOVERNED_SERVICE_CANDIDATE; exact runtime and interface TBD",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Evaluate a separately supplied, lawful enterprise/compliance/resilience option set against explicit criteria, weights, constraints, uncertainty and evidence. Outputs are advisory scorecards for authorized human review only; the service does not generate operational courses of action, approve choices, execute actions or optimize coercive/targeting outcomes.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-OPS-06",
+      "name": "Human-Governed Team Exercise Coordination",
+      "proposedBoundedContext": "BC-OPS",
+      "primaryFunctionalLayer": "L7",
+      "sourceModuleIds": [
+        "M7-F"
+      ],
+      "responsibility": "Coordinate explicitly authorized tabletop and resilience exercises across designated human teams. All membership, role changes, state transitions and exercise completion are human-authorized and audited; HOLD requires human revalidation, STOP is terminal, and no autonomous operational command execution is permitted.",
+      "candidateOwnedData": [
+        "ExerciseRoster"
+      ],
+      "candidateEvents": [
+        "ExerciseCompleted"
+      ],
+      "deploymentProfile": "CENTRAL_GOVERNED_SERVICE_CANDIDATE; exact runtime and interface TBD",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Coordinate explicitly authorized tabletop and resilience exercises across designated human teams. All membership, role changes, state transitions and exercise completion are human-authorized and audited; HOLD requires human revalidation, STOP is terminal, and no autonomous operational command execution is permitted.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
+    },
+    {
+      "candidateServiceId": "KAFIL-SVC-OPS-07",
+      "name": "Authorized Defensive Exercise Validation",
+      "proposedBoundedContext": "BC-OPS",
+      "primaryFunctionalLayer": "L7",
+      "sourceModuleIds": [
+        "M9"
+      ],
+      "responsibility": "Produce remediation-oriented validation reports for authorized tabletop exercises and defensive assurance activities in controlled environments. Scope evidence and written authorization are mandatory; no exploit execution, stealth, persistence, weaponization, third-party reconnaissance or autonomous response is included.",
+      "candidateOwnedData": [
+        "ExerciseValidationReport"
+      ],
+      "candidateEvents": [],
+      "deploymentProfile": "CENTRAL_GOVERNED_SERVICE_CANDIDATE; exact runtime and interface TBD",
+      "implementationGate": "AUTHORIZED_DEFENSIVE_ONLY",
+      "implementationBoundary": "Produce remediation-oriented validation reports for authorized tabletop exercises and defensive assurance activities in controlled environments. Scope evidence and written authorization are mandatory; no exploit execution, stealth, persistence, weaponization, third-party reconnaissance or autonomous response is included.",
+      "persistenceTechnology": "NOT_SELECTED",
+      "apiSchema": "NOT_DEFINED",
+      "status": "CANDIDATE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW"
     }
   ],
   "f0Capabilities": [
