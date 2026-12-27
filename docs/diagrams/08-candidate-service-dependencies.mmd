@@ -27,9 +27,10 @@ flowchart LR
   end
   subgraph L4["BC-DEC · Decision"]
     D1["DEC-01 Decision Case"]
-    D2["DEC-02 Option Evaluation"]
+    D2["DEC-02 Restricted Option Design · Source Trace"]
     D3["DEC-03 Explainability"]
     D4["DEC-04 Decision Record"]
+    D5["DEC-05 Governed Multi-Criteria Evaluation"]
   end
   subgraph L5["BC-PLN · Planning"]
     P1["PLN-01 Scenario Planning"]
@@ -43,11 +44,13 @@ flowchart LR
     S5["SIM-05 Safe Sandbox"]
   end
   subgraph L7["BC-OPS · Operations"]
-    O1["OPS-01 Workflow"]
+    O1["OPS-01 Restricted Mosaic/Second-Order · Source Trace"]
     O2["OPS-02 Policy"]
     O3["OPS-03 Workspace"]
     O4["OPS-04 Audit / Review"]
     O5["OPS-05 Alert / Incident"]
+    O6["OPS-06 Human-Governed Exercise Coordination"]
+    O7["OPS-07 Authorized Defensive Validation"]
   end
   F0[("F0 · Event / Schema / IAM / Lineage / Audit / API / Observability")]
 
@@ -66,7 +69,8 @@ flowchart LR
   F5 -. evidence contract pending .-> K5
   F5 -. authorized scope + evidence contract pending .-> K6
   K1 --> D1
-  K3 --> D2
+  K1 -. analysis input; review contract pending .-> D5
+  D5 -. OptionsEvaluated candidate .-> D3
   K1 --> D3
   D1 --> D4
   D4 --> P1
@@ -81,9 +85,11 @@ flowchart LR
   S4 --> P1
   O2 -. policy gate .-> D1
   O2 -. policy gate .-> S1
-  D4 -. approved workflow event .-> O1
-  O1 --> O4
-  O5 --> O1
+  D4 -. human-approved exercise charter; contract pending .-> O6
+  O6 -. ExerciseCompleted candidate .-> O3
+  O6 -. ExerciseCompleted candidate .-> O4
+  O6 -. exercise evidence; authorization contract pending .-> O7
+  O5 --> O4
   O3 --> D1
   O3 --> O5
 
@@ -97,3 +103,7 @@ flowchart LR
 
 
 %% FUS-01/FUS-02 have no operational ports or enabled edges; restricted placeholders are shown only for traceability.
+
+
+%% DEC-02/OPS-01 are restricted source-trace placeholders with no operational endpoints or ports.
+%% DEC-05/OPS-06/OPS-07 are candidate-only; dotted edges indicate proposed dependencies without approved event contracts.
