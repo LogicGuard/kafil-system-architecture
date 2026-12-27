@@ -1,0 +1,88 @@
+{
+  "inventoryId": "KAFIL-REG-LEGACY-MODEL-0001",
+  "version": "1.0.0",
+  "sourceRepository": "LogicGuard/kafil.arch",
+  "ref": "main",
+  "records": [
+    {
+      "sourcePath": "src/engine/sysmlData.ts",
+      "sourceBlobSha": "925c0bb5fb9e23e48ca28d8c4c749d7e66a2fa32",
+      "snapshotPath": "source-register/snapshots/legacy-sysmlData.ts",
+      "recordType": "SysML-like package/card model",
+      "count": 4,
+      "packageIds": [
+        "pkg-structure",
+        "pkg-activity",
+        "pkg-requirements",
+        "pkg-allocations"
+      ],
+      "interpretation": "Custom application data structure for a diagram renderer; not a normative SysML v2 model."
+    },
+    {
+      "sourcePath": "src/engine/sysmlSequenceData.ts",
+      "sourceBlobSha": "5ff86a43d7ec5aaa939ed6470ef06f6e59cd9466",
+      "snapshotPath": "source-register/snapshots/legacy-sysmlSequenceData.ts",
+      "recordType": "Sequence and system-design data",
+      "count": 7,
+      "subrecords": {
+        "sequenceMessages": 7,
+        "systemDesignRows": 13
+      },
+      "interpretation": "Source sequence descriptions include operational command semantics. Preserve as archive and map to governed workflow contracts, not unrestricted execution."
+    },
+    {
+      "sourcePath": "src/engine/palantirOntologyData.ts",
+      "sourceBlobSha": "018fe2776b6b160b69e57c9b4fa07e40c4dd940b",
+      "snapshotPath": "source-register/snapshots/legacy-palantirOntologyData.ts",
+      "recordType": "Ontology entity and SysML engineering records",
+      "count": 26,
+      "subrecords": {
+        "ontologyEntities": 13,
+        "engineeringRecords": 13
+      },
+      "interpretation": "Status, throughput and latency fields are unverified source claims unless linked to test evidence."
+    },
+    {
+      "sourcePath": "src/engine/architecture.ts",
+      "sourceBlobSha": "8963d68bf5893c6e99436962fb482de8b4b7c368",
+      "snapshotPath": "source-register/snapshots/legacy-architecture.ts",
+      "recordType": "Application architecture and calculation logic",
+      "count": null,
+      "subrecords": {
+        "functions": [
+          "calculateDSI",
+          "evaluateMCDM",
+          "computeLayerYPositions"
+        ],
+        "architectureLayers": "Defined in source file"
+      },
+      "interpretation": "Legacy implementation snapshot; does not supersede approved KAFIL scope or safe implementation gates."
+    },
+    {
+      "sourcePath": "src/engine/deliveryDocumentData.ts",
+      "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+      "snapshotPath": "source-register/snapshots/legacy-deliveryDocumentData.ts",
+      "recordType": "Delivery and module catalogue source",
+      "count": 69,
+      "subrecords": {
+        "moduleGroups": 7,
+        "detailedModuleCards": 4,
+        "commercialPackages": 4,
+        "softwarePhases": 7
+      },
+      "interpretation": "Only the module catalogue is the normative source for the 69 functional-module import. Other commercial/planning fields require separate source status and approval."
+    },
+    {
+      "sourcePath": "src/engine/diagramAtlasData.ts",
+      "sourceBlobSha": "78d0a3c8ea46d94cf9bad0e0e075a950873cd8af",
+      "snapshotPath": "source-register/snapshots/legacy-diagramAtlasData.ts",
+      "recordType": "Diagram atlas specifications",
+      "count": 133,
+      "subrecords": {
+        "categories": 15
+      },
+      "interpretation": "Structured diagram cards are not the same as validated complete engineering diagrams."
+    }
+  ],
+  "status": "SOURCE_INVENTORY_NOT_FULL_REQUIREMENTS_IMPORT"
+}
