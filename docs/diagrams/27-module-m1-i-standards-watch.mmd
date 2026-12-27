@@ -1,0 +1,20 @@
+%% DGM-027 — M1-I Global Standards & Regulatory Change Monitor
+%% Status: Proposed guarded module internal design; official-document change tracking only.
+flowchart LR
+  SRC["Official standards / regulatory bulletins"] --> FETCH["M1I-C01<br/>Official Bulletin Adapter"]
+  FETCH --> VER["M1I-C02<br/>Document Version & Integrity Manager"]
+  VER --> SEG["M1I-C03<br/>Clause & Obligation Segmenter"]
+  SEG --> DIFF["M1I-C04<br/>Semantic Diff Engine"]
+  TAX["Regulatory Taxonomy"] --> MAP["M1I-C05<br/>Sector Impact Mapper"]
+  DIFF --> MAP
+  MAP --> HUMAN["Human Legal / Compliance Review"]
+  HUMAN --> PUB["M1I-C06<br/>Compliance Review Publisher"]
+  PUB --> F0["F0 / L2<br/>Regulatory Change Record"]
+  LIMIT["No person-list scoring or identity risk ranking.<br/>No automated legal applicability conclusion.<br/>Human reviewer owns compliance interpretation."]
+  LIMIT -.-> HUMAN
+  classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+  classDef ctrl fill:#f1eef8,stroke:#71628e,color:#3a3150;
+  classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
+  class SRC,TAX,F0 ctrl;
+  class FETCH,VER,SEG,DIFF,MAP,HUMAN,PUB work;
+  class LIMIT guard;
