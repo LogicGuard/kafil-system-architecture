@@ -1,0 +1,32 @@
+sequenceDiagram
+  autonumber
+  participant COL as Collection Context
+  participant FAB as F0 Event Fabric
+  participant FUS as Fusion Context
+  participant KNW as Knowledge Context
+  participant DEC as Decision Governance
+  participant PLN as Planning Context
+  participant SIM as Simulation Context
+  participant OPS as Operations / Policy
+
+  COL->>COL: Validate source authorization and schema
+  COL->>FAB: SourceRecordRegistered
+  FAB-->>FUS: Deliver event (at-least-once)
+  FUS->>FUS: Idempotency + domain validation
+  FUS->>FAB: EvidencePackagePublished
+  FAB-->>KNW: Deliver evidence reference
+  KNW->>KNW: Analyze with provenance and uncertainty
+  KNW->>FAB: AnalysisPackagePublished
+  FAB-->>DEC: Deliver analysis package
+  DEC->>OPS: Request policy/authority check
+  OPS-->>DEC: Policy decision + audit reference
+  DEC->>DEC: Human review and explicit approval
+  DEC->>FAB: DecisionContextApproved
+  FAB-->>PLN: Deliver approved decision context
+  PLN->>FAB: SimulationRequested
+  FAB-->>SIM: Deliver bounded run request
+  SIM->>SIM: Execute reproducible, isolated run
+  SIM->>FAB: SimulationResultPublished
+  FAB-->>PLN: Deliver result package
+  PLN->>DEC: Submit plan comparison for human review
+  Note over DEC,OPS: No consequential transition without human authority, policy pass, and an auditable decision record
