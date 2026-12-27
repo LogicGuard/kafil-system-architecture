@@ -176,3 +176,6 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - [ADR-011 — proposed FUS boundary and module-gate reconciliation](architecture-decisions/ADR-011-service-module-gate-conformance.md)
 - [Service/module gate conformance audit](docs/04-logical-architecture/09-service-module-gate-conformance.md)
 - [Machine-readable conformance register](module-catalog/service-module-gate-conformance.csv)
+
+
+- [ADR-012 — Collection Service Boundary and Guarded L1 Product Separation](architecture-decisions/ADR-012-collection-service-boundaries.md)
