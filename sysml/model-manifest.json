@@ -79,6 +79,14 @@
         "VerificationCases library"
       ],
       "purpose": "Six verification case definitions that collectively verify the 17 derived system requirements."
+    },
+    {
+      "package": "KAFIL_Deployment_Architecture",
+      "path": "sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Application_Architecture"
+      ],
+      "purpose": "On-premises deployment zones, environment boundaries, control plane and worker pool types."
     }
   ],
   "notes": [
@@ -86,5 +94,13 @@
     "The VerificationCases library package is an OMG SysML standard library dependency and is not copied into this repository.",
     "Source-derived and engineering-derived model elements are distinguished in comments, source register, and requirements IDs.",
     "Candidate DDD contexts and candidate services remain proposed; this manifest does not approve their deployment."
-  ]
+  ],
+  "toolchainCandidate": {
+    "implementation": "Systems-Modeling/SysML-v2-Release",
+    "release": "2026-10",
+    "eclipseIntegration": "0.64.0",
+    "eclipseBaseline": "2025-12",
+    "status": "CANDIDATE_NOT_INSTALLED_OR_EXECUTED",
+    "installationGuide": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/master/INSTALL.md"
+  }
 }
