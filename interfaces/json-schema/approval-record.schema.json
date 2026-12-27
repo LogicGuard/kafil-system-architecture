@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:approval-record:1.0.0",
+  "title": "KAFIL Human Approval Record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "approvalId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjectType": {
+      "type": "string",
+      "enum": [
+        "decision_case",
+        "workflow_transition",
+        "model_release",
+        "production_change"
+      ]
+    },
+    "subjectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjectVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "approverReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorityReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegationScopeReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvalOutcome": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "returned_for_revision",
+        "held"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authenticationEventReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signatureOrAttestationReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policyEvaluationReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "auditCorrelationId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "approvalId",
+    "subjectType",
+    "subjectId",
+    "subjectVersion",
+    "approverReference",
+    "authorityReference",
+    "delegationScopeReference",
+    "approvalOutcome",
+    "rationale",
+    "approvedAt",
+    "authenticationEventReference",
+    "signatureOrAttestationReference",
+    "policyEvaluationReference",
+    "auditCorrelationId"
+  ]
+}
