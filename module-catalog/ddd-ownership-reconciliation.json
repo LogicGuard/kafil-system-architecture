@@ -392,7 +392,7 @@
   "dataProducts": [
     {
       "product": "EntityStateSnapshot (ESV)",
-      "producerCandidate": "KAFIL-SVC-FUS-01 / BC-FUS",
+      "producerCandidate": "UNASSIGNED_NO_APPROVED_PRODUCER",
       "consumers": [
         "BC-KNW",
         "BC-DEC",
@@ -402,7 +402,13 @@
       ],
       "writeSemantics": "IMMUTABLE_VERSIONED_PUBLISHED_PRODUCT",
       "readSemantics": "GOVERNED_READ_ONLY",
-      "status": "PROPOSED_PENDING_ADR_003"
+      "status": "PROPOSED_OWNER_AND_PRODUCER_UNASSIGNED_PENDING_ADR_003",
+      "ownerCandidate": "UNASSIGNED",
+      "constraints": [
+        "FUS-01/M2-D is restricted source-trace only and is not an eligible producer under the current baseline.",
+        "FUS-06 GraphProjection is a separate read model and is not ESV.",
+        "A producer and product owner may be nominated only through an independently reviewed ADR-003 update."
+      ]
     }
   ],
   "explicitRules": [
