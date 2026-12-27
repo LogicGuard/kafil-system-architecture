@@ -219,7 +219,11 @@ L1 contains 12 source module records. Their source implementation gates remain u
 | ALLOWED_WITH_GUARDS | 4 | Generic ingestion infrastructure can support only the approved aggregate/public/enterprise scope, after purpose and source approval |
 | RESTRICTED_REDESIGN | 8 | Preserve source IDs; do not design or operationalize the restricted source-specific capability in this package |
 
-The detailed module register retains each canonical/source ID and records the internal design state as `NOT_DESIGNED`. This system package defines common source registration and ingestion infrastructure; it does not claim that any of the 12 source-specific modules has been internally designed.
+The module internal-design register retains all canonical/source IDs. Four modules classified `ALLOWED_WITH_GUARDS` now have proposed internal-design drafts: M1-E, M1-F, M1-G and M1-I. Their design status is `PROPOSED_INTERNAL_DESIGN_DRAFT`; the drafts do not authorize deployment or select technology. The other eight L1 modules remain `NOT_DESIGNED` under `RESTRICTED_REDESIGN`. The common source registration and ingestion system design is separate from the module-specific analytical designs.
+
+## 12.1 L1 internal design drafts
+
+The four guarded L1 module drafts are indexed in `module-catalog/internal-designs/README.md`. Their source-specific inputs, outputs, logical components and bounded processing flows remain proposals pending review; their source conflicts are preserved. The eight restricted L1 modules are deliberately not given operational internal designs.
 
 ## 13. Existing implementation evidence
 
