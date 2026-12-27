@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -160,6 +160,16 @@
         "KAFIL_Functional_Architecture"
       ],
       "purpose": "Proposed 11-component logical internal design for SYS-DOM-001; no technology selection and no module-level design acceptance."
+    },
+    {
+      "package": "KAFIL_Edge_Technology_Architecture",
+      "path": "sysml/09-edge/03_Edge_Technology_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Edge_Intelligence_Architecture",
+        "KAFIL_Edge_Site_Qualification",
+        "KAFIL_Edge_Requirements"
+      ],
+      "purpose": "Proposed Edge technology partitioning, node profile and trust/runtime/data/AI/supply-chain architecture; all technologies remain not selected."
     }
   ],
   "notes": [
@@ -168,7 +178,8 @@
     "Source-derived and engineering-derived model elements are distinguished in comments, source register, and requirements IDs.",
     "Candidate DDD contexts and candidate services remain proposed; this manifest does not approve their deployment.",
     "KAFIL_System_Decomposition is a proposed structural candidate package; its system boundaries and allocations require System Owner review. The manifest remains NOT_PARSER_VALIDATED.",
-    "KAFIL_Source_Acquisition_Architecture is a proposed logical component package; component boundaries and interface semantics require design review. Manifest remains NOT_PARSER_VALIDATED."
+    "KAFIL_Source_Acquisition_Architecture is a proposed logical component package; component boundaries and interface semantics require design review. Manifest remains NOT_PARSER_VALIDATED.",
+    "KAFIL_Edge_Technology_Architecture is a candidate technology reference; no device/OS/runtime/store/broker/model engine/network/key product is selected. Manifest remains NOT_PARSER_VALIDATED."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",
