@@ -1,0 +1,325 @@
+{
+  "registerId": "KAFIL-EDGE-ALLOC-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED_EDGE_CAPABILITY_ALLOCATION",
+  "sourceServiceCount": 26,
+  "edgeServiceProfiles": [
+    {
+      "serviceId": "KAFIL-SVC-COL-01",
+      "name": "Source Intake & Registration",
+      "sourceModules": "M1;M1-A;M1-B;M1-C;M1-I;M1-J;M1-K",
+      "edgeMode": "EDGE_LOCAL_CONNECTOR",
+      "eligibility": "ALLOW_WITH_SITE_SCOPE",
+      "allowedScope": "Authorized source adapter and local validation only; source scope and licensing/purpose must be centrally approved.",
+      "constraints": "No source authorization authority; no arbitrary crawling or export.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-02",
+      "name": "Trade & Economic Observation",
+      "sourceModules": "M1-D;M1-E;M1-F;M1-G;M1-H",
+      "edgeMode": "EDGE_LOCAL_PROCESSING",
+      "eligibility": "ALLOW_WITH_SITE_SCOPE",
+      "allowedScope": "Aggregate economic/trade observations and normalization for approved site datasets.",
+      "constraints": "No personal or covert data collection; local purpose and retention checks.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-01",
+      "name": "Entity & Record Resolution",
+      "sourceModules": "M2-D",
+      "edgeMode": "EDGE_PREPROCESS_ONLY",
+      "eligibility": "LIMITED",
+      "allowedScope": "Local record normalization and candidate-match preparation may occur; canonical entity merge/write stays in central Fusion.",
+      "constraints": "No authoritative identity resolution or record merge at Edge.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-02",
+      "name": "Graph & Temporal Fusion",
+      "sourceModules": "M2;M2-A;M2-C;M2-E;M2-F",
+      "edgeMode": "EDGE_READ_PROJECTION_ONLY",
+      "eligibility": "LIMITED",
+      "allowedScope": "Selected aggregate graph/temporal projection may be cached read-only where site requirements justify it.",
+      "constraints": "No authoritative graph writes or target discovery.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-03",
+      "name": "Trade Flow Analysis",
+      "sourceModules": "M2-B",
+      "edgeMode": "EDGE_AGGREGATE_ANALYTICS",
+      "eligibility": "ALLOW_WITH_SITE_SCOPE",
+      "allowedScope": "Local aggregate trade-flow balancing/reconciliation where datasets and methods are approved.",
+      "constraints": "Aggregate quantities only; no entity/person targeting or unauthorized source enrichment.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-04",
+      "name": "Multimodal Fusion",
+      "sourceModules": "M4;M2-G",
+      "edgeMode": "EDGE_LOCAL_PREPROCESSING",
+      "eligibility": "ALLOW_WITH_SITE_SCOPE",
+      "allowedScope": "Local multimodal preprocessing, quality filtering and approved feature extraction.",
+      "constraints": "Rights/privacy checks; no surveillance or identity recognition.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-05",
+      "name": "Evidence & Lineage",
+      "sourceModules": "M2-H",
+      "edgeMode": "EDGE_EVIDENCE_BUFFER",
+      "eligibility": "ALLOW_WITH_SITE_SCOPE",
+      "allowedScope": "Local evidence reference, digest and lineage envelope creation in a bounded queue.",
+      "constraints": "Central evidence package remains authoritative; no local authority to assert legal sufficiency.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-01",
+      "name": "Hypothesis & Causal Analysis",
+      "sourceModules": "M3-A;M3-B;M3-J",
+      "edgeMode": "EDGE_INFERENCE_ONLY",
+      "eligibility": "ALLOW_WITH_MODEL_APPROVAL",
+      "allowedScope": "Approved aggregate/system-level hypothesis or causal model inference; results remain advisory.",
+      "constraints": "No individual profiling or decision authority; no local training/promote.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-02",
+      "name": "Pattern & Trend Knowledge",
+      "sourceModules": "M3-C;M3-D;M3-I",
+      "edgeMode": "EDGE_AGGREGATE_INFERENCE",
+      "eligibility": "ALLOW_WITH_MODEL_APPROVAL",
+      "allowedScope": "Local aggregate pattern/trend summarization for authorized economic/enterprise datasets.",
+      "constraints": "No adversarial evasion playbooks or personal pattern scoring.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-03",
+      "name": "Systemic Risk & Resilience Analysis",
+      "sourceModules": "M3-E;M3-F;M3-G;M3-H",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Institutional/systemic risk synthesis remains central pending governance and privacy review.",
+      "constraints": "No broad local risk profiling.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-01",
+      "name": "Decision Case & Workbench",
+      "sourceModules": "M7;M4-G",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Decision case, review task and human approval workflow remain central.",
+      "constraints": "Edge cannot approve, reject or author consequential decisions.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-02",
+      "name": "Option Evaluation & Risk",
+      "sourceModules": "M5;M4-A;M4-B;M4-C;M4-E",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Option evaluation remains in the centrally governed decision domain.",
+      "constraints": "No local option execution or coercive optimization.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-03",
+      "name": "Decision Explainability",
+      "sourceModules": "M4-D",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Evidence-linked decision explanation remains central to preserve review context.",
+      "constraints": "Edge can display signed read-only output only.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-04",
+      "name": "Decision Record & Audit",
+      "sourceModules": "M4-F",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Authoritative decision record and audit remain central.",
+      "constraints": "No local decision ledger authority.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-PLN-01",
+      "name": "Scenario & Robust Planning",
+      "sourceModules": "M3;M5-A;M5-B;M5-C;M5-D;M5-E",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Scenario and plan governance remains central by default.",
+      "constraints": "Edge may provide approved input summaries only.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-PLN-02",
+      "name": "Resource & Timeline Planning",
+      "sourceModules": "M5-F;M5-G",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Resource and program scheduling remain central.",
+      "constraints": "No local plan authority.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-01",
+      "name": "Digital Twin & Calibration",
+      "sourceModules": "M6-A;M6-J",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Model registry, calibration approval and release authority remain central.",
+      "constraints": "Edge receives signed releases; cannot register or approve models.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-02",
+      "name": "Impact & Counterfactual Simulation",
+      "sourceModules": "M6-B;M6-C",
+      "edgeMode": "EDGE_BOUNDED_SIMULATION",
+      "eligibility": "RESTRICTED_APPROVAL_REQUIRED",
+      "allowedScope": "Optional bounded nonviolent impact/resilience simulation using an approved model and isolated compute profile.",
+      "constraints": "No operational action optimization or real-world harmful scenario execution.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-03",
+      "name": "Economic System Simulation",
+      "sourceModules": "M6-D;M6-F;M6-G",
+      "edgeMode": "EDGE_BOUNDED_SIMULATION",
+      "eligibility": "RESTRICTED_APPROVAL_REQUIRED",
+      "allowedScope": "Optional local aggregate economic/system-dynamics simulation where validated and site-appropriate.",
+      "constraints": "No coercive/evasion optimization; human-reviewed results only.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-04",
+      "name": "Network & Strategic Scenario Analysis",
+      "sourceModules": "M6-H;M6-I",
+      "edgeMode": "EDGE_AGGREGATE_SIMULATION",
+      "eligibility": "RESTRICTED_APPROVAL_REQUIRED",
+      "allowedScope": "Optional aggregate network/service-continuity resilience simulation on approved topology data.",
+      "constraints": "No target discovery, cyber action or external action plan.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-05",
+      "name": "Multi-Agent Simulation Sandbox",
+      "sourceModules": "M6-E",
+      "edgeMode": "CENTRAL_OR_LAB_ONLY",
+      "eligibility": "NOT_EDGE_BASELINE",
+      "allowedScope": "Multi-agent experimentation remains in isolated central lab pending separate risk review.",
+      "constraints": "No federated Edge deployment or real-world adversarial optimization.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-01",
+      "name": "Workflow Coordination",
+      "sourceModules": "M9;M7-A;M7-C;M7-F",
+      "edgeMode": "CENTRAL_ONLY",
+      "eligibility": "NOT_ALLOCATED",
+      "allowedScope": "Workflow authority and state transitions remain central.",
+      "constraints": "Edge may raise health/status events but cannot command or resume workflows.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-02",
+      "name": "Policy & Guardrail Runtime",
+      "sourceModules": "M7-B",
+      "edgeMode": "CENTRAL_POLICY_AUTHORING",
+      "eligibility": "EDGE_ENFORCEMENT_AGENT_ONLY",
+      "allowedScope": "Central policy service authors and signs policies; Edge agent enforces the cached bundle.",
+      "constraints": "No local policy authoring, scope expansion or bypass.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-03",
+      "name": "Operator Workspace",
+      "sourceModules": "M7-E",
+      "edgeMode": "EDGE_READ_ONLY_VIEW",
+      "eligibility": "ALLOW_WITH_ROLE_SCOPE",
+      "allowedScope": "Local read-only workspace view for approved local health and inference products.",
+      "constraints": "No domain write APIs or decision approval.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-04",
+      "name": "Operational Audit & Review",
+      "sourceModules": "M7-G;M7-I",
+      "edgeMode": "EDGE_AUDIT_BUFFER",
+      "eligibility": "ALLOW_WITH_SITE_SCOPE",
+      "allowedScope": "Local telemetry/audit buffer with signed sequencing and central receipt.",
+      "constraints": "Central audit remains authoritative; local retention and tamper evidence required.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-05",
+      "name": "Alert & Incident Management",
+      "sourceModules": "M7-H",
+      "edgeMode": "EDGE_LOCAL_ALERT_CAPTURE",
+      "eligibility": "ALLOW_WITH_SITE_SCOPE",
+      "allowedScope": "Local service, data-quality, security and safety alert capture and notification.",
+      "constraints": "No coercive escalation; central incident authority retained.",
+      "centralAuthority": "DOMAIN_OWNER_AND_CENTRAL_POLICY"
+    }
+  ],
+  "f0Capabilities": [
+    {
+      "serviceId": "KAFIL-F0-SVC-01",
+      "name": "Event Backbone",
+      "edgeMode": "CENTRAL_AUTHORITATIVE; local event buffer only",
+      "constraints": "Central broker owns durable transport; Edge has bounded local queues and no global broker authority."
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-02",
+      "name": "Schema Registry",
+      "edgeMode": "CENTRAL_AUTHORITATIVE; signed schema cache at Edge",
+      "constraints": "Schema publication and compatibility approval remain central."
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-03",
+      "name": "Data Catalog & Lineage",
+      "edgeMode": "CENTRAL_AUTHORITATIVE; local metadata cache",
+      "constraints": "Edge receives only site-relevant metadata and lineage references."
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-04",
+      "name": "ESV Data Product",
+      "edgeMode": "CENTRAL_FUSION_OWNED; Edge read-only snapshot cache",
+      "constraints": "Versioned immutable snapshot; no local writes or stale-snapshot concealment."
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-05",
+      "name": "Evidence Integrity Ledger",
+      "edgeMode": "CENTRAL_AUTHORITATIVE; Edge digest/receipt buffer",
+      "constraints": "Local hash and signed receipts may be buffered; central ledger acceptance remains authoritative."
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-06",
+      "name": "API & Integration Gateway",
+      "edgeMode": "CENTRAL_GATEWAY; separate site-local connector gateway",
+      "constraints": "Local gateway is limited to approved sources; it is not an alternate central API gateway."
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-07",
+      "name": "Identity & Policy Integration",
+      "edgeMode": "CENTRAL_IDENTITY/POLICY; Edge enforcement agent",
+      "constraints": "Node/workload identity and signed policy cache only; no local identity authority."
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-08",
+      "name": "Observability & Audit Pipeline",
+      "edgeMode": "CENTRAL_ANALYTICS/AUDIT; Edge collection/buffer agent",
+      "constraints": "Telemetry is minimized, queued and synchronized under policy."
+    }
+  ],
+  "globalConstraints": [
+    "No Edge service owns central authoritative decision or policy data.",
+    "No Edge service may approve a consequential decision or execute external actions.",
+    "All Edge allocations require site-specific approval, purpose limitation, data classification and model/policy validity.",
+    "No person-level surveillance, targeting or personal risk scoring.",
+    "Central services remain the authoritative owner unless the allocation explicitly describes a bounded local projection or buffer."
+  ]
+}
