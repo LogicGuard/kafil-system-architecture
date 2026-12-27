@@ -311,8 +311,15 @@ def main() -> int:
               "All eight F0 engineering capability candidates must be crosswalked")
         check(f0_architecture.get("ESVDisposition", {}).get("currentDisposition") == "NO_ACTIVE_ESV_PRODUCER_OR_F0_OWNED_ESV_STORE",
               "F0 must not claim an active ESV producer/store before ADR-003")
-        check(f0_architecture.get("ESVDisposition", {}).get("candidateProducerGate") == "RESTRICTED_REDESIGN",
-              "ESV candidate producer FUS-01 restriction must be visible")
+        esv_disposition = f0_architecture.get("ESVDisposition", {})
+        check(esv_disposition.get("candidateProducer") == "UNASSIGNED_NO_APPROVED_PRODUCER" and
+              esv_disposition.get("candidateProducerGate") == "NONE_APPROVED" and
+              esv_disposition.get("ownerStatus") == "UNASSIGNED_PENDING_ADR_003",
+              "ESV owner and producer must remain unassigned; restricted FUS-01 cannot be nominated")
+        ddd_esv = ownership_reconciliation.get("dataProducts", [{}])[0]
+        check(ddd_esv.get("producerCandidate") == "UNASSIGNED_NO_APPROVED_PRODUCER" and
+              ddd_esv.get("ownerCandidate") == "UNASSIGNED",
+              "DDD ESV product must not retain FUS-01 or any unapproved producer/owner")
         ev = f0_architecture.get("eventSemantics", {}).get("eventCoverageCurrent", {})
         check(ev == {"candidateProducedEventNames": 37, "mappedToAsyncApi": 11, "notMapped": 26, "asyncApiDomainMessagesWithoutProducerMapping": 2},
               "F0 event coverage gap counts differ from the controlled event-gap register")
