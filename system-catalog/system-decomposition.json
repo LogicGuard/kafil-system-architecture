@@ -397,7 +397,22 @@
         "KAFIL-F0-SVC-04",
         "KAFIL-F0-SVC-05"
       ],
-      "allocationNote": "Eight F0 source/engineering variants remain unreconciled; this is a candidate grouping, not a canonical accepted F0 design."
+      "allocationNote": "Eight F0 source/engineering variants remain unreconciled; this is a candidate grouping, not a canonical accepted F0 design.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-001-common-data-fabric.md",
+      "componentRegister": "system-catalog/F0-component-register.csv",
+      "interfaceRegister": "system-catalog/F0-interface-register.csv",
+      "sourceCrosswalk": "traceability/f0-source-to-canonical-crosswalk.csv",
+      "machineReadableArchitecture": "system-catalog/f0-architecture-reconciliation.json",
+      "logicalComponentCount": 6,
+      "logicalInterfaceCount": 12,
+      "sourceVariantCounts": {
+        "F0_ARCH_2": 2,
+        "F0_ENGINES_PLUS_LEDGER": 7,
+        "F0_CANDIDATE_CAPABILITIES": 8
+      },
+      "f0ModuleCountAddedToVerticalCatalogue": 0,
+      "designNote": "Six proposed logical components; six unnamed historical engines remain unrecovered; ESV and evidence-integrity ownership boundaries remain open."
     },
     {
       "systemId": "KAFIL-SYS-PLT-002",
@@ -712,7 +727,8 @@
   ],
   "systemDefinitionProgress": {
     "completedDrafts": [
-      "KAFIL-SYS-DOM-001"
+      "KAFIL-SYS-DOM-001",
+      "KAFIL-SYS-PLT-001"
     ],
     "acceptedSystemDefinitions": [],
     "remainingSystemDefinitions": [
@@ -731,7 +747,7 @@
       "KAFIL-SYS-EDG-001",
       "KAFIL-SYS-EDG-002"
     ],
-    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified.",
+    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified. F0 now has a proposed six-component internal logical design and 12 logical interfaces; source variants remain preserved, ESV is conditional and no technology is selected.",
     "edgeTechnologyDrafts": [
       "KAFIL-SYS-EDG-002"
     ],
@@ -742,6 +758,9 @@
       "KAFIL-MOD-L1-010"
     ],
     "moduleDesignDraftCount": 4,
-    "modulesRemainingNotDesigned": 65
+    "modulesRemainingNotDesigned": 65,
+    "f0DesignDrafts": [
+      "KAFIL-SYS-PLT-001"
+    ]
   }
 }
