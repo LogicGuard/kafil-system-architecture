@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-DDD-OWNERSHIP-RECONCILIATION-0001",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "PROPOSED_ENGINEERING_RECONCILIATION",
   "authorityModel": {
     "sourceFacts": "Preserved in source-register/ddd-context-source-variants.json and the existing 15-root aggregate proposal.",
@@ -10,15 +10,15 @@
     "f0Rule": "F0 is technical cross-cutting infrastructure and owns no business aggregate by default."
   },
   "counts": {
-    "candidateServices": 32,
-    "serviceBoundaryCandidates": 32,
-    "clearAggregateRootCandidates": 19,
-    "readModelOrDataProductReview": 8,
+    "candidateServices": 35,
+    "serviceBoundaryCandidates": 35,
+    "clearAggregateRootCandidates": 17,
+    "readModelOrDataProductReview": 11,
     "ownershipConflicts": 1,
     "legacyContextAggregateRoots": 15,
     "legacyCrossCuttingGovernanceCandidates": 3,
     "esvProducts": 1,
-    "restrictedSourceTraceOnly": 4
+    "restrictedSourceTraceOnly": 6
   },
   "serviceLevelOwnershipCandidates": [
     {
@@ -97,19 +97,19 @@
       "serviceId": "KAFIL-SVC-KNW-02",
       "contextId": "BC-KNW",
       "layer": "L3",
-      "candidateRoot": "PatternRecord",
-      "disposition": "AGGREGATE_ROOT_CANDIDATE",
-      "invariantSummary": "Pattern scope, population, observation window and method are explicit; aggregate/system-level analysis only; corrections are versioned.",
-      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+      "candidateRoot": null,
+      "disposition": "RESTRICTED_SOURCE_TRACE_ONLY",
+      "invariantSummary": "M3-D are retained as restricted source references only. No operational aggregate, domain data product, risk record lifecycle or event producer is defined.",
+      "ownershipStatus": "NOT_ELIGIBLE_FOR_AGGREGATE_APPROVAL"
     },
     {
       "serviceId": "KAFIL-SVC-KNW-03",
       "contextId": "BC-KNW",
       "layer": "L3",
-      "candidateRoot": "RiskAssessment",
-      "disposition": "AGGREGATE_ROOT_CANDIDATE",
-      "invariantSummary": "Risk statement binds context, impact scope, likelihood method, evidence, uncertainty and review status; it is not an autonomous action trigger.",
-      "ownershipStatus": "PROPOSED_NOT_APPROVED"
+      "candidateRoot": null,
+      "disposition": "RESTRICTED_SOURCE_TRACE_ONLY",
+      "invariantSummary": "M3-E and M3-F and M3-G are retained as restricted source references only. No operational aggregate, domain data product, risk record lifecycle or event producer is defined.",
+      "ownershipStatus": "NOT_ELIGIBLE_FOR_AGGREGATE_APPROVAL"
     },
     {
       "serviceId": "KAFIL-SVC-DEC-01",
@@ -307,6 +307,33 @@
       "candidateRoot": "InfrastructureResilienceIndicator",
       "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
       "invariantSummary": "Publish coarse-grained, aggregate economic and infrastructure dependency/resilience indicators from approved public or contracted data. No precise vulnerable-point coordinates, operational timing, individual/vehicle tracking or disruption optimization.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-04",
+      "contextId": "BC-KNW",
+      "layer": "L3",
+      "candidateRoot": "TheoryInvariantProduct",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Extract explicit, auditable theories and invariants only from authorized, non-personal, aggregate institutional/economic evidence. Outputs are analytical hypotheses with evidence, method, assumptions and uncertainty; no adversary tactics, person inference or operational playbook.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-05",
+      "contextId": "BC-KNW",
+      "layer": "L3",
+      "candidateRoot": "LongHorizonTrendSeries",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Generate versioned long-horizon trend products from authorized public/contracted aggregate data. Preserve forecast intervals, model version, data freshness and limitations; no individual forecasting, targeting or autonomous consequential decisions.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-06",
+      "contextId": "BC-KNW",
+      "layer": "L3",
+      "candidateRoot": "DefensiveVulnerabilityFinding",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Assess only systems and supply chains owned by the operator or explicitly authorized in writing. Produce remediation-oriented findings, scope evidence and defensive resilience measures; no exploit execution, stealth, persistence, weaponization or third-party reconnaissance.",
       "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
     }
   ],
