@@ -17,6 +17,19 @@ package KAFIL_Application_Architecture {
     item def AlertRaised :> KAFIL_DomainEvent;
     item def AlertResolved :> KAFIL_DomainEvent;
 
+    item def KAFIL_ApiRequest;
+    item def KAFIL_ApiResponse;
+    port def KAFIL_SynchronousApiPort {
+        in item request : KAFIL_ApiRequest;
+        out item response : KAFIL_ApiResponse;
+    }
+    interface def KAFIL_SynchronousApiInterface {
+        end provider : KAFIL_SynchronousApiPort;
+        end consumer : ~KAFIL_SynchronousApiPort;
+        flow consumer.request to provider.request;
+        flow provider.response to consumer.response;
+    }
+
     port def KAFIL_EventPublisherPort {
         out item domainEvent : KAFIL_DomainEvent;
     }
@@ -29,6 +42,8 @@ package KAFIL_Application_Architecture {
         flow publisher.domainEvent to subscriber.domainEvent;
     }
     part def KAFIL_ServiceEndpoint {
+        port apiProvided : KAFIL_SynchronousApiPort;
+        port apiRequired : ~KAFIL_SynchronousApiPort;
         port eventOut : KAFIL_EventPublisherPort;
         port eventIn : KAFIL_EventSubscriberPort;
     }
@@ -219,6 +234,12 @@ package KAFIL_Application_Architecture {
         interface event_exchange_09 : KAFIL_EventExchange connect planning.pln_01.eventOut to commonFabric.f0_01.eventIn; // Scenario and planning events publication.
         interface event_exchange_10 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to simulation.sim_02.eventIn; // Bounded simulation request delivery.
         interface event_exchange_11 : KAFIL_EventExchange connect simulation.sim_02.eventOut to commonFabric.f0_01.eventIn; // Simulation result publication.
+
+        // Representative synchronous contracts; API schemas and authorization claims remain external contract artifacts.
+        interface policy_decision_check : KAFIL_SynchronousApiInterface connect operationsCoordination.ops_02.apiProvided to decisionGovernance.dec_01.apiRequired;
+        interface evidence_query : KAFIL_SynchronousApiInterface connect fusion.fus_05.apiProvided to decisionGovernance.dec_03.apiRequired;
+        interface simulation_submission : KAFIL_SynchronousApiInterface connect simulation.sim_02.apiProvided to planning.pln_01.apiRequired;
+
         interface event_exchange_12 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to planning.pln_01.eventIn; // Simulation result event delivery to planning.
     }
 
