@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:workflow-instance:1.0.0",
+  "title": "KAFIL Governed Workflow Instance",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "workflowId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workflowType": {
+      "type": "string",
+      "minLength": 1
+    },
+    "currentState": {
+      "type": "string",
+      "enum": [
+        "IDLE",
+        "ASSESSING",
+        "DECIDING",
+        "APPROVED",
+        "IMPLEMENTING",
+        "POST_IMPLEMENTATION_REVIEW",
+        "HOLD",
+        "STOPPED"
+      ]
+    },
+    "aggregateVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ownerReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lastTransitionReference": {
+      "type": "string"
+    },
+    "holdCondition": {
+      "type": "string"
+    },
+    "stopReason": {
+      "type": "string"
+    },
+    "lastHumanAuthorityReference": {
+      "type": "string"
+    },
+    "lastHumanApprovalReference": {
+      "type": "string"
+    },
+    "policyEvaluationReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "auditCorrelationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "workflowId",
+    "workflowType",
+    "currentState",
+    "aggregateVersion",
+    "ownerReference",
+    "policyEvaluationReference",
+    "auditCorrelationId",
+    "updatedAt"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "currentState": {
+            "const": "HOLD"
+          }
+        },
+        "required": [
+          "currentState"
+        ]
+      },
+      "then": {
+        "required": [
+          "holdCondition"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "currentState": {
+            "const": "STOPPED"
+          }
+        },
+        "required": [
+          "currentState"
+        ]
+      },
+      "then": {
+        "required": [
+          "stopReason",
+          "lastHumanAuthorityReference"
+        ]
+      }
+    }
+  ]
+}
