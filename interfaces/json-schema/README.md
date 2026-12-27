@@ -2,7 +2,7 @@
 
 Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and governance model.
 
-## Current schema set (22)
+## Current schema set (23)
 
 - `event-envelope.schema.json`
 - `source-record.schema.json`
@@ -23,6 +23,7 @@ Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and 
 - `audit-record.schema.json`
 - `service-catalog-entry.schema.json`
 - `model-card.schema.json`
+- `service-slo-profile.schema.json`
 - `analysis-package.schema.json`
 - `decision-case.schema.json`
 - `approval-record.schema.json`
