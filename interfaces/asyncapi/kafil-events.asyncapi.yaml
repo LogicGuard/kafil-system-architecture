@@ -1,0 +1,247 @@
+asyncapi: 3.0.0
+info:
+  title: KAFIL Logical Domain Event Catalogue
+  version: 0.1.0
+  summary: Proposed event contracts for asynchronous context integration.
+  description: |
+    Logical event channel catalogue only. Channel addresses are proposed identifiers,
+    not provisioned Kafka topics. Broker topology, partition keys, retention,
+    consumer groups, authentication and delivery QoS require deployment approval.
+defaultContentType: application/json
+servers:
+  onPremEventBroker:
+    host: '{brokerHost}:{brokerPort}'
+    protocol: kafka
+    description: Placeholder on-premises event broker endpoint; not provisioned.
+    variables:
+      brokerHost:
+        default: event-broker.kafil.internal
+      brokerPort:
+        default: '9092'
+channels:
+  sourceRecordRegistered:
+    address: kafil.collection.source-record-registered
+    messages:
+      SourceRecordRegistered:
+        $ref: '#/components/messages/SourceRecordRegistered'
+  ingestionCompleted:
+    address: kafil.collection.ingestion-completed
+    messages:
+      IngestionCompleted:
+        $ref: '#/components/messages/IngestionCompleted'
+  evidencePackagePublished:
+    address: kafil.fusion.evidence-package-published
+    messages:
+      EvidencePackagePublished:
+        $ref: '#/components/messages/EvidencePackagePublished'
+  entitySnapshotPublished:
+    address: kafil.fusion.entity-snapshot-published
+    messages:
+      EntitySnapshotPublished:
+        $ref: '#/components/messages/EntitySnapshotPublished'
+  analysisPackagePublished:
+    address: kafil.knowledge.analysis-package-published
+    messages:
+      AnalysisPackagePublished:
+        $ref: '#/components/messages/AnalysisPackagePublished'
+  decisionContextApproved:
+    address: kafil.decision.decision-context-approved
+    messages:
+      DecisionContextApproved:
+        $ref: '#/components/messages/DecisionContextApproved'
+  simulationRequested:
+    address: kafil.simulation.simulation-requested
+    messages:
+      SimulationRequested:
+        $ref: '#/components/messages/SimulationRequested'
+  simulationCompleted:
+    address: kafil.simulation.simulation-completed
+    messages:
+      SimulationCompleted:
+        $ref: '#/components/messages/SimulationCompleted'
+  simulationResultPublished:
+    address: kafil.simulation.simulation-result-published
+    messages:
+      SimulationResultPublished:
+        $ref: '#/components/messages/SimulationResultPublished'
+  workflowStateChanged:
+    address: kafil.operations.workflow-state-changed
+    messages:
+      WorkflowStateChanged:
+        $ref: '#/components/messages/WorkflowStateChanged'
+  alertRaised:
+    address: kafil.operations.alert-raised
+    messages:
+      AlertRaised:
+        $ref: '#/components/messages/AlertRaised'
+  alertResolved:
+    address: kafil.operations.alert-resolved
+    messages:
+      AlertResolved:
+        $ref: '#/components/messages/AlertResolved'
+  incidentDeclared:
+    address: kafil.operations.incident-declared
+    messages:
+      IncidentDeclared:
+        $ref: '#/components/messages/IncidentDeclared'
+operations:
+  publishSourceRecordRegistered:
+    action: send
+    channel:
+      $ref: '#/channels/sourceRecordRegistered'
+    messages:
+      - $ref: '#/channels/sourceRecordRegistered/messages/SourceRecordRegistered'
+  publishIngestionCompleted:
+    action: send
+    channel:
+      $ref: '#/channels/ingestionCompleted'
+    messages:
+      - $ref: '#/channels/ingestionCompleted/messages/IngestionCompleted'
+  publishEvidencePackage:
+    action: send
+    channel:
+      $ref: '#/channels/evidencePackagePublished'
+    messages:
+      - $ref: '#/channels/evidencePackagePublished/messages/EvidencePackagePublished'
+  publishEntitySnapshot:
+    action: send
+    channel:
+      $ref: '#/channels/entitySnapshotPublished'
+    messages:
+      - $ref: '#/channels/entitySnapshotPublished/messages/EntitySnapshotPublished'
+  publishAnalysisPackage:
+    action: send
+    channel:
+      $ref: '#/channels/analysisPackagePublished'
+    messages:
+      - $ref: '#/channels/analysisPackagePublished/messages/AnalysisPackagePublished'
+  publishDecisionContextApproved:
+    action: send
+    channel:
+      $ref: '#/channels/decisionContextApproved'
+    messages:
+      - $ref: '#/channels/decisionContextApproved/messages/DecisionContextApproved'
+  publishSimulationRequested:
+    action: send
+    channel:
+      $ref: '#/channels/simulationRequested'
+    messages:
+      - $ref: '#/channels/simulationRequested/messages/SimulationRequested'
+  publishSimulationCompleted:
+    action: send
+    channel:
+      $ref: '#/channels/simulationCompleted'
+    messages:
+      - $ref: '#/channels/simulationCompleted/messages/SimulationCompleted'
+  publishSimulationResult:
+    action: send
+    channel:
+      $ref: '#/channels/simulationResultPublished'
+    messages:
+      - $ref: '#/channels/simulationResultPublished/messages/SimulationResultPublished'
+  publishWorkflowState:
+    action: send
+    channel:
+      $ref: '#/channels/workflowStateChanged'
+    messages:
+      - $ref: '#/channels/workflowStateChanged/messages/WorkflowStateChanged'
+  publishAlertRaised:
+    action: send
+    channel:
+      $ref: '#/channels/alertRaised'
+    messages:
+      - $ref: '#/channels/alertRaised/messages/AlertRaised'
+  publishAlertResolved:
+    action: send
+    channel:
+      $ref: '#/channels/alertResolved'
+    messages:
+      - $ref: '#/channels/alertResolved/messages/AlertResolved'
+  publishIncidentDeclared:
+    action: send
+    channel:
+      $ref: '#/channels/incidentDeclared'
+    messages:
+      - $ref: '#/channels/incidentDeclared/messages/IncidentDeclared'
+components:
+  messages:
+    SourceRecordRegistered:
+      name: SourceRecordRegistered
+      title: Authorized source record registered.
+      contentType: application/json
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+      examples:
+        - name: EnvelopeShape
+          payload:
+            eventId: evt-example
+            eventType: SourceRecordRegistered
+            schemaVersion: 1.0.0
+            producerContext: BC-COL
+            correlationId: corr-example
+            occurredAt: '2026-01-01T00:00:00Z'
+            publishedAt: '2026-01-01T00:00:01Z'
+            classification: INTERNAL
+            purpose: authorized-enterprise-analysis
+            payload:
+              sourceRecordId: source-example
+    IngestionCompleted:
+      name: IngestionCompleted
+      title: An authorized ingestion job completed.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    EvidencePackagePublished:
+      name: EvidencePackagePublished
+      title: Versioned evidence package published by Fusion.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    EntitySnapshotPublished:
+      name: EntitySnapshotPublished
+      title: Immutable ESV snapshot published.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    AnalysisPackagePublished:
+      name: AnalysisPackagePublished
+      title: Evidence-grounded analysis package published.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    DecisionContextApproved:
+      name: DecisionContextApproved
+      title: Human-approved decision context published.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    SimulationRequested:
+      name: SimulationRequested
+      title: Bounded simulation run requested.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    SimulationCompleted:
+      name: SimulationCompleted
+      title: Simulation run completed or failed with status.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    SimulationResultPublished:
+      name: SimulationResultPublished
+      title: Reproducible simulation result package published.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    WorkflowStateChanged:
+      name: WorkflowStateChanged
+      title: Governed workflow state changed.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    AlertRaised:
+      name: AlertRaised
+      title: Operational alert raised.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    AlertResolved:
+      name: AlertResolved
+      title: Operational alert resolved.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    IncidentDeclared:
+      name: IncidentDeclared
+      title: Governed operational incident declared.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
