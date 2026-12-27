@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:edge-model-release-manifest:1.0.0",
+  "title": "KAFIL Edge Model Release Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "releaseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "artifactDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "artifactLocationReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelCardReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvalReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvalStatus": {
+      "type": "string",
+      "const": "APPROVED"
+    },
+    "intendedUse": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "prohibitedUse": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "inputSchemaReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outputSchemaReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtimeCompatibility": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "hardwareCompatibility": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "minimumMemoryBytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "acceleratorRequirement": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "OPTIONAL",
+        "REQUIRED"
+      ]
+    },
+    "sbomReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluationEvidenceReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "privacyReviewReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "securityReviewReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "safetyReviewReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signerKeyReference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signatureReference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "algorithm",
+        "signerKeyReference",
+        "signatureReference",
+        "signedAt"
+      ]
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validUntil": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rollbackModelVersion": {
+      "type": "string"
+    },
+    "targetRolloutRing": {
+      "type": "string",
+      "enum": [
+        "RING-0",
+        "RING-1",
+        "RING-2",
+        "RING-3"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "releaseId",
+    "modelId",
+    "modelVersion",
+    "artifactDigest",
+    "artifactLocationReference",
+    "modelCardReference",
+    "approvalReference",
+    "approvalStatus",
+    "intendedUse",
+    "prohibitedUse",
+    "inputSchemaReference",
+    "outputSchemaReference",
+    "runtimeCompatibility",
+    "hardwareCompatibility",
+    "minimumMemoryBytes",
+    "acceleratorRequirement",
+    "sbomReference",
+    "evaluationEvidenceReferences",
+    "privacyReviewReference",
+    "securityReviewReference",
+    "safetyReviewReference",
+    "signature",
+    "validFrom",
+    "validUntil",
+    "targetRolloutRing",
+    "createdAt"
+  ]
+}
