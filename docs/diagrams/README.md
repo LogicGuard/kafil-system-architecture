@@ -1,39 +1,48 @@
 # KAFIL Architecture Diagrams — Controlled Views
 
-These diagrams are controlled engineering views derived from the KAFIL architecture baseline. SysML source models, requirement registers, interface contracts and architecture documents remain authoritative. Mermaid files are review/rendering artefacts and are not formal SysML model exports.
+These diagrams are controlled engineering views. Each view is explicitly classified by maturity; a rendered diagram is not, by itself, an approved architecture decision, a validated SysML model, an implementation or verification evidence. SysML source models, controlled requirements, interface contracts and architecture documents remain authoritative for their respective concerns.
 
-| ID | View | File | Purpose |
+## Controlled views
+
+| ID | View | File | Maturity / interpretation |
 |---|---|---|---|
-| DGM-001 | System Context | `01-system-context.mmd` | Actors, external systems and platform boundary |
-| DGM-002 | Functional Layers | `02-functional-layers.mmd` | L1–L7 flows, horizontal F0 and governed feedback |
-| DGM-003 | DDD Context Map | `03-ddd-context-map.mmd` | Seven proposed bounded contexts and context interactions |
-| DGM-004 | Event/Data Flow | `04-event-data-flow.mmd` | Representative context-to-context integration sequence |
-| DGM-005 | Governed Workflow | `05-governed-workflow-state.mmd` | Human-governed workflow and HOLD/STOP lifecycle |
-| DGM-006 | AI/ML Lifecycle | `06-ai-ml-lifecycle.mmd` | Feature, training, registry, serving and RAG |
-| DGM-007 | Incident Management | `07-incident-management-lifecycle.mmd` | Service and defensive incident lifecycle |
-| DGM-008 | Candidate Service Dependencies | `08-candidate-service-dependencies.mmd` | Proposed microservice and bounded-context dependency map |
-| DGM-009 | On-Prem Network Zones | `09-onprem-network-zones.mmd` | Trust zones, network planes and approved traffic paths |
-| DGM-010 | On-Prem Runtime Topology | `10-onprem-runtime-topology.mmd` | Control plane, worker pools, data plane and operations |
-| DGM-011 | DevSecOps Pipeline | `11-devsecops-pipeline.mmd` | Signed artifact, approval-gated delivery and rollback lifecycle |
-| DGM-012 | Data Lineage | `12-data-lineage-flow.mmd` | Evidence lineage from authorized source to reviewed decision and simulation |
-| DGM-013 | Data Fabric Topology | `13-data-fabric-topology.mmd` | Domain-owned data products connected through horizontal F0 capabilities |
-| DGM-014 | Edge Federation Topology | `14-edge-federated-topology.mmd` | Central platform and separately trusted Edge sites |
-| DGM-015 | Edge Node Components | `15-edge-node-component-architecture.mmd` | Local gateway, policy, inference, buffer, sync and security agents |
-| DGM-016 | Edge Node Lifecycle | `16-edge-node-lifecycle.mmd` | Enrollment, attestation, operation, disconnection, quarantine and retirement |
-| DGM-017 | Edge Model Release | `17-edge-model-release-lifecycle.mmd` | Approved, signed, staged, shadow, canary and rollback lifecycle |
-| DGM-018 | Edge Synchronization | `18-edge-synchronization-sequence.mmd` | Signed store-and-forward batch and central reconciliation |
-| DGM-019 | Edge Model Deployment | `19-edge-model-deployment.mmd` | Model approval and node activation guardrails |
+| DGM-000 | Controlled Architecture Baseline | `00-controlled-architecture-baseline.mmd` | Owner decisions plus source-aligned L1–L7/F0 functional baseline; explicit design gaps |
+| DGM-001 | System Context | `01-system-context.mmd` | Preliminary conceptual context; actor and external-system catalogue incomplete |
+| DGM-002 | Functional Layers | `02-functional-layers.mmd` | Source-aligned functional baseline; does not allocate internal systems or deployable services |
+| DGM-003 | DDD Context Map | `03-ddd-context-map.mmd` | Proposed seven-context candidate model; DA1/DM1 source conflict unresolved |
+| DGM-004 | Event/Data Flow | `04-event-data-flow.mmd` | Representative logical integration flow; not a complete interface contract |
+| DGM-005 | Governed Workflow | `05-governed-workflow-state.mmd` | Proposed behavior/state reference; requires domain and V&V review |
+| DGM-006 | AI/ML Lifecycle | `06-ai-ml-lifecycle.mmd` | Proposed lifecycle view; technology and deployment implementation not approved |
+| DGM-007 | Incident Management | `07-incident-management-lifecycle.mmd` | Reference process view; operational ownership and runbooks govern realization |
+| DGM-008 | Candidate Service Dependencies | `08-candidate-service-dependencies.mmd` | Candidate service map only; no service boundary accepted |
+| DGM-009 | On-Prem Network Zones | `09-onprem-network-zones.mmd` | Logical trust-zone proposal; physical network and product selection TBD |
+| DGM-010 | On-Prem Runtime Topology | `10-onprem-runtime-topology.mmd` | Logical runtime proposal; hardware, orchestration, storage and sizing TBD |
+| DGM-011 | DevSecOps Pipeline | `11-devsecops-pipeline.mmd` | Reference pipeline; implementation and control evidence must be verified |
+| DGM-012 | Data Lineage | `12-data-lineage-flow.mmd` | Conceptual lineage view; complete product-level coverage remains work |
+| DGM-013 | Data Fabric Topology | `13-data-fabric-topology.mmd` | Proposed F0 capability view; variants, ownership and implementation unresolved |
+| DGM-014 | Edge Federation Topology | `14-edge-federated-topology.mmd` | Proposed bounded Edge logical reference; not accepted as a final architecture |
+| DGM-015 | Edge Node Components | `15-edge-node-component-architecture.mmd` | Candidate logical component roles only; no hardware/software mapping or technology selection |
+| DGM-016 | Edge Node Lifecycle | `16-edge-node-lifecycle.mmd` | Proposed lifecycle; identity, attestation and recovery technologies TBD |
+| DGM-017 | Edge Model Release | `17-edge-model-release-lifecycle.mmd` | Proposed governance lifecycle; release toolchain and runtime TBD |
+| DGM-018 | Edge Synchronization | `18-edge-synchronization-sequence.mmd` | Proposed logical sequence; protocol, transport, queue and timing TBD |
+| DGM-019 | Edge Model Deployment | `19-edge-model-deployment.mmd` | Proposed deployment-control view; Edge technology architecture remains undesigned |
 
 ## Source atlas versus controlled architecture views
 
-The repository separately preserves the **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. The 19 diagrams listed above are the current curated architecture views for the engineering baseline. These two counts describe different artefacts and must not be conflated.
+The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 20 Mermaid views above (DGM-000 through DGM-019) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
 
-## Model and review rules
+## Mandatory interpretation rules
 
-- Every view must retain its source model/document relationship and status.
-- The DDD context map remains proposed while DA1/DM1 source differences are unresolved.
+- L1–L7 are functional layers. They are not, by definition, seven systems, seven databases, seven bounded contexts or seven services.
+- F0 is horizontal and must never be shown as L8.
+- DDD contexts and microservice candidates remain proposed until source reconciliation and owner acceptance.
+- A source module is not automatically a software module or independently deployable service.
+- Edge diagrams represent logical roles and constraints only. They do not select CPU/GPU/NPU, hardware, OS, hypervisor, container runtime, local database, event broker, network products, PKI, TPM/HSM or model inference engine.
+- Central KAFIL remains authoritative in the proposed Edge model for platform-wide identity trust, policy, model approval and domain ownership. This proposal is not an implemented control plane.
 - L7 feedback is governed workflow/status, not unrestricted execution.
-- F0 is horizontal and is never represented as L8.
-- Edge nodes do not own central policy, model approval, consequential decisions or platform-wide domain records.
-- Restricted source capabilities are preserved in source registers but are not converted into unrestricted operational workflows.
-- A diagram is not considered verified merely because it renders.
+- Diagram rendering or CI syntax validation is not architecture acceptance or system verification.
+- Every change to a diagram must retain its source/canonical traceability and maturity status.
+
+## Related controlled baseline
+
+See `docs/00-governance/06-controlled-architecture-baseline.md` for the frozen decisions, current design maturity, explicit design gaps and next system/module/Edge technology design sequence.
