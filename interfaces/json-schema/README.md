@@ -1,8 +1,8 @@
 # KAFIL JSON Schemas
 
-Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data and event model.
+Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and governance model.
 
-## Current schema set (19)
+## Current schema set (22)
 
 - `event-envelope.schema.json`
 - `source-record.schema.json`
@@ -23,6 +23,9 @@ Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data and event m
 - `audit-record.schema.json`
 - `service-catalog-entry.schema.json`
 - `model-card.schema.json`
+- `analysis-package.schema.json`
+- `decision-case.schema.json`
+- `approval-record.schema.json`
 
 ## Contract rules
 
@@ -33,14 +36,17 @@ Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data and event m
 5. Evidence packages require integrity and lineage references.
 6. Approved decisions require a human approver, approval reference and timestamp.
 7. Scenario and simulation artifacts require versioned assumptions and reproducibility metadata.
-8. Workflow HOLD requires hold condition; STOPPED requires a human authority reference and stop reason.
+8. Workflow HOLD requires a hold condition; STOPPED requires a human authority reference and stop reason.
 9. Model approval requires human approval, date, artifact digest and evaluation evidence.
 10. Entity and temporal relation schemas exclude natural-person identification from the operational baseline.
+11. Approval records are bound to an exact subject version, authority scope, authentication event and policy decision.
+12. Analysis packages carry supporting evidence, assumptions, limitations, confidence and uncertainty.
 
 ## Important limits
 
 - These are draft schemas; they are not registered in a running Schema Registry.
-- No Kafka topic names, REST routes, authentication claims or database schemas are selected.
+- OpenAPI and AsyncAPI documents reference some of these schemas but are separate proposed interface artifacts.
+- No production Kafka topic, REST route, authentication claim or database schema is provisioned.
 - Classification values and retention policy identifiers are placeholders for governed vocabularies; approved enumerations remain open.
 - Date-time fields use JSON Schema `date-time` format.
 - JSON Schema validation does not validate legal basis, source truth, analytical validity, or human authorization.
