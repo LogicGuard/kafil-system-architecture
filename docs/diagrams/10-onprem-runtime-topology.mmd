@@ -1,0 +1,48 @@
+flowchart TB
+  subgraph SITE["KAFIL On-Premises Site"]
+    subgraph CP["Management / Control Plane"]
+      CP1["Kubernetes Control Plane"]
+      IAM["Identity / PKI / Secrets"]
+      GIT["Private Git / Registry / CI"]
+    end
+    subgraph WORKERS["Workload Plane"]
+      GEN["General Application Pool"]
+      STATE["Stateful Data Pool"]
+      MEM["Memory Optimized Pool"]
+      CPU["CPU Compute Pool"]
+      GPU["GPU Compute Pool"]
+      PLAT["Platform Services Pool"]
+    end
+    subgraph DATA["Persistent Data Plane"]
+      PG["Relational Store"]
+      KAFKA["Event Backbone"]
+      GRAPH["Graph / Temporal"]
+      OBJECT["Object / Evidence"]
+      VECTOR["Vector / Search"]
+    end
+    subgraph OPS["Operations Plane"]
+      OBS["Observability"]
+      AUD["Audit"]
+      BACKUP["Backup / Archive"]
+    end
+  end
+  CP1 --> GEN
+  CP1 --> STATE
+  CP1 --> MEM
+  CP1 --> CPU
+  CP1 --> GPU
+  IAM -.-> GEN
+  GIT -. signed artifacts .-> GEN
+  GIT -. signed artifacts .-> GPU
+  GEN --> PG
+  GEN --> KAFKA
+  GEN --> GRAPH
+  GEN --> OBJECT
+  GEN --> VECTOR
+  CPU --> GRAPH
+  CPU --> OBJECT
+  GPU --> OBJECT
+  GEN -. telemetry .-> OBS
+  STATE -. telemetry .-> OBS
+  OBS --> AUD
+  DATA --> BACKUP
