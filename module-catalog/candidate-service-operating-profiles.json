@@ -828,8 +828,8 @@
       "sourceModuleIds": [
         "M7-B"
       ],
-      "implementationGate": "ALLOWED_WITH_GUARDS",
-      "boundary": "Enforce lawful authorization, separation of duties and safety constraints.",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Human approval is mandatory for policy definition and publication; runtime evaluates only signed, versioned bundles; deny/hold remains the default on missing, stale or invalid policy; no policy decision grants human delegated authority.",
       "aggregateRoots": [
         "PolicyBundle"
       ],
@@ -866,8 +866,8 @@
       "sourceModuleIds": [
         "M7-E"
       ],
-      "implementationGate": "ALLOWED_WITH_GUARDS",
-      "boundary": "Human-facing situational awareness and coordination only.",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Human identity and role scope are mandatory; workflow changes require explicit human authorization through governed service interfaces; no automated approval, self-resume, command execution or consequential decision.",
       "aggregateRoots": [],
       "ownedDataProducts": [
         "UserPreference",
@@ -909,8 +909,8 @@
         "M7-G",
         "M7-I"
       ],
-      "implementationGate": "ALLOWED_WITH_GUARDS",
-      "boundary": "Auditable service and governance records; controlled retention.",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Human review and separation of duties apply to review publication and any corrective annotation; original records are never silently overwritten; correction is append-only, retention and legal-hold policy are enforced, and no autonomous consequential action is initiated.",
       "aggregateRoots": [
         "OperationalRecord"
       ],
