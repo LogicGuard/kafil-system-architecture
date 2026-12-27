@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-DDD-OWNERSHIP-RECONCILIATION-0001",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "PROPOSED_ENGINEERING_RECONCILIATION",
   "authorityModel": {
     "sourceFacts": "Preserved in source-register/ddd-context-source-variants.json and the existing 15-root aggregate proposal.",
@@ -10,14 +10,15 @@
     "f0Rule": "F0 is technical cross-cutting infrastructure and owns no business aggregate by default."
   },
   "counts": {
-    "candidateServices": 26,
-    "serviceBoundaryCandidates": 26,
+    "candidateServices": 28,
+    "serviceBoundaryCandidates": 28,
     "clearAggregateRootCandidates": 22,
-    "readModelOrDataProductReview": 3,
+    "readModelOrDataProductReview": 4,
     "ownershipConflicts": 1,
     "legacyContextAggregateRoots": 15,
     "legacyCrossCuttingGovernanceCandidates": 3,
-    "esvProducts": 1
+    "esvProducts": 1,
+    "restrictedSourceTraceOnly": 1
   },
   "serviceLevelOwnershipCandidates": [
     {
@@ -51,10 +52,10 @@
       "serviceId": "KAFIL-SVC-FUS-02",
       "contextId": "BC-FUS",
       "layer": "L2",
-      "candidateRoot": "GraphProjection",
-      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
-      "invariantSummary": "Projection is reproducible from source versions and carries freshness/lineage; it is not authoritative for source entity or relation writes.",
-      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+      "candidateRoot": null,
+      "disposition": "RESTRICTED_SOURCE_TRACE_ONLY",
+      "invariantSummary": "M2-A and M2-F remain restricted source references only. No aggregate root, operational data product or write lifecycle is defined.",
+      "ownershipStatus": "NOT_ELIGIBLE_FOR_AGGREGATE_APPROVAL"
     },
     {
       "serviceId": "KAFIL-SVC-FUS-03",
@@ -253,6 +254,24 @@
       "disposition": "AGGREGATE_ROOT_CANDIDATE",
       "invariantSummary": "Alert lifecycle is owner-assigned and auditable; deduplication and closure rationale are explicit; incident declaration is a distinct governed transition.",
       "ownershipStatus": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-06",
+      "contextId": "BC-FUS",
+      "layer": "L2",
+      "candidateRoot": "GraphProjection",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "A read-only aggregate institutional/economic projection is reproducible from approved source versions and carries freshness, lineage, units, quality, purpose and uncertainty; it does not become authoritative for entity or relation writes.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-07",
+      "contextId": "BC-FUS",
+      "layer": "L2",
+      "candidateRoot": "PaymentRailCapacityAssessment",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "An aggregate payment-rail resilience product binds metric, institutional scope, period, units, method, source provenance, quality, freshness and uncertainty; it excludes transaction-level and person-level records and has no payment routing/control authority.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
     }
   ],
   "legacyContextAggregateCrosswalk": [
