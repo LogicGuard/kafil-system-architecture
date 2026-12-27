@@ -292,28 +292,10 @@
       "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
     },
     {
-      "serviceId": "KAFIL-SVC-COL-04",
-      "contextId": "BC-COL",
-      "layer": "L1",
-      "candidateRoot": "ChannelHealthIndicator",
-      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
-      "invariantSummary": "Produce sector/channel-level sales volume, price and trend aggregates from authorized commercial datasets. No customer/person/account identifiers, vessel or shipment tracking, individual behavior profiling or channel disruption recommendations.",
-      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
-    },
-    {
       "serviceId": "KAFIL-SVC-COL-05",
       "contextId": "BC-COL",
       "layer": "L1",
       "candidateRoot": "TechnologyTrendAggregate",
-      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
-      "invariantSummary": "Analyze public patents, publications and authorized commercial aggregates at sector/technology-class level. No person/owner tracing, exploitability ranking, target lists, covert supply-chain collection or procurement/bypass instructions.",
-      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
-    },
-    {
-      "serviceId": "KAFIL-SVC-COL-05",
-      "contextId": "BC-COL",
-      "layer": "L1",
-      "candidateRoot": "SectorDependencyIndicator",
       "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
       "invariantSummary": "Analyze public patents, publications and authorized commercial aggregates at sector/technology-class level. No person/owner tracing, exploitability ranking, target lists, covert supply-chain collection or procurement/bypass instructions.",
       "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
