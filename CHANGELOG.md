@@ -81,3 +81,16 @@ All notable architecture-baseline changes are recorded here. Entries describe re
 - Physical Edge site qualification, hardware selection, benchmark and deployment.
 - Numerical offline lease, queue quota, RTO/RPO, SLO and hardware sizing.
 - Formal approval of ADR-006 through ADR-009 and site-specific policies.
+
+
+## 2026-12-27 — DDD ownership and domain-event reconciliation
+
+### Domain model / ownership
+- Added a machine-readable reconciliation of all 26 candidate service-level write-boundary objects against the preserved 15 legacy context-level aggregate roots.
+- Classified 22 service objects as aggregate-root candidates, three as read-model/data-product reviews, and one PolicyBundle authority conflict; all remain proposed.
+- Preserved the three cross-cutting governance candidates (AccessPolicy, ClassificationPolicy, AuditRecord) separately from the legacy 15-root count.
+- Kept ESV as a separate immutable, governed read-only data product.
+- Recorded the central policy-authority boundary: authoring, signing, approval and revocation remain central; OPS-02 is runtime evaluation/enforcement only.
+- Added domain-model realization and aggregate ownership reconciliation, ADR-010 (proposed), and domain event / cross-context process model.
+- Extended static CI to check all 26 ownership mappings, the 15 legacy roots, governance concepts, ESV read-only semantics and the PolicyBundle conflict.
+- No aggregate owner, final bounded-context map, physical store, service deployment or policy-authority implementation is claimed as approved or deployed.
