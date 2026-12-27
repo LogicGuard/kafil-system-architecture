@@ -127,6 +127,22 @@ package KAFIL_Data_Contracts {
         attribute integrityReference : String;
     }
 
+    item def KAFILApiRequest {
+        attribute requestId : String;
+        attribute operationName : String;
+        attribute resourceReference : String;
+        attribute correlationId : String;
+        attribute requestedBy : String;
+    }
+
+    item def KAFILApiResponse {
+        attribute requestId : String;
+        attribute responseStatus : String;
+        attribute resultReference : String;
+        attribute errorCode : String;
+        attribute correlationId : String;
+    }
+
     item def KAFILDomainEvent {
         attribute eventId : String;
         attribute eventType : String;
@@ -150,6 +166,7 @@ package KAFIL_Data_Contracts {
     item def SimulationRequested :> KAFILDomainEvent;
     item def SimulationCompleted :> KAFILDomainEvent;
     item def SimulationResultPublished :> KAFILDomainEvent;
+    item def WorkflowCommandRequested :> KAFILDomainEvent;
     item def WorkflowStateChanged :> KAFILDomainEvent;
     item def AlertRaised :> KAFILDomainEvent;
     item def AlertResolved :> KAFILDomainEvent;
