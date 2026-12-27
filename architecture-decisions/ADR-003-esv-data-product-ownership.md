@@ -20,7 +20,7 @@ The source data architecture describes an Entity-State Vector (ESV) as a shared 
 
 - Avoids shared-kernel write contention and hidden cross-context coupling.
 - Requires a data-product contract, ownership SLA, retention policy and versioning strategy.
-- Fusion becomes accountable for schema stewardship and publication quality.
+- Schema stewardship and publication quality remain unassigned until ADR-003 is accepted; no bounded context or candidate service is currently granted this authority.
 - The ESV owner and producer remain unassigned until explicit domain-owner and security/privacy acceptance.
 - FUS-01 is not an eligible producer under the current restricted source-trace disposition.
 - FUS-06 publishes a distinct aggregate GraphProjection candidate; no equivalence to Entity-State Snapshot/Vector is assumed.
