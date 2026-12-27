@@ -1,0 +1,50 @@
+name: KAFIL Architecture Baseline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.json"
+      - "**/*.csv"
+      - "**/*.sysml"
+      - "**/*.mmd"
+      - "**/*.md"
+      - "tooling/**"
+      - ".github/workflows/**"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: architecture-baseline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-architecture-validation:
+    name: Static architecture and traceability checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tooling/requirements-dev.txt
+
+      - name: Install validation dependencies
+        run: python -m pip install -r tooling/requirements-dev.txt
+
+      - name: Validate architecture baseline
+        run: python tooling/validate_baseline.py
+
+      - name: Publish validation scope
+        if: always()
+        run: |
+          echo "This job validates repository data consistency and JSON Schema structure."
+          echo "It does not invoke a SysML v2 parser or verify system requirements."
