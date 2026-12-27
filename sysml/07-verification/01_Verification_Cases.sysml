@@ -5,60 +5,72 @@ package KAFIL_Verification_Architecture {
 
     verification def ArchitectureBoundaryVerification {
         subject platform : KAFIL_Platform;
-        objective {
+        objective architectureBoundaryObjective {
             verify PlatformBoundaryIsExplicit;
             verify OnPremisesDeployment;
             verify MicroserviceArchitecture;
         }
-        return verdict : VerdictKind;
+        doc /* Verification objectives are linked to requirements.
+           Execution procedure, evidence bindings and verdict evaluation
+           are defined in the verification plan; no result is implied. */
     }
 
     verification def FunctionalArchitectureVerification {
         subject platform : KAFIL_Platform;
-        objective {
+        objective functionalArchitectureObjective {
             verify SevenLayerFunctionalBaseline;
             verify F0IsHorizontal;
             verify GovernedInformationAndFeedbackFlows;
         }
-        return verdict : VerdictKind;
+        doc /* Verification objectives are linked to requirements.
+           Execution procedure, evidence bindings and verdict evaluation
+           are defined in the verification plan; no result is implied. */
     }
 
     verification def DataOwnershipAndLineageVerification {
         subject platform : KAFIL_Platform;
-        objective {
+        objective dataOwnershipAndLineageObjective {
             verify BoundedContextWriteOwnership;
             verify GovernedDataProducts;
             verify EndToEndTraceability;
         }
-        return verdict : VerdictKind;
+        doc /* Verification objectives are linked to requirements.
+           Execution procedure, evidence bindings and verdict evaluation
+           are defined in the verification plan; no result is implied. */
     }
 
     verification def SecurityAndPrivacyVerification {
         subject platform : KAFIL_Platform;
-        objective {
+        objective securityAndPrivacyObjective {
             verify IdentityAndLeastPrivilege;
             verify TamperEvidentAudit;
             verify PrivacyAndPurposeLimitation;
         }
-        return verdict : VerdictKind;
+        doc /* Verification objectives are linked to requirements.
+           Execution procedure, evidence bindings and verdict evaluation
+           are defined in the verification plan; no result is implied. */
     }
 
     verification def HumanGovernanceVerification {
         subject platform : KAFIL_Platform;
-        objective {
+        objective humanGovernanceObjective {
             verify ExplainableDecisionSupport;
             verify HumanControlAndStop;
         }
-        return verdict : VerdictKind;
+        doc /* Verification objectives are linked to requirements.
+           Execution procedure, evidence bindings and verdict evaluation
+           are defined in the verification plan; no result is implied. */
     }
 
     verification def ReliabilityAndPerformanceEvidenceVerification {
         subject platform : KAFIL_Platform;
-        objective {
+        objective reliabilityAndPerformanceObjective {
             verify MeasurableServiceObjectives;
             verify RecoveryAndResilience;
             verify PerformanceEvidenceStatus;
         }
-        return verdict : VerdictKind;
+        doc /* Verification objectives are linked to requirements.
+           Execution procedure, evidence bindings and verdict evaluation
+           are defined in the verification plan; no result is implied. */
     }
 }
