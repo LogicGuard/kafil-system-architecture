@@ -149,9 +149,9 @@
     "replay": "EXPLICITLY_AUTHORIZED_AND_AUDITED",
     "commandsVersusFacts": "COMMANDS/REQUESTS MUST NOT BE_MISLABELLED_AS_COMPLETED_DOMAIN_FACT_EVENTS.",
     "eventCoverageCurrent": {
-      "candidateProducedEventNames": 34,
+      "candidateProducedEventNames": 32,
       "mappedToAsyncApi": 9,
-      "notMapped": 25,
+      "notMapped": 23,
       "asyncApiDomainMessagesWithoutProducerMapping": 4
     },
     "note": "These are current contract coverage counts, not broker topic counts or provisioned infrastructure."
