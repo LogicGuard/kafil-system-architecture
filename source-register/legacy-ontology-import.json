@@ -1,0 +1,519 @@
+{
+  "registerId": "KAFIL-REG-ONTOLOGY-0001",
+  "version": "1.0.0",
+  "status": "SOURCE_ONTOLOGY_IMPORT",
+  "source": {
+    "repository": "LogicGuard/kafil.arch",
+    "ref": "main",
+    "path": "src/engine/palantirOntologyData.ts",
+    "blobSha": "018fe2776b6b160b69e57c9b4fa07e40c4dd940b"
+  },
+  "counts": {
+    "ontologyEntities": 13,
+    "engineeringRecords": 13
+  },
+  "entities": [
+    {
+      "id": "f0-kafka",
+      "name": "Kafka Data Fabric [F0]",
+      "nameFa": "بزرگراه جریان داده کافکا",
+      "type": "store",
+      "layerNum": 0,
+      "sourceStatus": "ONLINE",
+      "sourceThroughput": "1.2M msg/s",
+      "sourceLatency": "<12ms",
+      "connections": [
+        "l1-ingest",
+        "l2-fusion",
+        "l7-c2"
+      ],
+      "descriptionFa": "بستر مرکزی انتقال رویدادها با ایزولاسیون کامل و تکثیر سه‌گانه",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use in lawful platform infrastructure, integrity or defensive controls with access governance and audit.",
+      "candidateArchitectureReferences": [
+        "KAFIL-F0-SVC-01"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "f0-ledger",
+      "name": "Merkle Ledger [F0]",
+      "nameFa": "دفتر شواهد مکلر تغییرناپذیر",
+      "type": "store",
+      "layerNum": 0,
+      "sourceStatus": "SECURE",
+      "sourceThroughput": "450K tx/s",
+      "sourceLatency": "<5ms",
+      "connections": [
+        "l3-causal",
+        "l7-c2"
+      ],
+      "descriptionFa": "ثبت رمزنگاری‌شده تمام تراکنش‌ها و تصمیمات جهت ممیزی",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use in lawful platform infrastructure, integrity or defensive controls with access governance and audit.",
+      "candidateArchitectureReferences": [
+        "KAFIL-F0-SVC-05"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l1-ingest",
+      "name": "Multi-INT Ingest [L1]",
+      "nameFa": "گردآوری هوشمند چندمنظوره",
+      "type": "sensor",
+      "layerNum": 1,
+      "sourceStatus": "ONLINE",
+      "sourceThroughput": "850K req/s",
+      "sourceLatency": "<180ms",
+      "connections": [
+        "f0-kafka",
+        "l2-fusion"
+      ],
+      "descriptionFa": "۹ جریان ورودی اطلاعات ماهواره‌ای، گمرکی، ارزی و بانکی",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-COL-01",
+        "KAFIL-SVC-COL-02"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l1-diode",
+      "name": "Hardware Data Diode [L1]",
+      "nameFa": "دیود سخت‌افزاری مرزی",
+      "type": "protocol",
+      "layerNum": 1,
+      "sourceStatus": "SECURE",
+      "sourceThroughput": "Gbps wire",
+      "sourceLatency": "0ms",
+      "connections": [
+        "l1-ingest"
+      ],
+      "descriptionFa": "ایزولاسیون نوری یک‌طرفه جهت جلوگیری از نفوذ معکوس",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use in lawful platform infrastructure, integrity or defensive controls with access governance and audit.",
+      "candidateArchitectureReferences": [
+        "ONPREM-CROSS-DOMAIN-BOUNDARY"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l2-fusion",
+      "name": "Entity-State Fusion [L2]",
+      "nameFa": "همجوشی بردار حالت موجودیت",
+      "type": "module",
+      "layerNum": 2,
+      "sourceStatus": "OPTIMIZED",
+      "sourceThroughput": "600K op/s",
+      "sourceLatency": "<45ms",
+      "connections": [
+        "f0-kafka",
+        "l3-causal"
+      ],
+      "descriptionFa": "مدیریت بردار ده‌گانه حالت برای هر موجودیت اقتصادی",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-FUS-01",
+        "KAFIL-SVC-FUS-02"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l2-tda",
+      "name": "TDA Betti-1 Cartel Finder [L2]",
+      "nameFa": "کاشف کارتل با توپولوژی جبری",
+      "type": "module",
+      "layerNum": 2,
+      "sourceStatus": "ONLINE",
+      "sourceThroughput": "120K op/s",
+      "sourceLatency": "Batch 10m",
+      "connections": [
+        "l2-fusion"
+      ],
+      "descriptionFa": "شناسایی حلقه‌های پنهان ارزی و شبکه‌های قاچاق",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-FUS-02"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l3-causal",
+      "name": "Do-Calculus SCM [L3]",
+      "nameFa": "موتور استنتاج علّی و مداخله",
+      "type": "module",
+      "layerNum": 3,
+      "sourceStatus": "OPTIMIZED",
+      "sourceThroughput": "300K op/s",
+      "sourceLatency": "<90ms",
+      "connections": [
+        "l2-fusion",
+        "l4-coa",
+        "f0-ledger"
+      ],
+      "descriptionFa": "جداسازی علیت از همبستگی و شبیه‌سازی اثر مداخله",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Nonviolent aggregate economic/infrastructure policy and resilience modelling; document assumptions and uncertainty.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-KNW-01"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l3-mirror",
+      "name": "Adversary Mirror [L3]",
+      "nameFa": "آینه چهارسطحی دشمن",
+      "type": "module",
+      "layerNum": 3,
+      "sourceStatus": "ONLINE",
+      "sourceThroughput": "150K op/s",
+      "sourceLatency": "<120ms",
+      "connections": [
+        "l3-causal"
+      ],
+      "descriptionFa": "مدل‌سازی دیدگاه و پیش‌بینی واکنش‌های متقابل تحریم‌کننده",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-KNW-03"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l4-coa",
+      "name": "COA Generator [L4]",
+      "nameFa": "مولد گزینه‌های اقدام",
+      "type": "module",
+      "layerNum": 4,
+      "sourceStatus": "ONLINE",
+      "sourceThroughput": "220K op/s",
+      "sourceLatency": "<50ms",
+      "connections": [
+        "l3-causal",
+        "l5-dmdu"
+      ],
+      "descriptionFa": "تولید خودکار استراتژی‌های واکنش پیش‌دستانه با ۶ فیلتر MCDM",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-DEC-02"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l4-dsi",
+      "name": "DSI Calculator [L4]",
+      "nameFa": "محاسبه‌گر شاخص برتری تصمیم",
+      "type": "module",
+      "layerNum": 4,
+      "sourceStatus": "OPTIMIZED",
+      "sourceThroughput": "500K op/s",
+      "sourceLatency": "<15ms",
+      "connections": [
+        "l4-coa"
+      ],
+      "descriptionFa": "سنجش چابکی چرخه تصمیم و مقایسه سرعت عمل",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human-authorized workflow/status support with policy enforcement, HOLD/STOP and immutable audit.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-DEC-02"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l5-dmdu",
+      "name": "DMDU Engine [L5]",
+      "nameFa": "موتور تصمیم تحت عدم‌قطعیت",
+      "type": "module",
+      "layerNum": 5,
+      "sourceStatus": "ONLINE",
+      "sourceThroughput": "180K op/s",
+      "sourceLatency": "<210ms",
+      "connections": [
+        "l4-coa",
+        "l6-twin"
+      ],
+      "descriptionFa": "تحلیل سناریوهای عمیق Info-Gap و پسنگر (Backcasting)",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Nonviolent aggregate economic/infrastructure policy and resilience modelling; document assumptions and uncertainty.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-PLN-01"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l6-twin",
+      "name": "Macro Digital Twin [L6]",
+      "nameFa": "دوقلوی دیجیتال ۵ لایه اقتصاد",
+      "type": "module",
+      "layerNum": 6,
+      "sourceStatus": "OPTIMIZED",
+      "sourceThroughput": "400K op/s",
+      "sourceLatency": "<5s tick",
+      "connections": [
+        "l5-dmdu",
+        "l7-c2"
+      ],
+      "descriptionFa": "شبیه‌سازی اثر کلان قیمت ارز و تحریم پیش از اجرا",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Nonviolent aggregate economic/infrastructure policy and resilience modelling; document assumptions and uncertainty.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-SIM-03"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    },
+    {
+      "id": "l7-c2",
+      "name": "Mosaic C2 Cells [L7]",
+      "nameFa": "سلول‌های فرماندهی موزائیکی ۱۴ گانه",
+      "type": "cell",
+      "layerNum": 7,
+      "sourceStatus": "SECURE",
+      "sourceThroughput": "900K op/s",
+      "sourceLatency": "<5s recover",
+      "connections": [
+        "l6-twin",
+        "f0-kafka",
+        "f0-ledger"
+      ],
+      "descriptionFa": "شبکه فرماندهی غیرمتمرکز خودترمیم‌شونده زیر ۵ ثانیه",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human-authorized workflow/status support with policy enforcement, HOLD/STOP and immutable audit.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-OPS-01",
+        "KAFIL-SVC-OPS-03"
+      ],
+      "sourceStatusInterpretation": "Source status values such as ONLINE/OPTIMIZED/SECURE are preserved labels, not current runtime telemetry."
+    }
+  ],
+  "engineeringRecords": [
+    {
+      "id": "REC-01",
+      "layer": "F0 (Data Fabric)",
+      "componentFa": "بزرگراه داده کافکا",
+      "sysmlType": "Block",
+      "specificationFa": "پشتیبانی ۱.۲ میلیون پیام در ثانیه با ضریب تکثیر ۳ و ایزولاسیون شبکه",
+      "sourceComplianceStandard": "ISO/IEC 25010",
+      "sourceVerificationMethod": "JMeter Load Test",
+      "sourceStatus": "Validated",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use in lawful platform infrastructure, integrity or defensive controls with access governance and audit.",
+      "candidateArchitectureReferences": [
+        "KAFIL-F0-SVC-01"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-02",
+      "layer": "F0 (Data Fabric)",
+      "componentFa": "دفتر شواهد مکلر WORM",
+      "sysmlType": "Constraint",
+      "specificationFa": "تضمین تغییرناپذیری بلوک‌های شواهد با هش SHA-3 و امضای دیجیتال",
+      "sourceComplianceStandard": "NIST SP 800-53",
+      "sourceVerificationMethod": "Cryptographic Audit",
+      "sourceStatus": "Validated",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use in lawful platform infrastructure, integrity or defensive controls with access governance and audit.",
+      "candidateArchitectureReferences": [
+        "KAFIL-F0-SVC-05"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-03",
+      "layer": "L1 (گردآوری)",
+      "componentFa": "موتور استنتاج فعال",
+      "sysmlType": "Activity",
+      "specificationFa": "تنظیم خودکار فرکانس نمونه‌برداری حسگرها بر اساس مقدار VOI",
+      "sourceComplianceStandard": "DoDAF OV-6c",
+      "sourceVerificationMethod": "Simulation Test",
+      "sourceStatus": "Validated",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-COL-01"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-04",
+      "layer": "L1 (گردآوری)",
+      "componentFa": "دیود نوری سخت‌افزاری",
+      "sysmlType": "Port",
+      "specificationFa": "مسدودسازی ۱۰۰ درصدی سیگنال‌های بازگشتی با ایزولاسیون نوری",
+      "sourceComplianceStandard": "NIST SP 800-207",
+      "sourceVerificationMethod": "Penetration Audit",
+      "sourceStatus": "Active",
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use in lawful platform infrastructure, integrity or defensive controls with access governance and audit.",
+      "candidateArchitectureReferences": [
+        "ONPREM-CROSS-DOMAIN-BOUNDARY"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-05",
+      "layer": "L2 (همجوشی)",
+      "componentFa": "بردار حالت موجودیت (۱۰ مؤلفه)",
+      "sysmlType": "Block",
+      "specificationFa": "مدل‌سازی هم‌زمان هویت، صفات، نیت و روابط تمام فعالان اقتصادی",
+      "sourceComplianceStandard": "TOGAF 10 Data",
+      "sourceVerificationMethod": "Unit Assertion",
+      "sourceStatus": "Validated",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-FUS-01",
+        "KAFIL-SVC-FUS-02"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-06",
+      "layer": "L2 (همجوشی)",
+      "componentFa": "کاشف کارتل TDA Betti-1",
+      "sysmlType": "Activity",
+      "specificationFa": "کشف الگوهای چرخه‌ای و شبکه‌های پنهان با همولوژی پایدار",
+      "sourceComplianceStandard": "IEEE Std 1016",
+      "sourceVerificationMethod": "Benchmark Dataset",
+      "sourceStatus": "Validated",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-FUS-02"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-07",
+      "layer": "L3 (دانش)",
+      "componentFa": "موتور مداخله علّی (SCM)",
+      "sysmlType": "Constraint",
+      "specificationFa": "محاسبه توزیع‌های مداخله‌ای Do(X=x) برای سناریوهای تحریم",
+      "sourceComplianceStandard": "Pearl Causal Framework",
+      "sourceVerificationMethod": "Counterfactual Eval",
+      "sourceStatus": "Validated",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Nonviolent aggregate economic/infrastructure policy and resilience modelling; document assumptions and uncertainty.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-KNW-01"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-08",
+      "layer": "L3 (دانش)",
+      "componentFa": "آینه چهارسطحی دشمن",
+      "sysmlType": "Block",
+      "specificationFa": "شبیه‌سازی بازگشتی نگرش حریف نسبت به اقدامات ما",
+      "sourceComplianceStandard": "DoDAF SV-1",
+      "sourceVerificationMethod": "Wargame Validation",
+      "sourceStatus": "Active",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-KNW-03"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-09",
+      "layer": "L4 (تصمیم)",
+      "componentFa": "مولد COA و ۶ فیلتر MCDM",
+      "sysmlType": "Activity",
+      "specificationFa": "رتبه‌بندی گزینه‌های اقدام با وزن‌دهی انطباق دکترین و ریسک",
+      "sourceComplianceStandard": "MCDM Standard",
+      "sourceVerificationMethod": "Multi-criteria Test",
+      "sourceStatus": "Validated",
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Preserve source record; only aggregate, privacy-preserving and non-targeting enterprise/compliance use after redesign.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-DEC-02"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-10",
+      "layer": "L4 (تصمیم)",
+      "componentFa": "شاخص برتری تصمیم (DSI)",
+      "sysmlType": "Constraint",
+      "specificationFa": "فرمول قطعی چابکی چرخه تصمیم با مخرج غیرصفر ایمن",
+      "sourceComplianceStandard": "ISO/IEC 25023",
+      "sourceVerificationMethod": "Automated Unit Test",
+      "sourceStatus": "Validated",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human-authorized workflow/status support with policy enforcement, HOLD/STOP and immutable audit.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-DEC-02"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-11",
+      "layer": "L5 (طرح‌ریزی)",
+      "componentFa": "موتور DMDU و Info-Gap",
+      "sysmlType": "Activity",
+      "specificationFa": "تولید ماتریس سناریوی چهارربعی تحت عدم‌قطعیت عمیق",
+      "sourceComplianceStandard": "Rand DMDU Protocol",
+      "sourceVerificationMethod": "Robustness Sweep",
+      "sourceStatus": "Validated",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Nonviolent aggregate economic/infrastructure policy and resilience modelling; document assumptions and uncertainty.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-PLN-01"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-12",
+      "layer": "L6 (شبیه‌سازی)",
+      "componentFa": "دوقلوی دیجیتال ۵ لایه",
+      "sysmlType": "Block",
+      "specificationFa": "شبیه‌سازی میدان-میانگین اقتصاد با ۱۰۰ هزار عامل هوشمند",
+      "sourceComplianceStandard": "Mean-Field PDE Spec",
+      "sourceVerificationMethod": "MAPE Convergence Test",
+      "sourceStatus": "Validated",
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Nonviolent aggregate economic/infrastructure policy and resilience modelling; document assumptions and uncertainty.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-SIM-03"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    },
+    {
+      "id": "REC-13",
+      "layer": "L7 (فرماندهی)",
+      "componentFa": "سلول‌های ۱۴ گانه Mosaic C2",
+      "sysmlType": "Allocation",
+      "specificationFa": "ساختار توزیع‌شده با قابلیت خودترمیم و واگذاری اختیار به لبه",
+      "sourceComplianceStandard": "JADC2 Architecture",
+      "sourceVerificationMethod": "Node Failure Drill",
+      "sourceStatus": "Active",
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human-authorized workflow/status support with policy enforcement, HOLD/STOP and immutable audit.",
+      "candidateArchitectureReferences": [
+        "KAFIL-SVC-OPS-01"
+      ],
+      "verificationEvidenceStatus": "UNVERIFIED_SOURCE_CLAIM",
+      "note": "Legacy status 'Validated' is copied as a source field only; no underlying test evidence was independently reviewed."
+    }
+  ],
+  "interpretation": "This register preserves legacy ontology and engineering-record fields. Throughput, latency, online/optimized/secure/validated statuses and claimed test methods are not current measurements or independently verified evidence. Implementation boundaries constrain the records to lawful and privacy-preserving platform functions."
+}
