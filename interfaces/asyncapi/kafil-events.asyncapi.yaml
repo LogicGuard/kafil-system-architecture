@@ -84,6 +84,43 @@ channels:
     messages:
       IncidentDeclared:
         $ref: '#/components/messages/IncidentDeclared'
+
+  edgeNodeStatus:
+    address: kafil.edge.node-status
+    messages:
+      EdgeNodeStatus:
+        $ref: '#/components/messages/EdgeNodeStatus'
+  edgeNodeAttested:
+    address: kafil.edge.node-attested
+    messages:
+      EdgeNodeAttested:
+        $ref: '#/components/messages/EdgeNodeAttested'
+  edgePolicyBundlePublished:
+    address: kafil.edge.policy-bundle-published
+    messages:
+      EdgePolicyBundlePublished:
+        $ref: '#/components/messages/EdgePolicyBundlePublished'
+  edgeModelReleaseApproved:
+    address: kafil.edge.model-release-approved
+    messages:
+      EdgeModelReleaseApproved:
+        $ref: '#/components/messages/EdgeModelReleaseApproved'
+  edgeInferenceResultPublished:
+    address: kafil.edge.inference-result-published
+    messages:
+      EdgeInferenceResultPublished:
+        $ref: '#/components/messages/EdgeInferenceResultPublished'
+  edgeSyncBatchReceived:
+    address: kafil.edge.sync-batch-received
+    messages:
+      EdgeSyncBatchReceived:
+        $ref: '#/components/messages/EdgeSyncBatchReceived'
+  edgeNodeQuarantined:
+    address: kafil.edge.node-quarantined
+    messages:
+      EdgeNodeQuarantined:
+        $ref: '#/components/messages/EdgeNodeQuarantined'
+
 operations:
   publishSourceRecordRegistered:
     action: send
@@ -163,6 +200,49 @@ operations:
       $ref: '#/channels/incidentDeclared'
     messages:
       - $ref: '#/channels/incidentDeclared/messages/IncidentDeclared'
+  publishEdgeNodeStatus:
+    action: send
+    channel:
+      $ref: '#/channels/edgeNodeStatus'
+    messages:
+      - $ref: '#/channels/edgeNodeStatus/messages/EdgeNodeStatus'
+  publishEdgeNodeAttested:
+    action: send
+    channel:
+      $ref: '#/channels/edgeNodeAttested'
+    messages:
+      - $ref: '#/channels/edgeNodeAttested/messages/EdgeNodeAttested'
+  publishEdgePolicyBundle:
+    action: send
+    channel:
+      $ref: '#/channels/edgePolicyBundlePublished'
+    messages:
+      - $ref: '#/channels/edgePolicyBundlePublished/messages/EdgePolicyBundlePublished'
+  publishEdgeModelReleaseApproved:
+    action: send
+    channel:
+      $ref: '#/channels/edgeModelReleaseApproved'
+    messages:
+      - $ref: '#/channels/edgeModelReleaseApproved/messages/EdgeModelReleaseApproved'
+  publishEdgeInferenceResult:
+    action: send
+    channel:
+      $ref: '#/channels/edgeInferenceResultPublished'
+    messages:
+      - $ref: '#/channels/edgeInferenceResultPublished/messages/EdgeInferenceResultPublished'
+  publishEdgeSyncBatchReceived:
+    action: send
+    channel:
+      $ref: '#/channels/edgeSyncBatchReceived'
+    messages:
+      - $ref: '#/channels/edgeSyncBatchReceived/messages/EdgeSyncBatchReceived'
+  publishEdgeNodeQuarantined:
+    action: send
+    channel:
+      $ref: '#/channels/edgeNodeQuarantined'
+    messages:
+      - $ref: '#/channels/edgeNodeQuarantined/messages/EdgeNodeQuarantined'
+
 components:
   messages:
     SourceRecordRegistered:
@@ -240,6 +320,42 @@ components:
       title: Operational alert resolved.
       payload:
         $ref: '../json-schema/event-envelope.schema.json'
+    EdgeNodeStatus:
+      name: EdgeNodeStatus
+      title: Authenticated Edge node status and posture update.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    EdgeNodeAttested:
+      name: EdgeNodeAttested
+      title: Edge node attestation result.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    EdgePolicyBundlePublished:
+      name: EdgePolicyBundlePublished
+      title: Centrally signed Edge policy bundle published.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    EdgeModelReleaseApproved:
+      name: EdgeModelReleaseApproved
+      title: Centrally approved model release is eligible for staged Edge rollout.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    EdgeInferenceResultPublished:
+      name: EdgeInferenceResultPublished
+      title: Advisory Edge inference result published with provenance and uncertainty.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    EdgeSyncBatchReceived:
+      name: EdgeSyncBatchReceived
+      title: Signed Edge synchronization batch durably received.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+    EdgeNodeQuarantined:
+      name: EdgeNodeQuarantined
+      title: Edge node entered central or locally enforced quarantine.
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+
     IncidentDeclared:
       name: IncidentDeclared
       title: Governed operational incident declared.
