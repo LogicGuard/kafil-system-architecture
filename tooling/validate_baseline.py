@@ -234,6 +234,8 @@ def main() -> int:
         "sysml/07-verification/01_Verification_Cases.sysml",
         "sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml",
         "sysml/09-edge/01_Edge_Intelligence_Architecture.sysml",
+        "sysml/09-edge/02_Edge_Site_Qualification_And_Hardware.sysml",
+        "sysml/07-verification/02_Edge_Verification_Cases.sysml",
     ]
     sysml_sources = {p: read_text(p) for p in sysml_paths}
     structure = sysml_sources["sysml/02-structure/01_Functional_Architecture.sysml"]
@@ -244,6 +246,8 @@ def main() -> int:
     verify = sysml_sources["sysml/07-verification/01_Verification_Cases.sysml"]
     deployment = sysml_sources["sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml"]
     edge_arch = sysml_sources["sysml/09-edge/01_Edge_Intelligence_Architecture.sysml"]
+    edge_site_model = sysml_sources["sysml/09-edge/02_Edge_Site_Qualification_And_Hardware.sysml"]
+    edge_verify = sysml_sources["sysml/07-verification/02_Edge_Verification_Cases.sysml"]
     check(len(re.findall(r"part\s+def\s+KAFIL_MOD_", structure)) == 69,
           "Functional SysML model must define 69 canonical module part types")
     check("part f0 : F0_Common_Data_Fabric;" in structure, "F0 part missing from functional model")
@@ -275,6 +279,12 @@ def main() -> int:
           "On-premises deployment SysML model is missing site or worker pool definitions")
     check(all(name in deployment for name in ["ExternalIntegrationZone", "EdgeDmzZone", "ManagementZone", "ApplicationZone", "DataZone", "AiMlComputeZone", "ObservabilityZone", "BackupRecoveryZone"]),
           "On-prem deployment model must define all eight logical zones")
+    check("KAFIL_QualifiedEdgeSite" in edge_site_model and "KAFIL_EdgeRootOfTrust" in edge_site_model,
+          "Edge site model must define qualified site and root-of-trust types")
+    check(len(re.findall(r"verification\\s+def\\s+", edge_verify)) == 8,
+          "Expected eight SysML Edge verification cases")
+    check(len(re.findall(r"verify\\s+[A-Za-z_][A-Za-z0-9_]*\\s*;", edge_verify)) == 16,
+          "Expected 16 Edge requirement verification links")
     check("KAFIL_EdgeNode" in edge_arch and "KAFIL_CentralEdgeManagement" in edge_arch,
           "Edge SysML model must define central management and Edge node")
     check(len(re.findall(r"state\s+def\s+KAFIL_Edge", edge_arch)) == 2,
