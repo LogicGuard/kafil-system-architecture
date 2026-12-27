@@ -1,0 +1,71 @@
+# Candidate Service Dependency and Data Ownership Matrix
+
+- Document ID: `KAFIL-ARCH-SVC-0002`
+- Version: 0.1.0
+- Status: Proposed operating profiles; no runtime service is approved
+
+## 1. Interpretation
+
+This matrix adds data and event ownership to the candidate microservice decomposition. Every row is a candidate boundary. Aggregate roots, dependencies, and event names are design proposals, not deployed contracts.
+
+## 2. Candidate service profiles
+
+| Service | Context | Layer | Aggregate roots | Produces | Candidate dependencies |
+|---|---|---|---|---|---|
+| `KAFIL-SVC-COL-01` Source Intake & Registration | BC-COL | L1 | SourceRecord | SourceRecordRegistered, IngestionCompleted | external approved source adapters |
+| `KAFIL-SVC-COL-02` Trade & Economic Observation | BC-COL | L1 | ObservationBatch | ObservationBatchPublished | approved economic and trade datasets |
+| `KAFIL-SVC-FUS-01` Entity & Record Resolution | BC-FUS | L2 | EntityRecord | EntitySnapshotPublished | FUS-05 |
+| `KAFIL-SVC-FUS-02` Graph & Temporal Fusion | BC-FUS | L2 | GraphProjection | GraphProjectionPublished | FUS-01, FUS-05 |
+| `KAFIL-SVC-FUS-03` Trade Flow Analysis | BC-FUS | L2 | TradeFlowBalance | TradeFlowReconciled | COL-02, FUS-05 |
+| `KAFIL-SVC-FUS-04` Multimodal Fusion | BC-FUS | L2 | MultimodalObservation | FusionResultPublished | COL-01, COL-02, FUS-05 |
+| `KAFIL-SVC-FUS-05` Evidence & Lineage | BC-FUS | L2 | EvidencePackage | EvidencePackagePublished | FUS-01, FUS-02, FUS-03, FUS-04 |
+| `KAFIL-SVC-KNW-01` Hypothesis & Causal Analysis | BC-KNW | L3 | AnalysisCase | AnalysisPackagePublished | FUS-05, FUS-01 |
+| `KAFIL-SVC-KNW-02` Pattern & Trend Knowledge | BC-KNW | L3 | PatternRecord | KnowledgeProductPublished | FUS-05, KNW-01 |
+| `KAFIL-SVC-KNW-03` Systemic Risk & Resilience Analysis | BC-KNW | L3 | RiskAssessment | RiskAssessmentPublished | FUS-05, KNW-01, KNW-02 |
+| `KAFIL-SVC-DEC-01` Decision Case & Workbench | BC-DEC | L4 | DecisionCase | DecisionCaseOpened, DecisionReviewCompleted | KNW-01, KNW-03, OPS-02 |
+| `KAFIL-SVC-DEC-02` Option Evaluation & Risk | BC-DEC | L4 | OptionSet | OptionsEvaluated | KNW-01, KNW-03, OPS-02 |
+| `KAFIL-SVC-DEC-03` Decision Explainability | BC-DEC | L4 | ExplanationPackage | ExplanationPublished | FUS-05, KNW-01, DEC-02 |
+| `KAFIL-SVC-DEC-04` Decision Record & Audit | BC-DEC | L4 | DecisionRecord | DecisionRecorded, DecisionRecordCorrected | DEC-01, OPS-02, OPS-04 |
+| `KAFIL-SVC-PLN-01` Scenario & Robust Planning | BC-PLN | L5 | ScenarioSet | ScenarioSetPublished, PlanEvaluated | DEC-04, SIM-01, SIM-02, SIM-03, SIM-04 |
+| `KAFIL-SVC-PLN-02` Resource & Timeline Planning | BC-PLN | L5 | ResourcePlan | PlanSchedulePublished | PLN-01 |
+| `KAFIL-SVC-SIM-01` Digital Twin & Calibration | BC-SIM | L6 | ModelVersion | ModelVersionPublished, ModelCalibrated | PLN-01, OPS-02, F0-SCHEMA |
+| `KAFIL-SVC-SIM-02` Impact & Counterfactual Simulation | BC-SIM | L6 | SimulationRun | SimulationCompleted, SimulationResultPublished | SIM-01, PLN-01, F0-EVENT |
+| `KAFIL-SVC-SIM-03` Economic System Simulation | BC-SIM | L6 | EconomicModelRun | EconomicSimulationCompleted | SIM-01, PLN-01, F0-EVENT |
+| `KAFIL-SVC-SIM-04` Network & Strategic Scenario Analysis | BC-SIM | L6 | NetworkScenario | NetworkScenarioCompleted | SIM-01, PLN-01, F0-EVENT |
+| `KAFIL-SVC-SIM-05` Multi-Agent Simulation Sandbox | BC-SIM | L6 | SimulationExperiment | AgentExperimentCompleted | SIM-01, PLN-01, F0-EVENT |
+| `KAFIL-SVC-OPS-01` Workflow Coordination | BC-OPS | L7 | WorkflowInstance | WorkflowStateChanged, ExerciseCompleted | DEC-01, DEC-04, OPS-02, OPS-04 |
+| `KAFIL-SVC-OPS-02` Policy & Guardrail Runtime | BC-OPS | L7 | PolicyBundle | PolicyDecisionRecorded | F0-IAM, F0-SCHEMA, F0-AUDIT |
+| `KAFIL-SVC-OPS-03` Operator Workspace | BC-OPS | L7 | WorkspaceView | WorkspaceStateUpdated | OPS-01, OPS-05, KNW-01, DEC-01, DEC-04 |
+| `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | OperationalRecord | OperationalRecordAppended, ReviewPublished | OPS-01, OPS-05, DEC-04, F0-AUDIT |
+| `KAFIL-SVC-OPS-05` Alert & Incident Management | BC-OPS | L7 | Alert | AlertRaised, AlertResolved, IncidentDeclared, IncidentClosed | OPS-01, OPS-04, F0-OBS |
+
+## 3. Ownership and dependency constraints
+
+1. A service may write only its own aggregate roots.
+2. F0 services provide integration, schema, identity, lineage, audit and observability functions; they do not own all domain facts.
+3. Consumers use typed APIs, events or published data products, not direct writes to another service's persistence.
+4. Event names in this matrix are logical contract names; physical topics, partitions and retention are TBD.
+5. Candidate dependency edges require failure-mode, latency, authorization and contract review.
+6. Cross-context calls that become chatty should be redesigned around published immutable data products or asynchronous processing.
+7. Service ownership, criticality, SLO and recovery profiles are TBD—not inferred from functional layer.
+
+## 4. F0 capability profiles
+
+The eight F0 candidates are cross-cutting infrastructure capabilities. Their responsibility and state ownership are recorded separately in `candidate-service-operating-profiles.json`.
+
+## 5. Required approval fields per service
+
+A service cannot be approved until its profile declares:
+- domain and technical owner;
+- authoritative write model and aggregate invariants;
+- API and event schemas with version compatibility;
+- authentication, authorization and data-classification policy;
+- deployment profile and resource boundary;
+- SLI/SLO, error budget and load model;
+- dependency failure behavior and recovery objective;
+- runbook, on-call route and evidence retention;
+- implementation gate and legal/privacy review.
+
+## 6. Cross-service data consistency
+
+Use outbox/inbox or equivalent reliable publication where persistence and event emission must be atomic. Consumers are idempotent and replay-safe. State-changing commands use the owning service API and optimistic version checks. A service does not rely on global transaction semantics.
