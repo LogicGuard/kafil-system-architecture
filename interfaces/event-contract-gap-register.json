@@ -1,6 +1,6 @@
 {
   "registerId": "KAFIL-IF-EVENT-COVERAGE-GAP-0001",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "PROPOSED_CONTRACT_COVERAGE_BASELINE",
   "baseline": {
     "asyncApiVersion": "3.0.0",
@@ -29,7 +29,7 @@
       "EdgeSyncBatchReceived",
       "EdgeNodeQuarantined"
     ],
-    "candidateServiceProfiles": 26,
+    "candidateServiceProfiles": 28,
     "distinctServiceProducedEventNames": 37,
     "serviceProducedEventsMappedToAsyncApi": 11,
     "serviceProducedEventsNotInAsyncApi": 26,
@@ -166,12 +166,24 @@
     "Every event must identify one authoritative producer, domain fact semantics, aggregate/version, consumers, classification and purpose.",
     "Commands and requests must be distinguished from facts that have already occurred.",
     "AsyncAPI remains the interface contract source; this register reports coverage and ownership gaps only.",
-    "Edge messages remain a separate domain of Edge control-plane and node lifecycle events."
+    "Edge messages remain a separate domain of Edge control-plane and node lifecycle events.",
+    "A candidate event from a RESTRICTED_REDESIGN producer is not an authorized integration contract for ALLOWED_WITH_GUARDS consumers."
   ],
   "nextActions": [
     "Assign authoritative producers for DecisionContextApproved and SimulationRequested.",
     "Review 26 unmapped service-produced names and merge only semantically equivalent events.",
     "Resolve event-vs-command semantics for SimulationRequested.",
-    "Define payload schemas, compatibility, ordering keys, retention and consumer contract tests only after ownership approval."
+    "Define payload schemas, compatibility, ordering keys, retention and consumer contract tests only after ownership approval.",
+    "Resolve the held EntitySnapshotPublished producer/consumer gap; do not infer an ESV producer from FUS-01 or FUS-06."
+  ],
+  "restrictedProducerEvents": [
+    {
+      "event": "EntitySnapshotPublished",
+      "producerCandidate": "KAFIL-SVC-FUS-01",
+      "producerGate": "RESTRICTED_REDESIGN",
+      "authorizedConsumerProfiles": [],
+      "status": "CANDIDATE_EVENT_HELD_NO_AUTHORIZED_CONSUMER",
+      "note": "The AsyncAPI channel and candidate name are retained for traceability. No allowed service profile may consume this event until the producer boundary and lawful data scope are separately approved."
+    }
   ]
 }
