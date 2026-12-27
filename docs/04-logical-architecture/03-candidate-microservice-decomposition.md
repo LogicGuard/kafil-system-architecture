@@ -14,11 +14,13 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 |---|---|---|---|---|
 | `KAFIL-SVC-COL-01` Source Intake & Registration | BC-COL | L1 | M1, M1-A, M1-B, M1-C, M1-I, M1-J, M1-K | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-COL-02` Trade & Economic Observation | BC-COL | L1 | M1-D, M1-E, M1-F, M1-G, M1-H | `RESTRICTED_REDESIGN` |
-| `KAFIL-SVC-FUS-01` Entity & Record Resolution | BC-FUS | L2 | M2-D | `RESTRICTED_REDESIGN` |
-| `KAFIL-SVC-FUS-02` Graph & Temporal Fusion | BC-FUS | L2 | M2, M2-A, M2-C, M2-E, M2-F | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-FUS-01` Entity & Record Resolution — Restricted Source Trace | BC-FUS | L2 | M2-D | `RESTRICTED_REDESIGN` |
+| `KAFIL-SVC-FUS-02` Restricted Graph/Risk Scope — Source Trace Only | BC-FUS | L2 | M2-A, M2-F | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-FUS-03` Trade Flow Analysis | BC-FUS | L2 | M2-B | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-FUS-04` Multimodal Fusion | BC-FUS | L2 | M4, M2-G | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-FUS-05` Evidence & Lineage | BC-FUS | L2 | M2-H | `ALLOWED_WITH_GUARDS` |
+| `KAFIL-SVC-FUS-06` Aggregate Network & Temporal Projection | BC-FUS | L2 | M2, M2-E | `ALLOWED_WITH_GUARDS` |
+| `KAFIL-SVC-FUS-07` Payment Rail Capacity & Resilience Analytics | BC-FUS | L2 | M2-C | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-KNW-01` Hypothesis & Causal Analysis | BC-KNW | L3 | M3-A, M3-B, M3-J | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-KNW-02` Pattern & Trend Knowledge | BC-KNW | L3 | M3-C, M3-D, M3-I | `RESTRICTED_REDESIGN` |
 | `KAFIL-SVC-KNW-03` Systemic Risk & Resilience Analysis | BC-KNW | L3 | M3-E, M3-F, M3-G, M3-H | `RESTRICTED_REDESIGN` |
@@ -39,7 +41,7 @@ The 69 source modules are functional catalogue units. They are not 69 deployable
 | `KAFIL-SVC-OPS-04` Operational Audit & Review | BC-OPS | L7 | M7-G, M7-I | `ALLOWED_WITH_GUARDS` |
 | `KAFIL-SVC-OPS-05` Alert & Incident Management | BC-OPS | L7 | M7-H | `RESTRICTED_REDESIGN` |
 
-**Coverage:** 68 of 69 source modules are mapped to 26 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
+**Coverage:** 68 of 69 source modules are mapped to 28 candidate services. `L7::M7-D` is retained in the source catalogue and explicitly excluded from operational service decomposition. F0 cross-cutting capabilities are listed separately and do not increase the 69-module count.
 
 ## 3. Cross-cutting F0 service candidates
 
