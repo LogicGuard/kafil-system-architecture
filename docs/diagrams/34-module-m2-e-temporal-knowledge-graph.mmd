@@ -1,0 +1,13 @@
+%% DGM-034 — M2-E Temporal Domain Knowledge Graph
+%% Status: Proposed guarded module design; no technology selection or implementation.
+flowchart LR
+  SRC["Approved Domain Fact"] --> TIME["M2E-C02 Temporal Semantics"]
+  TIME --> GRAPH["M2E-C03 Typed Domain Graph"]
+  GRAPH --> LINEAGE["M2E-C04 Lineage / Contradiction"]
+  LINEAGE --> PUB["M2E-C05 Temporal Snapshot"]
+  PUB --> L3["F0 → L3"]
+  LIMIT["No person graph; preserve valid/observed/ingest times separately."]
+  LIMIT -.-> GRAPH
+classDef work fill:#eaf4f2,stroke:#167c75,color:#163e3a;
+classDef control fill:#f1eef8,stroke:#71628e,color:#3a3150;
+classDef guard fill:#fff3df,stroke:#b98532,color:#553b16,stroke-dasharray:4 3;
