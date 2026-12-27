@@ -281,9 +281,9 @@ def main() -> int:
           "On-prem deployment model must define all eight logical zones")
     check("KAFIL_QualifiedEdgeSite" in edge_site_model and "KAFIL_EdgeRootOfTrust" in edge_site_model,
           "Edge site model must define qualified site and root-of-trust types")
-    check(len(re.findall(r"verification\\s+def\\s+", edge_verify)) == 8,
+    check(len(re.findall(r"verification\s+def\s+", edge_verify)) == 8,
           "Expected eight SysML Edge verification cases")
-    check(len(re.findall(r"verify\\s+[A-Za-z_][A-Za-z0-9_]*\\s*;", edge_verify)) == 16,
+    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", edge_verify)) == 16,
           "Expected 16 Edge requirement verification links")
     check("KAFIL_EdgeNode" in edge_arch and "KAFIL_CentralEdgeManagement" in edge_arch,
           "Edge SysML model must define central management and Edge node")
