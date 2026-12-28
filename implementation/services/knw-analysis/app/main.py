@@ -342,7 +342,9 @@ def case_to_output(session: Session, row: AnalysisCaseRow) -> dict[str, Any]:
                                   "modelVersionReference": h.model_version_reference,
                                   "reviewState": h.review_state, "provenanceReference": f"analysis-case:{row.analysis_case_id}"} for h in hypotheses],
         "methodRunRequests": [{"methodRunId": x.method_run_id, "methodType": x.method_type,
-                               "executionStatus": x.execution_status} for x in runs],
+                               "executionStatus": x.execution_status, "profileStatus": x.profile_status,
+                               "modelApprovalStatus": x.model_approval_status,
+                               "datasetReadinessStatus": x.dataset_readiness_status} for x in runs],
     }
 
 
