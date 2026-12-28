@@ -1,10 +1,11 @@
 package KAFIL_KNW_Method_Lifecycle_State_Machines {
+    public import ScalarValues::*;
     public import KAFIL_KNW_Method_Governance_Contracts::*;
 
     // Method profiles are governed independently from model artifacts and run records.
     // Approval is purpose/classification/deployment-profile specific and never automatic.
     state def KAFIL_KNW_MethodProfileLifecycle {
-        entry state draft;
+        first start then draft;
         state technicalReview;
         state validationPending;
         state approvedForIntendedUse;
@@ -27,7 +28,7 @@ package KAFIL_KNW_Method_Lifecycle_State_Machines {
 
     // Only the approved profile/model/purpose tuple can pass the authorization gate.
     state def KAFIL_KNW_MethodRunLifecycle {
-        entry state requested;
+        first start then requested;
         state purposeAuthorized;
         state datasetReadinessAssessed;
         state methodProfileVerified;
