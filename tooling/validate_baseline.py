@@ -299,6 +299,17 @@ def main() -> int:
               "SYS-DOM-001 SysML structure package is missing from the manifest")
         check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
               "Registering a SysML package must not imply parser validation")
+        package_names = {x.get("package") for x in manifest.get("packages", [])}
+        external_sysml_dependencies = {"VerificationCases library"}
+        unresolved_manifest_dependencies = sorted({
+            dependency
+            for package in manifest.get("packages", [])
+            for dependency in package.get("dependsOn", [])
+            if dependency not in package_names and dependency not in external_sysml_dependencies
+        })
+        check(not unresolved_manifest_dependencies,
+              "SysML manifest contains unresolved package dependencies: " +
+              ", ".join(unresolved_manifest_dependencies))
         detailed = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-DOM-001"), {})
         check(detailed.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
               "SYS-DOM-001 must remain a proposed system-definition draft")
@@ -1042,6 +1053,8 @@ def main() -> int:
         "implementation/services/knw-analysis/tests/test_knw_analysis.py",
         "implementation/services/knw-analysis/tests/test_outbox_dispatcher.py",
         "implementation/services/knw-analysis/tests/test_postgres_outbox_concurrency.py",
+        "tooling/validate_sysml_with_jupyter.py",
+        ".github/workflows/sysml-v2-parser-validation.yml",
     ]
     for relative in knw_runtime_files:
         check((ROOT / relative).is_file(), f"KNW-01 implementation artifact missing: {relative}")
