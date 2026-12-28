@@ -16,16 +16,17 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 3. `KAFIL_Data_Contracts` — canonical data objects, API envelopes and domain events.
 4. `KAFIL_Domain_Model` — domain concepts including hypothesis, causal model, plan and workflow.
 5. `KAFIL_KNW_Analysis_Contracts` — AnalysisCase, HypothesisCandidate, CausalModelAssessment, CounterfactualAssessment and AnalysisPackage contracts.
-6. `KAFIL_Data_Persistence_Architecture` — context-owned write stores and F0/derived data platforms.
-7. `KAFIL_System_Decomposition` — proposed 3-partition / 15-logical-system candidate breakdown.
-8. `KAFIL_System_Requirements`, `KAFIL_Derived_Architecture_Requirements` and `KAFIL_Edge_Requirements`.
-9. `KAFIL_System_Context` — actors and external context.
-10. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings and API/event ports.
-11. `KAFIL_L1_Guarded_Module_Designs`, `KAFIL_L2_Guarded_Module_Designs` and `KAFIL_Knowledge_Analysis_Architecture`.
-12. `KAFIL_L2_Service_Realization` and `KAFIL_KNW_01_Service_Realization`.
-13. `KAFIL_Behavior_Architecture`, `KAFIL_KNW_Analysis_State_Machines` and the identity/governance/model lifecycle state-machine packages.
-14. `KAFIL_Verification_Architecture` and `KAFIL_Edge_Verification_Architecture`.
-15. `KAFIL_Deployment_Architecture`, `KAFIL_Edge_Intelligence_Architecture`, `KAFIL_Edge_Site_Qualification` and `KAFIL_Edge_Technology_Architecture`.
+6. `KAFIL_KNW_01_Requirements` — twelve engineering-derived KNW-01 requirements; separate from source requirements.
+7. `KAFIL_Data_Persistence_Architecture` — context-owned write stores and F0/derived data platforms.
+8. `KAFIL_System_Decomposition` — proposed 3-partition / 15-logical-system candidate breakdown.
+9. `KAFIL_System_Requirements`, `KAFIL_Derived_Architecture_Requirements` and `KAFIL_Edge_Requirements`.
+10. `KAFIL_System_Context` — actors and external context.
+11. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings and API/event ports.
+12. `KAFIL_L1_Guarded_Module_Designs`, `KAFIL_L2_Guarded_Module_Designs` and `KAFIL_Knowledge_Analysis_Architecture`.
+13. `KAFIL_L2_Service_Realization` and `KAFIL_KNW_01_Service_Realization`.
+14. `KAFIL_Behavior_Architecture`, `KAFIL_KNW_Analysis_State_Machines` and the identity/governance/model lifecycle state-machine packages.
+15. `KAFIL_Verification_Architecture`, `KAFIL_KNW_01_Verification_Architecture` and `KAFIL_Edge_Verification_Architecture`.
+16. `KAFIL_Deployment_Architecture`, `KAFIL_Edge_Intelligence_Architecture`, `KAFIL_Edge_Site_Qualification` and `KAFIL_Edge_Technology_Architecture`.
 
 The exact package/import resolution must be validated with a conformant parser. See `model-manifest.json`. The current recommended parser candidate and version-pinning process are documented in [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
 
