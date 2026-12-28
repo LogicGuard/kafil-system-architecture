@@ -1,21 +1,14 @@
-# KAFIL L3 Module Internal Design Drafts
+# L3 — Knowledge & Analytical Products
 
-Only modules whose source gate permits guarded analytical use are included. These drafts do not authorize production implementation or relax source restrictions.
+Six gate-eligible analytical modules: M3-A/M3-B/M3-J and M3-C/M3-I, plus M3-H authorized defensive-only. Restricted modules remain source-trace-only.
 
-| Source ID | Canonical module ID | Module | Design document | Status |
+| Source ID | Canonical module | Gate | Design sheet | Status |
 |---|---|---|---|---|
-| M3-A | `KAFIL-MOD-L3-001` | Hypothesis Generator | [KAFIL-MOD-L3-001-M3-A.md](KAFIL-MOD-L3-001-M3-A.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
-| M3-B | `KAFIL-MOD-L3-002` | Causal Engine | [KAFIL-MOD-L3-002-M3-B.md](KAFIL-MOD-L3-002-M3-B.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
-| M3-J | `KAFIL-MOD-L3-010` | Counterfactual Reasoner | [KAFIL-MOD-L3-010-M3-J.md](KAFIL-MOD-L3-010-M3-J.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| `M3-A` | `KAFIL-MOD-L3-001` | ALLOWED_WITH_GUARDS | [Open](KAFIL-MOD-L3-001-M3-A.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| `M3-B` | `KAFIL-MOD-L3-002` | ALLOWED_WITH_GUARDS | [Open](KAFIL-MOD-L3-002-M3-B.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| `M3-C` | `KAFIL-MOD-L3-003` | ALLOWED_WITH_GUARDS | [Open](KAFIL-MOD-L3-003-M3-C.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| `M3-H` | `KAFIL-MOD-L3-008` | AUTHORIZED_DEFENSIVE_ONLY | [Open](KAFIL-MOD-L3-008-M3-H.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| `M3-I` | `KAFIL-MOD-L3-009` | ALLOWED_WITH_GUARDS | [Open](KAFIL-MOD-L3-009-M3-I.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| `M3-J` | `KAFIL-MOD-L3-010` | ALLOWED_WITH_GUARDS | [Open](KAFIL-MOD-L3-010-M3-J.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
 
-## Scope controls
-
-- M3-A produces evidence-grounded, falsifiable candidates; LLM output is not fact or authority.
-- M3-B must disclose assumptions, confounding, graph equivalence, stability and identifiability.
-- M3-J evaluates only declared, identified aggregate estimands using reviewed causal models.
-- Personal profiling, adversarial targeting, evasion playbooks and harmful operational optimization are excluded.
-- M3-J detailed source I/O was not recovered; all interface details in its design are engineering-derived proposals.
-- Source/legacy field conflicts are preserved in the 69-module enriched catalogue.
-- All APIs, schemas, storage, methods, deployment and performance targets remain unapproved/unselected until review.
-
-The remaining L3 modules are not implicitly designed by these three drafts. M3-D/M3-E/M3-F/M3-G remain restricted source trace only; M3-H remains authorized defensive-only; M3-C and M3-I remain separate guarded candidates awaiting their own designs.
+All documents remain proposals; technology NOT_SELECTED; verification NOT_RUN.
