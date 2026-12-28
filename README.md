@@ -47,16 +47,16 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 ### Application, domain and data architecture
 - 38 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
 - Eight F0 cross-cutting service candidates are tracked separately. F0 now has a proposed six-component internal architecture, 12 logical interface classes and a source-to-canonical crosswalk preserving the 2 / 7 / 8 source variants; no F0 technology or service deployment boundary is selected.
-- 15 legacy context-level aggregate roots are preserved, with three separate cross-cutting governance candidates and one read-only ESV data product.
+- 15 legacy context-level aggregate roots are preserved, with four separate cross-cutting governance candidates and one read-only ESV data product.
 - A separate 38-service ownership reconciliation classifies 16 aggregate-root candidates, 14 read-model/data-product reviews, eight restricted source-trace placeholders and zero service-level ownership conflicts; PolicyBundle is a SYS-PLT-003 governance product; none is approved merely by appearing in a candidate profile.
 - Candidate operating profiles define service-level ownership, logical events and dependencies; organizational owner, persistence, criticality and SLO remain TBD.
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
 ### Interfaces and integration
 - 38 draft JSON Schemas.
-- OpenAPI 3.1 logical API contract: 31 paths.
-- AsyncAPI 3.0 logical event contract: 20 channels (13 domain messages + 7 Edge messages).
-- Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a candidate-service producer mapping.
+- OpenAPI 3.1 logical API contract: 41 paths.
+- AsyncAPI 3.0 logical event contract: 21 channels (14 domain messages + 7 Edge messages).
+- Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a service producer mapping; PolicyBundlePublished has a separate system-level GOV-C10 publisher candidate; four domain messages remain without any producer assignment.
 - Central–Edge interface control and seven Edge event families are included.
 - All API paths and event addresses are logical drafts; no endpoint or broker topic is provisioned.
 - Dedicated OpenAPI/AsyncAPI conformance validators and provider/consumer contract test fixtures remain pending.
@@ -118,7 +118,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - `docs/09-operational-architecture/` — governed workflows, service operations, incident, on-call and Edge runbooks
 - `docs/10-verification-validation/` — system V&V, quality attributes, SLOs and Edge test campaign
 - `docs/diagrams/` — 37 curated Mermaid architecture views
-- `interfaces/` — 30 JSON Schema drafts, OpenAPI and AsyncAPI contracts
+- `interfaces/` — 39 JSON Schema drafts, OpenAPI and AsyncAPI contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service/Edge crosswalks
 - `requirements/` — system, derived architecture and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
