@@ -218,7 +218,7 @@ def test_review_publication_requires_separate_human_authority_and_exact_version(
         same_author = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/review-decisions",
             json={**review, "reviewerIdentityReference": "analyst-01"},
-            headers={**ANALYST, "Idempotency-Key": "idem-review-author"},
+            headers={**ANALYST, "X-KAFIL-Scopes": ANALYST["X-KAFIL-Scopes"] + " analysis-case:review", "Idempotency-Key": "idem-review-author"},
         )
         assert same_author.status_code == 403
 
