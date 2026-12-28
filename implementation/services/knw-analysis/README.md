@@ -10,7 +10,7 @@ Implements the KNW-01 case/evidence-reference/hypothesis/review/publication cont
 - Bind immutable FUS-05 EvidencePackage references by package ID, version, manifest digest and integrity receipt reference. The slice stores references only; it does not ingest raw evidence payloads.
 - Evidence verification adapter is fail-closed by default. Without a configured FUS-05 verifier, cases enter HOLD and cannot accept hypotheses or publish.
 - Add analyst-authored HypothesisCandidate with falsifiable implication, supporting and contradicting references, assumptions and limitations.
-- Record method-run requests without executing any model or statistical algorithm.
+- Record method-run requests only for one of the six registered profile IDs and exact catalog version. Persist profile status (`PROPOSED_NOT_APPROVED`), model approval status (`UNVERIFIED_BY_SYS_PLT_004`) and dataset-readiness status (`REFERENCE_ONLY_NOT_ASSESSED`) separately. No model or statistical algorithm is executed.
 - Submit case for human review, enforce author/reviewer separation and exact aggregate-version review.
 - On approved publication only, persist immutable AnalysisPackage and AnalysisPackagePublished transactional outbox event in one database transaction.
 - PostgreSQL runtime target and SQLite tests; Alembic initial migration; idempotency keys and aggregate-version checks.
@@ -37,7 +37,7 @@ API docs: /docs. Database schema creation is for local/test use only; production
 
 - X-KAFIL-* gateway headers are prototype context claims, not cryptographic authentication. Production ingress must strip caller-supplied copies, validate identity and authority and inject verified context over a private authenticated service network.
 - The EvidenceVerifier callback defaults to DENY. A trusted FUS-05 adapter must verify exact package version, digest, integrity receipt, purpose and retention status before analysis or publication.
-- Method profile/model approval is not integrated with SYS-PLT-004. Method-run requests are recorded but are never executed by this prototype.
+- Method profile and dataset-readiness requests are recorded but not independently verified. SYS-PLT-004 model/profile approval and a trusted readiness-validation adapter are not integrated; requests remain explicitly non-executable.
 - No LLM, embedding, causal-discovery, counterfactual or agent runtime is included.
 - No broker dispatcher exists. The outbox is the durable handoff point; delivery must be at-least-once and consumers idempotent.
 - No direct cross-context database writes, external actions or actuation endpoints exist.
