@@ -31,3 +31,6 @@
 - Consequential decisions remain human-authorized, policy-checked and auditable.
 - The 15 logical systems in LA-SYSDEC are candidates, not accepted system boundaries. The 69 source-module allocations are provisional traceability links by primary functional layer.
 - SYS-DOM-001 now has an 11-component logical design draft, 12 logical interfaces, and lifecycle/failure models; no technology or deployable service boundary is selected.
+
+| LA-SYS-PLT-002 | [systems/SYS-PLT-002-identity-access-trust.md](systems/SYS-PLT-002-identity-access-trust.md) | Proposed identity, workload/device trust, ABAC/PDP and revocation architecture |
+| LA-SYS-PLT-003 | [systems/SYS-PLT-003-governance-privacy-assurance.md](systems/SYS-PLT-003-governance-privacy-assurance.md) | Proposed policy, purpose, classification, privacy, retention and assurance architecture |
