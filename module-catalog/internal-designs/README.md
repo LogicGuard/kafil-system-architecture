@@ -17,3 +17,7 @@ All four drafts retain the source catalogue statement and the legacy architectur
 ## L2 module designs
 
 See [l2-README.md](l2-README.md) for seven guarded L2 module design drafts. These do not imply service approval or implementation. Three restricted L2 modules remain NOT_DESIGNED.
+
+## L3 module designs
+
+See [l3-README.md](l3-README.md) for three guarded L3 module design drafts (M3-A, M3-B and M3-J). Restricted modules remain source-trace only; M3-H remains authorized defensive-only. These drafts do not approve KNW-01 or deployment.
