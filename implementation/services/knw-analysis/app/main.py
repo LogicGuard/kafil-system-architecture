@@ -451,6 +451,37 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
         response.status_code = 201 if verified_all else 202
         return case_to_output(session, row)
 
+    @app.post("/v1/analysis-cases/{analysis_case_id}/revalidate-evidence", status_code=202, tags=["analysis-cases"])
+    def revalidate_evidence(
+        analysis_case_id: str,
+        idempotency_key: str = Header(alias="Idempotency-Key", min_length=8, max_length=256),
+        context: dict[str, Any] = Depends(authorization_context),
+        session: Session = Depends(get_session),
+    ) -> dict[str, Any]:
+        row = get_case(session, analysis_case_id)
+        authorize_case(context, row, "analysis-case:revalidate")
+        if row.created_by != str(context["principal"]):
+            raise HTTPException(status_code=403, detail="only the AnalysisCase owner may request evidence revalidation")
+        if row.lifecycle_state not in {"HOLD", "EVIDENCE_BOUND"}:
+            raise HTTPException(status_code=409, detail="evidence revalidation is not available in the current case state")
+        fingerprint = request_fingerprint({"analysisCaseId": analysis_case_id, "action": "REVALIDATE_EVIDENCE"})
+        replay = replay_idempotency(session, idempotency_key, fingerprint, "EvidenceRevalidation")
+        if replay:
+            return case_to_output(session, row)
+        verified = all_evidence_verified(session, app, analysis_case_id)
+        now = datetime.now(timezone.utc)
+        row.aggregate_version += 1
+        row.updated_at = now
+        if verified:
+            row.lifecycle_state = "EVIDENCE_BOUND"
+            row.hold_reason = None
+        else:
+            row.lifecycle_state = "HOLD"
+            row.hold_reason = "FUS-05 evidence authority/integrity verification remains unresolved"
+        store_idempotency(session, idempotency_key, fingerprint, "EvidenceRevalidation", analysis_case_id, now)
+        session.commit()
+        return case_to_output(session, row)
+
     @app.get("/v1/analysis-cases/{analysis_case_id}", tags=["analysis-cases"])
     def read_case(analysis_case_id: str, context: dict[str, Any] = Depends(authorization_context),
                   session: Session = Depends(get_session)) -> dict[str, Any]:
