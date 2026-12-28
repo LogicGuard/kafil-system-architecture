@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import DateTime, Float, Integer, JSON, String, Text, UniqueConstraint, create_engine, select
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, JSON, String, Text, UniqueConstraint, create_engine, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -43,7 +43,7 @@ class EvidenceBindingRow(Base):
     __table_args__ = (UniqueConstraint("analysis_case_id", "evidence_package_reference", "package_version",
                                       name="uq_case_evidence_version"),)
     binding_id: Mapped[str] = mapped_column(String(128), primary_key=True)
-    analysis_case_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    analysis_case_id: Mapped[str] = mapped_column(String(128), ForeignKey("analysis_cases.analysis_case_id"), nullable=False, index=True)
     evidence_package_reference: Mapped[str] = mapped_column(String(1024), nullable=False)
     package_version: Mapped[int] = mapped_column(Integer, nullable=False)
     manifest_digest: Mapped[str] = mapped_column(String(256), nullable=False)
@@ -58,13 +58,15 @@ class EvidenceBindingRow(Base):
 class HypothesisCandidateRow(Base):
     __tablename__ = "hypothesis_candidates"
     __table_args__ = (UniqueConstraint("analysis_case_id", "hypothesis_id", "version", name="uq_hypothesis_case_version"),)
-    hypothesis_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    hypothesis_record_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    hypothesis_id: Mapped[str] = mapped_column(String(128), nullable=False)
     analysis_case_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
     version: Mapped[int] = mapped_column(Integer, nullable=False)
     statement: Mapped[str] = mapped_column(Text, nullable=False)
     falsifiable_implication: Mapped[str] = mapped_column(Text, nullable=False)
     supporting_evidence_references: Mapped[list[str]] = mapped_column(JSON, nullable=False)
     contradicting_evidence_references: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    evidence_gaps: Mapped[list[str]] = mapped_column(JSON, nullable=False)
     assumptions: Mapped[list[str]] = mapped_column(JSON, nullable=False)
     alternative_explanations: Mapped[list[str]] = mapped_column(JSON, nullable=False)
     testability: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -72,6 +74,7 @@ class HypothesisCandidateRow(Base):
     confidence_description: Mapped[str] = mapped_column(Text, nullable=False)
     uncertainty_description: Mapped[str] = mapped_column(Text, nullable=False)
     method_version: Mapped[str] = mapped_column(String(128), nullable=False)
+    model_version_reference: Mapped[str | None] = mapped_column(String(512), nullable=True)
     review_state: Mapped[str] = mapped_column(String(64), nullable=False)
     created_by: Mapped[str] = mapped_column(String(256), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -110,7 +113,7 @@ class AnalysisPackageRow(Base):
     analysis_case_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
     package_version: Mapped[int] = mapped_column(Integer, nullable=False)
     reviewed_case_version: Mapped[int] = mapped_column(Integer, nullable=False)
-    review_decision_reference: Mapped[str] = mapped_column(String(128), nullable=False)
+    review_decision_reference: Mapped[str] = mapped_column(String(128), ForeignKey("review_decisions.review_decision_id"), nullable=False)
     approved_purpose: Mapped[str] = mapped_column(String(256), nullable=False)
     classification: Mapped[str] = mapped_column(String(128), nullable=False)
     retention_policy_reference: Mapped[str] = mapped_column(String(512), nullable=False)
@@ -180,6 +183,7 @@ class HypothesisCandidateInput(BaseModel):
     falsifiableImplication: str = Field(min_length=1, max_length=2000)
     supportingEvidenceReferences: list[str] = Field(min_length=1, max_length=100)
     contradictingEvidenceReferences: list[str] = Field(default_factory=list, max_length=100)
+    evidenceGaps: list[str] = Field(default_factory=list, max_length=100)
     assumptions: list[str] = Field(min_length=1, max_length=100)
     alternativeExplanations: list[str] = Field(default_factory=list, max_length=100)
     testability: str = Field(pattern=r"^(TESTABLE|PARTIALLY_TESTABLE|NOT_TESTABLE|INSUFFICIENT_EVIDENCE)$")
@@ -187,6 +191,7 @@ class HypothesisCandidateInput(BaseModel):
     confidenceDescription: str = Field(min_length=1, max_length=1000)
     uncertaintyDescription: str = Field(min_length=1, max_length=2000)
     methodVersion: str = Field(min_length=1, max_length=128)
+    modelVersionReference: str | None = Field(default=None, max_length=512)
 
 
 class MethodRunInput(BaseModel):
@@ -196,6 +201,19 @@ class MethodRunInput(BaseModel):
     modelVersionReference: str = Field(min_length=1, max_length=512)
     modelApprovalReference: str = Field(min_length=1, max_length=512)
     requestPayload: dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("requestPayload")
+    @classmethod
+    def limit_request_payload(cls, value: dict[str, Any]) -> dict[str, Any]:
+        allowed = {"datasetReference", "variableDictionaryReference", "causalQuestion", "causalModelAssessmentReference", "estimand", "timeWindow", "outcomeVariable", "contrast", "aggregateScope", "timeHorizon", "unit"}
+        if len(value) > 20 or not set(value) <= allowed:
+            raise ValueError("requestPayload contains unsupported keys")
+        for item in value.values():
+            if isinstance(item, str) and len(item) > 512:
+                raise ValueError("requestPayload string exceeds 512 characters")
+            if isinstance(item, dict) and (len(item) > 10 or any(not isinstance(v, (str, int, float, bool)) for v in item.values())):
+                raise ValueError("requestPayload nested values must be bounded scalar fields")
+        return value
 
 
 class ReviewDecisionInput(BaseModel):
@@ -384,6 +402,8 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
             existing = session.get(AnalysisCaseRow, replay)
             if existing is None:
                 raise HTTPException(status_code=409, detail="idempotency receipt references missing AnalysisCase")
+            if existing.created_by != str(context["principal"]) or existing.declared_purpose != context["purpose"]:
+                raise HTTPException(status_code=403, detail="idempotent AnalysisCase replay is not visible to this principal")
             response.status_code = 200
             return case_to_output(session, existing)
 
@@ -464,14 +484,17 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
             HypothesisCandidateRow.hypothesis_id == body.hypothesisId)).scalars().all()
         now, version = datetime.now(timezone.utc), max((x.version for x in versions), default=0) + 1
         candidate = HypothesisCandidateRow(
-            hypothesis_id=body.hypothesisId, analysis_case_id=analysis_case_id, version=version,
+            hypothesis_record_id=str(uuid4()), hypothesis_id=body.hypothesisId,
+            analysis_case_id=analysis_case_id, version=version,
             statement=body.statement, falsifiable_implication=body.falsifiableImplication,
             supporting_evidence_references=body.supportingEvidenceReferences,
             contradicting_evidence_references=body.contradictingEvidenceReferences,
-            assumptions=body.assumptions, alternative_explanations=body.alternativeExplanations,
+            evidence_gaps=body.evidenceGaps, assumptions=body.assumptions,
+            alternative_explanations=body.alternativeExplanations,
             testability=body.testability, evidence_coverage=body.evidenceCoverage,
             confidence_description=body.confidenceDescription, uncertainty_description=body.uncertaintyDescription,
-            method_version=body.methodVersion, review_state="PENDING_REVIEW",
+            method_version=body.methodVersion, model_version_reference=body.modelVersionReference,
+            review_state="PENDING_REVIEW",
             created_by=str(context["principal"]), created_at=now,
         )
         try:
@@ -608,9 +631,9 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
                     "causalModelAssessmentReferences": [], "counterfactualAssessmentReferences": [],
                     "evidencePackageReferences": [evidence_key(b.evidence_package_reference, b.package_version) for b in bindings],
                     "methodVersionReferences": sorted({h.method_version for h in hypotheses}),
-                    "modelVersionReferences": [],
+                    "modelVersionReferences": sorted({h.model_version_reference for h in hypotheses if h.model_version_reference}),
                     "assumptions": sorted({a for h in hypotheses for a in h.assumptions}),
-                    "contradictionsAndEvidenceGaps": sorted({r for h in hypotheses for r in h.contradicting_evidence_references}),
+                    "contradictionsAndEvidenceGaps": sorted({r for h in hypotheses for r in h.contradicting_evidence_references + h.evidence_gaps}),
                     "confidenceSummary": "Analyst-authored description; not a calibrated probability.",
                     "uncertaintySummary": "See hypothesis-level uncertainty; no calibration claim is implied.",
                     "limitations": [
