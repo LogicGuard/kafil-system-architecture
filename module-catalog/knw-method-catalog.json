@@ -76,7 +76,16 @@
         "Autonomous factual publication",
         "Person or target profiling",
         "Adversarial or harmful action optimization"
-      ]
+      ],
+      "version": "0.1.0",
+      "intendedScopes": [
+        "aggregate_economic",
+        "enterprise_system",
+        "infrastructure_resilience",
+        "public_policy",
+        "service_resilience"
+      ],
+      "approvalReference": null
     },
     {
       "methodProfileId": "KNW-M3B-PC-001",
@@ -127,7 +136,16 @@
         "Treating an arbitrary DAG orientation as established truth",
         "Inferring a causal effect from adjacency alone",
         "Person-level targeting"
-      ]
+      ],
+      "version": "0.1.0",
+      "intendedScopes": [
+        "aggregate_economic",
+        "enterprise_system",
+        "infrastructure_resilience",
+        "public_policy",
+        "service_resilience"
+      ],
+      "approvalReference": null
     },
     {
       "methodProfileId": "KNW-M3B-FCI-001",
@@ -173,7 +191,16 @@
       "prohibitedUses": [
         "Claiming a unique graph when PAG leaves orientations unresolved",
         "Operational targeting or harmful optimization"
-      ]
+      ],
+      "version": "0.1.0",
+      "intendedScopes": [
+        "aggregate_economic",
+        "enterprise_system",
+        "infrastructure_resilience",
+        "public_policy",
+        "service_resilience"
+      ],
+      "approvalReference": null
     },
     {
       "methodProfileId": "KNW-M3B-GES-001",
@@ -219,7 +246,16 @@
       "prohibitedUses": [
         "Automatic orientation beyond equivalence evidence",
         "Action recommendation or actuation"
-      ]
+      ],
+      "version": "0.1.0",
+      "intendedScopes": [
+        "aggregate_economic",
+        "enterprise_system",
+        "infrastructure_resilience",
+        "public_policy",
+        "service_resilience"
+      ],
+      "approvalReference": null
     },
     {
       "methodProfileId": "KNW-M3J-GFORMULA-001",
@@ -269,7 +305,16 @@
         "Individual treatment or targeting decisions",
         "Coercive action optimization",
         "A numeric estimate when identification fails"
-      ]
+      ],
+      "version": "0.1.0",
+      "intendedScopes": [
+        "aggregate_economic",
+        "enterprise_system",
+        "infrastructure_resilience",
+        "public_policy",
+        "service_resilience"
+      ],
+      "approvalReference": null
     },
     {
       "methodProfileId": "KNW-M3J-DR-001",
@@ -317,7 +362,16 @@
         "Claiming robustness to all confounding or model error",
         "Individualized intervention recommendation",
         "Publishing numeric estimates after support failure"
-      ]
+      ],
+      "version": "0.1.0",
+      "intendedScopes": [
+        "aggregate_economic",
+        "enterprise_system",
+        "infrastructure_resilience",
+        "public_policy",
+        "service_resilience"
+      ],
+      "approvalReference": null
     }
   ],
   "releasePolicy": {
