@@ -65,4 +65,24 @@ package KAFIL_KNW_01_Requirements {
     // Requirement allocation and verification traceability is maintained in:
     // requirements/knw-01-derived-requirements.csv
     // traceability/knw-01-requirements-verification.csv
+
+    requirement def <'KNW-REQ-013'> MethodProfileAndIntendedUseApproval {
+        doc /* Each method run resolves an immutable method-profile version and exact SYS-PLT-004 model approval for the AnalysisCase purpose, classification and execution profile. */
+        subject knowledge : KAFIL_Platform;
+    }
+
+    requirement def <'KNW-REQ-014'> DatasetReadinessGate {
+        doc /* Each causal-discovery or counterfactual run binds a readiness assessment covering variable semantics, temporal ordering, sampling, missingness, measurement quality, selection bias, confounders, aggregation and minimum support. */
+        subject knowledge : KAFIL_Platform;
+    }
+
+    requirement def <'KNW-REQ-015'> CausalEquivalenceAndUncertaintyPreservation {
+        doc /* Causal-discovery results preserve graph representation, equivalence class, unresolved orientations, latent-confounding limits, method assumptions and stability; no unresolved edge is forced into a unique direction. */
+        subject knowledge : KAFIL_Platform;
+    }
+
+    requirement def <'KNW-REQ-016'> CounterfactualIdentificationAndSupportGate {
+        doc /* Numerical counterfactual estimates are withheld unless the exact aggregate estimand is identified and consistency, exchangeability, positivity/support, temporal and confounding diagnostics pass. */
+        subject knowledge : KAFIL_Platform;
+    }
 }
