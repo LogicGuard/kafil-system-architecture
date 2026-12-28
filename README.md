@@ -31,7 +31,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 17 top-level system requirements modelled and allocated to six SysML verification cases.
 - 52 general engineering-derived architecture requirements modelled separately from source requirements.
 - 16 engineering-derived Edge requirements modelled and allocated to eight SysML verification cases.
-- A separate KNW-01 increment adds 12 proposed engineering-derived requirements and 20 verification cases (all NOT_RUN); it does not inflate the existing 73-row digital thread.
+- A separate KNW-01 increment adds 16 proposed engineering-derived requirements and 28 verification cases (all NOT_RUN); it does not inflate the existing 73-row digital thread.
 - The existing unified requirement digital thread contains 85 rows: 17 system + 52 general derived + 16 Edge derived.
 - The legacy source code claims 90 requirements (50 IR + 40 OR), but all 90 fully expanded source statements have not been recovered. Eight explicit legacy requirement examples are recorded separately.
 - Source requirement totals are not inflated by engineering-derived requirements.
@@ -87,7 +87,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
 
 ### Architecture governance
-- Architecture issue register currently tracks 62 open issues, including OPEN-060 through OPEN-062 for dependency typing, L2 contract readiness and KNW-01 analytical validity.
+- Architecture issue register currently tracks 63 open issues, including OPEN-060 through OPEN-063 for dependency typing, L2 contract readiness, KNW-01 analytical validity and method governance.
 - ADR-006 through ADR-009 define proposed Edge decisions; they are not yet approved by the System Owner.
 - No production service, Edge site, hardware platform or numerical performance target is claimed as implemented or verified.
 
@@ -124,7 +124,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service/Edge crosswalks
 - `requirements/` — system, derived architecture and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
-- `sysml/` — 36 textual SysML v2 packages
+- `sysml/` — 38 textual SysML v2 packages
 - `traceability/` — requirement digital thread, service, Edge and SLO mappings
 - `tooling/` — static consistency and contract checks
 - `validation/` — architecture issue register, FMEA and test evidence registers
@@ -216,3 +216,5 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - [KNW-01 API draft](interfaces/openapi/knw-01-analysis.openapi.yaml) and [KNW-01 event contracts](interfaces/knw-01-event-contracts.json): logical contracts; not provisioned.
 - [KNW-01 derived requirements](requirements/knw-01-derived-requirements.csv) and [verification matrix](traceability/knw-01-requirements-verification.csv): proposed traceability, all tests NOT_RUN.
 - [SysML v2 Knowledge architecture](sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml), [contracts](sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml), [service realization](sysml/04-application/03_KNW_01_Service_Realization.sysml) and [lifecycle state machine](sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml): package status NOT_PARSER_VALIDATED.
+
+- [KNW method catalogue](module-catalog/knw-method-catalog.json): six proposed method profiles across M3-A/M3-B/M3-J, with assumptions, preconditions, validation controls, stop conditions and approval lifecycle.
