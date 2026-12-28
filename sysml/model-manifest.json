@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -275,6 +275,43 @@
         "KAFIL_Data_Contracts"
       ],
       "purpose": "Proposed service-level composition of FUS-03..FUS-07 from existing guarded L2 module designs; asynchronous event direction into FUS-05; no source feed, service approval or deployment implied."
+    },
+    {
+      "package": "KAFIL_KNW_Analysis_Contracts",
+      "path": "sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Logical AnalysisCase, HypothesisCandidate, CausalModelAssessment, CounterfactualAssessment, AnalysisPackage and publication decision contracts for the guarded KNW-01 service."
+    },
+    {
+      "package": "KAFIL_Knowledge_Analysis_Architecture",
+      "path": "sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_System_Decomposition",
+        "KAFIL_KNW_Analysis_Contracts"
+      ],
+      "purpose": "Proposed 12-component SYS-DOM-003 design and internal structures for guarded modules M3-A, M3-B and M3-J only."
+    },
+    {
+      "package": "KAFIL_KNW_01_Service_Realization",
+      "path": "sysml/04-application/03_KNW_01_Service_Realization.sysml",
+      "dependsOn": [
+        "KAFIL_Application_Architecture",
+        "KAFIL_Knowledge_Analysis_Architecture",
+        "KAFIL_KNW_Analysis_Contracts"
+      ],
+      "purpose": "Proposed KNW-01 service composition and FUS-05 evidence-event input / F0 analysis-publication event output."
+    },
+    {
+      "package": "KAFIL_KNW_Analysis_State_Machines",
+      "path": "sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml",
+      "dependsOn": [
+        "KAFIL_KNW_01_Service_Realization",
+        "KAFIL_KNW_Analysis_Contracts"
+      ],
+      "purpose": "Governed AnalysisCase lifecycle including explicit human publication approval, HOLD, quarantine, reject and terminal stop."
     }
   ],
   "notes": [
@@ -291,7 +328,8 @@
     "KAFIL_Identity_Trust_Architecture and KAFIL_Governance_Privacy_Assurance_Architecture are proposed logical structures for SYS-PLT-002/003. Identity provider, token/session service, SPIFFE issuer implementation, PDP engine, PKI/HSM and policy registry products remain unselected; no owner or operational authority is created by the model.",
     "Identity/gov schemas and SysML contracts are engineering-derived proposed contracts. They remain subject to policy-owner acceptance, interface compatibility review, test evidence and parser validation.",
     "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation.",
-    "KAFIL_L2_Service_Realization refines candidate BC-FUS service composition; source contracts, event channels and service approval remain pending."
+    "KAFIL_L2_Service_Realization refines candidate BC-FUS service composition; source contracts, event channels and service approval remain pending.",
+    "KAFIL_SYS_DOM_003_knowledge_analysis and KNW-01 design packages are proposed; detailed source I/O for M3-J was not recovered and is marked engineering-derived."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",
