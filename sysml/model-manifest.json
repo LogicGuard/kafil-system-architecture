@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -239,6 +239,32 @@
         "KAFIL_Governance_Privacy_Assurance_Architecture"
       ],
       "purpose": "Proposed principal lifecycle, workload credential lifecycle and governance policy bundle lifecycle state machines."
+    },
+    {
+      "package": "KAFIL_AI_ML_Model_Governance_Architecture",
+      "path": "sysml/02-structure/09_AI_ML_Model_Governance_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Identity_Governance_Contracts"
+      ],
+      "purpose": "Proposed 10-component SYS-PLT-004 model registration, lineage, reproducible build, evaluation, human risk approval, artifact signing, release, rollout and monitoring architecture."
+    },
+    {
+      "package": "KAFIL_AI_Model_Lifecycle_Contracts",
+      "path": "sysml/05-interfaces/05_AI_Model_Lifecycle_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_Identity_Governance_Contracts"
+      ],
+      "purpose": "Logical model registration, model card, build provenance, evaluation report, release request, signed release manifest, deployment approval and drift assessment types."
+    },
+    {
+      "package": "KAFIL_AI_Model_Lifecycle_State_Machines",
+      "path": "sysml/06-behavior/03_AI_Model_Lifecycle_State_Machines.sysml",
+      "dependsOn": [
+        "KAFIL_AI_ML_Model_Governance_Architecture",
+        "KAFIL_AI_Model_Lifecycle_Contracts"
+      ],
+      "purpose": "Proposed model release lifecycle with data, build, evaluation, security review, human approval, signing, central/Edge qualification, canary, activation, HOLD, quarantine, revocation and retirement."
     }
   ],
   "notes": [
@@ -253,7 +279,8 @@
     "KAFIL_Common_Data_Fabric_Architecture defines a proposed F0 internal logical decomposition; F0 source variants remain partially unresolved, ESV ownership is pending ADR-003, and SysML parser validation remains NOT_PARSER_VALIDATED.",
     "KAFIL_L2_Guarded_Module_Designs records proposed module structures only; seven L2 module sheets are drafts, not accepted or implemented. SysML parser validation remains NOT_PARSER_VALIDATED.",
     "KAFIL_Identity_Trust_Architecture and KAFIL_Governance_Privacy_Assurance_Architecture are proposed logical structures for SYS-PLT-002/003. Identity provider, token/session service, SPIFFE issuer implementation, PDP engine, PKI/HSM and policy registry products remain unselected; no owner or operational authority is created by the model.",
-    "Identity/gov schemas and SysML contracts are engineering-derived proposed contracts. They remain subject to policy-owner acceptance, interface compatibility review, test evidence and parser validation."
+    "Identity/gov schemas and SysML contracts are engineering-derived proposed contracts. They remain subject to policy-owner acceptance, interface compatibility review, test evidence and parser validation.",
+    "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",
