@@ -233,6 +233,14 @@ def main() -> int:
             check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" and
                       x.get("protocol_transport") == "NOT_SELECTED" for x in interfaces),
                   f"{system_id} interfaces must remain logical-only and transport-unselected")
+            if system_id == "KAFIL-SYS-PLT-004":
+                check(all(x.get("status") == "PROPOSED_LOGICAL_COMPONENT" and
+                          x.get("technology_status") == "NOT_SELECTED" and
+                          x.get("verification_status") == "NOT_VERIFIED" for x in components),
+                      "SYS-PLT-004 components must remain proposed, technology-unselected and unverified")
+                check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" and
+                          x.get("protocol_transport") == "NOT_SELECTED" for x in interfaces),
+                      "SYS-PLT-004 interfaces must remain logical-only and technology-unselected")
         plt002 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-002"), {})
         plt003 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-003"), {})
         plt004 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-004"), {})
