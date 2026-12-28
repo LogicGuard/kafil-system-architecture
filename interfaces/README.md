@@ -6,7 +6,7 @@ This directory contains logical interface contracts for the central KAFIL platfo
 
 - `openapi/kafil-platform.openapi.yaml` — proposed OpenAPI 3.1 synchronous REST API (31 logical paths).
 - `asyncapi/kafil-events.asyncapi.yaml` — proposed AsyncAPI 3.0 event catalogue (20 logical channels).
-- `json-schema/` — 54 versioned payload, data-product, governance, model, Edge and KNW-01 schemas.
+- `json-schema/` — 58 versioned payload, data-product, governance, model, Edge and KNW-01 schemas.
 
 ## Edge interface coverage
 
@@ -62,3 +62,5 @@ CI checks YAML syntax, basic OpenAPI/AsyncAPI structure and local JSON Schema re
 - `json-schema/knw-*.schema.json` — six KNW-01 contracts for AnalysisCase, HypothesisCandidate, CausalModelAssessment, CounterfactualAssessment, AnalysisPackage and event envelope.
 
 The KNW-01 API and event definitions remain logical drafts. Evidence notification does not autonomously start analysis. The event broker, channel names, identity claims, retention and consumer obligations remain unselected/unapproved.
+
+- `json-schema/knw-method-profile.schema.json`, `knw-dataset-readiness.schema.json`, `knw-causal-validation-report.schema.json`, and `knw-counterfactual-identification-report.schema.json` define proposed method governance and statistical validity contracts.
