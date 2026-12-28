@@ -61,3 +61,5 @@ Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and 
 ## Change control
 
 Breaking field or semantic changes require a major version and migration plan. Additive fields require compatibility testing against consumers. Contract owner and producer/consumer obligations must be approved before production use.
+
+- `policy-bundle-release-request.schema.json` — governance release request; only GOV-C10 may publish after approvals.
