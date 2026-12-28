@@ -1,6 +1,6 @@
 {
   "catalogueId": "KAFIL-SYSTEM-DECOMPOSITION-0001",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "PROPOSED_LOGICAL_SYSTEM_DECOMPOSITION",
   "date": "2026-12-27",
   "systemOfInterest": "KAFIL Platform",
@@ -422,35 +422,60 @@
         "CROSS_CUTTING"
       ],
       "maturity": "PROPOSED_CROSS_CUTTING_SYSTEM_CANDIDATE",
-      "mission": "Establish platform, user, service, device and workload identity trust and enforce scoped authentication/authorization decisions.",
+      "mission": "Establish trusted human, workload, service and device identities; evaluate scoped authentication and authorization context; issue, validate and revoke trust credentials through centrally governed authorities.",
       "includedResponsibilities": [
-        "Identity federation and lifecycle integration",
-        "Service/workload and device identity",
-        "Authentication and authorization enforcement integration",
-        "Trust policy decision points and scoped policy distribution",
-        "Credential/key lifecycle integration and trust telemetry"
+        "Federate human identities from approved enterprise identity providers; consume upstream proofing and lifecycle state rather than becoming an identity-proofing authority.",
+        "Provision, suspend, deprovision and reconcile user, group, service, workload and device identities with attributable lifecycle events.",
+        "Enforce authentication assurance, secure sessions, step-up authentication and audience/resource-bound access tokens.",
+        "Issue and validate short-lived cryptographic workload identities and mutual-TLS trust for on-premises services and approved Edge nodes.",
+        "Resolve subject, actor, action, resource, environment, purpose, classification and delegated-authority context for authorization.",
+        "Provide central policy decision point (PDP) integration; evaluate signed/versioned policies issued by SYS-PLT-003 and return permit/deny/hold plus obligations.",
+        "Integrate certificate, signing-key and trust-anchor lifecycle with approved PKI/HSM/KMS boundaries without exposing private key material.",
+        "Propagate credential expiry, revocation, node posture and trust-state changes to enforcement points and protected audit."
       ],
       "explicitExclusions": [
-        "Self-issued trust by remote Edge nodes",
-        "Policy scope expansion at the Edge",
-        "Unreviewed privilege elevation",
-        "Treating network location as identity"
+        "Human identity proofing or creation of authoritative employee/contractor identity; enterprise identity provider remains authoritative.",
+        "Authoring, approving, signing, broadening or revoking governance policy content; SYS-PLT-003 owns that lifecycle.",
+        "Owning domain workflow rules or human decision authority; OPS-02 only evaluates L7 workflow constraints.",
+        "Self-issued trust by remote Edge nodes or offline authority expansion.",
+        "Treating network location, IP address, user-agent string or a payload-supplied classification label as identity or authorization.",
+        "Allowing authentication success to imply data permission or purpose approval."
       ],
       "logicalInputs": [
-        "Enterprise identity assertions",
-        "Approved policy bundles and trust metadata",
-        "Device/workload posture signals"
+        "Federated enterprise identity assertions and lifecycle events",
+        "Approved workload/node attestation and device posture evidence",
+        "Signed, versioned governance policy bundles from SYS-PLT-003",
+        "Authorization request context from API, domain, F0 and Edge enforcement points",
+        "PKI/HSM/KMS trust-anchor, certificate and revocation status"
       ],
       "logicalOutputs": [
-        "Authenticated principal context",
-        "Authorization decisions and policy references",
-        "Trust and posture events"
+        "Authenticated principal and actor context with issuer, assurance, expiry and provenance",
+        "Short-lived workload/device trust credentials and mutual-TLS identity",
+        "Authorization decision receipts with policy version/digest, reason codes and obligations",
+        "Trust-state, credential lifecycle and revocation events",
+        "Fail-closed enforcement disposition when identity, policy, purpose or trust evidence is missing or stale"
       ],
       "candidateServices": [
-        "KAFIL-F0-SVC-07",
-        "KAFIL-SVC-OPS-02"
+        "KAFIL-F0-SVC-07"
       ],
-      "allocationNote": "KAFIL-SVC-OPS-02/M7-B is a cross-cutting ownership conflict; preserve its L7 trace while reviewing platform trust ownership."
+      "allocationNote": "KAFIL-F0-SVC-07 is an identity/policy enforcement integration candidate, not an identity source of truth. OPS-02/M7-B remains in L7 and evaluates bounded workflow-specific rules; it does not own policy bundles, identity proofing, trust roots or central authorization governance.",
+      "adjacentConsumers": [
+        "KAFIL-SVC-OPS-02",
+        "KAFIL-SVC-DEC-01",
+        "all domain service PEPs",
+        "F0-C01/F0-C04",
+        "SYS-PLT-005",
+        "SYS-EDG-001/002"
+      ],
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-002-identity-access-trust.md",
+      "componentRegister": "system-catalog/SYS-PLT-002-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-PLT-002-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 12,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN",
+      "designNote": "Logical architecture is defined; enterprise IdP, SPIFFE issuer implementation, PDP engine, PKI/HSM, token service, session store and enforcement adapters remain technology candidates pending threat modelling and on-prem evaluation."
     },
     {
       "systemId": "KAFIL-SYS-PLT-003",
@@ -460,31 +485,62 @@
         "CROSS_CUTTING"
       ],
       "maturity": "PROPOSED_CROSS_CUTTING_SYSTEM_CANDIDATE",
-      "mission": "Define and assure permissible purposes, data handling, privacy, retention, separation of duties, auditability and acceptance of residual risk.",
+      "mission": "Establish accountable governance for policy, permitted processing purposes, data classification and marking, privacy/minimization, retention/deletion/legal hold, human authority, risk acceptance and control assurance; publish immutable signed governance policy bundles for centrally enforced use.",
       "includedResponsibilities": [
-        "Policy and control catalogue governance",
-        "Data classification, purpose limitation and retention rules",
-        "Privacy/data minimization assurance",
-        "Human authority and separation-of-duty controls",
-        "Risk, compliance and assurance evidence management"
+        "Maintain authoritative policy/control catalogue, policy ownership, version history and lifecycle state.",
+        "Register explicit processing purposes, permitted operations, data/product scopes, jurisdiction references and approval/expiry conditions.",
+        "Define multi-dimensional data classification and handling markings; distinguish sensitivity from personal-data, contractual, export, jurisdiction and operational tags.",
+        "Review privacy impact, necessity, proportionality, data minimization, aggregation and re-identification risk before new or materially changed processing.",
+        "Define retention schedules, deletion disposition, legal-hold conditions and verifiable disposition evidence; do not override a legal hold.",
+        "Record accountable authority, delegated roles, approval chains, separation of duties and exact subject/version/digest approved.",
+        "Manage risk, exceptions and residual-risk acceptance with accountable owner, scope, expiry and review; exceptions cannot relax restricted module gates or law.",
+        "Map governance and security/privacy controls to selected frameworks and collect objective assessment evidence.",
+        "Compile, sign and publish immutable policy bundles through central PKI/HSM integration; manage compatibility, revocation and supersession.",
+        "Define protected audit requirements and access/retention policy while SYS-PLT-006 operates the telemetry/audit pipeline and domain services remain accountable for originating business facts."
       ],
       "explicitExclusions": [
-        "Automated decision authority",
-        "Unreviewed legal determinations",
-        "Concealing audit evidence or overriding retention/legal holds"
+        "Replacing accountable legal, privacy, security, data-owner or executive decision-makers.",
+        "Automated legal determinations or an automated grant of organizational authority.",
+        "Operating the identity provider, token/session service or workload trust-root.",
+        "Executing authorization decisions at the application/data boundary; SYS-PLT-002 and trusted PEPs enforce decisions.",
+        "Owning domain source records, evidence packages, business aggregates or operational logs.",
+        "Suppressing audit evidence, silently rewriting history or bypassing retention/legal-hold obligations.",
+        "Treating framework mapping or policy presence as proof of compliance."
       ],
       "logicalInputs": [
-        "Organizational policies and legal constraints",
-        "System risk assessments",
-        "Audit and processing evidence"
+        "Organizational mandates, contracts, jurisdictional/legal references and approved delegations",
+        "Data/product inventories, source rights, lineage, processing purposes and classification evidence",
+        "Threat models, privacy impact assessments, control test results and risk findings",
+        "Human approval/rejection/deferral records and exception requests",
+        "Audit, processing and model lifecycle evidence from domain and platform systems"
       ],
       "logicalOutputs": [
-        "Approved policy/control baselines",
-        "Privacy and compliance decisions",
-        "Assurance and residual-risk records"
+        "Immutable governance policy/control versions and approval evidence",
+        "Signed policy bundle manifests with digest, scope, validity and revocation metadata",
+        "Purpose, classification, minimization, retention and legal-hold decisions",
+        "Separation-of-duty authorization and human authority references",
+        "Risk/exception decisions and residual-risk records",
+        "Control-to-requirement mappings, assessment evidence and assurance status"
       ],
       "candidateServices": [],
-      "allocationNote": "Accountability and approval authorities are organizational roles; this system provides workflow/evidence support, not replacement authority."
+      "allocationNote": "Governance is an organizational authority model supported by this logical system, not an autonomous microservice that makes legal decisions. GOV-C02/GOV-C10 are proposed internal components; actual policy owner and approver roles remain TBD. OPS-02 is not the PolicyBundle owner.",
+      "candidateAuthorities": [
+        "Accountable Governance Authority",
+        "Data Owners",
+        "Privacy Reviewer",
+        "Security Authority",
+        "Legal/Compliance Authority",
+        "Risk Owner"
+      ],
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-003-governance-privacy-assurance.md",
+      "componentRegister": "system-catalog/SYS-PLT-003-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-PLT-003-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 12,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN",
+      "designNote": "Governance lifecycle, processing purpose, classification, privacy and retention are specified logically; policy catalogue, workflow, signing service, control library and evidence store products remain unselected."
     },
     {
       "systemId": "KAFIL-SYS-PLT-004",
@@ -729,7 +785,9 @@
     "completedDrafts": [
       "KAFIL-SYS-DOM-001",
       "KAFIL-SYS-DOM-002",
-      "KAFIL-SYS-PLT-001"
+      "KAFIL-SYS-PLT-001",
+      "KAFIL-SYS-PLT-002",
+      "KAFIL-SYS-PLT-003"
     ],
     "acceptedSystemDefinitions": [],
     "remainingSystemDefinitions": [
@@ -738,15 +796,13 @@
       "KAFIL-SYS-DOM-005",
       "KAFIL-SYS-DOM-006",
       "KAFIL-SYS-DOM-007",
-      "KAFIL-SYS-PLT-002",
-      "KAFIL-SYS-PLT-003",
       "KAFIL-SYS-PLT-004",
       "KAFIL-SYS-PLT-005",
       "KAFIL-SYS-PLT-006",
       "KAFIL-SYS-EDG-001",
       "KAFIL-SYS-EDG-002"
     ],
-    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified. F0 now has a proposed six-component internal logical design and 12 logical interfaces; source variants remain preserved, ESV is conditional and no technology is selected. Seven guarded L2 module design sheets are now registered alongside the four L1 drafts; the three restricted L2 modules remain not designed. FUS-02 is still service-gated RESTRICTED_REDESIGN and cannot be treated as approved for deployment.",
+    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified. F0 now has a proposed six-component internal logical design and 12 logical interfaces; source variants remain preserved, ESV is conditional and no technology is selected. Seven guarded L2 module design sheets are now registered alongside the four L1 drafts; the three restricted L2 modules remain not designed. FUS-02 is still service-gated RESTRICTED_REDESIGN and cannot be treated as approved for deployment. SYS-PLT-002 Identity, Access & Trust and SYS-PLT-003 Governance, Privacy & Assurance now have proposed logical system definitions, component/interface registers and SysML packages; owner acceptance, implementation, technology selection and verification remain open.",
     "edgeTechnologyDrafts": [
       "KAFIL-SYS-EDG-002"
     ],
@@ -767,6 +823,11 @@
     "modulesRemainingNotDesigned": 58,
     "f0DesignDrafts": [
       "KAFIL-SYS-PLT-001"
+    ],
+    "platformDesignDrafts": [
+      "KAFIL-SYS-PLT-001",
+      "KAFIL-SYS-PLT-002",
+      "KAFIL-SYS-PLT-003"
     ]
   }
 }
