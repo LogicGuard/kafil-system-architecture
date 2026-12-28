@@ -485,14 +485,15 @@
     "KAFIL_KNW_01_Requirements and KAFIL_KNW_01_Verification_Architecture are engineering-derived model packages; all 16 requirements remain proposed and all 28 verification cases remain NOT_RUN. The package parser pass is recorded separately.",
     "KNW-01 has 16 proposed derived requirements and 28 verification cases; all verification cases remain NOT_RUN.",
     "KNW method governance contracts and lifecycle state machines are proposed; no method/model profile is approved and no method worker is implemented.",
-    "v0.6.0 adds nine logical system/module architecture packages for L3 additional modules, L4-L7, SYS-PLT-005/006 and SYS-EDG-001/002. These are proposed logical structures; parser validation is reset pending a full 48-package run."
+    "v0.6.0 adds nine logical system/module architecture packages for L3 additional modules, L4-L7, SYS-PLT-005/006 and SYS-EDG-001/002. These are proposed logical structures; parser validation is reset pending a full 48-package run.",
+    "Parser validation evidence is currently stale with respect to v0.6.0: the previous v0.5.10/39-package result is retained only as historical evidence. The 48-package manifest must pass a new parser run before this status changes."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Pilot-Implementation",
     "release": "2026-10",
     "eclipseIntegration": "0.64.0",
     "eclipseBaseline": "2025-12",
-    "status": "PARSER_EXECUTED_SUCCESSFULLY_PENDING_ENGINEERING_REVIEW",
+    "status": "PINNED_NOT_RUN_FOR_CURRENT_MANIFEST",
     "installationGuide": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/master/INSTALL.md",
     "releaseCommitSha": "82d26f18a72569263f1971e1156c0f5f100e0b05",
     "releaseRepositoryTagCommitSha": "15e8a465123a86a928d0021febdcaddcd8294679",
