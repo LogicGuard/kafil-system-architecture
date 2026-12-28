@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:model-build-provenance:1.0.0",
+  "title": "KAFIL Reproducible Model Build Provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "buildId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRepositoryReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceCommitReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "builderWorkloadIdentityReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "buildRecipeDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "dependencyLockDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "containerImageDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "datasetSnapshotReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "featureLineageReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "buildParametersReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "randomSeed": {
+      "type": "integer"
+    },
+    "hardwareProfileReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "sbomReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenanceAttestationReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reproducibilityStatus": {
+      "enum": [
+        "REPRODUCIBLE",
+        "PARTIALLY_REPRODUCIBLE",
+        "NON_DETERMINISTIC_WITH_RECORDED_SEED",
+        "NOT_REPRODUCIBLE",
+        "NOT_ASSESSED"
+      ]
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "buildStatus": {
+      "enum": [
+        "SUCCEEDED",
+        "FAILED",
+        "CANCELLED",
+        "QUARANTINED"
+      ]
+    },
+    "egressPolicyReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "buildId",
+    "modelId",
+    "modelVersion",
+    "sourceRepositoryReference",
+    "sourceCommitReference",
+    "builderWorkloadIdentityReference",
+    "buildRecipeDigest",
+    "dependencyLockDigest",
+    "containerImageDigest",
+    "datasetSnapshotReferences",
+    "buildParametersReference",
+    "artifactDigest",
+    "sbomReference",
+    "provenanceAttestationReference",
+    "reproducibilityStatus",
+    "startedAt",
+    "completedAt",
+    "buildStatus",
+    "egressPolicyReference",
+    "correlationId"
+  ]
+}
