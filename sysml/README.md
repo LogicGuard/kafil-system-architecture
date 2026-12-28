@@ -28,7 +28,7 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 15. `KAFIL_Verification_Architecture`, `KAFIL_KNW_01_Verification_Architecture` and `KAFIL_Edge_Verification_Architecture`.
 16. `KAFIL_Deployment_Architecture`, `KAFIL_Edge_Intelligence_Architecture`, `KAFIL_Edge_Site_Qualification` and `KAFIL_Edge_Technology_Architecture`.
 
-The exact package/import resolution must be validated with a conformant parser. See `model-manifest.json`. The current recommended parser candidate and version-pinning process are documented in [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
+Exact package/import resolution passed for all 39 manifest packages with the pinned 2026-10 SysML v2 pilot kernel. This is a pilot parser result, not a formal conformance certification; see the commit-pinned evidence in `model-manifest.json`. The current recommended parser candidate and version-pinning process are documented in [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
 
 ## Model status
 
@@ -39,8 +39,8 @@ The exact package/import resolution must be validated with a conformant parser. 
 - DDD map: seven candidate contexts, pending source conflict resolution.
 - ESV ownership: proposed; pending ADR-003 acceptance.
 - Behavioral model: safe governed workflow abstraction.
-- Verification model: case definitions exist; none have been executed.
-- Parser status: **NOT_PARSER_VALIDATED**; a separate workflow is configured with the official SysML v2 2026-10 pilot kernel (0.64.0), JDK 21, manifest dependency ordering and an archived JSON diagnostics report. Status remains unchanged until a successful run and engineering review.
+- Verification model: case definitions exist; all requirement verification cases remain NOT_RUN.
+- Parser status: **PARSER_PASSED_NOT_ENGINEERING_ACCEPTED**. The official SysML v2 2026-10 pilot kernel (0.64.0), Java 21 and manifest dependency ordering parsed/resolved 39/39 packages with zero failed packages. Workflow run: `52405975463`; validation commit: `57195014446047ace2ca82d3b54190820d69e27f`. Semantic engineering review, requirement verification and stakeholder acceptance remain pending.
 
 ## Modeling rules
 
@@ -61,6 +61,6 @@ The exact package/import resolution must be validated with a conformant parser. 
 5. Check cardinality, interface direction and connection conformance.
 6. Check requirement verification references.
 7. Export an immutable validation report tied to the exact Git commit SHA.
-8. Only after successful parse and review may a model baseline be tagged.
+8. The parse/load gate is now passed for manifest version 0.5.7; only after semantic engineering review and owner acceptance may a model baseline be tagged.
 
 A parser pass does not prove requirement satisfaction. Verification cases need independent execution evidence.
