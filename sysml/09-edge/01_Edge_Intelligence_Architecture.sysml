@@ -134,8 +134,8 @@ package KAFIL_Edge_Intelligence_Architecture {
     }
 
     port def KAFIL_EdgeLocalDataPort {
-        in item approvedLocalInput : KAFILDataEnvelope;
-        out item normalizedLocalProduct : KAFILEvidenceEnvelope;
+        in item approvedLocalInput : SourceRecord;
+        out item normalizedLocalProduct : EvidencePackage;
     }
 
     part def KAFIL_EdgeNodeIdentityAgent;
