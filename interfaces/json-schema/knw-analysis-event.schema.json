@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "$id": "urn:kafil:schema:knw-analysis-event:1.0.0",
+  "title": "KAFIL KNW-01 Analysis Event Envelope",
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eventType": {
+      "enum": [
+        "EvidencePackagePublished",
+        "AnalysisPackagePublished"
+      ]
+    },
+    "eventVersion": {
+      "const": "1.0"
+    },
+    "producerServiceId": {
+      "enum": [
+        "KAFIL-SVC-FUS-05",
+        "KAFIL-SVC-KNW-01"
+      ]
+    },
+    "aggregateId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aggregateVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schemaRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorizationReceiptReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purposeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retentionPolicyReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causationId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "partitionKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lineageReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewDecisionReference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payloadReference": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "eventId",
+    "eventType",
+    "eventVersion",
+    "producerServiceId",
+    "aggregateId",
+    "aggregateVersion",
+    "schemaRef",
+    "authorizationReceiptReference",
+    "purposeId",
+    "classification",
+    "retentionPolicyReference",
+    "occurredAt",
+    "publishedAt",
+    "correlationId",
+    "idempotencyKey",
+    "partitionKey",
+    "lineageReference",
+    "payloadReference"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "EvidencePackagePublished"
+          }
+        },
+        "required": [
+          "eventType"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producerServiceId": {
+            "const": "KAFIL-SVC-FUS-05"
+          },
+          "reviewDecisionReference": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "AnalysisPackagePublished"
+          }
+        },
+        "required": [
+          "eventType"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producerServiceId": {
+            "const": "KAFIL-SVC-KNW-01"
+          },
+          "reviewDecisionReference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}
