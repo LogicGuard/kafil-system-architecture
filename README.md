@@ -29,10 +29,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 ### Requirements and traceability
 - 17 top-level system requirements modelled and allocated to six SysML verification cases.
-- 40 general engineering-derived architecture requirements modelled separately from source requirements.
+- 52 general engineering-derived architecture requirements modelled separately from source requirements.
 - 16 engineering-derived Edge requirements modelled and allocated to eight SysML verification cases.
 - A separate KNW-01 increment adds 12 proposed engineering-derived requirements and 20 verification cases (all NOT_RUN); it does not inflate the existing 73-row digital thread.
-- The existing unified requirement digital thread contains 73 rows: 17 system + 40 general derived + 16 Edge derived.
+- The existing unified requirement digital thread contains 85 rows: 17 system + 52 general derived + 16 Edge derived.
 - The legacy source code claims 90 requirements (50 IR + 40 OR), but all 90 fully expanded source statements have not been recovered. Eight explicit legacy requirement examples are recorded separately.
 - Source requirement totals are not inflated by engineering-derived requirements.
 
@@ -44,7 +44,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - All 69 source modules have a provisional primary system traceability link. Four guarded L1, seven guarded L2 and three guarded L3 modules (M3-A, M3-B and M3-J) have proposed internal-design drafts; 55 modules remain NOT_DESIGNED.
 - The internal-design register now indexes 14 guarded module drafts. M3-J detailed source I/O was not recovered; its detailed contracts are engineering-derived and review-required. Restricted M3-D/E/F/G remain source-trace only.
 - SYS-DOM-003 has 12 logical components and 12 logical interface classes; KNW-01 has a proposed service realization, 12 derived requirements and 20 NOT_RUN verification cases.
-- The system-level logical interface register contains 13 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
+- The system-level logical interface register contains 15 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
 
 ### Application, domain and data architecture
 - 38 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
@@ -57,7 +57,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 ### Interfaces and integration
 - 54 draft JSON Schemas.
 - Platform OpenAPI 3.1 logical API contract: 41 paths; a separate KNW-01 OpenAPI 3.1 logical contract defines nine service paths.
-- AsyncAPI 3.0 logical event contract: 21 channels (14 domain messages + 7 Edge messages). KNW-01 event input/output contracts are separately drafted but are not yet provisioned as AsyncAPI channels.
+- AsyncAPI 3.0 logical event contract: 22 channels (15 domain messages + 7 Edge messages). KNW-01 event input/output contracts are separately drafted but are not yet provisioned as AsyncAPI channels.
 - Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a service producer mapping; PolicyBundlePublished has a separate system-level GOV-C10 publisher candidate; four domain messages remain without any producer assignment.
 - Central–Edge interface control and seven Edge event families are included.
 - All API paths and event addresses are logical drafts; no endpoint or broker topic is provisioned.
@@ -149,7 +149,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | Edge V&V test campaign | [06-edge-verification-test-campaign.md](docs/10-verification-validation/06-edge-verification-test-campaign.md) |
 | Edge FMEA | [04-edge-failure-modes-and-effects.md](docs/07-security-governance/04-edge-failure-modes-and-effects.md) |
 | Requirement digital thread | [requirement-digital-thread.csv](traceability/requirement-digital-thread.csv) |
-| JSON Schema drafts (39) | [interfaces/json-schema](interfaces/json-schema) |
+| JSON Schema drafts (54) | [interfaces/json-schema](interfaces/json-schema) |
 | OpenAPI 3.1 logical API | [kafil-platform.openapi.yaml](interfaces/openapi/kafil-platform.openapi.yaml) |
 | AsyncAPI 3.0 event catalogue | [kafil-events.asyncapi.yaml](interfaces/asyncapi/kafil-events.asyncapi.yaml) |
 | Event coverage gap register | [event-contract-gap-register.json](interfaces/event-contract-gap-register.json) |
