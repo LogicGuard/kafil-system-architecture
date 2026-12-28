@@ -532,7 +532,7 @@ def main() -> int:
     edge_req_sysml = read_text("sysml/03-requirements/03_Edge_Requirements.sysml")
     req_defs = re.findall(r"requirement\s+def\s+<['\"]([^'\"]+)['\"]>", req_sysml)
     check(len(req_defs) == 17, f"Expected 17 SysML requirement definitions; found {len(req_defs)}")
-    check(len(re.findall(r"requirement\s+def\s+", derived_req_sysml)) == 16,
+    check(len(re.findall(r"requirement\s+def\s+", derived_req_sysml)) == 40,
           "Expected 40 SysML derived architecture requirement definitions")
     check(len(req_csv) == 17, f"Expected 17 requirement architecture trace rows; found {len(req_csv)}")
     check(len(vv_csv) == 17, f"Expected 17 verification trace rows; found {len(vv_csv)}")
