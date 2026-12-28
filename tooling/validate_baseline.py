@@ -98,6 +98,8 @@ def main() -> int:
     sys_dom_001_interfaces = read_csv("system-catalog/SYS-DOM-001-interface-register.csv")
     sys_dom_003_components = read_csv("system-catalog/SYS-DOM-003-component-register.csv")
     sys_dom_003_interfaces = read_csv("system-catalog/SYS-DOM-003-interface-register.csv")
+    sys_plt_004_components = read_csv("system-catalog/SYS-PLT-004-component-register.csv")
+    sys_plt_004_interfaces = read_csv("system-catalog/SYS-PLT-004-interface-register.csv")
     edge_technology_decisions = read_csv("system-catalog/edge-technology-decision-register.csv")
     edge_profile_technology = read_csv("system-catalog/edge-profile-technology-allocation.csv")
     edge_component_technology = read_csv("system-catalog/edge-component-technology-mapping.csv")
@@ -210,6 +212,7 @@ def main() -> int:
             ("KAFIL-SYS-PLT-002", sys_plt_002_components, sys_plt_002_interfaces, 10, 12),
             ("KAFIL-SYS-PLT-003", sys_plt_003_components, sys_plt_003_interfaces, 10, 12),
             ("KAFIL-SYS-DOM-003", sys_dom_003_components, sys_dom_003_interfaces, 12, 12),
+            ("KAFIL-SYS-PLT-004", sys_plt_004_components, sys_plt_004_interfaces, 10, 12),
         ]:
             system_record = next((x for x in systems if x.get("systemId") == system_id), {})
             check(system_record.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
@@ -232,6 +235,13 @@ def main() -> int:
                   f"{system_id} interfaces must remain logical-only and transport-unselected")
         plt002 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-002"), {})
         plt003 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-003"), {})
+        plt004 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-004"), {})
+        check(plt004.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT" and
+              plt004.get("logicalComponentCount") == 10 and plt004.get("logicalInterfaceCount") == 12,
+              "SYS-PLT-004 must remain a proposed 10-component/12-interface logical design draft")
+        check(plt004.get("technologySelectionStatus") == "NOT_SELECTED" and
+              plt004.get("verificationStatus") == "NOT_RUN",
+              "SYS-PLT-004 technology and verification status must remain unselected/unrun")
         check(plt002.get("candidateServices") == ["KAFIL-F0-SVC-07"],
               "SYS-PLT-002 must not claim OPS-02 as an identity/policy authority owner")
         check(plt003.get("candidateServices") == [],
@@ -599,8 +609,8 @@ def main() -> int:
     edge_req_sysml = read_text("sysml/03-requirements/03_Edge_Requirements.sysml")
     req_defs = re.findall(r"requirement\s+def\s+<['\"]([^'\"]+)['\"]>", req_sysml)
     check(len(req_defs) == 17, f"Expected 17 SysML requirement definitions; found {len(req_defs)}")
-    check(len(re.findall(r"requirement\s+def\s+", derived_req_sysml)) == 40,
-          "Expected 40 SysML derived architecture requirement definitions")
+    check(len(re.findall(r"requirement\s+def\s+", derived_req_sysml)) == 52,
+          "Expected 52 SysML derived architecture requirement definitions")
     check(len(req_csv) == 17, f"Expected 17 requirement architecture trace rows; found {len(req_csv)}")
     check(len(vv_csv) == 17, f"Expected 17 verification trace rows; found {len(vv_csv)}")
     check(set(req_defs) == {row.get("requirement_id") for row in req_csv},
@@ -610,8 +620,8 @@ def main() -> int:
     derived_ids = {row.get("derived_requirement_id") for row in derived_requirements}
     derived_trace_ids = {row.get("derived_requirement_id") for row in derived_verification}
     derived_model_ids = set(re.findall(r"requirement\s+def\s+<'([^']+)'>", derived_req_sysml))
-    check(len(derived_requirements) == 40, f"Expected 40 derived architecture requirements; found {len(derived_requirements)}")
-    check(len(derived_verification) == 40, f"Expected 40 derived verification allocations; found {len(derived_verification)}")
+    check(len(derived_requirements) == 52, f"Expected 52 derived architecture requirements; found {len(derived_requirements)}")
+    check(len(derived_verification) == 52, f"Expected 52 derived verification allocations; found {len(derived_verification)}")
     check(derived_ids == derived_trace_ids == derived_model_ids,
           "Derived requirement CSV, verification trace and SysML IDs do not match")
     check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in derived_requirements),
@@ -626,7 +636,7 @@ def main() -> int:
           "Edge requirement CSV, verification trace and SysML IDs do not match")
     check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in edge_requirements),
           "Edge requirements must remain proposed and engineering-derived")
-    check(len(digital_thread) == 73, f"Expected 73 digital thread requirement rows; found {len(digital_thread)}")
+    check(len(digital_thread) == 85, f"Expected 85 digital thread requirement rows; found {len(digital_thread)}")
     check(len(edge_tests) == 30, f"Expected 30 Edge verification test cases; found {len(edge_tests)}")
     check(len(edge_fmea) == 18, f"Expected 18 Edge FMEA records; found {len(edge_fmea)}")
     if edge_service_allocation:
@@ -662,6 +672,9 @@ def main() -> int:
         "sysml/09-edge/02_Edge_Site_Qualification_And_Hardware.sysml",
         "sysml/07-verification/02_Edge_Verification_Cases.sysml",
         "sysml/07-verification/03_KNW_01_Verification_Cases.sysml",
+        "sysml/06-behavior/03_AI_Model_Lifecycle_State_Machines.sysml",
+        "sysml/05-interfaces/05_AI_Model_Lifecycle_Contracts.sysml",
+        "sysml/02-structure/09_AI_ML_Model_Governance_Architecture.sysml",
     ]
     sysml_sources = {p: read_text(p) for p in sysml_paths}
     structure = sysml_sources["sysml/02-structure/01_Functional_Architecture.sysml"]
@@ -722,12 +735,12 @@ def main() -> int:
           "HOLD and STOP states are required")
     check("HumanResumeAuthorized" in behavior and "HumanStopAuthorized" in behavior,
           "Human-only resume and stop triggers are required")
-    check(len(re.findall(r"verification\s+def\s+", verify)) == 7,
-          "Expected 7 SysML verification case definitions")
-    check(len(re.findall(r"objective\s+[A-Za-z_][A-Za-z0-9_]*\s*\{", verify)) == 7,
+    check(len(re.findall(r"verification\s+def\s+", verify)) == 8,
+          "Expected 8 SysML verification case definitions")
+    check(len(re.findall(r"objective\s+[A-Za-z_][A-Za-z0-9_]*\s*\{", verify)) == 8,
           "Each SysML verification case must have one named objective")
-    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 41,
-          "Expected 41 requirement verification links")
+    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 53,
+          "Expected 53 requirement verification links")
     check("KAFIL_OnPremisesSite" in deployment and "KAFIL_WorkerPool" in deployment,
           "On-premises deployment SysML model is missing site or worker pool definitions")
     check(all(name in deployment for name in ["ExternalIntegrationZone", "EdgeDmzZone", "ManagementZone", "ApplicationZone", "DataZone", "AiMlComputeZone", "ObservabilityZone", "BackupRecoveryZone"]),
@@ -789,8 +802,8 @@ def main() -> int:
               "OpenAPI bearerAuth placeholder is missing")
         check(isinstance(asyncapi_doc, dict), "AsyncAPI document missing or not a YAML mapping")
         check(asyncapi_doc.get("asyncapi") == "3.0.0", "AsyncAPI document must declare 3.0.0")
-        check(len(asyncapi_doc.get("channels", {})) == 21,
-              f"Expected 21 logical event channels; found {len(asyncapi_doc.get('channels', {}))}")
+        check(len(asyncapi_doc.get("channels", {})) == 22,
+              f"Expected 22 logical event channels; found {len(asyncapi_doc.get('channels', {}))}")
         check(len(asyncapi_doc.get("operations", {})) >= 20,
               "AsyncAPI document must define at least 20 publish operations")
 
