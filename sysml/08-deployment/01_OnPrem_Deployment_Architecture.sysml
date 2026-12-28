@@ -1,4 +1,5 @@
 package KAFIL_Deployment_Architecture {
+    public import ScalarValues::*;
     public import KAFIL_Application_Architecture::*;
 
     // Logical deployment model. Hardware vendors, node counts and products are not selected.
