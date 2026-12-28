@@ -60,7 +60,7 @@
       "edgeSyncBatchReceived",
       "edgeNodeQuarantined"
     ],
-    "asyncApiDomainMessagesWithoutProducerMapping": 4
+    "asyncApiDomainMessagesWithoutProducerMapping": 5
   },
   "candidateServiceProducedEvents": [
     "AgentExperimentCompleted",
