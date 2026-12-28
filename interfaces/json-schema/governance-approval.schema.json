@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:governance-approval:1.0.0",
+  "title": "KAFIL Human Governance Approval Bound to Exact Version",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "approvalId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjectType": {
+      "enum": [
+        "POLICY",
+        "POLICY_BUNDLE",
+        "PROCESSING_PURPOSE",
+        "CLASSIFICATION_MARKING",
+        "RETENTION_POLICY",
+        "PRIVACY_ASSESSMENT",
+        "RISK_EXCEPTION",
+        "MODEL_RELEASE"
+      ]
+    },
+    "subjectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjectVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjectDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "requesterPrincipalReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "principalReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authorityReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "APPROVE",
+              "REJECT",
+              "DEFER",
+              "REVOKE"
+            ]
+          },
+          "decidedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "signatureReference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "principalReference",
+          "authorityReference",
+          "decision",
+          "decidedAt",
+          "signatureReference"
+        ]
+      }
+    },
+    "twoPersonRuleRequired": {
+      "type": "boolean"
+    },
+    "separationOfDutiesPassed": {
+      "type": "boolean"
+    },
+    "reasonReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validUntil": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "auditCorrelationId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "approvalId",
+    "subjectType",
+    "subjectId",
+    "subjectVersion",
+    "subjectDigest",
+    "requesterPrincipalReference",
+    "approvers",
+    "twoPersonRuleRequired",
+    "separationOfDutiesPassed",
+    "reasonReference",
+    "validUntil",
+    "auditCorrelationId"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "twoPersonRuleRequired": {
+            "const": true
+          }
+        },
+        "required": [
+          "twoPersonRuleRequired"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approvers": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ]
+}
