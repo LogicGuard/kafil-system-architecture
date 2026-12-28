@@ -80,6 +80,8 @@ def upgrade() -> None:
         sa.Column("analysis_case_id", sa.String(128), sa.ForeignKey("analysis_cases.analysis_case_id"), nullable=False),
         sa.Column("method_type", sa.String(64), nullable=False),
         sa.Column("method_profile_reference", sa.String(512), nullable=False),
+        sa.Column("method_profile_version", sa.String(64), nullable=False),
+        sa.Column("dataset_readiness_reference", sa.String(512), nullable=False),
         sa.Column("model_version_reference", sa.String(512), nullable=False),
         sa.Column("model_approval_reference", sa.String(512), nullable=False),
         sa.Column("request_payload", sa.JSON(), nullable=False),
