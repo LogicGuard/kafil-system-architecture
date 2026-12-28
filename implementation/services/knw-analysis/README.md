@@ -79,6 +79,8 @@ Tests:
 
     pytest
 
+The current CI gate runs 26 tests: API, adapter, SQLite outbox and PostgreSQL outbox concurrency tests. The PostgreSQL job validates Alembic migrations on PostgreSQL 17 and checks that two dispatchers claim distinct events with `FOR UPDATE SKIP LOCKED`. The 28-case KNW analytical/system verification matrix is separate and remains NOT_RUN.
+
 API docs: `/docs`. Database schema creation is for local/test use only; production uses reviewed Alembic migrations. Never set the local-header environment flags in production.
 
 ## Remaining integration and acceptance gates
