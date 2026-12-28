@@ -113,7 +113,7 @@ Phase 3:
 - JSON Schema checks: enabled.
 - OpenAPI/AsyncAPI YAML parsing and structural checks: enabled.
 - Dedicated OpenAPI/AsyncAPI conformance validators: not configured.
-- SysML v2 parser: **PASSED** for 39/39 manifest v0.5.9 packages on PR head `1b73fb8c21353b2471e73bcbc2f69942a759aba5`; parser report commit `f5ff4e1a9521486d144c3355df44f597db46295b`; workflow run `52406553467`; artifact `18096587894`. This is a pilot parse/load result, not formal OMG conformance certification.
+- SysML v2 parser: **PASSED** for 39/39 manifest v0.5.10 packages on PR head `d67b6f401bfd943eaa392f5d0455b2497116948c`; parser report commit `74b530ba459e341e6a8ef88628c56249412c8608`; workflow run `52407729911`; artifact `18098110185`. This is a pilot parse/load result, not formal OMG conformance certification.
 - SysML semantic engineering review: **IN PROGRESS**.
 - Requirement verification execution: **NOT RUN**.
 
@@ -124,8 +124,8 @@ The model manifest records `PARSER_PASSED_NOT_ENGINEERING_ACCEPTED` with the exa
 
 - Result: `PARSER_PASSED_NOT_ENGINEERING_ACCEPTED`.
 - Manifest v0.5.7: 39 packages loaded and resolved; 39 parsed; 0 failed.
-- PR head: `1b73fb8c21353b2471e73bcbc2f69942a759aba5`; parser validation commit: `f5ff4e1a9521486d144c3355df44f597db46295b`.
+- PR head: `d67b6f401bfd943eaa392f5d0455b2497116948c`; parser validation commit: `74b530ba459e341e6a8ef88628c56249412c8608`.
 - Workflow: https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52406553467
 - Kernel: Jupyter SysML 0.64.0 from official 2026-10 pilot implementation; JDK 21. Kernel archive SHA-256 remains pinned in `.github/workflows/sysml-v2-parser-validation.yml`.
-- Artifact: `sysml-v2-parser-report-f5ff4e1a9521486d144c3355df44f597db46295b.zip`, artifact ID `18096587894`, SHA-256 `2c16435bebf62d4a1b50b4a98e8adb2d71f3c8f30d1395608d01ede1bbea15b2`.
+- Artifact: `sysml-v2-parser-report-74b530ba459e341e6a8ef88628c56249412c8608.zip`, artifact ID `18098110185`, SHA-256 `dc7b3621f2965ac6753924e5d92abde2a10039d7803964f2a9b7bcb16e504a32`.
 - This confirms syntax parsing and package/type resolution only. It does not establish formal OMG conformance, semantic design correctness, requirement satisfaction or stakeholder approval.
