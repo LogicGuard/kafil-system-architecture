@@ -233,7 +233,20 @@ paths:
                 modelApprovalReference: { type: string, minLength: 1 }
                 requestPayload:
                   type: object
+                  additionalProperties: false
                   description: Bounded parameter and reference object; raw evidence payloads are not accepted.
+                  properties:
+                    datasetReference: { type: string, maxLength: 512 }
+                    variableDictionaryReference: { type: string, maxLength: 512 }
+                    causalQuestion: { type: string, maxLength: 1024 }
+                    causalModelAssessmentReference: { type: string, maxLength: 512 }
+                    estimand: { type: string, maxLength: 512 }
+                    timeWindow: { type: string, maxLength: 256 }
+                    outcomeVariable: { type: string, maxLength: 256 }
+                    contrast: { type: string, maxLength: 256 }
+                    aggregateScope: { type: string, maxLength: 256 }
+                    timeHorizon: { type: string, maxLength: 256 }
+                    unit: { type: string, maxLength: 128 }
       responses:
         '202':
           description: Request recorded as non-executable; profile is unapproved, model approval unverified and dataset readiness reference unassessed.
