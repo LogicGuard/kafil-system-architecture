@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -329,6 +329,23 @@
         "VerificationCases library"
       ],
       "purpose": "Five grouped verification cases allocating all twelve KNW-01 requirements to the 20-case NOT_RUN verification matrix."
+    },
+    {
+      "package": "KAFIL_KNW_01_Requirements",
+      "path": "sysml/03-requirements/04_KNW_01_Requirements.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture"
+      ],
+      "purpose": "Twelve engineering-derived KNW-01 requirements for evidence binding, hypothesis grounding, causal validity, counterfactual identification, model governance, human publication and prompt-injection boundaries."
+    },
+    {
+      "package": "KAFIL_KNW_01_Verification_Architecture",
+      "path": "sysml/07-verification/03_KNW_01_Verification_Cases.sysml",
+      "dependsOn": [
+        "KAFIL_KNW_01_Requirements",
+        "VerificationCases library"
+      ],
+      "purpose": "Five grouped verification cases allocating all twelve KNW-01 requirements to the 20-case NOT_RUN verification matrix."
     }
   ],
   "notes": [
@@ -347,7 +364,8 @@
     "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation.",
     "KAFIL_L2_Service_Realization refines candidate BC-FUS service composition; source contracts, event channels and service approval remain pending.",
     "KAFIL_SYS_DOM_003_knowledge_analysis and KNW-01 design packages are proposed; detailed source I/O for M3-J was not recovered and is marked engineering-derived.",
-    "KAFIL_KNW_01_Requirements and KAFIL_KNW_01_Verification_Architecture are engineering-derived model packages; requirements are proposed and all verification cases remain NOT_RUN."
+    "KAFIL_KNW_01_Requirements and KAFIL_KNW_01_Verification_Architecture are engineering-derived model packages; requirements are proposed and all verification cases remain NOT_RUN.",
+    "KNW-01 requirement and verification packages were added; requirements are proposed and verification remains NOT_RUN."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",
