@@ -132,12 +132,19 @@ def execute_source(client: Any, source: str, package_name: str) -> dict[str, Any
             "ename": reply_content.get("ename"),
             "evalue": reply_content.get("evalue"),
         })
+    stderr_text = "".join(stderr)
+    if stderr_text.strip():
+        diagnostics.append({
+            "type": "sysml_parser_validation_diagnostics",
+            "message": "The SysML kernel emitted syntax/semantic diagnostics on stderr.",
+            "stderr": stderr_text[-12000:],
+        })
     return {
         "package": package_name,
         "status": "FAILED" if diagnostics else "PARSED",
         "diagnostics": diagnostics,
         "stdout": "".join(stdout)[-12000:],
-        "stderr": "".join(stderr)[-12000:],
+        "stderr": stderr_text[-12000:],
         "elapsedSeconds": round(time.monotonic() - started, 3),
     }
 
@@ -178,7 +185,7 @@ def main() -> int:
     client = None
     try:
         manager.start_kernel()
-        client = manager.blocking_client()
+        client = manager.client()
         client.start_channels()
         client.wait_for_ready(timeout=180)
 
