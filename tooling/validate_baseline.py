@@ -1043,7 +1043,7 @@ def main() -> int:
     check(all(token in knw_runtime_source for token in [
         "def create_case", "def revalidate_evidence", "def add_hypothesis",
         "def record_method_run", "def review_case", "class OutboxEventRow",
-        "RECORDED_NOT_EXECUTABLE_WORKER_AND_GOVERNANCE_ADAPTERS_PENDING",
+        "RECORDED_NOT_EXECUTABLE_WORKER_NOT_IMPLEMENTED",
     ]), "KNW-01 vertical-slice API or fail-closed execution guard is incomplete")
     print("PASS KNW-01 implementation inventory: governed case/evidence/hypothesis/review/outbox prototype present (runtime tests require dedicated CI)")
 
