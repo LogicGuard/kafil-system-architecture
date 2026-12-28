@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:model-release-request:1.0.0",
+  "title": "KAFIL Human-Governed Model Release Request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "releaseRequestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "modelCardDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "buildProvenanceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sbomReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluationReportReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "safetySecurityAssessmentReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "datasetSnapshotReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "purposeReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "classificationMarkingReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policyBundleDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "intendedRuntimeProfiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "targetSiteReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requestedRolloutStages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "CENTRAL_STAGING",
+          "CENTRAL_CANARY",
+          "CENTRAL_PRODUCTION",
+          "EDGE_STAGING",
+          "EDGE_CANARY",
+          "EDGE_PRODUCTION"
+        ]
+      }
+    },
+    "rollbackReleaseReference": {
+      "type": "string"
+    },
+    "requesterPrincipalReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changeReason": {
+      "type": "string",
+      "minLength": 10
+    },
+    "requiredApprovalCount": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "requestAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "releaseStatus": {
+      "enum": [
+        "SUBMITTED",
+        "UNDER_REVIEW",
+        "REJECTED",
+        "APPROVED_FOR_SIGNING",
+        "SIGNED",
+        "CANCELLED"
+      ]
+    }
+  },
+  "required": [
+    "releaseRequestId",
+    "modelId",
+    "modelVersion",
+    "artifactDigest",
+    "modelCardDigest",
+    "buildProvenanceReference",
+    "sbomReference",
+    "evaluationReportReferences",
+    "safetySecurityAssessmentReferences",
+    "datasetSnapshotReferences",
+    "purposeReferences",
+    "classificationMarkingReference",
+    "policyBundleDigest",
+    "intendedRuntimeProfiles",
+    "requestedRolloutStages",
+    "requesterPrincipalReference",
+    "changeReason",
+    "requiredApprovalCount",
+    "requestAt",
+    "correlationId",
+    "releaseStatus"
+  ]
+}
