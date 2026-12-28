@@ -14,6 +14,20 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from .adapters import (
+    AuthorizationContextAdapter,
+    DatasetReadinessVerifier,
+    DenyAllAuthorizationContextAdapter,
+    DenyAllDatasetReadinessVerifier,
+    DenyAllEvidencePackageVerifier,
+    DenyAllMethodProfileApprovalVerifier,
+    DenyAllModelApprovalVerifier,
+    EvidencePackageVerifier,
+    MethodProfileApprovalVerifier,
+    ModelApprovalVerifier,
+    safe_adapter_verify,
+)
+
 
 class Base(DeclarativeBase):
     pass
@@ -28,7 +42,7 @@ METHOD_PROFILE_METHOD_TYPES = {
     "KNW-M3J-DR-001": "COUNTERFACTUAL_ASSESSMENT",
 }
 METHOD_PROFILE_VERSION = "0.1.0"
-METHOD_EXECUTION_STATUS = "RECORDED_NOT_EXECUTABLE_WORKER_AND_GOVERNANCE_ADAPTERS_PENDING"
+METHOD_EXECUTION_STATUS = "RECORDED_NOT_EXECUTABLE_WORKER_NOT_IMPLEMENTED"
 
 
 class AnalysisCaseRow(Base):
@@ -271,16 +285,40 @@ def make_engine(database_url: str) -> Engine:
 
 
 def authorization_context(
+    request: Request,
     principal: str | None = Header(default=None, alias="X-KAFIL-Principal"),
     scopes: str | None = Header(default=None, alias="X-KAFIL-Scopes"),
     purpose: str | None = Header(default=None, alias="X-KAFIL-Purpose"),
     authorization_ref: str | None = Header(default=None, alias="X-KAFIL-Authorization-Ref"),
 ) -> dict[str, Any]:
-    # Prototype contract only: gateway-injected headers are not cryptographic authentication.
-    if not principal or not scopes or not purpose or not authorization_ref:
-        raise HTTPException(status_code=401, detail="verified authorization context required")
-    return {"principal": principal, "scopes": set(scopes.split()), "purpose": purpose,
-            "authorization_ref": authorization_ref}
+    adapter = request.app.state.authorization_context_adapter
+    try:
+        context = adapter.resolve(
+            principal=principal, scopes=scopes, purpose=purpose,
+            authorization_reference=authorization_ref,
+        )
+    except Exception:
+        context = None
+    required = {"principal", "scopes", "purpose", "authorization_ref"}
+    if not isinstance(context, dict) or not required <= context.keys():
+        raise HTTPException(status_code=401, detail="trusted authorization adapter did not verify the request")
+    principal_value = context.get("principal")
+    purpose_value = context.get("purpose")
+    authorization_value = context.get("authorization_ref")
+    scopes_value = context.get("scopes")
+    if not all(isinstance(value, str) and value.strip() for value in
+               (principal_value, purpose_value, authorization_value)):
+        raise HTTPException(status_code=401, detail="trusted authorization context is incomplete")
+    if isinstance(scopes_value, str):
+        scopes_set = {value.strip() for value in scopes_value.split() if value.strip()}
+    elif isinstance(scopes_value, (set, frozenset, list, tuple)):
+        scopes_set = {value for value in scopes_value if isinstance(value, str) and value.strip()}
+    else:
+        scopes_set = set()
+    if not scopes_set:
+        raise HTTPException(status_code=401, detail="trusted authorization context contains no scopes")
+    return {**context, "principal": principal_value, "scopes": scopes_set,
+            "purpose": purpose_value, "authorization_ref": authorization_value}
 
 
 def require_scope(context: dict[str, Any], scope: str) -> None:
@@ -309,9 +347,12 @@ def store_idempotency(session: Session, key: str, fingerprint: str, resource_typ
 
 
 def verify_evidence_reference(app: FastAPI, reference: EvidencePackageReferenceInput) -> bool:
-    # Default verifier denies; a trusted FUS-05 adapter is required for analysis/publication.
+    # A configured FUS-05 adapter must explicitly return True; exceptions fail closed.
+    verifier = app.state.evidence_verifier
     try:
-        return bool(app.state.evidence_verifier(reference))
+        if callable(verifier):
+            return verifier(reference) is True
+        return verifier.verify(reference) is True
     except Exception:
         return False
 
@@ -387,8 +428,15 @@ def all_evidence_verified(session: Session, app: FastAPI, case_id: str) -> bool:
     return valid
 
 
-def create_app(database_url: str | None = None, create_schema: bool = False,
-               evidence_verifier: Callable[[EvidencePackageReferenceInput], bool] | None = None) -> FastAPI:
+def create_app(
+    database_url: str | None = None,
+    create_schema: bool = False,
+    evidence_verifier: Callable[[EvidencePackageReferenceInput], bool] | EvidencePackageVerifier | None = None,
+    authorization_context_adapter: AuthorizationContextAdapter | None = None,
+    method_profile_verifier: MethodProfileApprovalVerifier | None = None,
+    model_approval_verifier: ModelApprovalVerifier | None = None,
+    dataset_readiness_verifier: DatasetReadinessVerifier | None = None,
+) -> FastAPI:
     app = FastAPI(title="KAFIL KNW-01 Analysis", version="0.1.0",
                   description="Governed analysis workflow prototype; no AI/causal worker or production trust adapter is included.")
     url = database_url or os.getenv("KAFIL_DATABASE_URL",
@@ -396,7 +444,11 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
     engine = make_engine(url)
     app.state.engine = engine
     app.state.session_factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
-    app.state.evidence_verifier = evidence_verifier or (lambda _reference: False)
+    app.state.evidence_verifier = evidence_verifier or DenyAllEvidencePackageVerifier()
+    app.state.authorization_context_adapter = authorization_context_adapter or DenyAllAuthorizationContextAdapter()
+    app.state.method_profile_verifier = method_profile_verifier or DenyAllMethodProfileApprovalVerifier()
+    app.state.model_approval_verifier = model_approval_verifier or DenyAllModelApprovalVerifier()
+    app.state.dataset_readiness_verifier = dataset_readiness_verifier or DenyAllDatasetReadinessVerifier()
 
     if create_schema:
         Base.metadata.create_all(engine)
@@ -643,15 +695,30 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
                     "profileStatus": existing.profile_status, "modelApprovalStatus": existing.model_approval_status,
                     "datasetReadinessStatus": existing.dataset_readiness_status}
         now, run_id = datetime.now(timezone.utc), str(uuid4())
+        profile_approved = safe_adapter_verify(
+            app.state.method_profile_verifier,
+            body.methodProfileReference, body.methodProfileVersion, row.declared_purpose,
+        )
+        model_approved = safe_adapter_verify(
+            app.state.model_approval_verifier,
+            body.modelVersionReference, body.modelApprovalReference,
+            body.methodProfileReference, row.declared_purpose, row.classification,
+        )
+        dataset_reference = body.requestPayload.get("datasetReference")
+        dataset_ready = safe_adapter_verify(
+            app.state.dataset_readiness_verifier,
+            body.datasetReadinessReference, dataset_reference,
+            row.scope, row.declared_purpose, row.classification,
+        )
         run = MethodRunRequestRow(
             method_run_id=run_id, analysis_case_id=analysis_case_id, method_type=body.methodType,
             method_profile_reference=body.methodProfileReference, method_profile_version=body.methodProfileVersion,
             dataset_readiness_reference=body.datasetReadinessReference,
             model_version_reference=body.modelVersionReference, model_approval_reference=body.modelApprovalReference, request_payload=body.requestPayload,
             execution_status=METHOD_EXECUTION_STATUS,
-            profile_status="PROPOSED_NOT_APPROVED",
-            model_approval_status="UNVERIFIED_BY_SYS_PLT_004",
-            dataset_readiness_status="REFERENCE_ONLY_NOT_ASSESSED",
+            profile_status="APPROVED_BY_SYS_PLT_003" if profile_approved else "PROPOSED_NOT_APPROVED",
+            model_approval_status="VERIFIED_BY_SYS_PLT_004" if model_approved else "UNVERIFIED_BY_SYS_PLT_004",
+            dataset_readiness_status="READY_BY_TRUSTED_DATASET_GATE" if dataset_ready else "REFERENCE_ONLY_NOT_ASSESSED",
             created_by=str(context["principal"]), created_at=now,
         )
         session.add(run)
