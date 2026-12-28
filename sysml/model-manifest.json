@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -101,7 +101,8 @@
       "dependsOn": [
         "KAFIL_Functional_Architecture",
         "KAFIL_System_Requirements",
-        "VerificationCases library"
+        "VerificationCases library",
+        "KAFIL_Derived_Architecture_Requirements"
       ],
       "purpose": "Six verification case definitions that collectively verify the 17 derived system requirements."
     },
