@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph DB["Transactional outbox store"]
+    Pending["PENDING"]
+    InFlight["IN_FLIGHT + lease"]
+    Retry["RETRYABLE + nextAttemptAt"]
+    Published["PUBLISHED + brokerAcknowledgedAt"]
+    Dead["DEAD_LETTER"]
+  end
+
+  Publisher["Provider-specific publisher adapter"]
+  Broker["Message broker"]
+  Consumer["Authorized idempotent consumer"]
+
+  Pending -->|"claim under row lock"| InFlight
+  Retry -->|"backoff elapsed; reclaim"| InFlight
+  InFlight -->|"lease expires / worker crash"| Pending
+  InFlight -->|"publish(eventId) and broker ACK"| Broker
+  Broker -->|"acknowledgement confirmed"| Published
+  InFlight -->|"transient error / bounded backoff"| Retry
+  InFlight -->|"invalid envelope or attempts exhausted"| Dead
+  InFlight --> Publisher
+  Publisher --> Broker
+  Broker -->|"at-least-once delivery"| Consumer
+  Consumer -->|"deduplicate by eventId"| Consumer
+
+  classDef warning fill:#fff3cd,stroke:#9a6700,color:#24292f;
+  classDef success fill:#dafbe1,stroke:#1a7f37,color:#24292f;
+  classDef neutral fill:#f6f8fa,stroke:#57606a,color:#24292f;
+  class Pending,InFlight,Retry,Dead warning;
+  class Published success;
+  class Broker,Publisher,Consumer neutral;
