@@ -748,13 +748,17 @@ def main() -> int:
     knw_sysml_req_ids = set(re.findall(r"requirement\s+def\s+<'([^']+)'>", knw_req_model))
     knw_csv_req_ids = {row.get("requirement_id") for row in knw_requirements}
     check(len(knw_sysml_req_ids) == 16 and knw_sysml_req_ids == knw_csv_req_ids,
-          "KNW-01 SysML requirement IDs must match the 12 proposed requirement CSV rows")
+          "KNW-01 SysML requirement IDs must match all 16 proposed requirement CSV rows")
     check(len(re.findall(r"verification\s+def\s+", knw_verify_model)) == 5,
           "KNW-01 SysML package must define five verification cases")
-    knw_verify_links = set(re.findall(r"verify\s+([A-Za-z_][A-Za-z0-9_]*)\s*;", knw_verify_model))
-    expected_knw_verify_links = {"AnalysisCasePurposeAndEvidenceBinding","HypothesisEvidenceAndFalsifiability","CitationGrounding","FactInferenceSeparation","CausalAssumptionsAndIdentifiability","CounterfactualIdentificationGate","ApprovedModelIntendedUse","HumanPublicationApproval","KNW01ScopeExclusions","AnalyticalReproducibility","DerivedDataGovernancePropagation","UntrustedEvidenceAndPromptInjection","MethodProfileAndIntendedUseApproval","DatasetReadinessGate","CausalEquivalenceAndUncertaintyPreservation","CounterfactualIdentificationAndSupportGate"}
-    check(len(knw_verify_links) == 16 and expected_knw_verify_links <= knw_verify_links,
-          "KNW-01 SysML verification cases must allocate all 12 requirement definitions")
+    knw_verify_links = re.findall(
+        r"verify\s+requirement\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*([A-Za-z_][A-Za-z0-9_]*)\s*;",
+        knw_verify_model,
+    )
+    knw_verify_types = {requirement_type for _usage, requirement_type in knw_verify_links}
+    expected_knw_verify_types = {"AnalysisCasePurposeAndEvidenceBinding","HypothesisEvidenceAndFalsifiability","CitationGrounding","FactInferenceSeparation","CausalAssumptionsAndIdentifiability","CounterfactualIdentificationGate","ApprovedModelIntendedUse","HumanPublicationApproval","KNW01ScopeExclusions","AnalyticalReproducibility","DerivedDataGovernancePropagation","UntrustedEvidenceAndPromptInjection","MethodProfileAndIntendedUseApproval","DatasetReadinessGate","CausalEquivalenceAndUncertaintyPreservation","CounterfactualIdentificationAndSupportGate"}
+    check(len(knw_verify_links) == 16 and expected_knw_verify_types <= knw_verify_types,
+          "KNW-01 SysML verification cases must allocate all 16 typed requirement definitions")
     check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
           "Expected 3 behavioral state machine definitions")
     check("state hold;" in behavior and "state stopped;" in behavior,
@@ -765,8 +769,8 @@ def main() -> int:
           "Expected 8 SysML verification case definitions")
     check(len(re.findall(r"objective\s+[A-Za-z_][A-Za-z0-9_]*\s*\{", verify)) == 8,
           "Each SysML verification case must have one named objective")
-    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 53,
-          "Expected 53 requirement verification links")
+    check(len(re.findall(r"verify\s+requirement\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 53,
+          "Expected 53 typed requirement verification links")
     check("KAFIL_OnPremisesSite" in deployment and "KAFIL_WorkerPool" in deployment,
           "On-premises deployment SysML model is missing site or worker pool definitions")
     check(all(name in deployment for name in ["ExternalIntegrationZone", "EdgeDmzZone", "ManagementZone", "ApplicationZone", "DataZone", "AiMlComputeZone", "ObservabilityZone", "BackupRecoveryZone"]),
@@ -775,8 +779,8 @@ def main() -> int:
           "Edge site model must define qualified site and root-of-trust types")
     check(len(re.findall(r"verification\s+def\s+", edge_verify)) == 8,
           "Expected eight SysML Edge verification cases")
-    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", edge_verify)) == 16,
-          "Expected 16 Edge requirement verification links")
+    check(len(re.findall(r"verify\s+requirement\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*[A-Za-z_][A-Za-z0-9_]*\s*;", edge_verify)) == 16,
+          "Expected 16 typed Edge requirement verification links")
     check("KAFIL_EdgeNode" in edge_arch and "KAFIL_CentralEdgeManagement" in edge_arch,
           "Edge SysML model must define central management and Edge node")
     check(len(re.findall(r"state\s+def\s+KAFIL_Edge", edge_arch)) == 2,
