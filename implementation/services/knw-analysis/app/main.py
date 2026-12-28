@@ -307,7 +307,9 @@ def case_to_output(session: Session, row: AnalysisCaseRow) -> dict[str, Any]:
         "evidencePackageReferences": [
             {"evidencePackageReference": b.evidence_package_reference, "packageVersion": b.package_version,
              "manifestDigest": b.manifest_digest, "integrityReceiptReference": b.integrity_receipt_reference,
-             "verificationStatus": b.verification_status} for b in bindings
+             "verificationStatus": b.verification_status, "purposeId": b.purpose_id,
+             "classification": b.classification, "retentionPolicyReference": b.retention_policy_reference}
+            for b in bindings
         ],
         "requestedMethods": row.requested_methods, "classification": row.classification,
         "purposeAuthorizationReference": row.purpose_authorization_reference,
@@ -538,7 +540,7 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
              "evidenceCoverage": h.evidence_coverage, "confidenceDescription": h.confidence_description,
              "uncertaintyDescription": h.uncertainty_description, "methodVersion": h.method_version,
              "modelVersionReference": h.model_version_reference, "reviewState": h.review_state,
-             "provenanceReference": f"analysis-case:{analysis_case_id}"} for h in items
+             "provenanceReference": f"analysis-case:{analysis_case_id}", "createdAt": h.created_at} for h in items
         ]}
 
     @app.post("/v1/analysis-cases/{analysis_case_id}/method-runs", status_code=202, tags=["method-runs"])
