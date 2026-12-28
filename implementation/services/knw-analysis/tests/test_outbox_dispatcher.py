@@ -157,6 +157,33 @@ def test_dispatcher_moves_permanently_invalid_envelope_to_dead_letter() -> None:
     engine.dispose()
 
 
+def test_dispatcher_dead_letters_an_incomplete_contract_before_publish() -> None:
+    engine, factory = database()
+    insert_outbox_event(factory)
+    with factory() as session:
+        row = session.get(OutboxEventRow, "EVENT-OUTBOX-001")
+        assert row is not None
+        payload = json.loads(row.payload_json)
+        payload.pop("reviewDecisionReference")
+        row.payload_json = json.dumps(payload)
+        session.commit()
+
+    publisher = RecordingPublisher()
+    dispatcher = OutboxDispatcher(factory, publisher, worker_id="worker-invalid-contract")
+    report = dispatcher.dispatch_once()
+
+    assert report.claimed == 1
+    assert report.dead_letter == 1
+    assert not publisher.events
+    with factory() as session:
+        row = session.get(OutboxEventRow, "EVENT-OUTBOX-001")
+        assert row is not None
+        assert row.dispatch_status == "DEAD_LETTER"
+        assert "reviewDecisionReference" in (row.last_dispatch_error or "")
+        assert row.published_at is None
+    engine.dispose()
+
+
 def test_dispatcher_recovers_expired_worker_lease() -> None:
     engine, factory = database()
     now = datetime.now(timezone.utc)
