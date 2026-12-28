@@ -223,7 +223,7 @@ def main() -> int:
             check(len(components) == expected_components and
                   len({x.get("component_id") for x in components}) == expected_components,
                   f"{system_id} component register count or IDs are invalid")
-            check(all(x.get("implementation_status") == "PROPOSED_LOGICAL_COMPONENT" and
+            check(all(x.get("implementation_status", x.get("status")) == "PROPOSED_LOGICAL_COMPONENT" and
                       x.get("technology_status") == "NOT_SELECTED" and
                       x.get("verification_status") == "NOT_VERIFIED" for x in components),
                   f"{system_id} components must remain logical, unselected and unverified")
@@ -1041,9 +1041,9 @@ def main() -> int:
         check((ROOT / relative).is_file(), f"KNW-01 implementation artifact missing: {relative}")
     knw_runtime_source = read_text("implementation/services/knw-analysis/app/main.py")
     check(all(token in knw_runtime_source for token in [
-        "def create_analysis_case", "def revalidate_evidence", "def add_hypothesis",
+        "def create_case", "def revalidate_evidence", "def add_hypothesis",
         "def record_method_run", "def review_case", "class OutboxEventRow",
-        "RECORDED_NOT_EXECUTED_WORKER_AND_SYS_PLT_004_VERIFIER_PENDING",
+        "RECORDED_NOT_EXECUTABLE_WORKER_AND_GOVERNANCE_ADAPTERS_PENDING",
     ]), "KNW-01 vertical-slice API or fail-closed execution guard is incomplete")
     print("PASS KNW-01 implementation inventory: governed case/evidence/hypothesis/review/outbox prototype present (runtime tests require dedicated CI)")
 
