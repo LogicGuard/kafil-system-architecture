@@ -214,7 +214,7 @@ No service is accepted or deployed. No model or method is approved for productio
 
 ## 15. Engineering-derived requirements and verification traceability
 
-Twelve proposed KNW-01 requirements are maintained separately in `requirements/knw-01-derived-requirements.csv`. The 20-case verification campaign is maintained in `traceability/knw-01-requirements-verification.csv`. These IDs are proposed engineering requirements and do not replace or inflate the repository's source requirement inventory. All cases remain NOT_RUN.
+Sixteen proposed KNW-01 requirements are maintained separately in `requirements/knw-01-derived-requirements.csv`. The 28-case verification campaign is maintained in `traceability/knw-01-requirements-verification.csv`. These IDs are proposed engineering requirements and do not replace or inflate the repository's source requirement inventory. All cases remain NOT_RUN.
 
 
 
@@ -258,7 +258,7 @@ Contracts and models:
 - [SysML method contracts](../../../sysml/05-interfaces/07_KNW_Method_Governance_Contracts.sysml)
 - [SysML method lifecycle](../../../sysml/06-behavior/05_KNW_Method_Lifecycle_State_Machines.sysml)
 
-All profiles, contracts and method verification cases are proposals; no worker is deployed and all tests remain NOT_RUN.
+All method profiles and causal/statistical validity cases remain proposals and NOT_RUN. The API/outbox software test suite is a separate executable verification layer; it does not establish causal validity, production security or broker conformance.
 
 
 ## Outbox dispatch and event-delivery semantics
