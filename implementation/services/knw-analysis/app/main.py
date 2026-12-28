@@ -60,7 +60,7 @@ class HypothesisCandidateRow(Base):
     __table_args__ = (UniqueConstraint("analysis_case_id", "hypothesis_id", "version", name="uq_hypothesis_case_version"),)
     hypothesis_record_id: Mapped[str] = mapped_column(String(128), primary_key=True)
     hypothesis_id: Mapped[str] = mapped_column(String(128), nullable=False)
-    analysis_case_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    analysis_case_id: Mapped[str] = mapped_column(String(128), ForeignKey("analysis_cases.analysis_case_id"), nullable=False, index=True)
     version: Mapped[int] = mapped_column(Integer, nullable=False)
     statement: Mapped[str] = mapped_column(Text, nullable=False)
     falsifiable_implication: Mapped[str] = mapped_column(Text, nullable=False)
@@ -83,7 +83,7 @@ class HypothesisCandidateRow(Base):
 class MethodRunRequestRow(Base):
     __tablename__ = "method_run_requests"
     method_run_id: Mapped[str] = mapped_column(String(128), primary_key=True)
-    analysis_case_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    analysis_case_id: Mapped[str] = mapped_column(String(128), ForeignKey("analysis_cases.analysis_case_id"), nullable=False, index=True)
     method_type: Mapped[str] = mapped_column(String(64), nullable=False)
     method_profile_reference: Mapped[str] = mapped_column(String(512), nullable=False)
     model_version_reference: Mapped[str] = mapped_column(String(512), nullable=False)
@@ -97,7 +97,7 @@ class MethodRunRequestRow(Base):
 class ReviewDecisionRow(Base):
     __tablename__ = "review_decisions"
     review_decision_id: Mapped[str] = mapped_column(String(128), primary_key=True)
-    analysis_case_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    analysis_case_id: Mapped[str] = mapped_column(String(128), ForeignKey("analysis_cases.analysis_case_id"), nullable=False, index=True)
     reviewed_aggregate_version: Mapped[int] = mapped_column(Integer, nullable=False)
     reviewer_identity_reference: Mapped[str] = mapped_column(String(256), nullable=False)
     decision: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -110,7 +110,7 @@ class ReviewDecisionRow(Base):
 class AnalysisPackageRow(Base):
     __tablename__ = "analysis_packages"
     analysis_package_id: Mapped[str] = mapped_column(String(128), primary_key=True)
-    analysis_case_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    analysis_case_id: Mapped[str] = mapped_column(String(128), ForeignKey("analysis_cases.analysis_case_id"), nullable=False, index=True)
     package_version: Mapped[int] = mapped_column(Integer, nullable=False)
     reviewed_case_version: Mapped[int] = mapped_column(Integer, nullable=False)
     review_decision_reference: Mapped[str] = mapped_column(String(128), ForeignKey("review_decisions.review_decision_id"), nullable=False)
@@ -362,7 +362,7 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
             session.close()
 
     def get_case(session: Session, case_id: str) -> AnalysisCaseRow:
-        row = session.get(AnalysisCaseRow, case_id)
+        row = session.execute(select(AnalysisCaseRow).where(AnalysisCaseRow.analysis_case_id == case_id).with_for_update()).scalar_one_or_none()
         if row is None:
             raise HTTPException(status_code=404, detail="AnalysisCase not found")
         return row
@@ -525,7 +525,7 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
         replay = replay_idempotency(session, idempotency_key, fingerprint, "MethodRunRequest")
         if replay:
             existing = session.get(MethodRunRequestRow, replay)
-            if existing is None:
+            if existing is None or existing.analysis_case_id != analysis_case_id:
                 raise HTTPException(status_code=409, detail="idempotency receipt references missing method request")
             return {"methodRunId": existing.method_run_id, "executionStatus": existing.execution_status}
         now, run_id = datetime.now(timezone.utc), str(uuid4())
