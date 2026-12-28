@@ -224,6 +224,10 @@ def main() -> int:
               "SYS-PLT-002 SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_Governance_Privacy_Assurance_Architecture" for x in manifest.get("packages", [])),
               "SYS-PLT-003 SysML package is missing from the manifest")
+        check(any(x.get("package") == "KAFIL_Identity_Governance_Contracts" for x in manifest.get("packages", [])),
+              "Identity/Governance contract SysML package is missing from the manifest")
+        check(any(x.get("package") == "KAFIL_Identity_Governance_State_Machines" for x in manifest.get("packages", [])),
+              "Identity/Governance state machine SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_System_Decomposition" for x in manifest.get("packages", [])),
               "System Decomposition SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_L2_Guarded_Module_Designs" for x in manifest.get("packages", [])),
@@ -539,8 +543,8 @@ def main() -> int:
     derived_ids = {row.get("derived_requirement_id") for row in derived_requirements}
     derived_trace_ids = {row.get("derived_requirement_id") for row in derived_verification}
     derived_model_ids = set(re.findall(r"requirement\s+def\s+<'([^']+)'>", derived_req_sysml))
-    check(len(derived_requirements) == 16, f"Expected 16 derived architecture requirements; found {len(derived_requirements)}")
-    check(len(derived_verification) == 16, f"Expected 16 derived verification allocations; found {len(derived_verification)}")
+    check(len(derived_requirements) == 40, f"Expected 40 derived architecture requirements; found {len(derived_requirements)}")
+    check(len(derived_verification) == 40, f"Expected 40 derived verification allocations; found {len(derived_verification)}")
     check(derived_ids == derived_trace_ids == derived_model_ids,
           "Derived requirement CSV, verification trace and SysML IDs do not match")
     check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in derived_requirements),
@@ -568,13 +572,17 @@ def main() -> int:
         "sysml/00-core/00_KAFIL_Core.sysml",
         "sysml/01-context/01_System_Context.sysml",
         "sysml/02-structure/01_Functional_Architecture.sysml",
+        "sysml/02-structure/07_Identity_Trust_Architecture.sysml",
+        "sysml/02-structure/08_Governance_Privacy_Assurance_Architecture.sysml",
         "sysml/03-requirements/01_System_Requirements.sysml",
         "sysml/03-requirements/02_Derived_Architecture_Requirements.sysml",
         "sysml/04-application/01_Candidate_Service_Architecture.sysml",
         "sysml/05-interfaces/01_Canonical_Data_Contracts.sysml",
         "sysml/05-interfaces/02_Domain_Model.sysml",
         "sysml/05-interfaces/03_Data_Persistence_Architecture.sysml",
+        "sysml/05-interfaces/04_Identity_Governance_Contracts.sysml",
         "sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml",
+        "sysml/06-behavior/02_Identity_Governance_State_Machines.sysml",
         "sysml/07-verification/01_Verification_Cases.sysml",
         "sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml",
         "sysml/09-edge/01_Edge_Intelligence_Architecture.sysml",
@@ -653,7 +661,7 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 30, f"Expected 30 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 38, f"Expected 38 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
