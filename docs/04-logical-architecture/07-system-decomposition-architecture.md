@@ -12,7 +12,7 @@
 
 This package begins the internal system architecture by decomposing the KAFIL platform into logical system candidates. It sits below the accepted platform boundary and above the detailed component/module/service design.
 
-This is not a final approved system count, a final bounded-context map, a microservice deployment plan or a technology selection. It is an engineering proposal intended to provide stable candidate boundaries for the next design iterations.
+This is not a final approved system count, a final bounded-context map, a microservice deployment plan or a technology selection. Detailed logical drafts now exist for SYS-DOM-001, SYS-DOM-002 and SYS-PLT-001/002/003; all still require owner acceptance, parser validation, verification and technology qualification. It is an engineering proposal intended to provide stable candidate boundaries for the next design iterations.
 
 ## 2. Decomposition hierarchy
 
@@ -104,7 +104,7 @@ Seven logical system candidates group primary domain responsibilities. Their pri
 
 ### 3.2 Platform Foundation Subsystem
 
-These systems provide horizontal capabilities. They are not additional functional layers and do not replace the domain systems' ownership of business facts.
+These systems provide horizontal capabilities. SYS-PLT-001/002/003 now have proposed logical system-definition drafts, component registers, interface registers and SysML structures. No system definition is owner-accepted, deployed or technology-qualified. They are not additional functional layers and do not replace the domain systems' ownership of business facts.
 
 | System ID | Candidate system | Main responsibility | Current source/candidate relationship |
 |---|---|---|---|
