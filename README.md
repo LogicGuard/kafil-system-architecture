@@ -102,7 +102,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 - `implementation/` now contains two controlled runnable vertical-slice prototypes: Source Intake and KNW-01 Analysis.
 - KNW-01 includes a FastAPI API, SQLAlchemy persistence model, PostgreSQL runtime target, SQLite API tests, idempotency, transactional outbox and an Alembic initial migration. It records method requests but does not execute analytical workers.
-- KNW-01 CI runs compilation, database migration, 17 API tests and repository-wide baseline checks. The completed 2026-12-29 run on merge commit `43acfe2` passed all stages; the test suite reported 17 passed and one dependency deprecation warning.
+- KNW-01 CI runs compilation, database migration, 17 API tests and repository-wide baseline checks. The completed 2026-12-29 run on commit `ea75778` passed all stages after the outbox timestamp correction; the test suite reported 17 passed and one dependency deprecation warning.
 - These are prototypes, not production services: trusted-gateway headers are not cryptographic authentication; OIDC/JWT integration, FUS-05 verifier, SYS-PLT-004 approval adapter, outbox dispatcher, broker conformance, telemetry, retention enforcement and recovery qualification remain open.
 
 ## Repository map
