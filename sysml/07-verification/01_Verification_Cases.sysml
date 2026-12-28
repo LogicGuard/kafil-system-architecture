@@ -104,4 +104,23 @@ package KAFIL_Verification_Architecture {
         }
         doc /* Candidate verification allocation only. All tests remain NOT_RUN until implementation, on-prem profile and evidence are approved. */
     }
+
+    verification def AIModelLifecycleVerification {
+        subject platform : KAFIL_Platform;
+        objective aiModelLifecycleObjective {
+            verify MLG_001;
+            verify MLG_002;
+            verify MLG_003;
+            verify MLG_004;
+            verify MLG_005;
+            verify MLG_006;
+            verify MLG_007;
+            verify MLG_008;
+            verify MLG_009;
+            verify MLG_010;
+            verify MLG_011;
+            verify MLG_012;
+        }
+        doc /* Candidate verification allocation only. All tests remain NOT_RUN until model registry, build pipeline, signing, central runtime and approved Edge profile are implemented and qualified. */
+    }
 }
