@@ -1,0 +1,21 @@
+flowchart LR
+  Source["Authorized public / contracted source"]
+  Intake["L1 registered source/product"]
+  Product["L2 immutable aggregate product"]
+  Evidence["FUS-05 EvidencePackage + integrity receipt"]
+  Case["KNW-01 AnalysisCase"]
+  Hypothesis["HypothesisCandidate"]
+  Method["Versioned method profile + model"]
+  Assessment["Causal / counterfactual assessment"]
+  Review["Independent human review"]
+  Package["AnalysisPackage"]
+  Consumer["Approved named consumer"]
+  Source --> Intake --> Product --> Evidence --> Case
+  Case --> Hypothesis
+  Case --> Method --> Assessment
+  Hypothesis --> Review
+  Assessment --> Review
+  Review --> Package --> Consumer
+  Evidence -. source digest/version .-> Package
+  Method -. version / evaluation provenance .-> Package
+  Review -. decision ID / exact case version .-> Package

@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> DRAFT
+  DRAFT --> TECHNICAL_REVIEW: submit
+  TECHNICAL_REVIEW --> VALIDATION_PENDING: technical review accepted
+  TECHNICAL_REVIEW --> DRAFT: rejected
+  VALIDATION_PENDING --> APPROVED_FOR_INTENDED_USE: validation passed + authority approval
+  VALIDATION_PENDING --> DRAFT: validation failed
+  APPROVED_FOR_INTENDED_USE --> SUSPENDED: issue / drift / policy change
+  SUSPENDED --> VALIDATION_PENDING: revalidate
+  APPROVED_FOR_INTENDED_USE --> REVOKED: revoke
+  SUSPENDED --> REVOKED: revoke
+  APPROVED_FOR_INTENDED_USE --> RETIRED: retire
+  REVOKED --> RETIRED: archive

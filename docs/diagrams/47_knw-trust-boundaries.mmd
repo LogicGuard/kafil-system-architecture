@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph Untrusted["Untrusted input boundary"]
+    Docs["Source documents / uploaded records"]
+    Retrieved["Retrieved text and evidence snippets"]
+    ModelText["Model-generated candidates"]
+  end
+  subgraph Trusted["KAFIL controlled services"]
+    Parser["Parser / schema validator"]
+    CaseApi["KNW-01 API"]
+    Policy["SYS-PLT-003 policy authority"]
+    Identity["SYS-PLT-002 verified principal/workload"]
+    ModelRegistry["SYS-PLT-004 approved model release"]
+    EvidenceVerifier["FUS-05 integrity and lineage verifier"]
+    Human["Independent human reviewer"]
+    Outbox["Transactional outbox"]
+  end
+  Docs --> Parser
+  Retrieved --> Parser
+  Parser --> CaseApi
+  ModelText --> CaseApi
+  Identity --> CaseApi
+  Policy --> CaseApi
+  EvidenceVerifier --> CaseApi
+  ModelRegistry --> CaseApi
+  CaseApi --> Human
+  Human --> Outbox
+  Outbox -->|versioned event| Policy
+  Untrusted -. "Never grants authority" .-> Trusted
