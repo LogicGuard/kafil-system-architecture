@@ -524,7 +524,7 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
                           session: Session = Depends(get_session)) -> dict[str, Any]:
         row = get_case(session, analysis_case_id)
         authorize_case(context, row, "analysis-case:submit")
-        fp = request_fingerprint({"analysisCaseId": analysis_case_id, "aggregateVersion": row.aggregate_version})
+        fp = request_fingerprint({"analysisCaseId": analysis_case_id, "action": "SUBMIT_FOR_REVIEW"})
         replay = replay_idempotency(session, idempotency_key, fp, "SubmitForReview")
         if replay:
             return case_to_output(session, row)
@@ -608,6 +608,7 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
                     "causalModelAssessmentReferences": [], "counterfactualAssessmentReferences": [],
                     "evidencePackageReferences": [evidence_key(b.evidence_package_reference, b.package_version) for b in bindings],
                     "methodVersionReferences": sorted({h.method_version for h in hypotheses}),
+                    "modelVersionReferences": [],
                     "assumptions": sorted({a for h in hypotheses for a in h.assumptions}),
                     "contradictionsAndEvidenceGaps": sorted({r for h in hypotheses for r in h.contradicting_evidence_references}),
                     "confidenceSummary": "Analyst-authored description; not a calibrated probability.",
@@ -635,7 +636,7 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
                 event_payload = {
                     "eventId": event_id, "eventType": "AnalysisPackagePublished", "eventVersion": "1.0",
                     "producerServiceId": "KAFIL-SVC-KNW-01", "aggregateId": analysis_case_id,
-                    "aggregateVersion": row.aggregate_version, "schemaRef": "knw-analysis-event@1.0.0",
+                    "aggregateVersion": row.aggregate_version, "schemaRef": "urn:kafil:schema:knw-analysis-event:1.0.0",
                     "authorizationReceiptReference": row.purpose_authorization_reference,
                     "purposeId": row.declared_purpose, "classification": row.classification,
                     "retentionPolicyReference": row.retention_policy_reference,
