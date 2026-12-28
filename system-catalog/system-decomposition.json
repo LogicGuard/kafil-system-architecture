@@ -190,9 +190,12 @@
       "candidateServices": [
         "KAFIL-SVC-KNW-01",
         "KAFIL-SVC-KNW-02",
-        "KAFIL-SVC-KNW-03"
+        "KAFIL-SVC-KNW-03",
+        "KAFIL-SVC-KNW-04",
+        "KAFIL-SVC-KNW-05",
+        "KAFIL-SVC-KNW-06"
       ],
-      "allocationNote": "Causal may be a subdomain or separate bounded context; this remains unresolved."
+      "allocationNote": "KNW-01 is the detailed guarded analysis candidate; KNW-02/03 remain restricted trace-only placeholders; KNW-04/05 are guarded theory/trend candidates; KNW-06 is authorized defensive-only. Ownership and service approval remain pending."
     },
     {
       "systemId": "KAFIL-SYS-DOM-004",
