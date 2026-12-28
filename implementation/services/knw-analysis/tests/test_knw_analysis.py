@@ -189,7 +189,10 @@ def test_method_run_request_is_recorded_but_never_executed_by_prototype() -> Non
             headers={**ANALYST, "Idempotency-Key": "idem-method-run-01"},
         )
         assert response.status_code == 202
-        assert response.json()["executionStatus"] == "RECORDED_NOT_EXECUTED_WORKER_AND_SYS_PLT_004_VERIFIER_PENDING"
+        assert response.json()["executionStatus"] == "RECORDED_NOT_EXECUTABLE_WORKER_AND_GOVERNANCE_ADAPTERS_PENDING"
+        assert response.json()["profileStatus"] == "PROPOSED_NOT_APPROVED"
+        assert response.json()["modelApprovalStatus"] == "UNVERIFIED_BY_SYS_PLT_004"
+        assert response.json()["datasetReadinessStatus"] == "REFERENCE_ONLY_NOT_ASSESSED"
 
 
 def test_review_publication_requires_separate_human_authority_and_exact_version() -> None:
