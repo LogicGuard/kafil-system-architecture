@@ -1,0 +1,85 @@
+name: KAFIL SysML v2 Parser Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "sysml/**/*.sysml"
+      - "sysml/model-manifest.json"
+      - "tooling/validate_sysml_with_jupyter.py"
+      - "docs/00-governance/03-sysml-v2-toolchain-selection.md"
+      - ".github/workflows/sysml-v2-parser-validation.yml"
+  push:
+    branches: ['**']
+    paths:
+      - "sysml/**/*.sysml"
+      - "sysml/model-manifest.json"
+      - "tooling/validate_sysml_with_jupyter.py"
+      - ".github/workflows/sysml-v2-parser-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sysml-parser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parse-model:
+    name: SysML v2 pilot parser and package resolution
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SYSML_KERNEL_NAME: sysml
+      SYSML_FILE_TIMEOUT_SECONDS: "300"
+      SYSML_VALIDATION_REPORT: artifacts/sysml-validation/report.json
+      SYSML_KERNEL_URL: https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/releases/download/2026-10/jupyter-sysml-kernel-0.64.0.zip
+      SYSML_KERNEL_SHA256: f6d1a50d1446396c8a1c060d84a448fbb498f178ceea99d7e232a50354afa7ac
+    steps:
+      - name: Checkout architecture branch
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install Jupyter client runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "jupyter-client>=8.6,<9" "jupyter-core>=5.8,<6"
+
+      - name: Download and verify official SysML v2 pilot kernel
+        run: |
+          curl --fail --location --retry 3 "$SYSML_KERNEL_URL" -o "$RUNNER_TEMP/jupyter-sysml-kernel-0.64.0.zip"
+          echo "$SYSML_KERNEL_SHA256  $RUNNER_TEMP/jupyter-sysml-kernel-0.64.0.zip" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/jupyter-sysml-kernel"
+          unzip -q "$RUNNER_TEMP/jupyter-sysml-kernel-0.64.0.zip" -d "$RUNNER_TEMP/jupyter-sysml-kernel"
+          INSTALLER="$(find "$RUNNER_TEMP/jupyter-sysml-kernel" -maxdepth 4 -name install.py -print -quit)"
+          test -n "$INSTALLER"
+          echo "SYSML_KERNEL_INSTALLER=$INSTALLER" >> "$GITHUB_ENV"
+
+      - name: Install pinned SysML kernel
+        run: |
+          cd "$(dirname "$SYSML_KERNEL_INSTALLER")"
+          python install.py --sys-prefix
+          jupyter kernelspec list --json
+
+      - name: Parse and resolve all manifest packages
+        run: python tooling/validate_sysml_with_jupyter.py
+
+      - name: Upload immutable parser report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sysml-v2-parser-report-${{ github.sha }}
+          path: artifacts/sysml-validation/report.json
+          if-no-files-found: warn
+          retention-days: 90
