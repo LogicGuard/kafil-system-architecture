@@ -782,8 +782,8 @@ def main() -> int:
         check(openapi_doc.get("openapi") == "3.1.0", "OpenAPI document must declare 3.1.0")
         check(isinstance(knw_openapi_doc, dict) and knw_openapi_doc.get("openapi") == "3.1.0",
               "KNW-01 OpenAPI draft must declare 3.1.0")
-        check(len(knw_openapi_doc.get("paths", {})) == 9,
-              "KNW-01 OpenAPI draft must define nine logical paths")
+        check(len(knw_openapi_doc.get("paths", {})) == 10,
+              "KNW-01 OpenAPI draft must define ten logical paths")
         check(len(openapi_doc.get("paths", {})) >= 15, "OpenAPI logical contract has fewer than 15 paths")
         check("bearerAuth" in openapi_doc.get("components", {}).get("securitySchemes", {}),
               "OpenAPI bearerAuth placeholder is missing")
@@ -998,6 +998,27 @@ def main() -> int:
         check(len(variants) == 3, "Expected three preserved F0 source/decomposition variants")
         check(f0_variants.get("canonicalDecision", {}).get("decisionId") == "ADR-005",
               "F0 horizontal rule must trace to ADR-005")
+
+    # KNW-01 executable vertical-slice inventory (static presence only).
+    knw_runtime_files = [
+        "implementation/services/knw-analysis/app/main.py",
+        "implementation/services/knw-analysis/pyproject.toml",
+        "implementation/services/knw-analysis/README.md",
+        "implementation/services/knw-analysis/Dockerfile",
+        "implementation/services/knw-analysis/alembic.ini",
+        "implementation/services/knw-analysis/migrations/env.py",
+        "implementation/services/knw-analysis/migrations/versions/0001_initial_knw_analysis.py",
+        "implementation/services/knw-analysis/tests/test_knw_analysis.py",
+    ]
+    for relative in knw_runtime_files:
+        check((ROOT / relative).is_file(), f"KNW-01 implementation artifact missing: {relative}")
+    knw_runtime_source = read_text("implementation/services/knw-analysis/app/main.py")
+    check(all(token in knw_runtime_source for token in [
+        "def create_analysis_case", "def revalidate_evidence", "def add_hypothesis",
+        "def record_method_run", "def review_case", "class OutboxEventRow",
+        "RECORDED_NOT_EXECUTED_WORKER_AND_SYS_PLT_004_VERIFIER_PENDING",
+    ]), "KNW-01 vertical-slice API or fail-closed execution guard is incomplete")
+    print("PASS KNW-01 implementation inventory: governed case/evidence/hypothesis/review/outbox prototype present (runtime tests require dedicated CI)")
 
     # Diagram views and issue register.
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
