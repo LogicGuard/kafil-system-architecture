@@ -1029,13 +1029,17 @@ def main() -> int:
     # KNW-01 executable vertical-slice inventory (static presence only).
     knw_runtime_files = [
         "implementation/services/knw-analysis/app/main.py",
+        "implementation/services/knw-analysis/app/adapters.py",
+        "implementation/services/knw-analysis/app/outbox_dispatcher.py",
         "implementation/services/knw-analysis/pyproject.toml",
         "implementation/services/knw-analysis/README.md",
         "implementation/services/knw-analysis/Dockerfile",
         "implementation/services/knw-analysis/alembic.ini",
         "implementation/services/knw-analysis/migrations/env.py",
         "implementation/services/knw-analysis/migrations/versions/0001_initial_knw_analysis.py",
+        "implementation/services/knw-analysis/migrations/versions/0002_outbox_dispatch_state.py",
         "implementation/services/knw-analysis/tests/test_knw_analysis.py",
+        "implementation/services/knw-analysis/tests/test_outbox_dispatcher.py",
     ]
     for relative in knw_runtime_files:
         check((ROOT / relative).is_file(), f"KNW-01 implementation artifact missing: {relative}")
@@ -1043,9 +1047,19 @@ def main() -> int:
     check(all(token in knw_runtime_source for token in [
         "def create_case", "def revalidate_evidence", "def add_hypothesis",
         "def record_method_run", "def review_case", "class OutboxEventRow",
-        "RECORDED_NOT_EXECUTABLE_WORKER_NOT_IMPLEMENTED",
-    ]), "KNW-01 vertical-slice API or fail-closed execution guard is incomplete")
-    print("PASS KNW-01 implementation inventory: governed case/evidence/hypothesis/review/outbox prototype present (runtime tests require dedicated CI)")
+        "DenyAllAuthorizationContextAdapter", "RECORDED_NOT_EXECUTABLE_WORKER_NOT_IMPLEMENTED",
+    ]), "KNW-01 vertical-slice API, fail-closed trust boundary or execution guard is incomplete")
+    outbox_dispatcher_source = read_text("implementation/services/knw-analysis/app/outbox_dispatcher.py")
+    check(all(token in outbox_dispatcher_source for token in [
+        "with_for_update(skip_locked=True)", '"RETRYABLE"', '"DEAD_LETTER"',
+        '"PUBLISHED"', "lease_expires_at", "eventId",
+    ]), "KNW-01 outbox dispatcher must implement leased at-least-once delivery and retry/dead-letter states")
+    adapter_source = read_text("implementation/services/knw-analysis/app/adapters.py")
+    check(all(token in adapter_source for token in [
+        "DenyAllAuthorizationContextAdapter", "DenyAllEvidencePackageVerifier",
+        "DenyAllModelApprovalVerifier", "DenyAllDatasetReadinessVerifier",
+    ]), "KNW-01 must retain deny-all defaults for external trust and governance adapters")
+    print("PASS KNW-01 implementation inventory: trust adapters, governed analysis workflow and leased outbox relay present (external providers remain unconnected)")
 
     # Diagram views and issue register.
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
