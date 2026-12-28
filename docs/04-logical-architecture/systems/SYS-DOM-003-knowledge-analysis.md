@@ -211,3 +211,8 @@ All tests are NOT_RUN until evidence is attached to a commit and reviewed.
 ## 14. Explicit non-claims
 
 No service is accepted or deployed. No model or method is approved for production. No causal effect is claimed to be identified without evidence. No numerical target is adopted from source target fields. No external data source, owner, API endpoint, event channel, database, broker or runtime is selected. All three module designs remain proposed drafts.
+
+## 15. Engineering-derived requirements and verification traceability
+
+Twelve proposed KNW-01 requirements are maintained separately in `requirements/knw-01-derived-requirements.csv`. The 20-case verification campaign is maintained in `traceability/knw-01-requirements-verification.csv`. These IDs are proposed engineering requirements and do not replace or inflate the repository's source requirement inventory. All cases remain NOT_RUN.
+
