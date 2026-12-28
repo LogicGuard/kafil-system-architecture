@@ -349,7 +349,7 @@ def test_owner_can_revalidate_held_case_after_fus05_verifier_is_available() -> N
         create_schema=True,
         evidence_verifier=lambda _reference: verifier_state["allowed"],
     )
-    with TestClient(app) as client:
+    with TestClient(app) as c:
         created = c.post(
             "/v1/analysis-cases",
             json=CASE,
@@ -385,7 +385,7 @@ def test_owner_can_revalidate_held_case_after_fus05_verifier_is_available() -> N
 
 def test_published_package_requires_named_consumer_scope() -> None:
     with client() as c:
-        case = create_case(client)
+        case = create_case(c)
         candidate = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
             json=HYPOTHESIS,
@@ -419,7 +419,7 @@ def test_published_package_requires_named_consumer_scope() -> None:
 
 def test_only_case_owner_can_add_hypothesis_or_submit_for_review() -> None:
     with client() as c:
-        case = create_case(client)
+        case = create_case(c)
         collaborator = {
             "X-KAFIL-Principal": "analyst-03",
             "X-KAFIL-Scopes": ANALYST["X-KAFIL-Scopes"],
@@ -458,7 +458,7 @@ def test_evidence_retention_policy_must_match_case_contract() -> None:
 
 def test_method_run_rejects_unregistered_profile_and_mismatched_family() -> None:
     with client() as c:
-        case = create_case(client)
+        case = create_case(c)
         base = {
             "methodType": "CAUSAL_DISCOVERY",
             "methodProfileReference": "KNW-M3B-FCI-001",
