@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kafil.local/schemas/service-relationship.schema.json",
+  "title": "KAFIL Service Relationship",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "relationshipId",
+    "sourceServiceId",
+    "targetServiceId",
+    "relationType",
+    "status",
+    "sourceField",
+    "sourceProfile",
+    "ownerDecision",
+    "contractRef",
+    "notes"
+  ],
+  "properties": {
+    "relationshipId": {
+      "type": "string",
+      "pattern": "^REL-[0-9]{3,}$"
+    },
+    "sourceServiceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetServiceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relationType": {
+      "enum": [
+        "UNCLASSIFIED",
+        "SYNCHRONOUS_RUNTIME",
+        "ASYNCHRONOUS_EVENT",
+        "DATA_PRODUCT_READ",
+        "WORKFLOW_PARTICIPATION",
+        "GOVERNANCE_CONTROL"
+      ]
+    },
+    "status": {
+      "enum": [
+        "REVIEW_REQUIRED",
+        "PROPOSED",
+        "ACCEPTED",
+        "REJECTED",
+        "HELD"
+      ]
+    },
+    "sourceField": {
+      "const": "candidateDependencies"
+    },
+    "sourceProfile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ownerDecision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contractRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
