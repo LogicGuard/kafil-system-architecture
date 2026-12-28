@@ -1,0 +1,43 @@
+flowchart TB
+  subgraph L7["L7 — Human governance"]
+    Reviewer["Independent human reviewer"]
+    Workspace["Operator / analyst workspace"]
+  end
+  subgraph KNW["SYS-DOM-003 / KNW-01"]
+    API["KNW-01 API"]
+    Case["AnalysisCase aggregate"]
+    EvidenceBind["Evidence reference binding"]
+    Hypothesis["HypothesisCandidate"]
+    MethodGate["Method profile & model approval gate"]
+    Readiness["Dataset readiness assessment"]
+    MethodRun["Method-run request / execution boundary"]
+    Review["Human review state machine"]
+    Package["Immutable AnalysisPackage"]
+    Outbox["Transactional outbox"]
+  end
+  subgraph F0["F0 — horizontal platform services"]
+    Trust["SYS-PLT-002 identity and trust"]
+    Governance["SYS-PLT-003 purpose, class and retention"]
+    Registry["SYS-PLT-004 model / method approval authority"]
+    Events["Event backbone"]
+    Evidence["FUS-05 evidence integrity interface"]
+  end
+  Workspace --> API
+  API --> Trust
+  API --> Governance
+  API --> Case
+  Case --> EvidenceBind
+  EvidenceBind --> Evidence
+  EvidenceBind --> Hypothesis
+  Case --> MethodGate
+  MethodGate --> Registry
+  MethodGate --> Readiness
+  Readiness --> MethodRun
+  Hypothesis --> Review
+  Reviewer --> Review
+  Review --> Package
+  Package --> Outbox
+  Outbox --> Events
+  Events -->|AnalysisPackagePublished| F0
+  Governance -. policy enforcement .-> API
+  Registry -. release authority .-> MethodRun
