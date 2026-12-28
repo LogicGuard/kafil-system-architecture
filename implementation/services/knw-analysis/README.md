@@ -13,7 +13,7 @@ Implements the KNW-01 case/evidence-reference/hypothesis/review/publication cont
 - Record method-run requests without executing any model or statistical algorithm.
 - Submit case for human review, enforce author/reviewer separation and exact aggregate-version review.
 - On approved publication only, persist immutable AnalysisPackage and AnalysisPackagePublished transactional outbox event in one database transaction.
-- PostgreSQL runtime target and SQLite tests; Alembic initial migration; idempotency keys and optimistic aggregate-version guard.
+- PostgreSQL runtime target and SQLite tests; Alembic initial migration; idempotency keys and aggregate-version checks.
 
 ## Local run
 
@@ -23,7 +23,9 @@ Requires Python 3.12+.
     python -m venv .venv
     . .venv/bin/activate
     pip install -e '.[test]'
-    KAFIL_DATABASE_URL='sqlite+pysqlite:///./knw-analysis-dev.db' KAFIL_AUTO_CREATE_SCHEMA=true uvicorn app.main:app --reload --port 8081
+    export KAFIL_DATABASE_URL='sqlite+pysqlite:///./knw-analysis-dev.db'
+    alembic upgrade head
+    KAFIL_AUTO_CREATE_SCHEMA=false uvicorn app.main:app --reload --port 8081
 
 Tests:
 
