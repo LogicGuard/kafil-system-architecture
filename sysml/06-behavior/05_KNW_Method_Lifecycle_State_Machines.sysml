@@ -6,6 +6,7 @@ package KAFIL_KNW_Method_Lifecycle_State_Machines {
     // Approval is purpose/classification/deployment-profile specific and never automatic.
     state def KAFIL_KNW_MethodProfileLifecycle {
         first start then draft;
+        state draft;
         state technicalReview;
         state validationPending;
         state approvedForIntendedUse;
@@ -29,6 +30,7 @@ package KAFIL_KNW_Method_Lifecycle_State_Machines {
     // Only the approved profile/model/purpose tuple can pass the authorization gate.
     state def KAFIL_KNW_MethodRunLifecycle {
         first start then requested;
+        state requested;
         state purposeAuthorized;
         state datasetReadinessAssessed;
         state methodProfileVerified;
