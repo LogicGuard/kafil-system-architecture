@@ -259,6 +259,8 @@ def test_review_publication_requires_separate_human_authority_and_exact_version(
             assert events[0].event_type == "AnalysisPackagePublished"
             event = json.loads(events[0].payload_json)
             assert event["reviewDecisionReference"] == accepted.json()["reviewDecisionReference"]
+            assert "publishedAt" not in event
+            assert events[0].published_at is None
 
 
 def test_rejected_review_does_not_publish_event() -> None:
