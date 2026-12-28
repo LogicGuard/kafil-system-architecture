@@ -86,6 +86,8 @@ class MethodRunRequestRow(Base):
     analysis_case_id: Mapped[str] = mapped_column(String(128), ForeignKey("analysis_cases.analysis_case_id"), nullable=False, index=True)
     method_type: Mapped[str] = mapped_column(String(64), nullable=False)
     method_profile_reference: Mapped[str] = mapped_column(String(512), nullable=False)
+    method_profile_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    dataset_readiness_reference: Mapped[str] = mapped_column(String(512), nullable=False)
     model_version_reference: Mapped[str] = mapped_column(String(512), nullable=False)
     model_approval_reference: Mapped[str] = mapped_column(String(512), nullable=False)
     request_payload: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
@@ -198,6 +200,8 @@ class MethodRunInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     methodType: str = Field(pattern=r"^(ABDUCTIVE_HYPOTHESIS|CAUSAL_DISCOVERY|COUNTERFACTUAL_ASSESSMENT)$")
     methodProfileReference: str = Field(min_length=1, max_length=512)
+    methodProfileVersion: str = Field(pattern=r"^[0-9]+\\.[0-9]+\\.[0-9]+$")
+    datasetReadinessReference: str = Field(min_length=1, max_length=512)
     modelVersionReference: str = Field(min_length=1, max_length=512)
     modelApprovalReference: str = Field(min_length=1, max_length=512)
     requestPayload: dict[str, Any] = Field(default_factory=dict)
@@ -605,8 +609,9 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
         now, run_id = datetime.now(timezone.utc), str(uuid4())
         run = MethodRunRequestRow(
             method_run_id=run_id, analysis_case_id=analysis_case_id, method_type=body.methodType,
-            method_profile_reference=body.methodProfileReference, model_version_reference=body.modelVersionReference,
-            model_approval_reference=body.modelApprovalReference, request_payload=body.requestPayload,
+            method_profile_reference=body.methodProfileReference, method_profile_version=body.methodProfileVersion,
+            dataset_readiness_reference=body.datasetReadinessReference,
+            model_version_reference=body.modelVersionReference, model_approval_reference=body.modelApprovalReference, request_payload=body.requestPayload,
             execution_status="RECORDED_NOT_EXECUTED_WORKER_AND_SYS_PLT_004_VERIFIER_PENDING",
             created_by=str(context["principal"]), created_at=now,
         )
