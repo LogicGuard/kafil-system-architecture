@@ -15,7 +15,8 @@ package KAFIL_Edge_Technology_Architecture {
     part def KAFIL_Edge_Supply_Chain_And_Lifecycle;
     part def KAFIL_Edge_Observability_And_Operations;
 
-    part def KAFIL_Edge_Technology_Architecture :> KAFIL_Edge_Site_Execution {
+    // This is a composite technology view, not a specialization of an undefined site-execution classifier.
+    part def KAFIL_Edge_Technology_Architecture {
         part hardwareTrust : KAFIL_Edge_Hardware_Trust_Stack;
         part hostPlatform : KAFIL_Edge_Host_OS_And_Runtime;
         part workloadIsolation : KAFIL_Edge_Workload_Isolation;
