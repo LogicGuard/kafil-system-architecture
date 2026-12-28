@@ -363,7 +363,7 @@ def main() -> int:
               ddd_esv.get("ownerCandidate") == "UNASSIGNED",
               "DDD ESV product must not retain FUS-01 or any unapproved producer/owner")
         ev = f0_architecture.get("eventSemantics", {}).get("eventCoverageCurrent", {})
-        check(ev == {"candidateProducedEventNames": 31, "mappedToAsyncApi": 8, "notMapped": 23, "asyncApiDomainMessagesWithoutProducerMapping": 5},
+        check(ev == {"candidateProducedEventNames": 30, "mappedToAsyncApi": 8, "notMapped": 22, "asyncApiDomainMessagesWithoutProducerMapping": 5},
               "F0 event coverage gap counts differ from the controlled event-gap register")
         f0system = next((x for x in system_decomposition.get("systems", []) if x.get("systemId") == "KAFIL-SYS-PLT-001"), {})
         check(f0system.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
@@ -734,25 +734,28 @@ def main() -> int:
             domain_channel_keys = set(event_gap_register.get("baseline", {}).get("asyncApiDomainChannelKeys", []))
             edge_channel_keys = set(event_gap_register.get("baseline", {}).get("asyncApiEdgeChannelKeys", []))
             check(domain_channel_keys | edge_channel_keys == set(asyncapi_doc.get("channels", {}).keys()) and
-                  len(domain_channel_keys) == 14 and len(edge_channel_keys) == 7,
+                  len(domain_channel_keys) == 15 and len(edge_channel_keys) == 7,
                   "Event coverage register does not match the 20 AsyncAPI channel keys")
             check(domain_messages | edge_messages == message_names and
-                  len(domain_messages) == 14 and len(edge_messages) == 7,
+                  len(domain_messages) == 15 and len(edge_messages) == 7,
                   "AsyncAPI message register does not match components/messages")
             check(expected_matched == profile_events & domain_messages,
                   "Matched event coverage set is inconsistent")
-            check(expected_unmapped == profile_events - domain_messages and len(expected_unmapped) == 23,
+            check(expected_unmapped == profile_events - domain_messages and len(expected_unmapped) == 22,
                   "Unexpected service-produced event gap count")
             check(producer_gaps == domain_messages - profile_events - system_producer_events and len(producer_gaps) == 5,
                   "Expected five AsyncAPI domain messages without service or system producer mapping")
-            check(system_producer_events == {"PolicyBundlePublished"} and
+            check(system_producer_events == {"PolicyBundlePublished", "ModelVersionPublished"} and
                   system_producer_events.isdisjoint(profile_events) and
-                  all(x.get("producerSystem") == "KAFIL-SYS-PLT-003" and
-                      x.get("producerComponent") == "GOV-C10" and
-                      x.get("status") == "CANDIDATE_SYSTEM_PRODUCER_NO_RUNTIME"
-                      for x in event_gap_register.get("systemProducerMappings", [])),
+                  all(
+                      (x.get("producerSystem"), x.get("producerComponent"), x.get("status")) in {
+                          ("KAFIL-SYS-PLT-003", "GOV-C10", "CANDIDATE_SYSTEM_PRODUCER_NO_RUNTIME"),
+                          ("KAFIL-SYS-PLT-004", "MLG-C09", "CANDIDATE_SYSTEM_PRODUCER_NO_RUNTIME"),
+                      }
+                      for x in event_gap_register.get("systemProducerMappings", [])
+                  ),
                   "PolicyBundlePublished system producer mapping must remain SYS-PLT-003/GOV-C10 candidate-only")
-            print("PASS event coverage: 31 service events; 8 mapped; 23 contract gaps; 5 producer mappings open")
+            print("PASS event coverage: 30 service events; 8 mapped; 22 contract gaps; 5 producer gaps; 2 system producer candidates")
     except ImportError:
         ERRORS.append("Missing PyYAML dependency; install tooling/requirements-dev.txt")
     except Exception as exc:
@@ -820,7 +823,7 @@ def main() -> int:
               legacy_entity.get("reconciliation") == "LEGACY_ROOT_CLAIM_PRESERVED_SERVICE_BOUNDARY_RESTRICTED",
               "Legacy EntityRecord source claim must not imply an operational FUS-01 aggregate")
         governance = ownership_reconciliation.get("crossCuttingGovernanceReconciliation", [])
-        check({x.get("concept") for x in governance} == {"AccessPolicy", "ClassificationPolicy", "AuditRecord", "PolicyBundle"},
+        check({x.get("concept") for x in governance} == {"AccessPolicy", "ClassificationPolicy", "AuditRecord", "PolicyBundle", "ModelRegistry"},
               "Cross-cutting governance candidates are incomplete")
         esv = ownership_reconciliation.get("dataProducts", [])
         check(len(esv) == 1 and esv[0].get("product") == "EntityStateSnapshot (ESV)" and
