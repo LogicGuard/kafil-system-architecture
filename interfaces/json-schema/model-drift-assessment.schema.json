@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:model-drift-assessment:1.0.0",
+  "title": "KAFIL Model Health and Drift Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "assessmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "releaseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetSiteReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtimeProfileReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baselineReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observationWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "observationCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "startAt",
+        "endAt",
+        "observationCount"
+      ]
+    },
+    "driftMetrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "metricId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baselineValue": {
+            "type": "number"
+          },
+          "observedValue": {
+            "type": "number"
+          },
+          "threshold": {
+            "type": "number"
+          },
+          "result": {
+            "enum": [
+              "WITHIN_THRESHOLD",
+              "WARNING",
+              "CRITICAL",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "metricId",
+          "baselineValue",
+          "observedValue",
+          "threshold",
+          "result"
+        ]
+      }
+    },
+    "qualityAssessmentReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calibrationAssessmentReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataFreshnessReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "telemetryCompleteness": {
+      "enum": [
+        "COMPLETE",
+        "PARTIAL",
+        "MISSING"
+      ]
+    },
+    "recommendedDisposition": {
+      "enum": [
+        "CONTINUE",
+        "REVIEW",
+        "HOLD",
+        "QUARANTINE",
+        "ROLLBACK_REVIEW"
+      ]
+    },
+    "automatedPromotionAllowed": {
+      "type": "boolean",
+      "const": false
+    },
+    "evidenceReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessorWorkloadIdentityReference": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "assessmentId",
+    "modelId",
+    "modelVersion",
+    "releaseId",
+    "targetSiteReference",
+    "runtimeProfileReference",
+    "baselineReference",
+    "observationWindow",
+    "driftMetrics",
+    "telemetryCompleteness",
+    "recommendedDisposition",
+    "automatedPromotionAllowed",
+    "evidenceReferences",
+    "createdAt",
+    "assessorWorkloadIdentityReference"
+  ]
+}
