@@ -198,9 +198,9 @@ def main() -> int:
               "Module technology selections must remain NOT_SELECTED until ADR approval")
         check(all(x.get("verification_status") in {"NOT_DEFINED", "NOT_RUN"} for x in module_design_register),
               "Module verification status must remain NOT_RUN/NOT_DEFINED until evidence is recorded")
-        check(len(system_interface_register) == 13,
-              f"Expected 13 logical system-interface records; found {len(system_interface_register)}")
-        check(len({x.get("interface_id") for x in system_interface_register}) == 13,
+        check(len(system_interface_register) == 15,
+              f"Expected 15 logical system-interface records; found {len(system_interface_register)}")
+        check(len({x.get("interface_id") for x in system_interface_register}) == 15,
               "System interface register IDs are not unique")
         check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in system_interface_register),
               "System interface register must not imply physical/interface design completion")
@@ -297,7 +297,7 @@ def main() -> int:
               "SYS-DOM-001 interface records must remain logical and not fully designed")
         check(all(x.get("protocol_transport") == "NOT_SELECTED" for x in sys_dom_001_interfaces),
               "SYS-DOM-001 physical interface transports must remain NOT_SELECTED")
-        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; 55 modules NOT_DESIGNED; 4 L1 + 7 L2 + 3 L3 guarded module design drafts; {len(system_interface_register)} platform interfaces")
+        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; 55 modules NOT_DESIGNED; 4 L1 + 7 L2 + 3 L3 guarded module design drafts; {len(system_interface_register)} system-level interfaces")
         print(f"PASS SYS-DOM-001: {len(sys_dom_001_components)} proposed logical components; {len(sys_dom_001_interfaces)} logical interfaces; technology NOT_SELECTED")
         print(f"PASS SYS-DOM-003: {len(sys_dom_003_components)} proposed logical components; {len(sys_dom_003_interfaces)} logical interfaces; technology NOT_SELECTED")
 
