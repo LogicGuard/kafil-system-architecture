@@ -31,8 +31,6 @@ package KAFIL_KNW_Analysis_State_Machines {
 
         port analystAndReviewerPort;
 
-        first start then draft;
-        then draft;
 
         state draft;
         state evidenceBound;
