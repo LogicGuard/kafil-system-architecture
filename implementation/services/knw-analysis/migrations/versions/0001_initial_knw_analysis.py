@@ -83,7 +83,10 @@ def upgrade() -> None:
         sa.Column("model_version_reference", sa.String(512), nullable=False),
         sa.Column("model_approval_reference", sa.String(512), nullable=False),
         sa.Column("request_payload", sa.JSON(), nullable=False),
-        sa.Column("execution_status", sa.String(96), nullable=False),
+        sa.Column("execution_status", sa.String(128), nullable=False),
+        sa.Column("profile_status", sa.String(64), nullable=False),
+        sa.Column("model_approval_status", sa.String(64), nullable=False),
+        sa.Column("dataset_readiness_status", sa.String(64), nullable=False),
         sa.Column("created_by", sa.String(256), nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
     )
