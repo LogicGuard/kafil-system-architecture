@@ -220,3 +220,14 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - [KNW method catalogue](module-catalog/knw-method-catalog.json): six proposed method profiles across M3-A/M3-B/M3-J, with assumptions, preconditions, validation controls, stop conditions and approval lifecycle.
 
 - KNW method governance adds six proposed analytical method profiles, four method-validity schemas and two SysML method lifecycle packages; no method or model is approved for execution.
+
+
+## Current engineering increment — 2026-12-29
+
+- **Knowledge subsystem:** SYS-DOM-003 with 12 proposed logical components and 12 logical interfaces; KNW-01 guarded service design and executable vertical-slice prototype.
+- **L3 design coverage:** 14 guarded module drafts across L1/L2/L3; M3-A, M3-B and M3-J are the three L3 drafts. Restricted and defensive-only module gates remain intact.
+- **KNW analytical governance:** 16 engineering-derived requirements and 28 verification cases, all proposed / NOT_RUN; six versioned method profiles remain PROPOSED_NOT_APPROVED.
+- **Data and models:** 58 JSON Schemas; 22 platform AsyncAPI channels; 10 logical KNW-01 OpenAPI paths; 38 SysML v2 packages in the current branch manifest.
+- **Traceability:** the pre-existing requirement digital thread contains 85 rows (17 system + 52 general derived + 16 Edge). The 16 KNW-01 requirements are separately tracked and do not silently alter that thread.
+- **Architecture issues:** 63 open issues, including OPEN-060–OPEN-063.
+- **Execution status:** KNW-01 can create cases, bind immutable evidence references, record analyst hypotheses, submit for human review and publish an approved immutable AnalysisPackage to an outbox. FUS-05 verification defaults to HOLD; method requests are recorded but not executed. No production readiness or successful CI run is claimed.
