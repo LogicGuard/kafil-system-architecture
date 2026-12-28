@@ -111,6 +111,7 @@ package KAFIL_KNW_Analysis_Contracts {
         attribute decidedAt : String;
     }
 
+    // The outbox persists publication intent; the dispatcher supplies publishedAt only after broker confirmation.
     item def KAFIL_AnalysisPackagePublished :> KAFILDomainEvent;
     // EvidencePackagePublished is reused from KAFIL_Data_Contracts and is not redefined here.
 }
