@@ -206,3 +206,11 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 
 - [SysML v2 L2 Service Realization](sysml/04-application/02_L2_Service_Realization.sysml): candidate service composition for FUS-03..FUS-07 using existing module designs; three asynchronous evidence exchanges into FUS-05.
 - [L2 Domain Event JSON Schema](interfaces/json-schema/l2-domain-event.schema.json): common governed event envelope and four event-specific payload contracts.
+
+### L3 Knowledge & Analytical Products — 2026-12-29
+- [SYS-DOM-003 system definition](docs/04-logical-architecture/systems/SYS-DOM-003-knowledge-analysis.md): proposed 12-component / 12-interface logical architecture.
+- [M3-A Hypothesis Generator](module-catalog/internal-designs/KAFIL-MOD-L3-001-M3-A.md), [M3-B Causal Engine](module-catalog/internal-designs/KAFIL-MOD-L3-002-M3-B.md) and [M3-J Counterfactual Reasoner](module-catalog/internal-designs/KAFIL-MOD-L3-010-M3-J.md): guarded module design drafts. M3-J detailed source I/O was not recovered.
+- [L3 module design index](module-catalog/internal-designs/l3-README.md): source provenance, scope and restrictions.
+- [KNW-01 API draft](interfaces/openapi/knw-01-analysis.openapi.yaml) and [KNW-01 event contracts](interfaces/knw-01-event-contracts.json): logical contracts; not provisioned.
+- [KNW-01 derived requirements](requirements/knw-01-derived-requirements.csv) and [verification matrix](traceability/knw-01-requirements-verification.csv): proposed traceability, all tests NOT_RUN.
+- [SysML v2 Knowledge architecture](sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml), [contracts](sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml), [service realization](sysml/04-application/03_KNW_01_Service_Realization.sysml) and [lifecycle state machine](sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml): package status NOT_PARSER_VALIDATED.
