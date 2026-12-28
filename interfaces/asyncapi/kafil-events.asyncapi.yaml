@@ -1,7 +1,7 @@
 asyncapi: 3.0.0
 info:
   title: KAFIL Logical Domain Event Catalogue
-  version: 0.1.0
+  version: 0.2.0
   summary: Proposed event contracts for asynchronous context integration.
   description: |
     Logical event channel catalogue only. Channel addresses are proposed identifiers,
