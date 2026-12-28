@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from jsonschema import Draft202012Validator, FormatChecker
 from sqlalchemy import select
 
+from app.adapters import PrototypeHeaderAuthorizationContextAdapter
 from app.main import AnalysisPackageRow, OutboxEventRow, create_app
 
 
@@ -64,6 +65,7 @@ def client(verifier=None) -> TestClient:
         "sqlite+pysqlite:///:memory:",
         create_schema=True,
         evidence_verifier=verifier or (lambda _reference: True),
+        authorization_context_adapter=PrototypeHeaderAuthorizationContextAdapter(),
     )
     return TestClient(app)
 
@@ -191,7 +193,7 @@ def test_method_run_request_is_recorded_but_never_executed_by_prototype() -> Non
             headers={**ANALYST, "Idempotency-Key": "idem-method-run-01"},
         )
         assert response.status_code == 202
-        assert response.json()["executionStatus"] == "RECORDED_NOT_EXECUTABLE_WORKER_AND_GOVERNANCE_ADAPTERS_PENDING"
+        assert response.json()["executionStatus"] == "RECORDED_NOT_EXECUTABLE_WORKER_NOT_IMPLEMENTED"
         assert response.json()["profileStatus"] == "PROPOSED_NOT_APPROVED"
         assert response.json()["modelApprovalStatus"] == "UNVERIFIED_BY_SYS_PLT_004"
         assert response.json()["datasetReadinessStatus"] == "REFERENCE_ONLY_NOT_ASSESSED"
@@ -350,6 +352,7 @@ def test_owner_can_revalidate_held_case_after_fus05_verifier_is_available() -> N
         "sqlite+pysqlite:///:memory:",
         create_schema=True,
         evidence_verifier=lambda _reference: verifier_state["allowed"],
+        authorization_context_adapter=PrototypeHeaderAuthorizationContextAdapter(),
     )
     with TestClient(app) as c:
         created = c.post(
@@ -485,3 +488,104 @@ def test_method_run_rejects_unregistered_profile_and_mismatched_family() -> None
         assert mismatch.status_code == 422
 
 
+
+
+def test_untrusted_gateway_headers_are_rejected_without_an_authorization_adapter() -> None:
+    app = create_app(
+        "sqlite+pysqlite:///:memory:",
+        create_schema=True,
+        evidence_verifier=lambda _reference: True,
+    )
+    with TestClient(app) as c:
+        response = c.post(
+            "/v1/analysis-cases",
+            json=CASE,
+            headers={**ANALYST, "Idempotency-Key": "idem-no-trusted-auth-adapter"},
+        )
+        assert response.status_code == 401
+
+
+def test_method_governance_adapters_are_fail_closed_and_never_execute_a_worker() -> None:
+    class AllowProfile:
+        def verify(self, profile_reference: str, profile_version: str, purpose: str) -> bool:
+            return profile_reference == "KNW-M3B-PC-001" and profile_version == "0.1.0" and purpose == PURPOSE
+
+    class AllowModel:
+        def verify(self, model_version_reference: str, approval_reference: str,
+                   profile_reference: str, purpose: str, classification: str) -> bool:
+            return model_version_reference == "MODEL-REF-01" and approval_reference == "MODEL-APPROVAL-01"
+
+    class AllowDataset:
+        def verify(self, readiness_reference: str, dataset_reference: str | None,
+                   analysis_scope: str, purpose: str, classification: str) -> bool:
+            return readiness_reference == "readiness:case-001@1" and dataset_reference == "aggregate-data@1"
+
+    app = create_app(
+        "sqlite+pysqlite:///:memory:",
+        create_schema=True,
+        evidence_verifier=lambda _reference: True,
+        authorization_context_adapter=PrototypeHeaderAuthorizationContextAdapter(),
+        method_profile_verifier=AllowProfile(),
+        model_approval_verifier=AllowModel(),
+        dataset_readiness_verifier=AllowDataset(),
+    )
+    with TestClient(app) as c:
+        case = create_case(c)
+        request = {
+            "methodType": "CAUSAL_DISCOVERY",
+            "methodProfileReference": "KNW-M3B-PC-001",
+            "methodProfileVersion": "0.1.0",
+            "datasetReadinessReference": "readiness:case-001@1",
+            "modelVersionReference": "MODEL-REF-01",
+            "modelApprovalReference": "MODEL-APPROVAL-01",
+            "requestPayload": {"datasetReference": "aggregate-data@1", "causalQuestion": "bounded aggregate question"},
+        }
+        response = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/method-runs",
+            json=request,
+            headers={**ANALYST, "Idempotency-Key": "idem-governance-adapters-pass"},
+        )
+        assert response.status_code == 202
+        result = response.json()
+        assert result["profileStatus"] == "APPROVED_BY_SYS_PLT_003"
+        assert result["modelApprovalStatus"] == "VERIFIED_BY_SYS_PLT_004"
+        assert result["datasetReadinessStatus"] == "READY_BY_TRUSTED_DATASET_GATE"
+        assert result["executionStatus"] == "RECORDED_NOT_EXECUTABLE_WORKER_NOT_IMPLEMENTED"
+
+
+def test_method_governance_adapter_exceptions_fail_closed() -> None:
+    class BrokenVerifier:
+        def verify(self, *args: object, **kwargs: object) -> bool:
+            raise RuntimeError("authority endpoint unavailable")
+
+    app = create_app(
+        "sqlite+pysqlite:///:memory:",
+        create_schema=True,
+        evidence_verifier=lambda _reference: True,
+        authorization_context_adapter=PrototypeHeaderAuthorizationContextAdapter(),
+        method_profile_verifier=BrokenVerifier(),
+        model_approval_verifier=BrokenVerifier(),
+        dataset_readiness_verifier=BrokenVerifier(),
+    )
+    with TestClient(app) as c:
+        case = create_case(c)
+        request = {
+            "methodType": "CAUSAL_DISCOVERY",
+            "methodProfileReference": "KNW-M3B-FCI-001",
+            "methodProfileVersion": "0.1.0",
+            "datasetReadinessReference": "readiness:case-001@1",
+            "modelVersionReference": "MODEL-REF-02",
+            "modelApprovalReference": "MODEL-APPROVAL-02",
+            "requestPayload": {"datasetReference": "aggregate-data@1", "causalQuestion": "bounded aggregate question"},
+        }
+        response = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/method-runs",
+            json=request,
+            headers={**ANALYST, "Idempotency-Key": "idem-governance-adapters-error"},
+        )
+        assert response.status_code == 202
+        result = response.json()
+        assert result["profileStatus"] == "PROPOSED_NOT_APPROVED"
+        assert result["modelApprovalStatus"] == "UNVERIFIED_BY_SYS_PLT_004"
+        assert result["datasetReadinessStatus"] == "REFERENCE_ONLY_NOT_ASSESSED"
+        assert result["executionStatus"] == "RECORDED_NOT_EXECUTABLE_WORKER_NOT_IMPLEMENTED"
