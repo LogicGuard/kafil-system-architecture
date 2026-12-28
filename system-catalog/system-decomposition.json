@@ -1,6 +1,6 @@
 {
   "catalogueId": "KAFIL-SYSTEM-DECOMPOSITION-0001",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "PROPOSED_LOGICAL_SYSTEM_DECOMPOSITION",
   "date": "2026-12-27",
   "systemOfInterest": "KAFIL Platform",
@@ -550,32 +550,54 @@
         "CROSS_CUTTING"
       ],
       "maturity": "PROPOSED_CROSS_CUTTING_SYSTEM_CANDIDATE",
-      "mission": "Govern model development, evaluation, registration, approval, signing, deployment, monitoring, rollback and retirement across central and Edge environments.",
+      "mission": "Govern the end-to-end lifecycle of analytical and generative AI/ML assets—from intended-use registration and data lineage through reproducible build, evaluation, human risk approval, cryptographic release, centrally controlled deployment, monitoring, revocation and retirement—across on-prem and approved Edge sites.",
       "includedResponsibilities": [
-        "Model inventory and model cards",
-        "Dataset and feature lineage linkage",
-        "Evaluation, validation and approval gates",
-        "Artifact signing and release manifests",
-        "Model monitoring, drift review and rollback governance"
+        "Versioned model inventory, model cards, intended-use and prohibited-use metadata, inference signatures and dependency/runtime constraints.",
+        "Dataset, feature, prompt, retrieval corpus, embedding, tokenizer, transformation, source and evaluation lineage references; no ownership of domain source data.",
+        "Reproducible and policy-gated build/training pipeline orchestration adapters, artifact manifests, configuration and environment capture.",
+        "Evaluation harness for quality, calibration, robustness, uncertainty, regression, safety and reproducibility with immutable evidence.",
+        "Security evaluation for model artifacts, dependencies, prompt/RAG pipelines, tool-call boundaries and supply-chain integrity within authorized test scope.",
+        "Model risk classification, privacy/data rights review references and accountable human approval gates.",
+        "Software/model artifact SBOM, build provenance, digest, signing and verification integration with centrally controlled PKI/HSM and transparency evidence where available.",
+        "Immutable model release manifest binding artifact digest, model card, evaluation, approvals, site/runtime compatibility, policy bundle, validity and rollback policy.",
+        "Staged deployment orchestration interface for central/Edge runtimes, including canary, health gates, quarantine and controlled rollback.",
+        "Model monitoring, drift/regression signals, incident correlation, release suspension/revocation, replacement and retirement evidence."
       ],
       "explicitExclusions": [
-        "Autonomous model promotion",
-        "Unreviewed training on restricted data",
-        "Edge authority to approve or promote models",
-        "Treating model outputs as decision authority"
+        "Owning domain-specific model meaning, calibration facts, simulation runs, analytical claims or source/business data; domain systems remain authoritative for those.",
+        "Autonomous training, model promotion, approval or release based only on evaluation scores or model confidence.",
+        "Treating an AI/LLM/agent output as authorization, legal determination or authority to execute consequential actions.",
+        "Unreviewed training or fine-tuning on restricted, personal, contract-restricted or unlicensed data.",
+        "Deploying a model to Edge without centrally signed site-bound release and validity lease.",
+        "Allowing an Edge node to sign, promote, broaden the use scope or extend its own model/policy validity.",
+        "Building or running unrestricted autonomous agents, offensive cyber models, target-selection models or coercive optimization."
       ],
       "logicalInputs": [
-        "Approved datasets and training/evaluation evidence",
-        "Model artifacts and SBOMs",
-        "Model risk and validation results"
+        "Approved source/product datasets and purpose/classification/retention references from SYS-PLT-003/F0-C03.",
+        "Domain model candidates, calibration/simulation results and evidence packages from SYS-DOM-003/006.",
+        "Source code, build recipe, dependency lockfiles, container/runtime images, SBOM and build provenance.",
+        "Evaluation datasets, benchmark definitions, safety/robustness/security assessment results and risk findings.",
+        "Human approval records, signed policy-bundle references and PKI/HSM signing handles.",
+        "Central runtime and Edge site hardware/software compatibility, capacity and posture evidence from SYS-PLT-006 and SYS-EDG-001/002."
       ],
       "logicalOutputs": [
-        "Approved model versions",
-        "Signed model release manifests",
-        "Evaluation and monitoring records"
+        "Immutable model registration/version references and current model card versions.",
+        "Dataset/feature/prompt/index lineage and reproducible build/evaluation provenance.",
+        "Signed model release manifests with artifact digest, approvals, scope and validity.",
+        "Authorized central/Edge deployment requests and staged rollout/rollback status references.",
+        "Monitoring/drift/evaluation events, release suspension/revocation and retirement evidence."
       ],
       "candidateServices": [],
-      "allocationNote": "Boundaries with simulation/calibration service candidates and Edge release management require detailed ownership design."
+      "allocationNote": "PLT-004 is the central model lifecycle and governance control plane, not a universal model runtime or a service that owns domain models. SIM-01 owns CalibrationRun and CalibratedModelCandidate; PLT-004 owns the platform ModelRegistry/ModelVersion release lifecycle. PLT-006 and Edge runtimes execute serving/inference under approved signed manifests. ModelVersionPublished is a system-level event from PLT-004, not a SIM-01 service event.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-004-ai-ml-model-governance.md",
+      "componentRegister": "system-catalog/SYS-PLT-004-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-PLT-004-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 12,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN",
+      "designNote": "Logical model lifecycle control plane is proposed. Registry, pipeline orchestrator, model/eval store, OCI artifact registry, policy engine, inference runtimes, signing service and monitoring stack are candidates only; no model artifact is approved or deployed by this definition."
     },
     {
       "systemId": "KAFIL-SYS-PLT-005",
@@ -787,7 +809,8 @@
       "KAFIL-SYS-DOM-002",
       "KAFIL-SYS-PLT-001",
       "KAFIL-SYS-PLT-002",
-      "KAFIL-SYS-PLT-003"
+      "KAFIL-SYS-PLT-003",
+      "KAFIL-SYS-PLT-004"
     ],
     "acceptedSystemDefinitions": [],
     "remainingSystemDefinitions": [
@@ -796,13 +819,12 @@
       "KAFIL-SYS-DOM-005",
       "KAFIL-SYS-DOM-006",
       "KAFIL-SYS-DOM-007",
-      "KAFIL-SYS-PLT-004",
       "KAFIL-SYS-PLT-005",
       "KAFIL-SYS-PLT-006",
       "KAFIL-SYS-EDG-001",
       "KAFIL-SYS-EDG-002"
     ],
-    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified. F0 now has a proposed six-component internal logical design and 12 logical interfaces; source variants remain preserved, ESV is conditional and no technology is selected. Seven guarded L2 module design sheets are now registered alongside the four L1 drafts; the three restricted L2 modules remain not designed. FUS-02 is still service-gated RESTRICTED_REDESIGN and cannot be treated as approved for deployment. SYS-PLT-002 Identity, Access & Trust and SYS-PLT-003 Governance, Privacy & Assurance now have proposed logical system definitions, component/interface registers and SysML packages; owner acceptance, implementation, technology selection and verification remain open.",
+    "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified. F0 now has a proposed six-component internal logical design and 12 logical interfaces; source variants remain preserved, ESV is conditional and no technology is selected. Seven guarded L2 module design sheets are now registered alongside the four L1 drafts; the three restricted L2 modules remain not designed. FUS-02 is still service-gated RESTRICTED_REDESIGN and cannot be treated as approved for deployment. SYS-PLT-002 Identity, Access & Trust and SYS-PLT-003 Governance, Privacy & Assurance now have proposed logical system definitions, component/interface registers and SysML packages; owner acceptance, implementation, technology selection and verification remain open. SYS-PLT-004 AI/ML Enablement & Model Governance now has a proposed 10-component, 12-interface logical design; model registry/release control is separated from domain model semantics and PLT-006/Edge serving runtimes; no technology selection or model promotion authority is implied.",
     "edgeTechnologyDrafts": [
       "KAFIL-SYS-EDG-002"
     ],
@@ -827,7 +849,8 @@
     "platformDesignDrafts": [
       "KAFIL-SYS-PLT-001",
       "KAFIL-SYS-PLT-002",
-      "KAFIL-SYS-PLT-003"
+      "KAFIL-SYS-PLT-003",
+      "KAFIL-SYS-PLT-004"
     ]
   }
 }
