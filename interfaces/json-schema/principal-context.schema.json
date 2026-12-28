@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:principal-context:1.0.0",
+  "title": "KAFIL Authenticated Principal Context",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "principalId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "principalType": {
+      "enum": [
+        "HUMAN",
+        "SERVICE",
+        "WORKLOAD",
+        "DEVICE"
+      ]
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "externalSubjectReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "authenticatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assurance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assuranceLevel": {
+          "enum": [
+            "AAL1",
+            "AAL2",
+            "AAL3",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "authenticationMethods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stepUpRequired": {
+          "type": "boolean"
+        },
+        "authenticatorEvidenceReference": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "assuranceLevel",
+        "authenticationMethods",
+        "stepUpRequired"
+      ]
+    },
+    "sessionReference": {
+      "type": "string"
+    },
+    "workloadIdentityReference": {
+      "type": "string"
+    },
+    "deviceIdentityReference": {
+      "type": "string"
+    },
+    "actorContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorPrincipalId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subjectPrincipalId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delegationReference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delegationExpiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "actorPrincipalId",
+        "subjectPrincipalId",
+        "delegationReference",
+        "delegationExpiresAt"
+      ]
+    },
+    "attributeSetReference": {
+      "type": "string"
+    },
+    "lifecycleState": {
+      "enum": [
+        "ACTIVE",
+        "SUSPENDED",
+        "REVOKED",
+        "EXPIRED"
+      ]
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "principalId",
+    "principalType",
+    "issuer",
+    "externalSubjectReference",
+    "audience",
+    "authenticatedAt",
+    "issuedAt",
+    "expiresAt",
+    "assurance",
+    "lifecycleState",
+    "correlationId"
+  ]
+}
