@@ -158,24 +158,36 @@ def main() -> int:
               f"Expected 69 module internal-design register rows; found {len(module_design_register)}")
         check({x.get("canonical_module_id") for x in module_design_register} == set(alloc_ids),
               "Module internal-design register does not match the source module IDs")
-        l1_draft_ids = {"M1-E", "M1-F", "M1-G", "M1-I"}
-        l2_draft_ids = {"M2", "M4", "M2-B", "M2-C", "M2-E", "M2-G", "M2-H"}
-        l3_draft_ids = {"M3-A", "M3-B", "M3-J"}
-        all_draft_ids = l1_draft_ids | l2_draft_ids | l3_draft_ids
+        eligible_design_gates = {
+            "ALLOWED_WITH_GUARDS", "GUARDED_HIGH_LEVEL",
+            "GUARDED_HUMAN_GOVERNED", "AUTHORIZED_DEFENSIVE_ONLY",
+        }
+        boundary_only_gates = {"RESTRICTED_REDESIGN", "EXCLUDE_OPERATIONAL_IMPLEMENTATION"}
         draft_rows = [x for x in module_design_register if x.get("internal_design_status") == "PROPOSED_INTERNAL_DESIGN_DRAFT"]
         not_designed_rows = [x for x in module_design_register if x.get("internal_design_status") == "NOT_DESIGNED"]
-        check(len(draft_rows) == 14 and {x.get("source_module_id") for x in draft_rows} == all_draft_ids,
-              "Exactly four guarded L1, seven guarded L2 and three guarded L3 modules must have design drafts")
-        check(len(not_designed_rows) == 55,
-              f"Expected 55 module records to remain NOT_DESIGNED; found {len(not_designed_rows)}")
-        check(all(x.get("implementation_gate") == "ALLOWED_WITH_GUARDS" for x in draft_rows),
-              "Only modules with ALLOWED_WITH_GUARDS may be in the current internal-design draft set")
-        check(all(x.get("internal_design_status") == "NOT_DESIGNED"
-                  for x in module_design_register
-                  if x.get("source_module_id") not in all_draft_ids),
-              "Modules outside the 14 guarded L1/L2/L3 drafts must remain NOT_DESIGNED")
+        expected_draft_ids = {x.get("canonical_module_id") for x in module_design_register
+                              if x.get("implementation_gate") in eligible_design_gates}
+        expected_boundary_ids = {x.get("canonical_module_id") for x in module_design_register
+                                 if x.get("implementation_gate") in boundary_only_gates}
+        check(len(draft_rows) == 48 and {x.get("canonical_module_id") for x in draft_rows} == expected_draft_ids,
+              "All 48 gate-eligible modules must have proposed internal-design drafts; no restricted gate may be drafted")
+        check(len(not_designed_rows) == 21 and {x.get("canonical_module_id") for x in not_designed_rows} == expected_boundary_ids,
+              "Exactly 20 restricted modules and one operational exclusion must remain NOT_DESIGNED")
+        check(all(x.get("implementation_gate") in eligible_design_gates for x in draft_rows),
+              "Only gate-eligible modules may have internal design drafts")
+        check(all(x.get("implementation_gate") in boundary_only_gates for x in not_designed_rows),
+              "Modules remaining NOT_DESIGNED must be restricted or explicitly excluded")
         check(all(x.get("internal_design_spec_path") for x in draft_rows),
               "Every module design draft must reference its design specification")
+        restricted_register = read_csv("module-catalog/restricted-boundaries/restricted-module-boundary-register.csv")
+        check(len(restricted_register) == 21 and
+              {x.get("canonical_module_id") for x in restricted_register} == expected_boundary_ids,
+              "All restricted/excluded modules must have one explicit non-operational boundary disposition")
+        check(all(x.get("operational_design_status") == "NOT_DESIGNED" and
+                  x.get("disposition_document") for x in restricted_register),
+              "Restricted/excluded disposition records must preserve NOT_DESIGNED and link a boundary document")
+        check(all((ROOT / x.get("disposition_document", "")).is_file() for x in restricted_register),
+              "A restricted/excluded boundary disposition document is missing")
         check(all(x.get("inputs_outputs_status") == "DRAFT_REVIEW_REQUIRED"
                   and x.get("data_model_status") == "DRAFT_REVIEW_REQUIRED"
                   and x.get("interfaces_status") == "DRAFT_REVIEW_REQUIRED"
@@ -188,8 +200,12 @@ def main() -> int:
               "Restricted L2 modules M2-A, M2-D and M2-F must remain without operational internal designs")
         check({x.get("source_module_id") for x in module_design_register
                if x.get("layer") == "L3" and x.get("implementation_gate") == "ALLOWED_WITH_GUARDS"
-               and x.get("internal_design_status") == "PROPOSED_INTERNAL_DESIGN_DRAFT"} == {"M3-A", "M3-B", "M3-J"},
-              "Only guarded M3-A, M3-B and M3-J may be drafted in the current L3 increment")
+               and x.get("internal_design_status") == "PROPOSED_INTERNAL_DESIGN_DRAFT"} == {"M3-A", "M3-B", "M3-C", "M3-I", "M3-J"},
+              "Guarded M3-A, M3-B, M3-C, M3-I and M3-J must have proposed design drafts")
+        check({x.get("source_module_id") for x in module_design_register
+               if x.get("layer") == "L3" and x.get("implementation_gate") == "AUTHORIZED_DEFENSIVE_ONLY"
+               and x.get("internal_design_status") == "PROPOSED_INTERNAL_DESIGN_DRAFT"} == {"M3-H"},
+              "M3-H may only have a bounded authorized-defensive design draft")
         check({x.get("source_module_id") for x in module_design_register
                if x.get("layer") == "L3" and x.get("implementation_gate") == "RESTRICTED_REDESIGN"
                and x.get("internal_design_status") == "NOT_DESIGNED"} == {"M3-D", "M3-E", "M3-F", "M3-G"},
@@ -310,6 +326,44 @@ def main() -> int:
         check(not unresolved_manifest_dependencies,
               "SysML manifest contains unresolved package dependencies: " +
               ", ".join(unresolved_manifest_dependencies))
+        total_component_records = total_interface_records = 0
+        for system in systems:
+            component_path = system.get("componentRegister")
+            interface_path = system.get("interfaceRegister")
+            check(bool(component_path) and bool(interface_path),
+                  f"{system.get('systemId')} must reference component and interface registers")
+            if not component_path or not interface_path:
+                continue
+            check((ROOT / component_path).is_file() and (ROOT / interface_path).is_file(),
+                  f"{system.get('systemId')} component/interface register path does not resolve")
+            components = read_csv(component_path)
+            interfaces = read_csv(interface_path)
+            total_component_records += len(components)
+            total_interface_records += len(interfaces)
+            check(len(components) == system.get("logicalComponentCount"),
+                  f"{system.get('systemId')} component count does not match system decomposition")
+            check(len(interfaces) == system.get("logicalInterfaceCount"),
+                  f"{system.get('systemId')} interface count does not match system decomposition")
+            component_ids = [x.get("component_id") for x in components]
+            interface_ids = [x.get("interface_id") for x in interfaces]
+            check(len(component_ids) == len(set(component_ids)) and all(component_ids),
+                  f"{system.get('systemId')} component IDs must be non-empty and unique")
+            check(len(interface_ids) == len(set(interface_ids)) and all(interface_ids),
+                  f"{system.get('systemId')} interface IDs must be non-empty and unique")
+            check(all((x.get("implementation_status") or x.get("status")) == "PROPOSED_LOGICAL_COMPONENT"
+                      for x in components),
+                  f"{system.get('systemId')} components must remain logical proposals")
+            check(all(x.get("technology_status") == "NOT_SELECTED" for x in components),
+                  f"{system.get('systemId')} component technology must remain NOT_SELECTED")
+            check(all(x.get("verification_status") == "NOT_VERIFIED" for x in components),
+                  f"{system.get('systemId')} components must remain NOT_VERIFIED")
+            check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in interfaces),
+                  f"{system.get('systemId')} interfaces must remain LOGICAL_ONLY_NOT_DESIGNED")
+            check(all((x.get("protocol_transport") or x.get("protocol_or_transport")) == "NOT_SELECTED"
+                      for x in interfaces),
+                  f"{system.get('systemId')} interface transport must remain NOT_SELECTED")
+        check(len(systems) == 15 and total_component_records == 134 and total_interface_records == 152,
+              "All 15 systems must have 134 logical component and 152 logical interface records in total")
         detailed = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-DOM-001"), {})
         check(detailed.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
               "SYS-DOM-001 must remain a proposed system-definition draft")
@@ -333,7 +387,7 @@ def main() -> int:
               "SYS-DOM-001 interface records must remain logical and not fully designed")
         check(all(x.get("protocol_transport") == "NOT_SELECTED" for x in sys_dom_001_interfaces),
               "SYS-DOM-001 physical interface transports must remain NOT_SELECTED")
-        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; 55 modules NOT_DESIGNED; 4 L1 + 7 L2 + 3 L3 guarded module design drafts; {len(system_interface_register)} system-level interfaces")
+        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; 48 gated module design drafts; 21 restricted/excluded boundary dispositions; {total_component_records} components; {total_interface_records} interfaces; {len(system_interface_register)} system-level interfaces")
         print(f"PASS SYS-DOM-001: {len(sys_dom_001_components)} proposed logical components; {len(sys_dom_001_interfaces)} logical interfaces; technology NOT_SELECTED")
         print(f"PASS SYS-DOM-003: {len(sys_dom_003_components)} proposed logical components; {len(sys_dom_003_interfaces)} logical interfaces; technology NOT_SELECTED")
 
@@ -678,6 +732,15 @@ def main() -> int:
         "sysml/02-structure/07_Identity_Trust_Architecture.sysml",
         "sysml/02-structure/08_Governance_Privacy_Assurance_Architecture.sysml",
         "sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml",
+        "sysml/02-structure/11_L3_Governed_Module_Designs.sysml",
+        "sysml/02-structure/12_L4_Decision_Support_Architecture.sysml",
+        "sysml/02-structure/13_L5_Planning_Resilience_Architecture.sysml",
+        "sysml/02-structure/14_L6_Simulation_Digital_Twin_Architecture.sysml",
+        "sysml/02-structure/15_L7_Workflow_Accountable_Coordination_Architecture.sysml",
+        "sysml/02-structure/16_PLT005_Integration_API_Mediation_Architecture.sysml",
+        "sysml/02-structure/17_PLT006_Runtime_Service_Operations_Architecture.sysml",
+        "sysml/02-structure/18_EDG001_Central_Edge_Fleet_Release_Architecture.sysml",
+        "sysml/02-structure/19_EDG002_Federated_Edge_Site_Execution_Architecture.sysml",
         "sysml/03-requirements/01_System_Requirements.sysml",
         "sysml/03-requirements/02_Derived_Architecture_Requirements.sysml",
         "sysml/03-requirements/04_KNW_01_Requirements.sysml",
