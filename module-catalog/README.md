@@ -77,3 +77,10 @@ See [internal-designs/l3-README.md](internal-designs/l3-README.md) for proposed 
 - [KNW method catalogue](knw-method-catalog.json) defines six proposed method profiles across M3-A, M3-B and M3-J.
 - Each profile declares intended aggregate scope, input/output contracts, assumptions, preconditions, validation controls, stop conditions and output semantics.
 - Every profile remains `PROPOSED_NOT_APPROVED`; model approval is delegated to SYS-PLT-004 and intended-use/privacy authority to SYS-PLT-003.
+
+
+## Architecture completion coverage
+
+- 48 gate-eligible modules have proposed internal design sheets across L1–L7.
+- 20 restricted modules plus one excluded module have boundary-only dispositions; all remain NOT_DESIGNED for operational implementation.
+- See [the full module design index](internal-designs/README.md) and [restricted boundary index](restricted-boundaries/README.md).
