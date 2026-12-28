@@ -25,6 +25,7 @@ from .adapters import (
     EvidencePackageVerifier,
     MethodProfileApprovalVerifier,
     ModelApprovalVerifier,
+    PrototypeHeaderAuthorizationContextAdapter,
     safe_adapter_verify,
 )
 
@@ -905,4 +906,13 @@ def create_app(
     return app
 
 
-app = create_app(create_schema=os.getenv("KAFIL_AUTO_CREATE_SCHEMA", "false").lower() == "true")
+_allow_local_untrusted_headers = (
+    os.getenv("KAFIL_ENVIRONMENT", "production").lower() == "development"
+    and os.getenv("KAFIL_ALLOW_UNTRUSTED_TEST_HEADERS", "false").lower() == "true"
+)
+app = create_app(
+    create_schema=os.getenv("KAFIL_AUTO_CREATE_SCHEMA", "false").lower() == "true",
+    authorization_context_adapter=(
+        PrototypeHeaderAuthorizationContextAdapter() if _allow_local_untrusted_headers else None
+    ),
+)
