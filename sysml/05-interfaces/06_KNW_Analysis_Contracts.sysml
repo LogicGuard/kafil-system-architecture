@@ -111,7 +111,21 @@ package KAFIL_KNW_Analysis_Contracts {
         attribute decidedAt : String;
     }
 
-    // The outbox persists publication intent; the dispatcher supplies publishedAt only after broker confirmation.
+    item def KAFIL_OutboxDispatchReceipt {
+        attribute eventId : String;
+        attribute dispatchStatus : String;
+        attribute dispatchAttempts : Integer;
+        attribute leaseOwner : String;
+        attribute leaseExpiresAt : String;
+        attribute nextAttemptAt : String;
+        attribute lastDispatchError : String;
+        // Broker acknowledgement metadata belongs to the outbox receipt, not the event payload.
+        attribute brokerAcknowledgedAt : String;
+        attribute deliveryGuarantee : String;
+        attribute consumerDeduplicationKey : String;
+    }
+
+    // The outbox persists publication intent; broker acknowledgement is recorded separately.
     item def KAFIL_AnalysisPackagePublished :> KAFILDomainEvent;
     // EvidencePackagePublished is reused from KAFIL_Data_Contracts and is not redefined here.
 }
