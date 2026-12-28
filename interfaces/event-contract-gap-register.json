@@ -1,10 +1,10 @@
 {
   "registerId": "KAFIL-IF-EVENT-COVERAGE-GAP-0001",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "status": "PROPOSED_CONTRACT_COVERAGE_BASELINE",
   "baseline": {
     "asyncApiVersion": "3.0.0",
-    "totalChannels": 21,
+    "totalChannels": 22,
     "asyncApiDomainMessages": [
       "SourceRecordRegistered",
       "IngestionCompleted",
@@ -19,7 +19,8 @@
       "AlertRaised",
       "AlertResolved",
       "IncidentDeclared",
-      "PolicyBundlePublished"
+      "PolicyBundlePublished",
+      "ModelVersionPublished"
     ],
     "asyncApiEdgeMessages": [
       "EdgeNodeStatus",
@@ -34,7 +35,7 @@
     "distinctServiceProducedEventNames": 30,
     "serviceProducedEventsMappedToAsyncApi": 8,
     "serviceProducedEventsNotInAsyncApi": 22,
-    "asyncApiDomainMessagesWithoutServiceProducerMapping": 6,
+    "asyncApiDomainMessagesWithoutServiceProducerMapping": 7,
     "asyncApiDomainChannelKeys": [
       "sourceRecordRegistered",
       "ingestionCompleted",
@@ -49,7 +50,8 @@
       "alertRaised",
       "alertResolved",
       "incidentDeclared",
-      "policyBundlePublished"
+      "policyBundlePublished",
+      "modelVersionPublished"
     ],
     "asyncApiEdgeChannelKeys": [
       "edgeNodeStatus",
