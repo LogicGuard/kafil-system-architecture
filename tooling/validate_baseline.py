@@ -287,6 +287,7 @@ def main() -> int:
             ("KAFIL_Knowledge_Analysis_Architecture", "sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml"),
             ("KAFIL_KNW_01_Service_Realization", "sysml/04-application/03_KNW_01_Service_Realization.sysml"),
             ("KAFIL_KNW_Analysis_State_Machines", "sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml"),
+            ("KAFIL_KNW_Outbox_Dispatch_State_Machines", "sysml/06-behavior/06_KNW_Outbox_Dispatch_State_Machines.sysml"),
             ("KAFIL_KNW_01_Requirements", "sysml/03-requirements/04_KNW_01_Requirements.sysml"),
             ("KAFIL_KNW_01_Verification_Architecture", "sysml/07-verification/03_KNW_01_Verification_Cases.sysml"),
         ]:
