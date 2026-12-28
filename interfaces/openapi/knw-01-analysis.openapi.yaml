@@ -225,10 +225,14 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [methodType, methodProfileReference, modelVersionReference, modelApprovalReference, requestPayload]
+              required: [methodType, methodProfileReference, methodProfileVersion, datasetReadinessReference, modelVersionReference, modelApprovalReference, requestPayload]
               properties:
                 methodType: { enum: [ABDUCTIVE_HYPOTHESIS, CAUSAL_DISCOVERY, COUNTERFACTUAL_ASSESSMENT] }
-                methodProfileReference: { type: string, minLength: 1 }
+                methodProfileReference:
+                  type: string
+                  enum: [KNW-M3A-ABDUCTIVE-001, KNW-M3B-PC-001, KNW-M3B-FCI-001, KNW-M3B-GES-001, KNW-M3J-GFORMULA-001, KNW-M3J-DR-001]
+                methodProfileVersion: { type: string, const: '0.1.0' }
+                datasetReadinessReference: { type: string, minLength: 1, maxLength: 512 }
                 modelVersionReference: { type: string, minLength: 1 }
                 modelApprovalReference: { type: string, minLength: 1 }
                 requestPayload:
@@ -251,7 +255,9 @@ paths:
         '202':
           description: Request recorded as non-executable; profile is unapproved, model approval unverified and dataset readiness reference unassessed.
         '403':
-          description: Method was not declared in the AnalysisCase.
+          description: Method was not declared in the AnalysisCase or case ownership/purpose is not authorized.
+        '422':
+          description: Method profile is not registered, family mismatches or exact profile version is unsupported.
         '423':
           description: Evidence verification has not passed.
   /v1/analysis-cases/{analysisCaseId}/submit-for-review:
