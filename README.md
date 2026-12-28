@@ -218,3 +218,5 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - [SysML v2 Knowledge architecture](sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml), [contracts](sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml), [service realization](sysml/04-application/03_KNW_01_Service_Realization.sysml) and [lifecycle state machine](sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml): package status NOT_PARSER_VALIDATED.
 
 - [KNW method catalogue](module-catalog/knw-method-catalog.json): six proposed method profiles across M3-A/M3-B/M3-J, with assumptions, preconditions, validation controls, stop conditions and approval lifecycle.
+
+- KNW method governance adds six proposed analytical method profiles, four method-validity schemas and two SysML method lifecycle packages; no method or model is approved for execution.
