@@ -79,6 +79,12 @@ channels:
     messages:
       AlertResolved:
         $ref: '#/components/messages/AlertResolved'
+
+  policyBundlePublished:
+    address: kafil.governance.policy-bundle-published
+    messages:
+      PolicyBundlePublished:
+        $ref: '#/components/messages/PolicyBundlePublished'
   incidentDeclared:
     address: kafil.operations.incident-declared
     messages:
@@ -194,6 +200,13 @@ operations:
       $ref: '#/channels/alertResolved'
     messages:
       - $ref: '#/channels/alertResolved/messages/AlertResolved'
+
+  publishGovernancePolicyBundle:
+    action: send
+    channel:
+      $ref: '#/channels/policyBundlePublished'
+    messages:
+      - $ref: '#/channels/policyBundlePublished/messages/PolicyBundlePublished'
   publishIncidentDeclared:
     action: send
     channel:
