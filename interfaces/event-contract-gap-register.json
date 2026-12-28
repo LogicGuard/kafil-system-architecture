@@ -1,6 +1,6 @@
 {
   "registerId": "KAFIL-IF-EVENT-COVERAGE-GAP-0001",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "PROPOSED_CONTRACT_COVERAGE_BASELINE",
   "baseline": {
     "asyncApiVersion": "3.0.0",
@@ -31,10 +31,10 @@
       "EdgeNodeQuarantined"
     ],
     "candidateServiceProfiles": 38,
-    "distinctServiceProducedEventNames": 31,
+    "distinctServiceProducedEventNames": 30,
     "serviceProducedEventsMappedToAsyncApi": 8,
-    "serviceProducedEventsNotInAsyncApi": 23,
-    "asyncApiDomainMessagesWithoutServiceProducerMapping": 5,
+    "serviceProducedEventsNotInAsyncApi": 22,
+    "asyncApiDomainMessagesWithoutServiceProducerMapping": 6,
     "asyncApiDomainChannelKeys": [
       "sourceRecordRegistered",
       "ingestionCompleted",
@@ -81,7 +81,6 @@
     "IncidentClosed",
     "IncidentDeclared",
     "ModelCalibrated",
-    "ModelVersionPublished",
     "NetworkScenarioCompleted",
     "OperationalRecordAppended",
     "OptionsEvaluated",
@@ -118,7 +117,6 @@
     "GraphProjectionPublished",
     "IncidentClosed",
     "ModelCalibrated",
-    "ModelVersionPublished",
     "NetworkScenarioCompleted",
     "OperationalRecordAppended",
     "OptionsEvaluated",
@@ -264,6 +262,23 @@
       ],
       "consumptionRule": "Consumers validate exact bundle digest, signer chain, approvals, engine compatibility, scope, validity and revocation; no channel/broker/runtime is provisioned.",
       "note": "System-level producer candidate; intentionally not counted as service-produced by the 38 service profiles."
+    },
+    {
+      "event": "ModelVersionPublished",
+      "producerSystem": "KAFIL-SYS-PLT-004",
+      "producerComponent": "MLG-C09",
+      "producerRole": "CENTRAL_MODEL_RELEASE_AND_VERSION_PUBLISH",
+      "status": "CANDIDATE_SYSTEM_PRODUCER_NO_RUNTIME",
+      "consumers": [
+        "KAFIL-SVC-SIM-02",
+        "KAFIL-SVC-SIM-03",
+        "KAFIL-SVC-SIM-04",
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-SYS-PLT-006",
+        "KAFIL-SYS-EDG-001"
+      ],
+      "consumptionRule": "Consumers resolve the immutable signed release manifest and verify digest, model card, approvals, runtime/site compatibility, permitted purpose, policy bundle, validity and revocation. No model artifact is trusted from an event payload alone.",
+      "note": "Platform system producer. SIM-01 produces only ModelCalibrated and a CalibratedModelCandidate reference; SYS-PLT-004 controls ModelVersion publication."
     }
   ]
 }
