@@ -43,6 +43,7 @@ package KAFIL_Behavior_Architecture {
 
         port operatorPort;
 
+        first start then idle;
 
         state idle;
         state assessing;
@@ -213,7 +214,6 @@ package KAFIL_Behavior_Architecture {
         port reviewPort;
 
         first start then draft;
-        then draft;
 
         state draft;
         state evaluated;
@@ -309,7 +309,6 @@ package KAFIL_Behavior_Architecture {
         port alertPort;
 
         first start then raised;
-        then raised;
 
         state raised;
         state triaged;
