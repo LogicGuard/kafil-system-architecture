@@ -305,7 +305,7 @@ def case_to_output(session: Session, row: AnalysisCaseRow) -> dict[str, Any]:
         "declaredPurpose": row.declared_purpose, "scope": row.scope,
         "outcomeDefinition": row.outcome_definition, "analysisHorizon": row.analysis_horizon,
         "evidencePackageReferences": [
-            {"reference": b.evidence_package_reference, "version": b.package_version,
+            {"evidencePackageReference": b.evidence_package_reference, "packageVersion": b.package_version,
              "manifestDigest": b.manifest_digest, "integrityReceiptReference": b.integrity_receipt_reference,
              "verificationStatus": b.verification_status} for b in bindings
         ],
@@ -315,7 +315,17 @@ def case_to_output(session: Session, row: AnalysisCaseRow) -> dict[str, Any]:
         "holdReason": row.hold_reason, "createdBy": row.created_by,
         "createdAt": row.created_at, "updatedAt": row.updated_at,
         "hypothesisCandidates": [{"hypothesisId": h.hypothesis_id, "version": h.version,
-                                  "statement": h.statement, "reviewState": h.review_state} for h in hypotheses],
+                                  "statement": h.statement, "falsifiableImplication": h.falsifiable_implication,
+                                  "supportingEvidenceReferences": h.supporting_evidence_references,
+                                  "contradictingEvidenceReferences": h.contradicting_evidence_references,
+                                  "evidenceGapReferences": h.evidence_gaps, "assumptions": h.assumptions,
+                                  "alternativeExplanations": h.alternative_explanations,
+                                  "testability": h.testability, "evidenceCoverage": h.evidence_coverage,
+                                  "confidenceDescription": h.confidence_description,
+                                  "uncertaintyDescription": h.uncertainty_description,
+                                  "methodVersion": h.method_version,
+                                  "modelVersionReference": h.model_version_reference,
+                                  "reviewState": h.review_state, "provenanceReference": f"analysis-case:{row.analysis_case_id}"} for h in hypotheses],
         "methodRunRequests": [{"methodRunId": x.method_run_id, "methodType": x.method_type,
                                "executionStatus": x.execution_status} for x in runs],
     }
@@ -508,6 +518,28 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
             raise HTTPException(status_code=409, detail="hypothesis candidate conflict") from exc
         return {"hypothesisId": candidate.hypothesis_id, "version": candidate.version,
                 "reviewState": candidate.review_state}
+
+    @app.get("/v1/analysis-cases/{analysis_case_id}/hypotheses", tags=["hypotheses"])
+    def list_hypotheses(analysis_case_id: str,
+                        context: dict[str, Any] = Depends(authorization_context),
+                        session: Session = Depends(get_session)) -> dict[str, Any]:
+        row = get_case(session, analysis_case_id)
+        authorize_case(context, row, "analysis-case:read")
+        items = session.execute(select(HypothesisCandidateRow).where(
+            HypothesisCandidateRow.analysis_case_id == analysis_case_id
+        ).order_by(HypothesisCandidateRow.hypothesis_id, HypothesisCandidateRow.version)).scalars().all()
+        return {"items": [
+            {"hypothesisId": h.hypothesis_id, "version": h.version, "analysisCaseReference": analysis_case_id,
+             "statement": h.statement, "scope": row.scope, "falsifiableImplication": h.falsifiable_implication,
+             "supportingEvidenceReferences": h.supporting_evidence_references,
+             "contradictingEvidenceReferences": h.contradicting_evidence_references,
+             "evidenceGapReferences": h.evidence_gaps, "assumptions": h.assumptions,
+             "alternativeExplanations": h.alternative_explanations, "testability": h.testability,
+             "evidenceCoverage": h.evidence_coverage, "confidenceDescription": h.confidence_description,
+             "uncertaintyDescription": h.uncertainty_description, "methodVersion": h.method_version,
+             "modelVersionReference": h.model_version_reference, "reviewState": h.review_state,
+             "provenanceReference": f"analysis-case:{analysis_case_id}"} for h in items
+        ]}
 
     @app.post("/v1/analysis-cases/{analysis_case_id}/method-runs", status_code=202, tags=["method-runs"])
     def record_method_run(analysis_case_id: str, body: MethodRunInput,
