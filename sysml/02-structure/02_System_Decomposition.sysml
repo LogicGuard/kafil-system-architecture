@@ -4,7 +4,8 @@ package KAFIL_System_Decomposition {
     // PROPOSED structural decomposition of the accepted KAFIL platform boundary.
     // These are logical system candidates, not approved deployable services.
     // Module-to-system primary allocation is derived from source layer for traceability.
-    // All internal component decompositions remain not designed.
+    // Detailed logical drafts exist for SYS-DOM-001/002 and SYS-PLT-001/002/003; other systems remain not designed.
+    // These drafts are proposals only; no technology selection or owner acceptance is implied.
     
     part def KAFIL_Domain_System;
     part def KAFIL_Platform_Foundation_System;
