@@ -68,6 +68,9 @@ def main() -> int:
     service_profiles = read_json("module-catalog/candidate-service-operating-profiles.json")
     service_relationships = read_json("module-catalog/service-relationship-register.json")
     l2_event_contracts = read_json("interfaces/l2-event-contract-candidates.json")
+    knw_event_contracts = read_json("interfaces/knw-01-event-contracts.json")
+    knw_requirements = read_csv("requirements/knw-01-derived-requirements.csv")
+    knw_verification = read_csv("traceability/knw-01-requirements-verification.csv")
     event_gap_register = read_json("interfaces/event-contract-gap-register.json")
     service_slo_rows = read_csv("traceability/service-slo-register.csv")
     service_gate_conformance = read_csv("module-catalog/service-module-gate-conformance.csv")
@@ -93,6 +96,8 @@ def main() -> int:
     sys_plt_003_interfaces = read_csv("system-catalog/SYS-PLT-003-interface-register.csv")
     sys_dom_001_components = read_csv("system-catalog/SYS-DOM-001-component-register.csv")
     sys_dom_001_interfaces = read_csv("system-catalog/SYS-DOM-001-interface-register.csv")
+    sys_dom_003_components = read_csv("system-catalog/SYS-DOM-003-component-register.csv")
+    sys_dom_003_interfaces = read_csv("system-catalog/SYS-DOM-003-interface-register.csv")
     edge_technology_decisions = read_csv("system-catalog/edge-technology-decision-register.csv")
     edge_profile_technology = read_csv("system-catalog/edge-profile-technology-allocation.csv")
     edge_component_technology = read_csv("system-catalog/edge-component-technology-mapping.csv")
@@ -153,19 +158,20 @@ def main() -> int:
               "Module internal-design register does not match the source module IDs")
         l1_draft_ids = {"M1-E", "M1-F", "M1-G", "M1-I"}
         l2_draft_ids = {"M2", "M4", "M2-B", "M2-C", "M2-E", "M2-G", "M2-H"}
-        all_draft_ids = l1_draft_ids | l2_draft_ids
+        l3_draft_ids = {"M3-A", "M3-B", "M3-J"}
+        all_draft_ids = l1_draft_ids | l2_draft_ids | l3_draft_ids
         draft_rows = [x for x in module_design_register if x.get("internal_design_status") == "PROPOSED_INTERNAL_DESIGN_DRAFT"]
         not_designed_rows = [x for x in module_design_register if x.get("internal_design_status") == "NOT_DESIGNED"]
-        check(len(draft_rows) == 11 and {x.get("source_module_id") for x in draft_rows} == all_draft_ids,
-              "Exactly four guarded L1 and seven guarded L2 modules must have design drafts")
-        check(len(not_designed_rows) == 58,
-              f"Expected 58 module records to remain NOT_DESIGNED; found {len(not_designed_rows)}")
+        check(len(draft_rows) == 14 and {x.get("source_module_id") for x in draft_rows} == all_draft_ids,
+              "Exactly four guarded L1, seven guarded L2 and three guarded L3 modules must have design drafts")
+        check(len(not_designed_rows) == 55,
+              f"Expected 55 module records to remain NOT_DESIGNED; found {len(not_designed_rows)}")
         check(all(x.get("implementation_gate") == "ALLOWED_WITH_GUARDS" for x in draft_rows),
               "Only modules with ALLOWED_WITH_GUARDS may be in the current internal-design draft set")
         check(all(x.get("internal_design_status") == "NOT_DESIGNED"
                   for x in module_design_register
                   if x.get("source_module_id") not in all_draft_ids),
-              "Modules outside the 11 guarded L1/L2 drafts must remain NOT_DESIGNED")
+              "Modules outside the 14 guarded L1/L2/L3 drafts must remain NOT_DESIGNED")
         check(all(x.get("internal_design_spec_path") for x in draft_rows),
               "Every module design draft must reference its design specification")
         check(all(x.get("inputs_outputs_status") == "DRAFT_REVIEW_REQUIRED"
@@ -178,6 +184,14 @@ def main() -> int:
                if x.get("layer") == "L2" and x.get("implementation_gate") == "RESTRICTED_REDESIGN"
                and x.get("internal_design_status") == "NOT_DESIGNED"} == {"M2-A", "M2-D", "M2-F"},
               "Restricted L2 modules M2-A, M2-D and M2-F must remain without operational internal designs")
+        check({x.get("source_module_id") for x in module_design_register
+               if x.get("layer") == "L3" and x.get("implementation_gate") == "ALLOWED_WITH_GUARDS"
+               and x.get("internal_design_status") == "PROPOSED_INTERNAL_DESIGN_DRAFT"} == {"M3-A", "M3-B", "M3-J"},
+              "Only guarded M3-A, M3-B and M3-J may be drafted in the current L3 increment")
+        check({x.get("source_module_id") for x in module_design_register
+               if x.get("layer") == "L3" and x.get("implementation_gate") == "RESTRICTED_REDESIGN"
+               and x.get("internal_design_status") == "NOT_DESIGNED"} == {"M3-D", "M3-E", "M3-F", "M3-G"},
+              "Restricted L3 modules M3-D through M3-G must remain source-trace only")
         check(all((ROOT / x.get("internal_design_spec_path", "")).is_file() for x in draft_rows),
               "A module design register path does not resolve to an existing design sheet")
         check(all(x.get("technology_status") == "NOT_SELECTED" for x in module_design_register),
@@ -195,6 +209,7 @@ def main() -> int:
         for system_id, components, interfaces, expected_components, expected_interfaces in [
             ("KAFIL-SYS-PLT-002", sys_plt_002_components, sys_plt_002_interfaces, 10, 12),
             ("KAFIL-SYS-PLT-003", sys_plt_003_components, sys_plt_003_interfaces, 10, 12),
+            ("KAFIL-SYS-DOM-003", sys_dom_003_components, sys_dom_003_interfaces, 12, 12),
         ]:
             system_record = next((x for x in systems if x.get("systemId") == system_id), {})
             check(system_record.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
@@ -243,6 +258,16 @@ def main() -> int:
               "L2 service realization SysML file is missing")
         check(any(x.get("package") == "KAFIL_L1_Guarded_Module_Designs" for x in manifest.get("packages", [])),
               "L1 guarded module design SysML package is missing from the manifest")
+        for package_name, package_path in [
+            ("KAFIL_KNW_Analysis_Contracts", "sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml"),
+            ("KAFIL_Knowledge_Analysis_Architecture", "sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml"),
+            ("KAFIL_KNW_01_Service_Realization", "sysml/04-application/03_KNW_01_Service_Realization.sysml"),
+            ("KAFIL_KNW_Analysis_State_Machines", "sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml"),
+        ]:
+            entry = next((x for x in manifest.get("packages", []) if x.get("package") == package_name), None)
+            check(entry is not None and entry.get("path") == package_path,
+                  f"{package_name} package is missing or has incorrect path in the SysML manifest")
+            check((ROOT / package_path).is_file(), f"{package_path} is missing")
         check(any(x.get("package") == "KAFIL_Source_Acquisition_Architecture" for x in manifest.get("packages", [])),
               "SYS-DOM-001 SysML structure package is missing from the manifest")
         check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
@@ -270,8 +295,9 @@ def main() -> int:
               "SYS-DOM-001 interface records must remain logical and not fully designed")
         check(all(x.get("protocol_transport") == "NOT_SELECTED" for x in sys_dom_001_interfaces),
               "SYS-DOM-001 physical interface transports must remain NOT_SELECTED")
-        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; 58 modules NOT_DESIGNED; 4 guarded L1 + 7 guarded L2 module design drafts; {len(system_interface_register)} platform interfaces")
+        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; 55 modules NOT_DESIGNED; 4 L1 + 7 L2 + 3 L3 guarded module design drafts; {len(system_interface_register)} platform interfaces")
         print(f"PASS SYS-DOM-001: {len(sys_dom_001_components)} proposed logical components; {len(sys_dom_001_interfaces)} logical interfaces; technology NOT_SELECTED")
+        print(f"PASS SYS-DOM-003: {len(sys_dom_003_components)} proposed logical components; {len(sys_dom_003_interfaces)} logical interfaces; technology NOT_SELECTED")
 
     # Edge technology architecture: candidate-only decision and allocation controls.
     if system_decomposition:
@@ -384,6 +410,36 @@ def main() -> int:
         check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
               "F0 SysML registration must not imply parser validation")
         print(f"PASS F0: 3 source variants (2/7/8); {len(f0_components)} proposed components; {len(f0_interfaces)} logical interfaces; {len(f0_source_crosswalk)} source crosswalk rows")
+
+    # KNW-01 requirements, verification and event-contract inventory.
+    if knw_requirements and knw_verification:
+        knw_req_ids = {row.get("requirement_id") for row in knw_requirements}
+        knw_test_ids = {row.get("test_id") for row in knw_verification}
+        check(len(knw_requirements) == 12 and len(knw_req_ids) == 12,
+              "KNW-01 must define 12 unique proposed engineering requirements")
+        check(len(knw_verification) == 20 and len(knw_test_ids) == 20,
+              "KNW-01 must define 20 unique verification cases")
+        check({row.get("requirement_id") for row in knw_verification} <= knw_req_ids,
+              "KNW-01 verification matrix references an unknown requirement")
+        check(all(row.get("status") == "NOT_RUN" for row in knw_verification),
+              "KNW-01 verification cases must remain NOT_RUN until evidence exists")
+        check(all(row.get("status") == "PROPOSED" and row.get("provenance") == "ENGINEERING_DERIVED" for row in knw_requirements),
+              "KNW-01 requirements must remain proposed and engineering-derived")
+    if knw_event_contracts:
+        inbound = knw_event_contracts.get("inbound", [])
+        outbound = knw_event_contracts.get("outbound", [])
+        check(len(inbound) == 1 and inbound[0].get("eventType") == "EvidencePackagePublished"
+              and inbound[0].get("producer") == "KAFIL-SVC-FUS-05",
+              "KNW-01 must consume only the FUS-05 EvidencePackagePublished logical event")
+        check(len(outbound) == 1 and outbound[0].get("eventType") == "AnalysisPackagePublished"
+              and outbound[0].get("producer") == "KAFIL-SVC-KNW-01",
+              "KNW-01 must define exactly one AnalysisPackagePublished output event")
+        check("No autonomous analysis" in inbound[0].get("trigger", ""),
+              "EvidencePackagePublished must not autonomously trigger analysis")
+        check(any("human approval" in x.lower() for x in outbound[0].get("preconditions", [])),
+              "AnalysisPackagePublished requires human approval")
+        check(knw_event_contracts.get("status") == "DRAFT_LOGICAL_CONTRACTS_NOT_PROVISIONED",
+              "KNW-01 event contracts must remain logical and unprovisioned")
 
     # Candidate microservice decomposition.
     crosswalk = read_csv("module-catalog/module-to-service-crosswalk.csv")
@@ -670,7 +726,7 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 40, f"Expected 40 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 54, f"Expected 54 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
@@ -681,11 +737,17 @@ def main() -> int:
     try:
         import yaml
         openapi_path = ROOT / "interfaces/openapi/kafil-platform.openapi.yaml"
+        knw_openapi_path = ROOT / "interfaces/openapi/knw-01-analysis.openapi.yaml"
         asyncapi_path = ROOT / "interfaces/asyncapi/kafil-events.asyncapi.yaml"
         openapi_doc = yaml.safe_load(openapi_path.read_text(encoding="utf-8")) if openapi_path.is_file() else None
+        knw_openapi_doc = yaml.safe_load(knw_openapi_path.read_text(encoding="utf-8")) if knw_openapi_path.is_file() else None
         asyncapi_doc = yaml.safe_load(asyncapi_path.read_text(encoding="utf-8")) if asyncapi_path.is_file() else None
         check(isinstance(openapi_doc, dict), "OpenAPI document missing or not a YAML mapping")
         check(openapi_doc.get("openapi") == "3.1.0", "OpenAPI document must declare 3.1.0")
+        check(isinstance(knw_openapi_doc, dict) and knw_openapi_doc.get("openapi") == "3.1.0",
+              "KNW-01 OpenAPI draft must declare 3.1.0")
+        check(len(knw_openapi_doc.get("paths", {})) == 8,
+              "KNW-01 OpenAPI draft must define eight logical paths")
         check(len(openapi_doc.get("paths", {})) >= 15, "OpenAPI logical contract has fewer than 15 paths")
         check("bearerAuth" in openapi_doc.get("components", {}).get("securitySchemes", {}),
               "OpenAPI bearerAuth placeholder is missing")
@@ -700,6 +762,7 @@ def main() -> int:
         for contract_path, contract_doc in [
             (openapi_path, openapi_doc),
             (asyncapi_path, asyncapi_doc),
+            (knw_openapi_path, knw_openapi_doc),
         ]:
             refs: list[str] = []
             def collect_refs(value: Any) -> None:
@@ -716,7 +779,7 @@ def main() -> int:
             for ref in refs:
                 target = (contract_path.parent / ref).resolve()
                 check(target.is_file(), f"Unresolved local contract reference: {contract_path.relative_to(ROOT)} -> {ref}")
-        print(f"PASS interface YAML: OpenAPI {len(openapi_doc.get('paths', {}))} paths; AsyncAPI {len(asyncapi_doc.get('channels', {}))} channels")
+        print(f"PASS interface YAML: OpenAPI {len(openapi_doc.get('paths', {}))} paths; KNW-01 OpenAPI {len(knw_openapi_doc.get('paths', {}))} paths; AsyncAPI {len(asyncapi_doc.get('channels', {}))} channels")
         # Compare service-produced domain events against AsyncAPI message coverage.
         if event_gap_register and service_profiles:
             profile_events = {
