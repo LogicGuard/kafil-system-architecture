@@ -2,9 +2,9 @@
 
 Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and governance model.
 
-## Current schema set (54)
+## Current schema set (58)
 
-The repository contains 54 JSON Schema Draft 2020-12 files. The list below is generated from the current directory inventory and validated structurally by the static architecture baseline workflow.
+The repository contains 58 JSON Schema Draft 2020-12 files. The list below is generated from the current directory inventory and validated structurally by the static architecture baseline workflow.
 
 - `analysis-package.schema.json`
 - `analytical-claim.schema.json`
@@ -33,8 +33,12 @@ The repository contains 54 JSON Schema Draft 2020-12 files. The list below is ge
 - `knw-analysis-event.schema.json`
 - `knw-analysis-package.schema.json`
 - `knw-causal-model-assessment.schema.json`
+- `knw-causal-validation-report.schema.json`
 - `knw-counterfactual-assessment.schema.json`
+- `knw-counterfactual-identification-report.schema.json`
+- `knw-dataset-readiness.schema.json`
 - `knw-hypothesis-candidate.schema.json`
+- `knw-method-profile.schema.json`
 - `l2-domain-event.schema.json`
 - `model-build-provenance.schema.json`
 - `model-card.schema.json`
