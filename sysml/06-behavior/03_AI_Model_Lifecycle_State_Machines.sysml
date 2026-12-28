@@ -1,4 +1,5 @@
 package KAFIL_AI_Model_Lifecycle_State_Machines {
+    public import ScalarValues::*;
     public import KAFIL_AI_ML_Model_Governance_Architecture::*;
     public import KAFIL_AI_Model_Lifecycle_Contracts::*;
 
@@ -23,6 +24,7 @@ package KAFIL_AI_Model_Lifecycle_State_Machines {
     item def ModelRetired;
 
     state def ModelReleaseLifecycle {
+        first start then draft;
         state draft;
         state registered;
         state dataApproved;
