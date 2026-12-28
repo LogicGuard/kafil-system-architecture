@@ -182,8 +182,8 @@ def main() -> int:
               "Module technology selections must remain NOT_SELECTED until ADR approval")
         check(all(x.get("verification_status") in {"NOT_DEFINED", "NOT_RUN"} for x in module_design_register),
               "Module verification status must remain NOT_RUN/NOT_DEFINED until evidence is recorded")
-        check(len(system_interface_register) == 10,
-              f"Expected 10 logical system-interface records; found {len(system_interface_register)}")
+        check(len(system_interface_register) == 13,
+              f"Expected 13 logical system-interface records; found {len(system_interface_register)}")
         check(len({x.get("interface_id") for x in system_interface_register}) == 13,
               "System interface register IDs are not unique")
         check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in system_interface_register),
@@ -682,8 +682,8 @@ def main() -> int:
               "OpenAPI bearerAuth placeholder is missing")
         check(isinstance(asyncapi_doc, dict), "AsyncAPI document missing or not a YAML mapping")
         check(asyncapi_doc.get("asyncapi") == "3.0.0", "AsyncAPI document must declare 3.0.0")
-        check(len(asyncapi_doc.get("channels", {})) == 20,
-              f"Expected 20 logical event channels; found {len(asyncapi_doc.get('channels', {}))}")
+        check(len(asyncapi_doc.get("channels", {})) == 21,
+              f"Expected 21 logical event channels; found {len(asyncapi_doc.get('channels', {}))}")
         check(len(asyncapi_doc.get("operations", {})) >= 20,
               "AsyncAPI document must define at least 20 publish operations")
 
@@ -725,22 +725,33 @@ def main() -> int:
                 x.get("event")
                 for x in event_gap_register.get("contractedDomainMessagesWithoutProfileProducerMapping", [])
             }
+            system_producer_events = {
+                x.get("event")
+                for x in event_gap_register.get("systemProducerMappings", [])
+            }
             check(profile_events == expected_profile_events,
                   "Event coverage register and service-produced event names do not match")
             domain_channel_keys = set(event_gap_register.get("baseline", {}).get("asyncApiDomainChannelKeys", []))
             edge_channel_keys = set(event_gap_register.get("baseline", {}).get("asyncApiEdgeChannelKeys", []))
             check(domain_channel_keys | edge_channel_keys == set(asyncapi_doc.get("channels", {}).keys()) and
-                  len(domain_channel_keys) == 13 and len(edge_channel_keys) == 7,
+                  len(domain_channel_keys) == 14 and len(edge_channel_keys) == 7,
                   "Event coverage register does not match the 20 AsyncAPI channel keys")
             check(domain_messages | edge_messages == message_names and
-                  len(domain_messages) == 13 and len(edge_messages) == 7,
+                  len(domain_messages) == 14 and len(edge_messages) == 7,
                   "AsyncAPI message register does not match components/messages")
             check(expected_matched == profile_events & domain_messages,
                   "Matched event coverage set is inconsistent")
             check(expected_unmapped == profile_events - domain_messages and len(expected_unmapped) == 23,
                   "Unexpected service-produced event gap count")
-            check(producer_gaps == domain_messages - profile_events and len(producer_gaps) == 5,
-                  "Expected five AsyncAPI domain messages without a service producer mapping")
+            check(producer_gaps == domain_messages - profile_events - system_producer_events and len(producer_gaps) == 5,
+                  "Expected five AsyncAPI domain messages without service or system producer mapping")
+            check(system_producer_events == {"PolicyBundlePublished"} and
+                  system_producer_events.isdisjoint(profile_events) and
+                  all(x.get("producerSystem") == "KAFIL-SYS-PLT-003" and
+                      x.get("producerComponent") == "GOV-C10" and
+                      x.get("status") == "CANDIDATE_SYSTEM_PRODUCER_NO_RUNTIME"
+                      for x in event_gap_register.get("systemProducerMappings", [])),
+                  "PolicyBundlePublished system producer mapping must remain SYS-PLT-003/GOV-C10 candidate-only")
             print("PASS event coverage: 31 service events; 8 mapped; 23 contract gaps; 5 producer mappings open")
     except ImportError:
         ERRORS.append("Missing PyYAML dependency; install tooling/requirements-dev.txt")
@@ -773,11 +784,11 @@ def main() -> int:
         expected_dispositions = {
             "AGGREGATE_ROOT_CANDIDATE": 16,
             "READ_MODEL_OR_DATA_PRODUCT_REVIEW": 14,
-            "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY": 1,
+            "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY": 0,
             "RESTRICTED_SOURCE_TRACE_ONLY": 8,
         }
         actual_dispositions = {key: dispositions.count(key) for key in expected_dispositions}
-        check(len(candidates) == 38, f"Expected 35 service-level ownership candidates; found {len(candidates)}")
+        check(len(candidates) == 38, f"Expected 38 service-level ownership candidates; found {len(candidates)}")
         check(len(set(candidate_ids)) == 38, "DDD ownership service IDs are not unique")
         check(set(candidate_ids) == set(profile_ids),
               "DDD ownership catalogue and candidate service profile IDs do not match")
@@ -809,16 +820,22 @@ def main() -> int:
               legacy_entity.get("reconciliation") == "LEGACY_ROOT_CLAIM_PRESERVED_SERVICE_BOUNDARY_RESTRICTED",
               "Legacy EntityRecord source claim must not imply an operational FUS-01 aggregate")
         governance = ownership_reconciliation.get("crossCuttingGovernanceReconciliation", [])
-        check({x.get("concept") for x in governance} == {"AccessPolicy", "ClassificationPolicy", "AuditRecord"},
+        check({x.get("concept") for x in governance} == {"AccessPolicy", "ClassificationPolicy", "AuditRecord", "PolicyBundle"},
               "Cross-cutting governance candidates are incomplete")
         esv = ownership_reconciliation.get("dataProducts", [])
         check(len(esv) == 1 and esv[0].get("product") == "EntityStateSnapshot (ESV)" and
               esv[0].get("readSemantics") == "GOVERNED_READ_ONLY",
               "ESV must remain a separate governed read-only data product")
-        policy = next((x for x in candidates if x.get("candidateRoot") == "PolicyBundle"), None)
+        policy = next((x for x in candidates if x.get("serviceId") == "KAFIL-SVC-OPS-02"), None)
         check(policy is not None and
-              policy.get("disposition") == "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY",
-              "PolicyBundle central-authority conflict must remain explicit")
+              policy.get("candidateRoot") == "PolicyDecisionReceipt" and
+              policy.get("disposition") == "READ_MODEL_OR_DATA_PRODUCT_REVIEW" and
+              "PolicyBundle" not in profile_by_id.get("KAFIL-SVC-OPS-02", {}).get("aggregateRoots", []),
+              "OPS-02 must own only a workflow PolicyDecisionReceipt, not PolicyBundle")
+        governance_policy = next((x for x in governance if x.get("concept") == "PolicyBundle"), None)
+        check(governance_policy is not None and
+              governance_policy.get("authority") == "SYS-PLT-003 Governance, Privacy & Assurance",
+              "PolicyBundle governance authority must be SYS-PLT-003")
         print("PASS DDD ownership: 38 service candidates reconciled; 15 legacy roots preserved; PolicyBundle authority separated from OPS-02; ESV remains governed")
 
     # Legacy ontology and source-variant registers.
