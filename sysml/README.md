@@ -24,7 +24,7 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 11. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings and API/event ports.
 12. `KAFIL_L1_Guarded_Module_Designs`, `KAFIL_L2_Guarded_Module_Designs` and `KAFIL_Knowledge_Analysis_Architecture`.
 13. `KAFIL_L2_Service_Realization` and `KAFIL_KNW_01_Service_Realization`.
-14. `KAFIL_Behavior_Architecture`, `KAFIL_KNW_Analysis_State_Machines` and the identity/governance/model lifecycle state-machine packages.
+14. `KAFIL_Behavior_Architecture`, `KAFIL_KNW_Analysis_State_Machines`, `KAFIL_KNW_Outbox_Dispatch_State_Machines` and the identity/governance/model lifecycle state-machine packages.
 15. `KAFIL_Verification_Architecture`, `KAFIL_KNW_01_Verification_Architecture` and `KAFIL_Edge_Verification_Architecture`.
 16. `KAFIL_Deployment_Architecture`, `KAFIL_Edge_Intelligence_Architecture`, `KAFIL_Edge_Site_Qualification` and `KAFIL_Edge_Technology_Architecture`.
 
