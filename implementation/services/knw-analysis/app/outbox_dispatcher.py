@@ -37,6 +37,67 @@ class PermanentOutboxPayloadError(ValueError):
     """The persisted event envelope is corrupt or violates the handoff contract."""
 
 
+ANALYSIS_PACKAGE_EVENT_REQUIRED_FIELDS = frozenset({
+    "eventId", "eventType", "eventVersion", "producerServiceId", "aggregateId",
+    "aggregateVersion", "schemaRef", "authorizationReceiptReference", "purposeId",
+    "classification", "retentionPolicyReference", "occurredAt", "correlationId",
+    "idempotencyKey", "partitionKey", "lineageReference", "payloadReference",
+    "reviewDecisionReference",
+})
+ANALYSIS_PACKAGE_EVENT_OPTIONAL_FIELDS = frozenset({"causationId"})
+
+
+def validate_analysis_package_published_envelope(event_id: str, envelope: Any) -> None:
+    """Validate the KNW-01 outbound contract before a broker can see the event."""
+    if not isinstance(envelope, dict):
+        raise PermanentOutboxPayloadError("outbox payload must be a JSON object")
+    keys = set(envelope)
+    expected_keys = ANALYSIS_PACKAGE_EVENT_REQUIRED_FIELDS | ANALYSIS_PACKAGE_EVENT_OPTIONAL_FIELDS
+    if keys != expected_keys:
+        missing = sorted(expected_keys - keys)
+        extra = sorted(keys - expected_keys)
+        raise PermanentOutboxPayloadError(
+            f"event envelope fields mismatch (missing={missing}, extra={extra})"
+        )
+    if envelope.get("eventId") != event_id:
+        raise PermanentOutboxPayloadError("eventId does not match the durable outbox key")
+    if envelope.get("eventType") != "AnalysisPackagePublished":
+        raise PermanentOutboxPayloadError("KNW-01 outbox may publish AnalysisPackagePublished only")
+    if envelope.get("eventVersion") != "1.0":
+        raise PermanentOutboxPayloadError("unsupported AnalysisPackagePublished event version")
+    if envelope.get("producerServiceId") != "KAFIL-SVC-KNW-01":
+        raise PermanentOutboxPayloadError("unexpected KNW-01 event producer")
+    if envelope.get("schemaRef") != "urn:kafil:schema:knw-analysis-event:1.0.0":
+        raise PermanentOutboxPayloadError("unexpected KNW-01 event schema reference")
+    aggregate_version = envelope.get("aggregateVersion")
+    if type(aggregate_version) is not int or aggregate_version < 1:
+        raise PermanentOutboxPayloadError("aggregateVersion must be a positive integer")
+    for field in (
+        "eventId", "aggregateId", "authorizationReceiptReference", "purposeId",
+        "classification", "retentionPolicyReference", "correlationId", "idempotencyKey",
+        "partitionKey", "lineageReference", "payloadReference", "reviewDecisionReference",
+    ):
+        value = envelope.get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise PermanentOutboxPayloadError(f"{field} must be a non-empty string")
+    causation_id = envelope.get("causationId")
+    if causation_id is not None and (not isinstance(causation_id, str) or not causation_id.strip()):
+        raise PermanentOutboxPayloadError("causationId must be null or a non-empty string")
+    occurred_at = envelope.get("occurredAt")
+    if not isinstance(occurred_at, str):
+        raise PermanentOutboxPayloadError("occurredAt must be an ISO-8601 timestamp")
+    try:
+        parsed_time = datetime.fromisoformat(occurred_at.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise PermanentOutboxPayloadError("occurredAt is not a valid ISO-8601 timestamp") from exc
+    if parsed_time.tzinfo is None:
+        raise PermanentOutboxPayloadError("occurredAt must include a timezone offset")
+    if "publishedAt" in envelope:
+        raise PermanentOutboxPayloadError(
+            "publishedAt cannot be set in a pending event; broker publication is recorded separately"
+        )
+
+
 class OutboxDispatcher:
     """Small independently runnable relay; no broker implementation is bundled."""
 
@@ -108,14 +169,7 @@ class OutboxDispatcher:
         for event_id, payload_json, _attempt_number in claimed:
             try:
                 envelope = json.loads(payload_json)
-                if not isinstance(envelope, dict):
-                    raise PermanentOutboxPayloadError("outbox payload must be a JSON object")
-                if envelope.get("eventId") != event_id:
-                    raise PermanentOutboxPayloadError("eventId does not match the durable outbox key")
-                if "publishedAt" in envelope:
-                    raise PermanentOutboxPayloadError(
-                        "publishedAt cannot be set in a pending event; broker publication is recorded separately"
-                    )
+                validate_analysis_package_published_envelope(event_id, envelope)
                 acknowledged = self.publisher.publish(envelope)
                 if acknowledged is not True:
                     raise RuntimeError("publisher did not confirm broker acknowledgement")
