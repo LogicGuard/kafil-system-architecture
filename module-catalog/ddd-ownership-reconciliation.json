@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-DDD-OWNERSHIP-RECONCILIATION-0001",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "PROPOSED_ENGINEERING_RECONCILIATION",
   "authorityModel": {
     "sourceFacts": "Preserved in source-register/ddd-context-source-variants.json and the existing 15-root aggregate proposal.",
@@ -13,8 +13,8 @@
     "candidateServices": 38,
     "serviceBoundaryCandidates": 38,
     "clearAggregateRootCandidates": 16,
-    "readModelOrDataProductReview": 13,
-    "ownershipConflicts": 1,
+    "readModelOrDataProductReview": 14,
+    "ownershipConflicts": 0,
     "legacyContextAggregateRoots": 15,
     "legacyCrossCuttingGovernanceCandidates": 3,
     "esvProducts": 1,
@@ -223,10 +223,10 @@
       "serviceId": "KAFIL-SVC-OPS-02",
       "contextId": "BC-OPS",
       "layer": "L7",
-      "candidateRoot": "PolicyBundle",
-      "disposition": "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY",
-      "invariantSummary": "Existing profile places PolicyBundle here, while Edge architecture requires central authoring/signing/revocation. OPS-02 is therefore limited to policy evaluation/enforcement; authoritative bundle ownership belongs to the central governance authority, implementation boundary TBD.",
-      "ownershipStatus": "CONFLICT_REQUIRES_REWORK"
+      "candidateRoot": "PolicyDecisionReceipt",
+      "disposition": "READ_MODEL_OR_DATA_PRODUCT_REVIEW",
+      "invariantSummary": "Immutable receipt for an L7 workflow-specific policy evaluation: binds authenticated actor/workload, request/action, workflow/resource, evaluated signed policy bundle reference and digest, permit/deny/hold result, obligations, decision time and correlation. It is not the policy definition or approval record.",
+      "ownershipStatus": "CLASSIFICATION_REVIEW_REQUIRED"
     },
     {
       "serviceId": "KAFIL-SVC-OPS-03",
@@ -460,23 +460,30 @@
     {
       "concept": "AccessPolicy",
       "sourceStatus": "PROPOSED_CROSS_CUTTING_AGGREGATE",
-      "authority": "Central identity/access governance",
-      "implementationOwner": "TBD",
-      "rule": "Policy decision points may evaluate policy; they do not authoritatively alter policy definitions."
+      "authority": "SYS-PLT-003 governance authority, with identity/authentication and enforcement integration through SYS-PLT-002",
+      "implementationOwner": "SYS-PLT-003 GOV-C02/GOV-C10; accountable organizational policy owner remains TBD",
+      "rule": "PolicyBundle is a central governance product. SYS-PLT-003 authors, approves, versions and publishes immutable signed bundles; SYS-PLT-002 validates and evaluates them; F0-C06/PEPs enforce obligations; OPS-02 evaluates only L7 workflow-specific rules. No PEP may author or broaden a bundle."
     },
     {
       "concept": "ClassificationPolicy",
       "sourceStatus": "PROPOSED_CROSS_CUTTING_AGGREGATE",
       "authority": "Central data governance",
-      "implementationOwner": "TBD",
-      "rule": "Classification labels are applied and enforced by trusted controls; payload labels alone are not authorization."
+      "implementationOwner": "SYS-PLT-003 GOV-C04; accountable data classification authority remains TBD",
+      "rule": "Classification is a multi-dimensional governed marking attached to product, object, property and event metadata. Payload labels alone are not authorization; PEPs evaluate the complete policy context."
     },
     {
       "concept": "AuditRecord",
       "sourceStatus": "PROPOSED_CROSS_CUTTING_AGGREGATE",
       "authority": "Central audit authority",
-      "implementationOwner": "TBD",
-      "rule": "Domain services remain accountable for originating facts; the audit pipeline provides protected append-only collection and governed query."
+      "implementationOwner": "SYS-PLT-006 operates protected audit/telemetry pipeline; SYS-PLT-003 defines audit policy and evidence requirements; domain systems own business records",
+      "rule": "Append-only, tamper-evident audit collection and access controls are operationalized by SYS-PLT-006; governance sets policy; domain producers remain accountable for originating business facts."
+    },
+    {
+      "concept": "PolicyBundle",
+      "sourceStatus": "PROPOSED_CROSS_CUTTING_GOVERNANCE_PRODUCT",
+      "authority": "SYS-PLT-003 Governance, Privacy & Assurance",
+      "implementationOwner": "GOV-C02 Policy & Control Catalogue and GOV-C10 Signed Policy Release; accountable owner/approver roles TBD",
+      "rule": "Immutable bundle content and manifest; four-eyes human approval; policy version, digest, scope, purpose/class constraints, engine compatibility, validity, revocation and signature references required. SYS-PLT-002 evaluates; enforcement points apply; OPS-02 is not the owner."
     }
   ],
   "dataProducts": [
