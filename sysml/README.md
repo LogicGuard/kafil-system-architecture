@@ -40,7 +40,7 @@ The exact package/import resolution must be validated with a conformant parser. 
 - ESV ownership: proposed; pending ADR-003 acceptance.
 - Behavioral model: safe governed workflow abstraction.
 - Verification model: case definitions exist; none have been executed.
-- Parser status: **NOT_PARSER_VALIDATED**.
+- Parser status: **NOT_PARSER_VALIDATED**; a separate workflow is configured with the official SysML v2 2026-10 pilot kernel (0.64.0), JDK 21, manifest dependency ordering and an archived JSON diagnostics report. Status remains unchanged until a successful run and engineering review.
 
 ## Modeling rules
 
