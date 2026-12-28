@@ -1041,6 +1041,7 @@ def main() -> int:
         "implementation/services/knw-analysis/migrations/versions/0002_outbox_dispatch_state.py",
         "implementation/services/knw-analysis/tests/test_knw_analysis.py",
         "implementation/services/knw-analysis/tests/test_outbox_dispatcher.py",
+        "implementation/services/knw-analysis/tests/test_postgres_outbox_concurrency.py",
     ]
     for relative in knw_runtime_files:
         check((ROOT / relative).is_file(), f"KNW-01 implementation artifact missing: {relative}")
