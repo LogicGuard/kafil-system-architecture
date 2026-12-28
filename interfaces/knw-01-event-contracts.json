@@ -30,7 +30,7 @@
         "all referenced evidence packages resolve and integrity checks pass",
         "hypothesis/claim/causal/counterfactual references and limitations are complete",
         "causal claims state assumptions and identifiability status",
-        "review decision explicitly approves this exact aggregate version and named consumer purpose",
+        "Explicit human approval by an authorized reviewer approves this exact AnalysisCase aggregate version and named consumer purpose.",
         "SYS-PLT-003 policy re-evaluates destination, class and retention",
         "transactional outbox persists with package version"
       ],
