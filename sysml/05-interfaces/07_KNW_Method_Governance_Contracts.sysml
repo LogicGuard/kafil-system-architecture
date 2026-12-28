@@ -1,4 +1,5 @@
 package KAFIL_KNW_Method_Governance_Contracts {
+    public import ScalarValues::*;
     public import KAFIL_KNW_Analysis_Contracts::*;
 
     // Logical contracts only; no method or model is approved by this package.
