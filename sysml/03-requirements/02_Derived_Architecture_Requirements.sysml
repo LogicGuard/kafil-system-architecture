@@ -217,4 +217,64 @@ package KAFIL_Derived_Architecture_Requirements {
         doc /* Every mapped security, privacy and AI governance control shall identify an owner, test method, evidence reference, version, reviewer, result and residual gap; missing or stale evidence shall remain NOT_VERIFIED and shall not be presented as compliance. */
         subject platform : KAFIL_Platform;
     }
+
+    requirement def <'KAFIL-DREQ-MLG-001'> MLG_001 {
+        doc /* Every model version shall have an immutable registry identity bound to its artifact digest, owner, domain, model card, intended use, prohibited use, source/module gate and runtime constraints. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-002'> MLG_002 {
+        doc /* A model card shall declare intended and prohibited uses, input/output contracts, assumptions, known limitations, uncertainty method, out-of-distribution behavior, permitted purposes and required human review; changes create a new version and review. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-003'> MLG_003 {
+        doc /* Training and evaluation datasets, features, prompts, retrieval corpora and index snapshots shall be immutable version references with source lineage, purpose, classification, licence, privacy review and retention evidence; unauthorized or expired data shall block use. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-004'> MLG_004 {
+        doc /* Every build/training run shall pin source commit, recipe, dependencies, container/runtime, dataset snapshots, parameters, hardware profile and random seed where applicable; output artifact digest and provenance shall be immutable and reproducible to the declared level. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-005'> MLG_005 {
+        doc /* A candidate model shall not enter release review without verifiable SBOM, build provenance, artifact digest and cryptographic signature/verification evidence bound to the exact artifact and build identity. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-006'> MLG_006 {
+        doc /* Evaluation shall use versioned benchmark suites and independently controlled dataset snapshots, with model-type-appropriate quality, calibration, uncertainty, robustness, regression, out-of-distribution and runtime-performance evidence; failed or incomplete mandatory metrics shall block release. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-007'> MLG_007 {
+        doc /* LLM/RAG and agentic model releases shall undergo authorized testing of prompt injection, retrieval poisoning, sensitive-data leakage, unsafe output, tool-call boundaries, memory/retention and dependency exposure; testing shall be limited to owned or explicitly authorized assets. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-008'> MLG_008 {
+        doc /* A model release approval shall bind the exact model/version, artifact digest, model-card digest, data/build provenance, evaluation reports, risk decisions, purpose/classification, policy bundle digest and target sites; requester, author, approver and signer separation-of-duties constraints shall be enforced. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-009'> MLG_009 {
+        doc /* Every model release manifest shall be immutable and cryptographically signed, binding artifact/runtime digest, model card, provenance, SBOM, evaluations, approvals, policy bundle, permitted purpose, classification, runtime compatibility, target site and bounded validity. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-010'> MLG_010 {
+        doc /* Central and Edge model deployment shall use staged rollout and explicit human-approved canary/activation gates; health signals may HOLD or quarantine but shall not autonomously promote a model; rollback shall target only a previously approved signed and non-revoked release. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-011'> MLG_011 {
+        doc /* An Edge model release shall be centrally signed, site-bound, runtime-compatible, anti-rollback sequenced and governed by a time-bounded lease; an offline node shall not extend validity, broaden permitted purpose or promote a model, and expiry/revocation shall cause HOLD or approved safe degraded mode. */
+        subject platform : KAFIL_Platform;
+    }
+
+    requirement def <'KAFIL-DREQ-MLG-012'> MLG_012 {
+        doc /* Model monitoring shall bind drift, calibration, quality, data freshness and resource evidence to the exact model release and site; missing telemetry is UNKNOWN, critical drift may HOLD/quarantine and trigger human review, and retirement/revocation shall propagate to caches, indexes and Edge replicas. */
+        subject platform : KAFIL_Platform;
+    }
 }
