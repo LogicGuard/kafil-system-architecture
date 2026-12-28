@@ -439,7 +439,9 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
         require_scope(context, "analysis-case:write")
         if body.declaredPurpose != context["purpose"] or body.purposeAuthorizationReference != context["authorization_ref"]:
             raise HTTPException(status_code=403, detail="purpose or authorization reference mismatch")
-        if any(x.purposeId != body.declaredPurpose or x.classification != body.classification
+        if any(x.purposeId != body.declaredPurpose or
+               x.classification != body.classification or
+               x.retentionPolicyReference != body.retentionPolicyReference
                for x in body.evidencePackageReferences):
             raise HTTPException(status_code=403, detail="evidence purpose/classification mismatch")
         payload = body.model_dump(mode="json")
