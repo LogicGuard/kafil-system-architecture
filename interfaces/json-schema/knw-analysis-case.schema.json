@@ -46,8 +46,54 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": {
-        "type": "string",
-        "minLength": 1
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidencePackageReference",
+          "packageVersion",
+          "manifestDigest",
+          "integrityReceiptReference",
+          "verificationStatus",
+          "purposeId",
+          "classification",
+          "retentionPolicyReference"
+        ],
+        "properties": {
+          "evidencePackageReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "packageVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "manifestDigest": {
+            "type": "string",
+            "minLength": 1
+          },
+          "integrityReceiptReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verificationStatus": {
+            "enum": [
+              "VERIFIED_BY_CONFIGURED_ADAPTER",
+              "PENDING_VERIFICATION"
+            ]
+          },
+          "purposeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "classification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retentionPolicyReference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     },
     "requestedMethods": {
@@ -127,6 +173,67 @@
         "string",
         "null"
       ]
+    },
+    "holdReason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hypothesisCandidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hypothesisId",
+          "version",
+          "statement",
+          "reviewState"
+        ],
+        "properties": {
+          "hypothesisId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "statement": {
+            "type": "string"
+          },
+          "reviewState": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "methodRunRequests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "methodRunId",
+          "methodType",
+          "executionStatus"
+        ],
+        "properties": {
+          "methodRunId": {
+            "type": "string"
+          },
+          "methodType": {
+            "enum": [
+              "ABDUCTIVE_HYPOTHESIS",
+              "CAUSAL_DISCOVERY",
+              "COUNTERFACTUAL_ASSESSMENT"
+            ]
+          },
+          "executionStatus": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "required": [
@@ -146,6 +253,9 @@
     "state",
     "createdBy",
     "createdAt",
-    "updatedAt"
+    "updatedAt",
+    "holdReason",
+    "hypothesisCandidates",
+    "methodRunRequests"
   ]
 }
