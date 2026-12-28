@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:authorization-request:1.0.0",
+  "title": "KAFIL Zero-Trust Authorization Request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pepIdentity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "principalContextReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actorPrincipalId": {
+      "type": "string"
+    },
+    "subjectPrincipalId": {
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "READ",
+        "WRITE",
+        "UPDATE",
+        "DELETE",
+        "EXPORT",
+        "REPLAY",
+        "APPROVE",
+        "PUBLISH",
+        "ADMINISTER",
+        "EXECUTE"
+      ]
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "propertyPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resourceType",
+        "resourceId"
+      ]
+    },
+    "purposeReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legalBasisReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classificationMarkingReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "siteId": {
+          "type": "string"
+        },
+        "sessionAssurance": {
+          "type": "string"
+        },
+        "devicePostureReference": {
+          "type": "string"
+        },
+        "workloadPostureReference": {
+          "type": "string"
+        },
+        "requestedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "requestedAt"
+      ]
+    },
+    "sourceRestrictionReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "delegationReference": {
+      "type": "string"
+    },
+    "attributesReference": {
+      "type": "string"
+    },
+    "requestedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "requestId",
+    "correlationId",
+    "pepIdentity",
+    "principalContextReference",
+    "action",
+    "resource",
+    "purposeReference",
+    "legalBasisReference",
+    "classificationMarkingReference",
+    "environment",
+    "requestedAt"
+  ]
+}
