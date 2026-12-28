@@ -113,7 +113,7 @@ Phase 3:
 - JSON Schema checks: enabled.
 - OpenAPI/AsyncAPI YAML parsing and structural checks: enabled.
 - Dedicated OpenAPI/AsyncAPI conformance validators: not configured.
-- SysML v2 parser: **PASSED** for 39/39 manifest v0.5.10 packages on PR head `d67b6f401bfd943eaa392f5d0455b2497116948c`; parser report commit `74b530ba459e341e6a8ef88628c56249412c8608`; workflow run `52407729911`; artifact `18098110185`. This is a pilot parse/load result, not formal OMG conformance certification.
+- SysML v2 parser: **PASSED** for 39/39 manifest v0.5.10 packages on PR head `206872020980ac1b5b1444e806784e166c165651`; parser report commit `86d0ae074bc90f75728216d5838c4396d2c44fb2`; workflow run `52408939564`; artifact `18098350122`; SHA-256 `4550cf1f817b667c4202524142e6664d53f2df494e7aa7e75e57753e9f9d5792`. This is a pilot parse/load result, not formal OMG conformance certification.
 - SysML semantic engineering review: **IN PROGRESS**.
 - Requirement verification execution: **NOT RUN**.
 
@@ -124,8 +124,8 @@ The model manifest records `PARSER_PASSED_NOT_ENGINEERING_ACCEPTED` with the exa
 
 - Result: `PARSER_PASSED_NOT_ENGINEERING_ACCEPTED`.
 - Manifest v0.5.7: 39 packages loaded and resolved; 39 parsed; 0 failed.
-- PR head: `d67b6f401bfd943eaa392f5d0455b2497116948c`; parser validation commit: `74b530ba459e341e6a8ef88628c56249412c8608`.
-- Workflow: https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52406553467
+- PR head: `206872020980ac1b5b1444e806784e166c165651`; parser validation commit: `86d0ae074bc90f75728216d5838c4396d2c44fb2`.
+- Workflow: https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52408939564
 - Kernel: Jupyter SysML 0.64.0 from official 2026-10 pilot implementation; JDK 21. Kernel archive SHA-256 remains pinned in `.github/workflows/sysml-v2-parser-validation.yml`.
-- Artifact: `sysml-v2-parser-report-74b530ba459e341e6a8ef88628c56249412c8608.zip`, artifact ID `18098110185`, SHA-256 `dc7b3621f2965ac6753924e5d92abde2a10039d7803964f2a9b7bcb16e504a32`.
+- Artifact: `sysml-v2-parser-report-86d0ae074bc90f75728216d5838c4396d2c44fb2.zip`, artifact ID `18098350122`, SHA-256 `4550cf1f817b667c4202524142e6664d53f2df494e7aa7e75e57753e9f9d5792`.
 - This confirms syntax parsing and package/type resolution only. It does not establish formal OMG conformance, semantic design correctness, requirement satisfaction or stakeholder approval.
