@@ -1,4 +1,4 @@
-package KAFIL_Decision_Support_Architecture {
+package KAFIL_Decision_Support_Contracts {
     public import ScalarValues::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_KNW_Analysis_Contracts::*;
