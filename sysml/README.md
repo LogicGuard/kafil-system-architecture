@@ -40,7 +40,7 @@ Exact package/import resolution passed for all 39 manifest packages with the pin
 - ESV ownership: proposed; pending ADR-003 acceptance.
 - Behavioral model: safe governed workflow abstraction.
 - Verification model: case definitions exist; all requirement verification cases remain NOT_RUN.
-- Parser status: **PARSER_PASSED_NOT_ENGINEERING_ACCEPTED**. The official SysML v2 2026-10 pilot kernel (0.64.0), Java 21 and manifest dependency ordering parsed/resolved 39/39 packages with zero failed packages on manifest v0.5.9. Workflow run: `52406553467`; PR head: `1b73fb8c21353b2471e73bcbc2f69942a759aba5`; parser report commit: `f5ff4e1a9521486d144c3355df44f597db46295b`; artifact ID: `18096587894`; SHA-256: `2c16435bebf62d4a1b50b4a98e8adb2d71f3c8f30d1395608d01ede1bbea15b2`. Semantic engineering review, requirement verification and stakeholder acceptance remain pending.
+- Parser status: **PARSER_PASSED_NOT_ENGINEERING_ACCEPTED**. The official SysML v2 2026-10 pilot kernel (0.64.0), Java 21 and manifest dependency ordering parsed/resolved 39/39 packages with zero failed packages on manifest v0.5.10. Workflow run: `52407729911`; PR head: `d67b6f401bfd943eaa392f5d0455b2497116948c`; parser report commit: `74b530ba459e341e6a8ef88628c56249412c8608`; artifact ID: `18098110185`; SHA-256: `dc7b3621f2965ac6753924e5d92abde2a10039d7803964f2a9b7bcb16e504a32`. Semantic engineering review, requirement verification and stakeholder acceptance remain pending.
 
 ## Modeling rules
 
