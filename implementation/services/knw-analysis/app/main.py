@@ -515,7 +515,7 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
         replay = replay_idempotency(session, idempotency_key, fingerprint, "HypothesisCandidate")
         if replay:
             existing = session.execute(select(HypothesisCandidateRow).where(
-                HypothesisCandidateRow.hypothesis_id == replay,
+                HypothesisCandidateRow.hypothesis_record_id == replay,
                 HypothesisCandidateRow.analysis_case_id == analysis_case_id)).scalar_one_or_none()
             if existing is None:
                 raise HTTPException(status_code=409, detail="idempotency receipt references missing hypothesis")
@@ -544,7 +544,7 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
             session.add(candidate)
             row.aggregate_version += 1
             row.updated_at = now
-            store_idempotency(session, idempotency_key, fingerprint, "HypothesisCandidate", body.hypothesisId, now)
+            store_idempotency(session, idempotency_key, fingerprint, "HypothesisCandidate", candidate.hypothesis_record_id, now)
             session.commit()
         except Exception as exc:
             session.rollback()
