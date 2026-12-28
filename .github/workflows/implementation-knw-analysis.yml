@@ -9,7 +9,7 @@ on:
       - "interfaces/openapi/knw-01-analysis.openapi.yaml"
       - ".github/workflows/implementation-knw-analysis.yml"
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - "implementation/services/knw-analysis/**"
       - "interfaces/json-schema/knw-*.schema.json"
