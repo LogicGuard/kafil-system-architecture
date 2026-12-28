@@ -1,4 +1,5 @@
 package KAFIL_KNW_Outbox_Dispatch_State_Machines {
+    public import ScalarValues::*;
     public import KAFIL_KNW_Analysis_Contracts::*;
 
     item def OutboxClaimed;
@@ -22,8 +23,7 @@ package KAFIL_KNW_Outbox_Dispatch_State_Machines {
 
         port dispatcherAndBrokerPort;
 
-        entry;
-        then pending;
+        first start then pending;
 
         state pending;
         state inFlight;
