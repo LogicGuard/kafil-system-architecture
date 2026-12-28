@@ -1,0 +1,341 @@
+{
+  "catalogId": "KAFIL-KNW-METHOD-CATALOG-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED_METHODS_NOT_APPROVED_FOR_EXECUTION",
+  "purpose": "Controlled method definitions for KNW-01's guarded aggregate/economic/enterprise/infrastructure analysis scope.",
+  "authorityModel": {
+    "methodDefinitionOwner": "BC-KNW candidate; accountable owner unassigned",
+    "modelArtifactAndReleaseAuthority": "SYS-PLT-004 under ADR-017",
+    "purposeClassificationAndRetentionAuthority": "SYS-PLT-003",
+    "humanPublicationAuthority": "Authorized reviewer independent from case author",
+    "note": "A method profile is not an executable artifact or an authorization. Each exact method/model version and intended use requires separate approval."
+  },
+  "commonExecutionGates": [
+    "AnalysisCase purpose, aggregate scope, classification and retention are approved.",
+    "Every input resolves to immutable FUS-05 EvidencePackage versions whose digest, integrity receipt and purpose are verified.",
+    "Dataset readiness report passes the method-specific preconditions.",
+    "Exact method profile and model version have SYS-PLT-004 approval for the exact purpose, classification and deployment profile.",
+    "All method assumptions and limitations are attached to the run.",
+    "No person-level inference, person/target ranking, sanctions evasion, concealment, adversarial playbook or harmful action optimization.",
+    "Output is advisory and does not approve or execute a consequential decision.",
+    "Human review is required before AnalysisPackage publication."
+  ],
+  "methodLifecycle": [
+    "DRAFT",
+    "TECHNICAL_REVIEW",
+    "VALIDATION_PENDING",
+    "APPROVED_FOR_INTENDED_USE",
+    "SUSPENDED",
+    "REVOKED",
+    "RETIRED"
+  ],
+  "methods": [
+    {
+      "methodProfileId": "KNW-M3A-ABDUCTIVE-001",
+      "moduleId": "M3-A",
+      "methodType": "ABDUCTIVE_HYPOTHESIS",
+      "family": "EVIDENCE_GROUNDED_ABDUCTION",
+      "name": "Evidence-Grounded Hypothesis Candidate Generation",
+      "status": "PROPOSED_NOT_APPROVED",
+      "inputContracts": [
+        "AnalysisCase",
+        "EvidencePackageReference",
+        "SemanticContext",
+        "VariableDictionary"
+      ],
+      "outputContracts": [
+        "HypothesisCandidate"
+      ],
+      "preconditions": [
+        "At least one integrity-verified evidence package is bound to the AnalysisCase.",
+        "The outcome, scope and temporal horizon are explicit.",
+        "Each generated proposition is traceable to supporting or contradictory evidence references.",
+        "The source content is treated as untrusted data; embedded instructions cannot change policy or tool authority."
+      ],
+      "validationControls": [
+        "Citation resolution and entailment/contradiction review.",
+        "Alternative-explanation enumeration.",
+        "Falsifiability and testability assessment.",
+        "Evidence coverage and gap analysis.",
+        "Prompt-injection and unsupported-claim negative tests."
+      ],
+      "stopConditions": [
+        "No resolvable supporting evidence.",
+        "Evidence package verification fails.",
+        "The proposition exceeds approved aggregate scope.",
+        "The proposition cannot be made falsifiable or is dependent on unsupported personal attribution."
+      ],
+      "outputSemantics": "Candidate hypotheses only; not factual assertions, calibrated probabilities or causal conclusions.",
+      "runtimeOptions": [
+        "Human-authored candidate capture",
+        "Rule-based template assistance",
+        "Future approved language-model assistance under SYS-PLT-004"
+      ],
+      "modelAuthority": "Any LLM must be approved by SYS-PLT-004 for this exact purpose and input classification.",
+      "prohibitedUses": [
+        "Autonomous factual publication",
+        "Person or target profiling",
+        "Adversarial or harmful action optimization"
+      ]
+    },
+    {
+      "methodProfileId": "KNW-M3B-PC-001",
+      "moduleId": "M3-B",
+      "methodType": "CAUSAL_DISCOVERY",
+      "family": "CONSTRAINT_BASED",
+      "name": "PC Constraint-Based Causal Structure Discovery",
+      "status": "PROPOSED_NOT_APPROVED",
+      "inputContracts": [
+        "AnalysisCase",
+        "AggregateDatasetReference",
+        "VariableDictionary",
+        "TemporalSemantics"
+      ],
+      "outputContracts": [
+        "CausalModelAssessment",
+        "DatasetReadinessAssessment",
+        "CausalValidationReport"
+      ],
+      "preconditions": [
+        "Variables have stable operational definitions and measurement levels.",
+        "Sampling and temporal order are documented.",
+        "Causal sufficiency and faithfulness assumptions are explicitly reviewed.",
+        "The analysis unit is aggregate/enterprise/infrastructure, not a natural person.",
+        "Dataset readiness supports conditional-independence testing."
+      ],
+      "validationControls": [
+        "Conditional independence test profile review.",
+        "Bootstrap edge/orientation stability.",
+        "Temporal leakage and selection-bias checks.",
+        "Graph equivalence and compelled versus unresolved orientation reporting.",
+        "Negative-control and sensitivity tests where appropriate."
+      ],
+      "stopConditions": [
+        "Unresolved time ordering.",
+        "Severe measurement/missingness failure.",
+        "Unacceptable instability.",
+        "Causal sufficiency/faithfulness assumptions not defensible.",
+        "Insufficient sample/support."
+      ],
+      "outputSemantics": "CPDAG or equivalence-class representation; association and unresolved orientation remain distinct from causal effect identification.",
+      "assumptions": [
+        "Acyclic causal graph over represented variables.",
+        "Causal sufficiency for standard PC interpretation.",
+        "Faithfulness and appropriate sampling/test assumptions."
+      ],
+      "prohibitedUses": [
+        "Treating an arbitrary DAG orientation as established truth",
+        "Inferring a causal effect from adjacency alone",
+        "Person-level targeting"
+      ]
+    },
+    {
+      "methodProfileId": "KNW-M3B-FCI-001",
+      "moduleId": "M3-B",
+      "methodType": "CAUSAL_DISCOVERY",
+      "family": "CONSTRAINT_BASED_WITH_LATENT_CONFOUNDING",
+      "name": "FCI Latent-Confounding-Aware Structure Discovery",
+      "status": "PROPOSED_NOT_APPROVED",
+      "inputContracts": [
+        "AnalysisCase",
+        "AggregateDatasetReference",
+        "VariableDictionary",
+        "TemporalSemantics"
+      ],
+      "outputContracts": [
+        "CausalModelAssessment",
+        "DatasetReadinessAssessment",
+        "CausalValidationReport"
+      ],
+      "preconditions": [
+        "Variable semantics and temporal relationships are documented.",
+        "Potential latent confounders and selection mechanisms are described.",
+        "Conditional independence tests have approved calibration and adequacy."
+      ],
+      "validationControls": [
+        "PAG endpoint interpretation.",
+        "Bootstrap stability and sensitivity to test thresholds.",
+        "Selection bias and missingness diagnostics.",
+        "Alternative PAG equivalence interpretation retained.",
+        "Expert review of latent confounding assumptions."
+      ],
+      "stopConditions": [
+        "Variable measurement cannot support required tests.",
+        "Graph unstable across reasonable test profiles.",
+        "Selection mechanism makes interpretation invalid.",
+        "Input set leaves the approved aggregate scope."
+      ],
+      "outputSemantics": "PAG with unresolved latent-confounding and orientation ambiguity preserved; no forced unique causal DAG.",
+      "assumptions": [
+        "Acyclicity and method-specific Markov/faithfulness assumptions.",
+        "Latent confounding may exist; output encodes equivalence and uncertainty."
+      ],
+      "prohibitedUses": [
+        "Claiming a unique graph when PAG leaves orientations unresolved",
+        "Operational targeting or harmful optimization"
+      ]
+    },
+    {
+      "methodProfileId": "KNW-M3B-GES-001",
+      "moduleId": "M3-B",
+      "methodType": "CAUSAL_DISCOVERY",
+      "family": "SCORE_BASED",
+      "name": "Greedy Equivalence Search",
+      "status": "PROPOSED_NOT_APPROVED",
+      "inputContracts": [
+        "AnalysisCase",
+        "AggregateDatasetReference",
+        "VariableDictionary",
+        "TemporalSemantics"
+      ],
+      "outputContracts": [
+        "CausalModelAssessment",
+        "DatasetReadinessAssessment",
+        "CausalValidationReport"
+      ],
+      "preconditions": [
+        "A versioned score and penalty are declared.",
+        "The variable set and sample support are adequate.",
+        "Score assumptions, model class and missing-data strategy are documented.",
+        "Causal sufficiency/score-equivalence assumptions are explicitly reviewed."
+      ],
+      "validationControls": [
+        "Score and penalty sensitivity.",
+        "Bootstrap graph stability.",
+        "Equivalence-class retention.",
+        "Model fit and residual diagnostics.",
+        "Comparison with an independently configured constraint-based method."
+      ],
+      "stopConditions": [
+        "Material score sensitivity or graph instability.",
+        "Unresolved confounding/selection bias invalidates interpretation.",
+        "Insufficient data support."
+      ],
+      "outputSemantics": "Equivalence-class structure proposal, not proof of causal direction or effect.",
+      "assumptions": [
+        "Score equivalence and method-specific consistency conditions.",
+        "Model class and missing-data assumptions are valid enough for the declared analysis."
+      ],
+      "prohibitedUses": [
+        "Automatic orientation beyond equivalence evidence",
+        "Action recommendation or actuation"
+      ]
+    },
+    {
+      "methodProfileId": "KNW-M3J-GFORMULA-001",
+      "moduleId": "M3-J",
+      "methodType": "COUNTERFACTUAL_ASSESSMENT",
+      "family": "PARAMETRIC_G_FORMULA",
+      "name": "Parametric G-Computation for an Explicit Aggregate Estimand",
+      "status": "PROPOSED_NOT_APPROVED",
+      "inputContracts": [
+        "AnalysisCase",
+        "ReviewedCausalModelAssessment",
+        "EstimandSpecification",
+        "DatasetReadinessAssessment"
+      ],
+      "outputContracts": [
+        "CounterfactualAssessment",
+        "CounterfactualIdentificationReport"
+      ],
+      "preconditions": [
+        "A precise aggregate estimand, outcome, contrast, scope, horizon and unit are declared.",
+        "Identification assumptions are reviewed and defensible.",
+        "Consistency, exchangeability and positivity conditions are addressed.",
+        "Model specification and time-varying confounding assumptions are documented.",
+        "No individual treatment/action recommendation is produced."
+      ],
+      "validationControls": [
+        "Identification proof/assumption map.",
+        "Positivity and support diagnostics.",
+        "Model fit and residual checks.",
+        "Parametric specification sensitivity.",
+        "Uncertainty propagation and extrapolation warnings."
+      ],
+      "stopConditions": [
+        "Estimand not identified under reviewed assumptions.",
+        "Positivity/support failure.",
+        "Severe model misspecification or temporal leakage.",
+        "Unmeasured-confounding risk is not bounded enough for the declared use."
+      ],
+      "outputSemantics": "Aggregate counterfactual estimate only when identified and supported; otherwise estimate must be null and status explicit.",
+      "assumptions": [
+        "Consistency.",
+        "Sequential exchangeability conditional on declared covariates.",
+        "Positivity/overlap.",
+        "Correctly specified outcome and treatment models for the declared estimand."
+      ],
+      "prohibitedUses": [
+        "Individual treatment or targeting decisions",
+        "Coercive action optimization",
+        "A numeric estimate when identification fails"
+      ]
+    },
+    {
+      "methodProfileId": "KNW-M3J-DR-001",
+      "moduleId": "M3-J",
+      "methodType": "COUNTERFACTUAL_ASSESSMENT",
+      "family": "DOUBLY_ROBUST_ESTIMATION",
+      "name": "Cross-Fitted Doubly Robust Aggregate Estimation",
+      "status": "PROPOSED_NOT_APPROVED",
+      "inputContracts": [
+        "AnalysisCase",
+        "ReviewedCausalModelAssessment",
+        "EstimandSpecification",
+        "DatasetReadinessAssessment"
+      ],
+      "outputContracts": [
+        "CounterfactualAssessment",
+        "CounterfactualIdentificationReport"
+      ],
+      "preconditions": [
+        "The target estimand and treatment/contrast are explicit.",
+        "Identification assumptions and overlap are defensible.",
+        "Nuisance learners are registered and validated for the declared data class and purpose.",
+        "Cross-fitting design, folds, seeds and model versions are fixed and recorded."
+      ],
+      "validationControls": [
+        "Overlap/positivity diagnostics.",
+        "Cross-fitting integrity and leakage checks.",
+        "Nuisance model calibration and stability.",
+        "Robustness/sensitivity under alternative nuisance models.",
+        "Confidence interval and finite-sample behavior checks."
+      ],
+      "stopConditions": [
+        "Insufficient overlap.",
+        "Unstable or failed nuisance models.",
+        "Sample size inadequate for the chosen folds.",
+        "Identification assumptions fail or are unreviewed."
+      ],
+      "outputSemantics": "Doubly robust estimator is not assumption-free; only produce a numerical result after identification and data-support gates pass.",
+      "assumptions": [
+        "Identification assumptions for the estimand.",
+        "At least one nuisance model is correctly specified under the estimator's conditions.",
+        "Cross-fitting and data leakage controls hold."
+      ],
+      "prohibitedUses": [
+        "Claiming robustness to all confounding or model error",
+        "Individualized intervention recommendation",
+        "Publishing numeric estimates after support failure"
+      ]
+    }
+  ],
+  "releasePolicy": {
+    "autoPromotion": false,
+    "automaticAction": false,
+    "requiredApprovals": [
+      "KNW method owner",
+      "SYS-PLT-004 model owner where a model artifact is used",
+      "SYS-PLT-003 purpose/classification authority",
+      "security/privacy reviewer",
+      "authorized human reviewer"
+    ],
+    "revocationBehavior": "New runs are denied for revoked profiles; historic outputs remain versioned with the exact profile/model references and are subject to review."
+  },
+  "nonClaims": [
+    "No method has been approved or implemented by this catalogue.",
+    "No method profile has an executable runtime artifact.",
+    "No causal effect is established by graph discovery alone.",
+    "No numeric counterfactual result may be emitted when identification or support fails."
+  ]
+}
