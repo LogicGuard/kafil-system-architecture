@@ -844,6 +844,42 @@ def main() -> int:
           "Expected eight SysML Edge verification cases")
     check(len(re.findall(r"verify\s+requirement\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*[A-Za-z_][A-Za-z0-9_]*\s*;", edge_verify)) == 16,
           "Expected 16 typed Edge requirement verification links")
+    l3_additional = sysml_sources["sysml/02-structure/11_L3_Governed_Module_Designs.sysml"]
+    l4_model = sysml_sources["sysml/02-structure/12_L4_Decision_Support_Architecture.sysml"]
+    l5_model = sysml_sources["sysml/02-structure/13_L5_Planning_Resilience_Architecture.sysml"]
+    l6_model = sysml_sources["sysml/02-structure/14_L6_Simulation_Digital_Twin_Architecture.sysml"]
+    l7_model = sysml_sources["sysml/02-structure/15_L7_Workflow_Accountable_Coordination_Architecture.sysml"]
+    plt005_model = sysml_sources["sysml/02-structure/16_PLT005_Integration_API_Mediation_Architecture.sysml"]
+    plt006_model = sysml_sources["sysml/02-structure/17_PLT006_Runtime_Service_Operations_Architecture.sysml"]
+    edge001_model = sysml_sources["sysml/02-structure/18_EDG001_Central_Edge_Fleet_Release_Architecture.sysml"]
+    edge002_model = sysml_sources["sysml/02-structure/19_EDG002_Federated_Edge_Site_Execution_Architecture.sysml"]
+    check(all(name in l3_additional for name in [
+        "KAFIL_M3C_Module_Design", "KAFIL_M3I_Module_Design", "KAFIL_M3H_Defensive_Module_Design"
+    ]), "L3 supplemental SysML must compose M3-C, M3-I and authorized defensive-only M3-H")
+    check("KAFIL_M3H_DefensiveResilienceAnalyzer" in l3_additional,
+          "M3-H must remain a bounded defensive-only logical design")
+    expected_system_model_parts = [
+        (l4_model, "KAFIL_SYS_DOM_004_Logical_Design", 7, "KAFIL_DEC_"),
+        (l5_model, "KAFIL_SYS_DOM_005_Logical_Design", 7, "KAFIL_PLN_"),
+        (l6_model, "KAFIL_SYS_DOM_006_Logical_Design", 9, "KAFIL_SIM_"),
+        (l7_model, "KAFIL_SYS_DOM_007_Logical_Design", 7, "KAFIL_OPS_"),
+        (plt005_model, "KAFIL_SYS_PLT_005_Logical_Design", 7, "KAFIL_INT_"),
+        (plt006_model, "KAFIL_SYS_PLT_006_Logical_Design", 8, "KAFIL_RTO_"),
+        (edge001_model, "KAFIL_SYS_EDG_001_Logical_Design", 8, "KAFIL_ECF_"),
+        (edge002_model, "KAFIL_SYS_EDG_002_Logical_Design", 10, "KAFIL_ESE_"),
+    ]
+    for model_text, design_name, component_count, component_prefix in expected_system_model_parts:
+        check(design_name in model_text,
+              f"Missing SysML logical realization {design_name}")
+        check(len(re.findall(r"part\\s+def\\s+" + re.escape(component_prefix) + r"[A-Za-z0-9_]+", model_text)) == component_count,
+              f"{design_name} component definition count mismatch")
+    check("KAFIL_ESE_AdvisoryLocalModelRuntime" in edge002_model and
+          "KAFIL_ESE_LocalPolicyEnforcementPoint" in edge002_model,
+          "Edge site model must preserve advisory inference and local policy enforcement boundaries")
+    check("KAFIL_ECF_PolicyConfigurationDistribution" in edge001_model and
+          "KAFIL_ECF_ModelWorkloadReleaseOrchestrator" in edge001_model,
+          "Central Edge control plane must separate policy distribution from model/workload release")
+
     check("KAFIL_EdgeNode" in edge_arch and "KAFIL_CentralEdgeManagement" in edge_arch,
           "Edge SysML model must define central management and Edge node")
     check(len(re.findall(r"state\s+def\s+KAFIL_Edge", edge_arch)) == 2,
@@ -854,38 +890,48 @@ def main() -> int:
           "Edge SysML architecture package missing from model manifest")
     check(any(x.get("package") == "KAFIL_Edge_Requirements" for x in manifest.get("packages", [])),
           "Edge requirements package missing from model manifest")
-    check(manifest is not None and manifest.get("parserValidationStatus") == "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
-          "Model manifest must record a successful parser run without implying engineering acceptance")
+    check(manifest is not None and len(manifest.get("packages", [])) == 48,
+          "Expanded SysML manifest must contain exactly 48 registered packages")
+    check(manifest is not None and manifest.get("parserValidationStatus") in {
+              "NOT_PARSER_VALIDATED", "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED"},
+          "SysML manifest status must be parser-pending or parsed without engineering acceptance")
     parser_evidence = manifest.get("toolchain", {}) if manifest else {}
     parser_report = manifest.get("parserValidationEvidence", {}) if manifest else {}
-    required_parser_fields = (
-        "validationRunId", "validationRunUrl", "validationBranchHeadSha", "validationCommitSha",
-        "validationArtifactId", "validationArtifactName", "validationArtifactSha256", "validationTimestampUtc",
-    )
-    check(all(isinstance(parser_evidence.get(key), str) and parser_evidence.get(key).strip()
-              for key in required_parser_fields),
-          "SysML parser evidence must include a complete run, source commit, branch head and artifact receipt")
-    check(bool(re.fullmatch(r"[0-9]+", parser_evidence.get("validationRunId", ""))) and
-          bool(re.fullmatch(r"[0-9]{10,}", parser_evidence.get("validationArtifactId", ""))) and
-          bool(re.fullmatch(r"[0-9a-f]{40}", parser_evidence.get("validationCommitSha", ""))) and
-          bool(re.fullmatch(r"[0-9a-f]{40}", parser_evidence.get("validationBranchHeadSha", ""))) and
-          bool(re.fullmatch(r"[0-9a-f]{64}", parser_evidence.get("validationArtifactSha256", ""))),
-          "SysML parser run, commit, branch head, artifact ID or SHA-256 has an invalid format")
-    check(parser_evidence.get("passedPackages") == 39 and parser_evidence.get("failedPackages") == 0,
-          "SysML parser evidence must record all 39 packages parsed and zero failures")
-    check(parser_report.get("status") == manifest.get("parserValidationStatus") and
-          parser_report.get("manifestVersion") == manifest.get("version") and
-          parser_report.get("parsedPackages") == 39 and parser_report.get("failedPackages") == 0 and
-          parser_report.get("workflowRunId") == parser_evidence.get("validationRunId") and
-          parser_report.get("validationCommitSha") == parser_evidence.get("validationCommitSha") and
-          parser_report.get("artifactId") == parser_evidence.get("validationArtifactId") and
-          parser_report.get("artifactSha256") == parser_evidence.get("validationArtifactSha256"),
-          "SysML parser evidence summary and immutable artifact receipt must be internally consistent")
+    if manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED":
+        check(parser_evidence.get("validationStatus") == "NOT_RUN_AFTER_MANIFEST_EXPANSION" and
+              parser_report.get("status") == "STALE_FOR_EXPANDED_MANIFEST" and
+              parser_report.get("previousManifestVersion") == "0.5.10" and
+              parser_report.get("previousParsedPackages") == 39,
+              "Pending parser status must explicitly mark prior 39-package evidence stale for manifest v0.6.0")
+    else:
+        required_parser_fields = (
+            "validationRunId", "validationRunUrl", "validationBranchHeadSha", "validationCommitSha",
+            "validationArtifactId", "validationArtifactName", "validationArtifactSha256", "validationTimestampUtc",
+        )
+        check(all(isinstance(parser_evidence.get(key), str) and parser_evidence.get(key).strip()
+                  for key in required_parser_fields),
+              "SysML parser evidence must include a complete run, source commit, branch head and artifact receipt")
+        check(bool(re.fullmatch(r"[0-9]+", parser_evidence.get("validationRunId", ""))) and
+              bool(re.fullmatch(r"[0-9]{10,}", parser_evidence.get("validationArtifactId", ""))) and
+              bool(re.fullmatch(r"[0-9a-f]{40}", parser_evidence.get("validationCommitSha", ""))) and
+              bool(re.fullmatch(r"[0-9a-f]{40}", parser_evidence.get("validationBranchHeadSha", ""))) and
+              bool(re.fullmatch(r"[0-9a-f]{64}", parser_evidence.get("validationArtifactSha256", ""))),
+              "SysML parser run, commit, branch head, artifact ID or SHA-256 has an invalid format")
+        check(parser_evidence.get("passedPackages") == 48 and parser_evidence.get("failedPackages") == 0,
+              "SysML parser evidence must record all 48 packages parsed and zero failures")
+        check(parser_report.get("status") == manifest.get("parserValidationStatus") and
+              parser_report.get("manifestVersion") == manifest.get("version") and
+              parser_report.get("parsedPackages") == 48 and parser_report.get("failedPackages") == 0 and
+              parser_report.get("workflowRunId") == parser_evidence.get("validationRunId") and
+              parser_report.get("validationCommitSha") == parser_evidence.get("validationCommitSha") and
+              parser_report.get("artifactId") == parser_evidence.get("validationArtifactId") and
+              parser_report.get("artifactSha256") == parser_evidence.get("validationArtifactSha256"),
+              "SysML parser evidence summary and immutable artifact receipt must be internally consistent")
     tool_candidate = manifest.get("toolchainCandidate", {}) if manifest else {}
     check(tool_candidate.get("release") == "2026-10" and
           tool_candidate.get("implementation") == "Systems-Modeling/SysML-v2-Pilot-Implementation" and
           tool_candidate.get("jupyterKernelVersion") == "0.64.0" and
-          tool_candidate.get("status") == "PARSER_EXECUTED_SUCCESSFULLY_PENDING_ENGINEERING_REVIEW",
+          tool_candidate.get("status") in {"PARSER_EXECUTED_SUCCESSFULLY_PENDING_ENGINEERING_REVIEW","PINNED_NOT_RUN_FOR_CURRENT_MANIFEST"},
           "SysML pilot parser implementation, release and pending engineering-review status must remain pinned")
     print("PASS SysML structure inventory (static checks only; no SysML parser invoked)")
 
