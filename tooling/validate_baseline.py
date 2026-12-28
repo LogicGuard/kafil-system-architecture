@@ -85,6 +85,10 @@ def main() -> int:
     module_system_allocation = read_csv("traceability/module-to-system-allocation.csv")
     module_design_register = read_csv("module-catalog/module-internal-design-register.csv")
     system_interface_register = read_csv("system-catalog/system-interface-register.csv")
+    sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
+    sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
+    sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
+    sys_plt_003_interfaces = read_csv("system-catalog/SYS-PLT-003-interface-register.csv")
     sys_dom_001_components = read_csv("system-catalog/SYS-DOM-001-component-register.csv")
     sys_dom_001_interfaces = read_csv("system-catalog/SYS-DOM-001-interface-register.csv")
     edge_technology_decisions = read_csv("system-catalog/edge-technology-decision-register.csv")
@@ -180,12 +184,46 @@ def main() -> int:
               "Module verification status must remain NOT_RUN/NOT_DEFINED until evidence is recorded")
         check(len(system_interface_register) == 10,
               f"Expected 10 logical system-interface records; found {len(system_interface_register)}")
-        check(len({x.get("interface_id") for x in system_interface_register}) == 10,
+        check(len({x.get("interface_id") for x in system_interface_register}) == 13,
               "System interface register IDs are not unique")
         check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in system_interface_register),
               "System interface register must not imply physical/interface design completion")
         check(all(x.get("protocol_or_transport") == "NOT_SELECTED" for x in system_interface_register),
               "System interface transport must remain NOT_SELECTED")
+        for system_id, components, interfaces, expected_components, expected_interfaces in [
+            ("KAFIL-SYS-PLT-002", sys_plt_002_components, sys_plt_002_interfaces, 10, 12),
+            ("KAFIL-SYS-PLT-003", sys_plt_003_components, sys_plt_003_interfaces, 10, 12),
+        ]:
+            system_record = next((x for x in systems if x.get("systemId") == system_id), {})
+            check(system_record.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+                  f"{system_id} must remain a proposed system-definition draft")
+            check(system_record.get("logicalComponentCount") == expected_components and
+                  system_record.get("logicalInterfaceCount") == expected_interfaces,
+                  f"{system_id} component/interface counts do not match its system catalogue record")
+            check(len(components) == expected_components and
+                  len({x.get("component_id") for x in components}) == expected_components,
+                  f"{system_id} component register count or IDs are invalid")
+            check(all(x.get("implementation_status") == "PROPOSED_LOGICAL_COMPONENT" and
+                      x.get("technology_status") == "NOT_SELECTED" and
+                      x.get("verification_status") == "NOT_VERIFIED" for x in components),
+                  f"{system_id} components must remain logical, unselected and unverified")
+            check(len(interfaces) == expected_interfaces and
+                  len({x.get("interface_id") for x in interfaces}) == expected_interfaces,
+                  f"{system_id} interface register count or IDs are invalid")
+            check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" and
+                      x.get("protocol_transport") == "NOT_SELECTED" for x in interfaces),
+                  f"{system_id} interfaces must remain logical-only and transport-unselected")
+        plt002 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-002"), {})
+        plt003 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-003"), {})
+        check(plt002.get("candidateServices") == ["KAFIL-F0-SVC-07"],
+              "SYS-PLT-002 must not claim OPS-02 as an identity/policy authority owner")
+        check(plt003.get("candidateServices") == [],
+              "SYS-PLT-003 organizational governance authority must not be inferred as an approved microservice")
+
+        check(any(x.get("package") == "KAFIL_Identity_Trust_Architecture" for x in manifest.get("packages", [])),
+              "SYS-PLT-002 SysML package is missing from the manifest")
+        check(any(x.get("package") == "KAFIL_Governance_Privacy_Assurance_Architecture" for x in manifest.get("packages", [])),
+              "SYS-PLT-003 SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_System_Decomposition" for x in manifest.get("packages", [])),
               "System Decomposition SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_L2_Guarded_Module_Designs" for x in manifest.get("packages", [])),
@@ -726,7 +764,7 @@ def main() -> int:
         dispositions = [x.get("disposition") for x in candidates]
         expected_dispositions = {
             "AGGREGATE_ROOT_CANDIDATE": 16,
-            "READ_MODEL_OR_DATA_PRODUCT_REVIEW": 13,
+            "READ_MODEL_OR_DATA_PRODUCT_REVIEW": 14,
             "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY": 1,
             "RESTRICTED_SOURCE_TRACE_ONLY": 8,
         }
@@ -773,7 +811,7 @@ def main() -> int:
         check(policy is not None and
               policy.get("disposition") == "OWNERSHIP_CONFLICT_CENTRAL_POLICY_AUTHORITY",
               "PolicyBundle central-authority conflict must remain explicit")
-        print("PASS DDD ownership: 38 service candidates reconciled; 15 legacy roots preserved; governance and ESV separated")
+        print("PASS DDD ownership: 38 service candidates reconciled; 15 legacy roots preserved; PolicyBundle authority separated from OPS-02; ESV remains governed")
 
     # Legacy ontology and source-variant registers.
     if ontology:
