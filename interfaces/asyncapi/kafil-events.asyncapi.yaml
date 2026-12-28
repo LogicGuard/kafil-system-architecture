@@ -1,7 +1,7 @@
 asyncapi: 3.0.0
 info:
   title: KAFIL Logical Domain Event Catalogue
-  version: 0.2.0
+  version: 0.3.0
   summary: Proposed event contracts for asynchronous context integration.
   description: |
     Logical event channel catalogue only. Channel addresses are proposed identifiers,
@@ -85,6 +85,11 @@ channels:
     messages:
       PolicyBundlePublished:
         $ref: '#/components/messages/PolicyBundlePublished'
+  modelVersionPublished:
+    address: kafil.models.model-version-published
+    messages:
+      ModelVersionPublished:
+        $ref: '#/components/messages/ModelVersionPublished'
   incidentDeclared:
     address: kafil.operations.incident-declared
     messages:
@@ -207,6 +212,12 @@ operations:
       $ref: '#/channels/policyBundlePublished'
     messages:
       - $ref: '#/channels/policyBundlePublished/messages/PolicyBundlePublished'
+  publishModelVersion:
+    action: send
+    channel:
+      $ref: '#/channels/modelVersionPublished'
+    messages:
+      - $ref: '#/channels/modelVersionPublished/messages/ModelVersionPublished'
   publishIncidentDeclared:
     action: send
     channel:
@@ -287,6 +298,37 @@ components:
               approvalReferences: [approval-1, approval-2]
               validFrom: '2026-12-29T00:00:00Z'
               expiresAt: '2027-01-29T00:00:00Z'
+              revocationStatus: ACTIVE
+    ModelVersionPublished:
+      name: ModelVersionPublished
+      title: A centrally approved, signed and versioned model release is published.
+      summary: Candidate system-level event produced by SYS-PLT-004 MLG-C09; consumers verify release manifest, artifact digest, provenance, model card, approvals, policy, site/runtime compatibility, validity and revocation.
+      contentType: application/json
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+      examples:
+        - name: SignedModelReleaseReferenceOnly
+          payload:
+            eventId: evt-model-version-example
+            eventType: ModelVersionPublished
+            schemaVersion: 1.0.0
+            producerContext: SYS-PLT-004
+            correlationId: corr-model-release
+            occurredAt: '2026-12-29T00:00:00Z'
+            publishedAt: '2026-12-29T00:00:01Z'
+            classification: CONFIDENTIAL
+            purpose: governed-model-release
+            payload:
+              modelId: model-example
+              modelVersion: 1.0.0
+              artifactDigest: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+              releaseManifestReference: urn:kafil:model-release:model-example:1.0.0
+              modelCardReference: urn:kafil:model-card:model-example:1.0.0
+              evaluationReferences: [evaluation-1]
+              approvalReferences: [approval-1, approval-2]
+              allowedTargets: [central-runtime-profile-1]
+              policyBundleDigest: abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789
+              validUntil: '2027-01-29T00:00:00Z'
               revocationStatus: ACTIVE
     SourceRecordRegistered:
       name: SourceRecordRegistered
