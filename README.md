@@ -192,7 +192,7 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 
 
 ### Bounded-context ownership and dependency integrity — 2026-12-29
-- [ADR-016 — Bounded-Context Ownership and Dependency-Direction Integrity](architecture-decisions/ADR-016-context-ownership-and-dependency-direction.md): proposed typed service relationships, no weakening of module gates, and event/workflow direction rules.
+- [ADR-016 — Bounded-Context Ownership and Dependency-Direction Integrity](architecture-decisions/ADR-018-context-ownership-and-dependency-direction.md): proposed typed service relationships, no weakening of module gates, and event/workflow direction rules.
 - [Bounded-Context Ownership and Dependency Integrity](docs/04-logical-architecture/10-context-ownership-and-dependency-integrity.md): proposed BC-COL/FUS/KNW/DEC/PLN/SIM/OPS and F0 responsibility boundaries, aggregate ownership interpretation, event semantics and next design gates.
 - [Machine-readable context/dependency audit](validation/context-dependency-audit.json): 38 candidate services, 49 dependency edges and eight reciprocal service pairs.
 - OPEN-060 records the untyped reciprocal dependency graph as an explicit architecture issue. These additions are proposed engineering artifacts only; they do not approve services, owners, contracts or deployment.
