@@ -639,15 +639,20 @@ def main() -> int:
         "sysml/02-structure/01_Functional_Architecture.sysml",
         "sysml/02-structure/07_Identity_Trust_Architecture.sysml",
         "sysml/02-structure/08_Governance_Privacy_Assurance_Architecture.sysml",
+        "sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml",
         "sysml/03-requirements/01_System_Requirements.sysml",
         "sysml/03-requirements/02_Derived_Architecture_Requirements.sysml",
         "sysml/04-application/01_Candidate_Service_Architecture.sysml",
+        "sysml/04-application/02_L2_Service_Realization.sysml",
+        "sysml/04-application/03_KNW_01_Service_Realization.sysml",
         "sysml/05-interfaces/01_Canonical_Data_Contracts.sysml",
         "sysml/05-interfaces/02_Domain_Model.sysml",
         "sysml/05-interfaces/03_Data_Persistence_Architecture.sysml",
         "sysml/05-interfaces/04_Identity_Governance_Contracts.sysml",
+        "sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml",
         "sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml",
         "sysml/06-behavior/02_Identity_Governance_State_Machines.sysml",
+        "sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml",
         "sysml/07-verification/01_Verification_Cases.sysml",
         "sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml",
         "sysml/09-edge/01_Edge_Intelligence_Architecture.sysml",
@@ -665,6 +670,10 @@ def main() -> int:
     edge_arch = sysml_sources["sysml/09-edge/01_Edge_Intelligence_Architecture.sysml"]
     edge_site_model = sysml_sources["sysml/09-edge/02_Edge_Site_Qualification_And_Hardware.sysml"]
     edge_verify = sysml_sources["sysml/07-verification/02_Edge_Verification_Cases.sysml"]
+    knw_architecture = sysml_sources["sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml"]
+    knw_contracts = sysml_sources["sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml"]
+    knw_service = sysml_sources["sysml/04-application/03_KNW_01_Service_Realization.sysml"]
+    knw_behavior = sysml_sources["sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml"]
     check(len(re.findall(r"part\s+def\s+KAFIL_MOD_", structure)) == 69,
           "Functional SysML model must define 69 canonical module part types")
     check("part f0 : F0_Common_Data_Fabric;" in structure, "F0 part missing from functional model")
@@ -680,6 +689,17 @@ def main() -> int:
     check("KAFIL_DataPersistenceTopology" in persistence_model and "KAFIL_EventBackbone" in persistence_model,
           "Data persistence SysML model is missing the topology or event backbone")
     check("KAFILDomainEvent" in application, "Application model does not use canonical domain event type")
+    check("KAFIL_SYS_DOM_003_Knowledge_Analysis" in knw_architecture and
+          all(name in knw_architecture for name in ["KAFIL_MOD_L3_001_M3A_Design","KAFIL_MOD_L3_002_M3B_Design","KAFIL_MOD_L3_010_M3J_Design"]),
+          "KNW SysML system model must compose M3-A, M3-B and M3-J only")
+    check(all(name in knw_contracts for name in ["KAFIL_AnalysisCase","KAFIL_HypothesisCandidate","KAFIL_CausalModelAssessment","KAFIL_CounterfactualAssessment","KAFIL_AnalysisPackage"]),
+          "KNW SysML logical data contracts are incomplete")
+    check("KAFIL_SVC_KNW_01_Realization" in knw_service and "evidencePackageExchange" in knw_service and "analysisPackageExchange" in knw_service,
+          "KNW-01 SysML service composition and event exchanges are missing")
+    check("state def KAFIL_AnalysisCaseLifecycle" in knw_behavior and "HumanReviewAccepted" in knw_behavior and "PublicationCommitted" in knw_behavior,
+          "KNW AnalysisCase lifecycle and human publication gate are missing")
+    check("state stopped;" in knw_behavior and "state hold;" in knw_behavior,
+          "KNW lifecycle must include HOLD and terminal STOP")
     check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
           "Expected 3 behavioral state machine definitions")
     check("state hold;" in behavior and "state stopped;" in behavior,
@@ -746,8 +766,8 @@ def main() -> int:
         check(openapi_doc.get("openapi") == "3.1.0", "OpenAPI document must declare 3.1.0")
         check(isinstance(knw_openapi_doc, dict) and knw_openapi_doc.get("openapi") == "3.1.0",
               "KNW-01 OpenAPI draft must declare 3.1.0")
-        check(len(knw_openapi_doc.get("paths", {})) == 8,
-              "KNW-01 OpenAPI draft must define eight logical paths")
+        check(len(knw_openapi_doc.get("paths", {})) == 9,
+              "KNW-01 OpenAPI draft must define nine logical paths")
         check(len(openapi_doc.get("paths", {})) >= 15, "OpenAPI logical contract has fewer than 15 paths")
         check("bearerAuth" in openapi_doc.get("components", {}).get("securitySchemes", {}),
               "OpenAPI bearerAuth placeholder is missing")
