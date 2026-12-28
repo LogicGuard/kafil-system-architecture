@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:model-release-manifest:1.0.0",
+  "title": "KAFIL Immutable Signed Model Release Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "releaseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "runtimeImageReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtimeImageDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "modelCardReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelCardDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "buildProvenanceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sbomReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluationReportReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "securityAssessmentReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "approvalReferences": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "policyBundleReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policyBundleDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "purposeReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "classificationMarkingReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetSiteReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "allowedRuntimeProfiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "issuedBySystem": {
+      "const": "KAFIL-SYS-PLT-004"
+    },
+    "signerKeyReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signatureReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "releaseManifestDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notBefore": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "antiRollbackSequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rollbackReleaseReference": {
+      "type": "string"
+    },
+    "revocationStatus": {
+      "enum": [
+        "ACTIVE",
+        "SUSPENDED",
+        "REVOKED",
+        "RETIRED"
+      ]
+    },
+    "automaticPromotionAllowed": {
+      "type": "boolean",
+      "const": false
+    },
+    "offlineLeaseExtensionAllowed": {
+      "type": "boolean",
+      "const": false
+    }
+  },
+  "required": [
+    "releaseId",
+    "modelId",
+    "modelVersion",
+    "artifactReference",
+    "artifactDigest",
+    "runtimeImageReference",
+    "runtimeImageDigest",
+    "modelCardReference",
+    "modelCardDigest",
+    "buildProvenanceReference",
+    "sbomReference",
+    "evaluationReportReferences",
+    "securityAssessmentReferences",
+    "approvalReferences",
+    "policyBundleReference",
+    "policyBundleDigest",
+    "purposeReferences",
+    "classificationMarkingReference",
+    "targetSiteReferences",
+    "allowedRuntimeProfiles",
+    "issuedBySystem",
+    "signerKeyReference",
+    "signatureReference",
+    "releaseManifestDigest",
+    "issuedAt",
+    "notBefore",
+    "expiresAt",
+    "antiRollbackSequence",
+    "revocationStatus",
+    "automaticPromotionAllowed",
+    "offlineLeaseExtensionAllowed"
+  ]
+}
