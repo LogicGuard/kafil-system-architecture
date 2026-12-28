@@ -394,19 +394,18 @@
         "M6-A",
         "M6-J"
       ],
-      "responsibility": "Manage versioned system models, calibration evidence and reproducible twin baselines.",
+      "responsibility": "Execute reproducible, non-operational calibration experiments and publish calibration evidence and candidate model references; no canonical model registry, model release, approval or inference-serving authority.",
       "candidateOwnedData": [
-        "ModelVersion",
         "CalibrationRun",
-        "ModelCard"
+        "CalibrationEvidence",
+        "CalibratedModelCandidate"
       ],
       "candidateEvents": [
-        "ModelVersionPublished",
         "ModelCalibrated"
       ],
-      "deploymentProfile": "Stateful model registry plus controlled compute workers",
+      "deploymentProfile": "Isolated calibration worker; candidate output submitted to SYS-PLT-004 model registry for independent evaluation and human approval; no serving runtime.",
       "implementationGate": "GUARDED_HIGH_LEVEL",
-      "implementationBoundary": "Economic/infrastructure resilience models with documented validation and uncertainty.",
+      "implementationBoundary": "GUARDED_HIGH_LEVEL; aggregate economic/infrastructure resilience models with explicit assumptions and uncertainty; all model release, approval, signing and deployment controlled by SYS-PLT-004.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
       "status": "CANDIDATE_NOT_APPROVED"
