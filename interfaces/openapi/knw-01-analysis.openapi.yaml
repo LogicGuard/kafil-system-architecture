@@ -1,22 +1,59 @@
 openapi: 3.1.0
 info:
   title: KAFIL KNW-01 Analysis API
-  version: 0.1.0
+  version: 0.2.0
   description: >
-    Logical draft contract for the KNW-01 Hypothesis & Causal Analysis service.
-    Not a provisioned endpoint. All operations are purpose-bound and subject to
-    SYS-PLT-002 identity, SYS-PLT-003 policy and explicit human publication review.
+    Logical OpenAPI contract aligned with the KNW-01 workflow prototype.
+    Evidence references are verified through a fail-closed FUS-05 adapter.
+    Method runs are recorded only; no LLM, causal or counterfactual worker is
+    provided. Publication requires independent human approval for the exact
+    AnalysisCase aggregate version and named purpose.
 servers:
-  - url: https://kafil.invalid/knw/v1
-    description: Placeholder only; no endpoint or host is selected.
+  - url: https://kafil.invalid
+    description: Placeholder only; no production host or endpoint is selected.
 security:
-  - bearerAuth: []
+  - KafilGatewayPrincipal: []
+    KafilGatewayScopes: []
+    KafilGatewayPurpose: []
+    KafilGatewayAuthorizationReference: []
 paths:
-  /analysis-cases:
+  /health/live:
+    get:
+      operationId: getLiveness
+      summary: Liveness probe
+      security: []
+      responses:
+        '200':
+          description: Process is alive.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { const: alive }
+  /health/ready:
+    get:
+      operationId: getReadiness
+      summary: Database readiness probe
+      security: []
+      responses:
+        '200':
+          description: Database is reachable.
+        '503':
+          description: Database is unavailable.
+  /v1/analysis-cases:
     post:
       operationId: createAnalysisCase
-      summary: Create an analysis case
-      description: Requires an authenticated analyst, approved purpose, aggregate scope and at least one authorized evidence package reference.
+      summary: Create AnalysisCase and bind immutable evidence references
+      description: >
+        Requires a declared allowed aggregate scope, matching purpose claims
+        and at least one immutable FUS-05 evidence reference. If the FUS-05
+        verification adapter is unavailable or rejects a reference, the case
+        is created in HOLD and cannot accept analysis or publication.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
       requestBody:
         required: true
         content:
@@ -24,46 +61,63 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [declaredPurpose, scope, outcomeDefinition, analysisHorizon, evidencePackageReferences, requestedMethods, classification, purposeAuthorizationReference, retentionPolicyReference, idempotencyKey]
+              required: [declaredPurpose, scope, outcomeDefinition, analysisHorizon, evidencePackageReferences, requestedMethods, classification, purposeAuthorizationReference, retentionPolicyReference]
               properties:
                 declaredPurpose: { type: string, minLength: 1 }
-                scope: { enum: [aggregate_economic, enterprise_system, infrastructure_resilience, public_policy, service_resilience] }
+                scope:
+                  enum: [aggregate_economic, enterprise_system, infrastructure_resilience, public_policy, service_resilience]
                 outcomeDefinition: { type: string, minLength: 1 }
                 analysisHorizon: { type: string, minLength: 1 }
                 evidencePackageReferences:
                   type: array
                   minItems: 1
                   uniqueItems: true
-                  items: { type: string, minLength: 1 }
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [evidencePackageReference, packageVersion, manifestDigest, integrityReceiptReference, purposeId, classification, retentionPolicyReference]
+                    properties:
+                      evidencePackageReference: { type: string, minLength: 1 }
+                      packageVersion: { type: integer, minimum: 1 }
+                      manifestDigest: { type: string, minLength: 1 }
+                      integrityReceiptReference: { type: string, minLength: 1 }
+                      purposeId: { type: string, minLength: 1 }
+                      classification: { type: string, minLength: 1 }
+                      retentionPolicyReference: { type: string, minLength: 1 }
                 requestedMethods:
                   type: array
+                  minItems: 1
                   uniqueItems: true
-                  items: { enum: [ABDUCTIVE_HYPOTHESIS, CAUSAL_DISCOVERY, COUNTERFACTUAL_ASSESSMENT] }
+                  items:
+                    enum: [ABDUCTIVE_HYPOTHESIS, CAUSAL_DISCOVERY, COUNTERFACTUAL_ASSESSMENT]
                 classification: { type: string, minLength: 1 }
                 purposeAuthorizationReference: { type: string, minLength: 1 }
                 retentionPolicyReference: { type: string, minLength: 1 }
-                idempotencyKey: { type: string, minLength: 1 }
       responses:
         '201':
-          description: Case created in DRAFT or EVIDENCE_BOUND state.
+          description: Case created with all evidence references verified.
           content:
             application/json:
               schema:
                 $ref: '../json-schema/knw-analysis-case.schema.json'
-        '400':
-          description: Invalid case contract.
+        '202':
+          description: Case created in HOLD because one or more evidence references are not verified.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/knw-analysis-case.schema.json'
+        '401':
+          description: Gateway authorization context missing.
         '403':
-          description: Purpose or scope not authorized.
+          description: Purpose or classification mismatch.
         '409':
-          description: Idempotency or version conflict.
-        '422':
-          description: Unsupported scope or invalid evidence references.
-  /analysis-cases/{analysisCaseId}:
+          description: Idempotency or persistence conflict.
+  /v1/analysis-cases/{analysisCaseId}:
     get:
       operationId: getAnalysisCase
-      summary: Read an analysis case
+      summary: Read AnalysisCase and status
       parameters:
-        - $ref: '#/components/parameters/analysisCaseId'
+        - $ref: '#/components/parameters/AnalysisCaseId'
       responses:
         '200':
           description: Authorized case view.
@@ -71,71 +125,19 @@ paths:
             application/json:
               schema:
                 $ref: '../json-schema/knw-analysis-case.schema.json'
+        '403':
+          description: Case purpose or read scope is not authorized.
         '404':
-          description: Case not found or not visible to caller.
-  /analysis-cases/{analysisCaseId}/evidence-bindings:
-    post:
-      operationId: bindEvidencePackages
-      summary: Bind immutable evidence package versions
-      parameters:
-        - $ref: '#/components/parameters/analysisCaseId'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [evidencePackageReferences, purposeAuthorizationReference]
-              properties:
-                evidencePackageReferences:
-                  type: array
-                  minItems: 1
-                  uniqueItems: true
-                  items: { type: string, minLength: 1 }
-                purposeAuthorizationReference: { type: string, minLength: 1 }
-      responses:
-        '202':
-          description: Binding accepted for validation; no analytical run is triggered.
-        '403':
-          description: Source or purpose not authorized.
-        '409':
-          description: Case version conflict.
-  /analysis-cases/{analysisCaseId}/hypothesis-runs:
-    post:
-      operationId: requestHypothesisRun
-      summary: Request bounded hypothesis generation
-      description: Explicit user command only. Runs against case-bound evidence and approved model/method versions.
-      parameters:
-        - $ref: '#/components/parameters/analysisCaseId'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [methodProfileReference, idempotencyKey]
-              properties:
-                methodProfileReference: { type: string, minLength: 1 }
-                maxCandidateCount: { type: integer, minimum: 1, maximum: 25 }
-                idempotencyKey: { type: string, minLength: 1 }
-      responses:
-        '202':
-          description: Hypothesis run queued under the existing case scope.
-        '403':
-          description: Method/model not approved for purpose.
-        '409':
-          description: Case is not in an executable state.
-  /analysis-cases/{analysisCaseId}/hypotheses:
+          description: Case not found.
+  /v1/analysis-cases/{analysisCaseId}/hypotheses:
     get:
-      operationId: listHypotheses
-      summary: List hypothesis candidates
+      operationId: listHypothesisCandidates
+      summary: List analyst-authored hypothesis candidates
       parameters:
-        - $ref: '#/components/parameters/analysisCaseId'
+        - $ref: '#/components/parameters/AnalysisCaseId'
       responses:
         '200':
-          description: Authorized hypothesis candidates and grounding metadata.
+          description: Versioned hypothesis candidates and evidence grounding.
           content:
             application/json:
               schema:
@@ -146,12 +148,18 @@ paths:
                     type: array
                     items:
                       $ref: '../json-schema/knw-hypothesis-candidate.schema.json'
-  /analysis-cases/{analysisCaseId}/causal-model-assessments:
+        '403':
+          description: Case purpose or read scope is not authorized.
     post:
-      operationId: requestCausalModelAssessment
-      summary: Request causal discovery and model assessment
+      operationId: createHypothesisCandidate
+      summary: Add analyst-authored hypothesis candidate
+      description: >
+        This prototype does not run an LLM. A candidate must include a
+        falsifiable implication and exact references to evidence versions
+        already bound to this AnalysisCase.
       parameters:
-        - $ref: '#/components/parameters/analysisCaseId'
+        - $ref: '#/components/parameters/AnalysisCaseId'
+        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
@@ -159,64 +167,87 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [datasetReference, variableDictionaryReference, methodProfileReference, causalQuestion, idempotencyKey]
+              required: [hypothesisId, statement, falsifiableImplication, supportingEvidenceReferences, assumptions, testability, evidenceCoverage, confidenceDescription, uncertaintyDescription, methodVersion]
               properties:
-                datasetReference: { type: string, minLength: 1 }
-                variableDictionaryReference: { type: string, minLength: 1 }
+                hypothesisId: { type: string, minLength: 1 }
+                statement: { type: string, minLength: 1 }
+                falsifiableImplication: { type: string, minLength: 1 }
+                supportingEvidenceReferences: { type: array, minItems: 1, items: { type: string } }
+                contradictingEvidenceReferences: { type: array, items: { type: string } }
+                evidenceGaps: { type: array, items: { type: string } }
+                assumptions: { type: array, minItems: 1, items: { type: string } }
+                alternativeExplanations: { type: array, items: { type: string } }
+                testability: { enum: [TESTABLE, PARTIALLY_TESTABLE, NOT_TESTABLE, INSUFFICIENT_EVIDENCE] }
+                evidenceCoverage: { type: number, minimum: 0, maximum: 1 }
+                confidenceDescription: { type: string, minLength: 1 }
+                uncertaintyDescription: { type: string, minLength: 1 }
+                methodVersion: { type: string, minLength: 1 }
+                modelVersionReference: { type: [string, 'null'] }
+      responses:
+        '201':
+          description: Hypothesis candidate recorded as PENDING_REVIEW.
+        '403':
+          description: Hypothesis write scope or case purpose is not authorized.
+        '409':
+          description: Case state or idempotency conflict.
+        '422':
+          description: Evidence reference is not bound to this case.
+  /v1/analysis-cases/{analysisCaseId}/method-runs:
+    post:
+      operationId: recordMethodRunRequest
+      summary: Record method-run request without executing it
+      description: >
+        Stores a request for an approved method/model profile. The prototype
+        records the intent only; SYS-PLT-004 approval verification and an
+        execution worker are not yet integrated.
+      parameters:
+        - $ref: '#/components/parameters/AnalysisCaseId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [methodType, methodProfileReference, modelVersionReference, modelApprovalReference, requestPayload]
+              properties:
+                methodType: { enum: [ABDUCTIVE_HYPOTHESIS, CAUSAL_DISCOVERY, COUNTERFACTUAL_ASSESSMENT] }
                 methodProfileReference: { type: string, minLength: 1 }
-                causalQuestion: { type: string, minLength: 1 }
-                domainConstraintReferences:
-                  type: array
-                  items: { type: string }
-                idempotencyKey: { type: string, minLength: 1 }
-      responses:
-        '202':
-          description: Assessment queued; causal effect is not implied or guaranteed to be identifiable.
-        '403':
-          description: Scope, dataset or method not authorized.
-        '422':
-          description: Dataset or causal question is structurally invalid.
-  /analysis-cases/{analysisCaseId}/counterfactual-assessments:
-    post:
-      operationId: requestCounterfactualAssessment
-      summary: Request an identified aggregate counterfactual assessment
-      description: Requires a reviewed causal model and explicit estimand. No action optimization or external actuation is provided.
-      parameters:
-        - $ref: '#/components/parameters/analysisCaseId'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [causalModelAssessmentReference, estimand, idempotencyKey]
-              properties:
-                causalModelAssessmentReference: { type: string, minLength: 1 }
-                estimand:
+                modelVersionReference: { type: string, minLength: 1 }
+                modelApprovalReference: { type: string, minLength: 1 }
+                requestPayload:
                   type: object
-                  additionalProperties: false
-                  required: [outcomeVariable, contrast, aggregateScope, timeHorizon, unit]
-                  properties:
-                    outcomeVariable: { type: string }
-                    contrast: { type: string }
-                    aggregateScope: { type: string }
-                    timeHorizon: { type: string }
-                    unit: { type: string }
-                idempotencyKey: { type: string, minLength: 1 }
+                  description: Bounded parameter and reference object; raw evidence payloads are not accepted.
       responses:
         '202':
-          description: Assessment queued for identification and support checks.
+          description: Request recorded, not executed.
         '403':
-          description: Purpose/model not authorized.
-        '422':
-          description: Estimand is outside approved aggregate scope.
-  /analysis-cases/{analysisCaseId}/review-decisions:
+          description: Method was not declared in the AnalysisCase.
+        '423':
+          description: Evidence verification has not passed.
+  /v1/analysis-cases/{analysisCaseId}/submit-for-review:
+    post:
+      operationId: submitAnalysisCaseForReview
+      summary: Submit case for independent human review
+      parameters:
+        - $ref: '#/components/parameters/AnalysisCaseId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '202':
+          description: Case moved to HUMAN_REVIEW at a new aggregate version.
+        '409':
+          description: Case is not ready for review or has no hypotheses.
+        '423':
+          description: Evidence verification has not passed.
+  /v1/analysis-cases/{analysisCaseId}/review-decisions:
     post:
       operationId: recordAnalysisReviewDecision
-      parameters:
-        - $ref: '#/components/parameters/analysisCaseId'
       summary: Record explicit human review decision
+      parameters:
+        - $ref: '#/components/parameters/AnalysisCaseId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
       requestBody:
         required: true
         content:
@@ -236,15 +267,17 @@ paths:
                 reviewerIdentityReference: { type: string, minLength: 1 }
       responses:
         '202':
-          description: Review decision recorded; publication occurs only after independent policy and version checks.
+          description: Review decision committed; acceptance creates AnalysisPackage and transactional outbox event.
         '403':
-          description: Reviewer lacks required authority or separation-of-duties conditions.
+          description: Reviewer authority, purpose or separation-of-duties condition failed.
         '409':
-          description: Stale case version or duplicate review decision.
-  /analysis-packages/{analysisPackageId}:
+          description: Stale aggregate version or invalid state.
+        '423':
+          description: Evidence verification failed; no package is published.
+  /v1/analysis-packages/{analysisPackageId}:
     get:
       operationId: getAnalysisPackage
-      summary: Read a published analysis package
+      summary: Read immutable human-approved AnalysisPackage
       parameters:
         - name: analysisPackageId
           in: path
@@ -252,24 +285,50 @@ paths:
           schema: { type: string, minLength: 1 }
       responses:
         '200':
-          description: Immutable package view; consumer authorization is re-evaluated.
+          description: Package view; consumer purpose is checked independently.
           content:
             application/json:
               schema:
                 $ref: '../json-schema/knw-analysis-package.schema.json'
+        '403':
+          description: Package is outside caller purpose.
         '404':
-          description: Package not found or not visible to caller.
+          description: Package not found.
 components:
   securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
+    KafilGatewayPrincipal:
+      type: apiKey
+      in: header
+      name: X-KAFIL-Principal
+      description: >
+        Prototype gateway-injected context only. Not cryptographic
+        authentication; production ingress must strip caller copies and
+        inject claims only after identity verification.
+    KafilGatewayScopes:
+      type: apiKey
+      in: header
+      name: X-KAFIL-Scopes
+    KafilGatewayPurpose:
+      type: apiKey
+      in: header
+      name: X-KAFIL-Purpose
+    KafilGatewayAuthorizationReference:
+      type: apiKey
+      in: header
+      name: X-KAFIL-Authorization-Ref
   parameters:
-    analysisCaseId:
+    AnalysisCaseId:
       name: analysisCaseId
       in: path
       required: true
-      schema:
-        type: string
-        minLength: 1
+      schema: { type: string, minLength: 1 }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 8, maxLength: 256 }
+    CorrelationId:
+      name: X-Correlation-ID
+      in: header
+      required: false
+      schema: { type: string, minLength: 1, maxLength: 128 }
