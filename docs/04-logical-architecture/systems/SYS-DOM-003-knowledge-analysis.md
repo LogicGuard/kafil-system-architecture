@@ -93,7 +93,7 @@ KNW-01 does not own EvidencePackage, source documents, enterprise policy, model 
 8. KNA-C09 evaluates uncertainty, sensitivity, robustness, drift and evidence coverage.
 9. An authorized reviewer inspects provenance, conflicting evidence, assumptions, limitations and method versions.
 10. KNA-C12 publishes an immutable AnalysisPackage only after explicit human approval for the package's designated downstream purpose.
-11. `AnalysisPackagePublished` is emitted from a transactional outbox. Downstream consumers independently re-evaluate authorization.
+11. `AnalysisPackagePublished` is persisted first as a transactional outbox intent. `occurredAt` records intent creation; `publishedAt` is omitted until a dispatcher confirms broker publication and records the actual publication time. Downstream consumers independently re-evaluate authorization.
 
 ## 7. Analytical method controls
 
