@@ -81,8 +81,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 36 SysML packages registered in `sysml/model-manifest.json`, including proposed SYS-DOM-003 and KNW-01 requirements, structure, service and verification models; the manifest remains NOT_PARSER_VALIDATED.
-- 37 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
+- 38 SysML packages registered in `sysml/model-manifest.json`, including proposed SYS-DOM-003 and KNW-01 requirements, structure, service and verification models; the manifest remains NOT_PARSER_VALIDATED.
+- 42 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
 
@@ -100,10 +100,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 ## Executable implementation status
 
-- `implementation/` now contains the first runnable vertical-slice prototype: Source Intake.
-- The service includes a FastAPI API, SQLAlchemy persistence model, PostgreSQL runtime target, SQLite API tests, idempotency, transactional outbox and an initial Alembic migration.
-- Source Intake CI is defined separately from architecture-baseline CI. Its execution result must be checked before treating the test suite as passed.
-- The service is not production-ready: trusted-gateway headers are not cryptographic authentication; OIDC/JWT, policy integration, outbox publishing, broker conformance, telemetry, retention enforcement and recovery qualification remain open.
+- `implementation/` now contains two controlled runnable vertical-slice prototypes: Source Intake and KNW-01 Analysis.
+- KNW-01 includes a FastAPI API, SQLAlchemy persistence model, PostgreSQL runtime target, SQLite API tests, idempotency, transactional outbox and an Alembic initial migration. It records method requests but does not execute analytical workers.
+- KNW-01 CI runs compilation, database migration, 17 API tests and repository-wide baseline checks. The completed 2026-12-29 run on merge commit `43acfe2` passed all stages; the test suite reported 17 passed and one dependency deprecation warning.
+- These are prototypes, not production services: trusted-gateway headers are not cryptographic authentication; OIDC/JWT integration, FUS-05 verifier, SYS-PLT-004 approval adapter, outbox dispatcher, broker conformance, telemetry, retention enforcement and recovery qualification remain open.
 
 ## Repository map
 
@@ -119,8 +119,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - `docs/08-deployment-infrastructure/` — on-prem topology, Edge site qualification, hardware, network, sync and DevSecOps
 - `docs/09-operational-architecture/` — governed workflows, service operations, incident, on-call and Edge runbooks
 - `docs/10-verification-validation/` — system V&V, quality attributes, SLOs and Edge test campaign
-- `docs/diagrams/` — 37 curated Mermaid architecture views
-- `interfaces/` — 54 JSON Schema drafts, platform and KNW-01 OpenAPI drafts, AsyncAPI and logical event contracts
+- `docs/diagrams/` — 42 curated Mermaid architecture views
+- `interfaces/` — 58 JSON Schema drafts, platform and KNW-01 OpenAPI drafts, AsyncAPI and logical event contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service/Edge crosswalks
 - `requirements/` — system, derived architecture and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
@@ -230,4 +230,4 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - **Data and models:** 58 JSON Schemas; 22 platform AsyncAPI channels; 10 logical KNW-01 OpenAPI paths; 38 SysML v2 packages in the current branch manifest.
 - **Traceability:** the pre-existing requirement digital thread contains 85 rows (17 system + 52 general derived + 16 Edge). The 16 KNW-01 requirements are separately tracked and do not silently alter that thread.
 - **Architecture issues:** 63 open issues, including OPEN-060–OPEN-063.
-- **Execution status:** KNW-01 can create cases, bind immutable evidence references, record analyst hypotheses, submit for human review and publish an approved immutable AnalysisPackage to an outbox. FUS-05 verification defaults to HOLD; method requests are recorded but not executed. No production readiness or successful CI run is claimed.
+- **Execution status:** KNW-01 can create cases, bind immutable evidence references, record analyst hypotheses, submit for independent human review and publish an approved immutable AnalysisPackage with a transactional outbox event. Owner-only writes, author/reviewer separation, exact aggregate-version review, purpose checks and approved consumer-scope checks are enforced in the prototype. FUS-05 verification defaults to HOLD; six method profiles are version-checked but remain unapproved and non-executable. CI passed on merge commit `43acfe2` (17 API tests passed); SysML parser validation remains NOT_RUN and no production readiness is claimed.
