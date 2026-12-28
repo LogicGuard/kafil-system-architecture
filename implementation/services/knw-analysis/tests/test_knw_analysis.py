@@ -452,3 +452,32 @@ def test_evidence_retention_policy_must_match_case_contract() -> None:
         )
         assert response.status_code == 403
 
+
+
+def test_method_run_rejects_unregistered_profile_and_mismatched_family() -> None:
+    with client() as client:
+        case = create_case(client)
+        base = {
+            "methodType": "CAUSAL_DISCOVERY",
+            "methodProfileReference": "KNW-M3B-FCI-001",
+            "methodProfileVersion": "0.1.0",
+            "datasetReadinessReference": "readiness:case-001@1",
+            "modelVersionReference": "MODEL-REF-01",
+            "modelApprovalReference": "SYS-PLT-004-APPROVAL-REF-TBD",
+            "requestPayload": {"datasetReference": "aggregate-data@1", "causalQuestion": "bounded aggregate question"},
+        }
+        unknown = client.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/method-runs",
+            json={**base, "methodProfileReference": "UNREGISTERED-PROFILE"},
+            headers={**ANALYST, "Idempotency-Key": "idem-method-unknown-profile"},
+        )
+        assert unknown.status_code == 422
+
+        mismatch = client.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/method-runs",
+            json={**base, "methodType": "COUNTERFACTUAL_ASSESSMENT"},
+            headers={**ANALYST, "Idempotency-Key": "idem-method-family-mismatch"},
+        )
+        assert mismatch.status_code == 422
+
+
