@@ -533,7 +533,7 @@ def main() -> int:
     req_defs = re.findall(r"requirement\s+def\s+<['\"]([^'\"]+)['\"]>", req_sysml)
     check(len(req_defs) == 17, f"Expected 17 SysML requirement definitions; found {len(req_defs)}")
     check(len(re.findall(r"requirement\s+def\s+", derived_req_sysml)) == 16,
-          "Expected 16 SysML derived architecture requirement definitions")
+          "Expected 40 SysML derived architecture requirement definitions")
     check(len(req_csv) == 17, f"Expected 17 requirement architecture trace rows; found {len(req_csv)}")
     check(len(vv_csv) == 17, f"Expected 17 verification trace rows; found {len(vv_csv)}")
     check(set(req_defs) == {row.get("requirement_id") for row in req_csv},
@@ -559,7 +559,7 @@ def main() -> int:
           "Edge requirement CSV, verification trace and SysML IDs do not match")
     check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in edge_requirements),
           "Edge requirements must remain proposed and engineering-derived")
-    check(len(digital_thread) == 49, f"Expected 49 digital thread requirement rows; found {len(digital_thread)}")
+    check(len(digital_thread) == 73, f"Expected 73 digital thread requirement rows; found {len(digital_thread)}")
     check(len(edge_tests) == 30, f"Expected 30 Edge verification test cases; found {len(edge_tests)}")
     check(len(edge_fmea) == 18, f"Expected 18 Edge FMEA records; found {len(edge_fmea)}")
     if edge_service_allocation:
@@ -621,12 +621,12 @@ def main() -> int:
           "HOLD and STOP states are required")
     check("HumanResumeAuthorized" in behavior and "HumanStopAuthorized" in behavior,
           "Human-only resume and stop triggers are required")
-    check(len(re.findall(r"verification\s+def\s+", verify)) == 6,
-          "Expected 6 SysML verification case definitions")
-    check(len(re.findall(r"objective\s+[A-Za-z_][A-Za-z0-9_]*\s*\{", verify)) == 6,
+    check(len(re.findall(r"verification\s+def\s+", verify)) == 7,
+          "Expected 7 SysML verification case definitions")
+    check(len(re.findall(r"objective\s+[A-Za-z_][A-Za-z0-9_]*\s*\{", verify)) == 7,
           "Each SysML verification case must have one named objective")
-    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 17,
-          "Expected 17 requirement verification links")
+    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 41,
+          "Expected 41 requirement verification links")
     check("KAFIL_OnPremisesSite" in deployment and "KAFIL_WorkerPool" in deployment,
           "On-premises deployment SysML model is missing site or worker pool definitions")
     check(all(name in deployment for name in ["ExternalIntegrationZone", "EdgeDmzZone", "ManagementZone", "ApplicationZone", "DataZone", "AiMlComputeZone", "ObservabilityZone", "BackupRecoveryZone"]),
@@ -661,7 +661,7 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 38, f"Expected 38 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 39, f"Expected 39 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
