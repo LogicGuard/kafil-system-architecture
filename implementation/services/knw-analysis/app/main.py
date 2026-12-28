@@ -19,6 +19,18 @@ class Base(DeclarativeBase):
     pass
 
 
+METHOD_PROFILE_METHOD_TYPES = {
+    "KNW-M3A-ABDUCTIVE-001": "ABDUCTIVE_HYPOTHESIS",
+    "KNW-M3B-PC-001": "CAUSAL_DISCOVERY",
+    "KNW-M3B-FCI-001": "CAUSAL_DISCOVERY",
+    "KNW-M3B-GES-001": "CAUSAL_DISCOVERY",
+    "KNW-M3J-GFORMULA-001": "COUNTERFACTUAL_ASSESSMENT",
+    "KNW-M3J-DR-001": "COUNTERFACTUAL_ASSESSMENT",
+}
+METHOD_PROFILE_VERSION = "0.1.0"
+METHOD_EXECUTION_STATUS = "RECORDED_NOT_EXECUTABLE_WORKER_AND_GOVERNANCE_ADAPTERS_PENDING"
+
+
 class AnalysisCaseRow(Base):
     __tablename__ = "analysis_cases"
     analysis_case_id: Mapped[str] = mapped_column(String(128), primary_key=True)
@@ -91,7 +103,10 @@ class MethodRunRequestRow(Base):
     model_version_reference: Mapped[str] = mapped_column(String(512), nullable=False)
     model_approval_reference: Mapped[str] = mapped_column(String(512), nullable=False)
     request_payload: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
-    execution_status: Mapped[str] = mapped_column(String(96), nullable=False)
+    execution_status: Mapped[str] = mapped_column(String(128), nullable=False)
+    profile_status: Mapped[str] = mapped_column(String(64), nullable=False)
+    model_approval_status: Mapped[str] = mapped_column(String(64), nullable=False)
+    dataset_readiness_status: Mapped[str] = mapped_column(String(64), nullable=False)
     created_by: Mapped[str] = mapped_column(String(256), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
@@ -342,6 +357,11 @@ def case_to_output(session: Session, row: AnalysisCaseRow) -> dict[str, Any]:
                                   "modelVersionReference": h.model_version_reference,
                                   "reviewState": h.review_state, "provenanceReference": f"analysis-case:{row.analysis_case_id}"} for h in hypotheses],
         "methodRunRequests": [{"methodRunId": x.method_run_id, "methodType": x.method_type,
+                               "methodProfileReference": x.method_profile_reference,
+                               "methodProfileVersion": x.method_profile_version,
+                               "datasetReadinessReference": x.dataset_readiness_reference,
+                               "modelVersionReference": x.model_version_reference,
+                               "modelApprovalReference": x.model_approval_reference,
                                "executionStatus": x.execution_status, "profileStatus": x.profile_status,
                                "modelApprovalStatus": x.model_approval_status,
                                "datasetReadinessStatus": x.dataset_readiness_status} for x in runs],
@@ -598,6 +618,11 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
         authorize_case(context, row, "method-run:request")
         if body.methodType not in row.requested_methods:
             raise HTTPException(status_code=403, detail="method was not declared in the AnalysisCase")
+        expected_method_type = METHOD_PROFILE_METHOD_TYPES.get(body.methodProfileReference)
+        if expected_method_type is None:
+            raise HTTPException(status_code=422, detail="method profile is not present in the governed KNW method catalogue")
+        if expected_method_type != body.methodType or body.methodProfileVersion != METHOD_PROFILE_VERSION:
+            raise HTTPException(status_code=422, detail="method profile family or exact version does not match the request")
         if row.lifecycle_state not in {"EVIDENCE_BOUND", "DRAFT"} or not all_evidence_verified(session, app, analysis_case_id):
             raise HTTPException(status_code=423, detail="evidence and case must be verified before method request")
         payload = body.model_dump(mode="json")
@@ -607,20 +632,27 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
             existing = session.get(MethodRunRequestRow, replay)
             if existing is None or existing.analysis_case_id != analysis_case_id:
                 raise HTTPException(status_code=409, detail="idempotency receipt references missing method request")
-            return {"methodRunId": existing.method_run_id, "executionStatus": existing.execution_status}
+            return {"methodRunId": existing.method_run_id, "executionStatus": existing.execution_status,
+                    "profileStatus": existing.profile_status, "modelApprovalStatus": existing.model_approval_status,
+                    "datasetReadinessStatus": existing.dataset_readiness_status}
         now, run_id = datetime.now(timezone.utc), str(uuid4())
         run = MethodRunRequestRow(
             method_run_id=run_id, analysis_case_id=analysis_case_id, method_type=body.methodType,
             method_profile_reference=body.methodProfileReference, method_profile_version=body.methodProfileVersion,
             dataset_readiness_reference=body.datasetReadinessReference,
             model_version_reference=body.modelVersionReference, model_approval_reference=body.modelApprovalReference, request_payload=body.requestPayload,
-            execution_status="RECORDED_NOT_EXECUTED_WORKER_AND_SYS_PLT_004_VERIFIER_PENDING",
+            execution_status=METHOD_EXECUTION_STATUS,
+            profile_status="PROPOSED_NOT_APPROVED",
+            model_approval_status="UNVERIFIED_BY_SYS_PLT_004",
+            dataset_readiness_status="REFERENCE_ONLY_NOT_ASSESSED",
             created_by=str(context["principal"]), created_at=now,
         )
         session.add(run)
         store_idempotency(session, idempotency_key, fingerprint, "MethodRunRequest", run_id, now)
         session.commit()
-        return {"methodRunId": run_id, "executionStatus": run.execution_status}
+        return {"methodRunId": run_id, "executionStatus": run.execution_status,
+                "profileStatus": run.profile_status, "modelApprovalStatus": run.model_approval_status,
+                "datasetReadinessStatus": run.dataset_readiness_status}
 
     @app.post("/v1/analysis-cases/{analysis_case_id}/submit-for-review", status_code=202, tags=["review"])
     def submit_for_review(analysis_case_id: str, idempotency_key: str = Header(alias="Idempotency-Key", min_length=8, max_length=256),
@@ -696,6 +728,8 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
         package: AnalysisPackageRow | None = None
         try:
             session.add(decision)
+            # Materialize the review receipt before creating a package that references it.
+            session.flush()
             row.aggregate_version += 1
             row.updated_at = now
             if body.decision == "ACCEPT_FOR_PUBLICATION":
