@@ -1,6 +1,7 @@
 package KAFIL_SYS_DOM_004_Verification_Architecture {
     public import KAFIL_SYS_DOM_004_Requirements::*;
     public import KAFIL_Decision_Support_Architecture::*;
+    public import KAFIL_Decision_Support_Contracts::*;
     public import KAFIL_Functional_Architecture::*;
     private import VerificationCases::*;
 
