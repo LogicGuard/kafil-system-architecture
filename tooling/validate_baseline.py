@@ -794,17 +794,20 @@ def main() -> int:
     check(manifest is not None and manifest.get("parserValidationStatus") == "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
           "Model manifest must record a successful parser run without implying engineering acceptance")
     parser_evidence = manifest.get("toolchain", {}) if manifest else {}
-    check(parser_evidence.get("validationRunId") == "52405975463" and
-          parser_evidence.get("validationCommitSha") == "398ea205e7fe57b362bd62795846f45088f7558f" and
+    check(parser_evidence.get("validationRunId") == "52406553467" and
+          parser_evidence.get("validationCommitSha") == "f5ff4e1a9521486d144c3355df44f597db46295b" and
+          parser_evidence.get("validationBranchHeadSha") == "1b73fb8c21353b2471e73bcbc2f69942a759aba5" and
           parser_evidence.get("passedPackages") == 39 and parser_evidence.get("failedPackages") == 0,
-          "SysML parser evidence must identify the exact successful 39/39 run and commit")
-    check(parser_evidence.get("validationArtifactSha256") == "cb58c9e91066767eaa577a52a3abb3728a65c0280f157c14a2e6a5b13275a4d8",
-          "SysML parser artifact checksum must match the archived validation report")
+          "SysML parser evidence must identify the exact final 39/39 run, report commit and source branch head")
+    check(parser_evidence.get("validationArtifactId") == "18096587894" and
+          parser_evidence.get("validationArtifactSha256") == "2c16435bebf62d4a1b50b4a98e8adb2d71f3c8f30d1395608d01ede1bbea15b2",
+          "SysML parser artifact ID/checksum must match the final archived validation report")
     tool_candidate = manifest.get("toolchainCandidate", {}) if manifest else {}
     check(tool_candidate.get("release") == "2026-10" and
+          tool_candidate.get("implementation") == "Systems-Modeling/SysML-v2-Pilot-Implementation" and
           tool_candidate.get("jupyterKernelVersion") == "0.64.0" and
           tool_candidate.get("status") == "PARSER_EXECUTED_SUCCESSFULLY_PENDING_ENGINEERING_REVIEW",
-          "SysML pilot parser candidate must remain pinned and pending engineering review")
+          "SysML pilot parser implementation, release and pending engineering-review status must remain pinned")
     print("PASS SysML structure inventory (static checks only; no SysML parser invoked)")
 
     # JSON Schema structural validation.
