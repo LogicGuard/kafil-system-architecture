@@ -52,10 +52,9 @@ def validate_analysis_package_published_envelope(event_id: str, envelope: Any) -
     if not isinstance(envelope, dict):
         raise PermanentOutboxPayloadError("outbox payload must be a JSON object")
     keys = set(envelope)
-    expected_keys = ANALYSIS_PACKAGE_EVENT_REQUIRED_FIELDS | ANALYSIS_PACKAGE_EVENT_OPTIONAL_FIELDS
-    if keys != expected_keys:
-        missing = sorted(expected_keys - keys)
-        extra = sorted(keys - expected_keys)
+    missing = sorted(ANALYSIS_PACKAGE_EVENT_REQUIRED_FIELDS - keys)
+    extra = sorted(keys - (ANALYSIS_PACKAGE_EVENT_REQUIRED_FIELDS | ANALYSIS_PACKAGE_EVENT_OPTIONAL_FIELDS))
+    if missing or extra:
         raise PermanentOutboxPayloadError(
             f"event envelope fields mismatch (missing={missing}, extra={extra})"
         )
