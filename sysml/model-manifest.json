@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -345,6 +345,14 @@
         "KAFIL_KNW_Method_Governance_Contracts"
       ],
       "purpose": "Proposed method profile approval/revocation lifecycle and method-run lifecycle with purpose, data readiness, method/model approvals, validation and human-review gates."
+    },
+    {
+      "package": "KAFIL_KNW_Outbox_Dispatch_State_Machines",
+      "path": "sysml/06-behavior/06_KNW_Outbox_Dispatch_State_Machines.sysml",
+      "dependsOn": [
+        "KAFIL_KNW_Analysis_Contracts"
+      ],
+      "purpose": "Proposed leased outbox delivery lifecycle covering broker acknowledgement, at-least-once redelivery, bounded retry, expired-lease recovery and dead-letter disposition."
     }
   ],
   "notes": [
