@@ -53,7 +53,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
 ### Interfaces and integration
-- 38 draft JSON Schemas.
+- 39 draft JSON Schemas.
 - OpenAPI 3.1 logical API contract: 41 paths.
 - AsyncAPI 3.0 logical event contract: 21 channels (14 domain messages + 7 Edge messages).
 - Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a service producer mapping; PolicyBundlePublished has a separate system-level GOV-C10 publisher candidate; four domain messages remain without any producer assignment.
@@ -79,7 +79,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 26 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
+- 26 SysML packages registered in `sysml/model-manifest.json`, including proposed SYS-PLT-002/003 structures and lifecycle models; the manifest remains NOT_PARSER_VALIDATED.
 - 37 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
