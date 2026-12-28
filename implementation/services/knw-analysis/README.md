@@ -14,6 +14,9 @@ Implements the KNW-01 case/evidence-reference/hypothesis/review/publication cont
 - Submit case for human review, enforce author/reviewer separation and exact aggregate-version review.
 - On approved publication only, persist immutable AnalysisPackage and AnalysisPackagePublished transactional outbox event in one database transaction.
 - PostgreSQL runtime target and SQLite tests; Alembic initial migration; idempotency keys and aggregate-version checks.
+- Method requests are validated against the six versioned KNW catalogue identifiers (profile version 0.1.0); profile-family mismatch and unknown profiles are rejected.
+- Accepted requests are audit receipts only: execution remains RECORDED_NOT_EXECUTABLE_WORKER_AND_GOVERNANCE_ADAPTERS_PENDING; profile approval is PROPOSED_NOT_APPROVED, SYS-PLT-004 approval is UNVERIFIED_BY_SYS_PLT_004, and dataset readiness remains REFERENCE_ONLY_NOT_ASSESSED.
+- Method workers, model-release verification, dataset-readiness evaluation and broker dispatch are not implemented.
 
 ## Local run
 
