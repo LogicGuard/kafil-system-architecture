@@ -71,3 +71,9 @@ See [internal-designs/l3-README.md](internal-designs/l3-README.md) for proposed 
 ## L3 system architecture
 
 [SYS-DOM-003 — Knowledge & Analytical Products](../docs/04-logical-architecture/systems/SYS-DOM-003-knowledge-analysis.md) defines a proposed 12-component / 12-interface system and KNW-01 service boundary. All service ownership, API/event contracts, technology and deployment remain pending review.
+
+## KNW analytical method catalogue
+
+- [KNW method catalogue](knw-method-catalog.json) defines six proposed method profiles across M3-A, M3-B and M3-J.
+- Each profile declares intended aggregate scope, input/output contracts, assumptions, preconditions, validation controls, stop conditions and output semantics.
+- Every profile remains `PROPOSED_NOT_APPROVED`; model approval is delegated to SYS-PLT-004 and intended-use/privacy authority to SYS-PLT-003.
