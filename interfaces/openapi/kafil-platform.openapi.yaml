@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: KAFIL Platform Logical API
-  version: 0.2.0
+  version: 0.3.0
   summary: Proposed logical API surface for governed KAFIL platform services.
   description: |
     Draft interface contract only. Paths and operations are proposed design artifacts,
@@ -1107,6 +1107,239 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '409':
           $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+
+  /v1/models/registrations:
+    post:
+      tags: [AIModelGovernance]
+      operationId: registerModelCandidate
+      summary: Register an immutable model candidate and its lineage references.
+      description: Registration does not approve data use, model release, serving or Edge deployment. The model owner remains accountable for domain semantics.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/model-registration.schema.json'
+      responses:
+        '202':
+          description: Candidate registration accepted for validation.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/models/{modelId}/versions/{version}:
+    get:
+      tags: [AIModelGovernance]
+      operationId: getModelRegistration
+      summary: Retrieve a versioned model registration.
+      parameters:
+        - name: modelId
+          in: path
+          required: true
+          schema: { type: string }
+        - name: version
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Immutable model registration.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/model-registration.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/models/{modelId}/versions/{version}/model-card:
+    get:
+      tags: [AIModelGovernance]
+      operationId: getModelCard
+      summary: Retrieve intended-use, prohibited-use and limitation metadata for a model version.
+      parameters:
+        - name: modelId
+          in: path
+          required: true
+          schema: { type: string }
+        - name: version
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Versioned model card.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/model-card.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/models/{modelId}/versions/{version}/evaluations:
+    post:
+      tags: [AIModelGovernance]
+      operationId: submitModelEvaluationReport
+      summary: Register an immutable model evaluation report.
+      description: A passing metric does not constitute a release approval. The report is bound to the exact artifact and evaluation dataset versions.
+      parameters:
+        - name: modelId
+          in: path
+          required: true
+          schema: { type: string }
+        - name: version
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/model-evaluation-report.schema.json'
+      responses:
+        '202':
+          description: Evaluation report registered for review.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/models/{modelId}/versions/{version}/release-requests:
+    post:
+      tags: [AIModelGovernance]
+      operationId: submitModelReleaseRequest
+      summary: Submit a model release request for human review and signing.
+      description: The caller cannot sign, publish or deploy the model. MLG-C07 binds human approval to the exact artifact digest; MLG-C08/09 verify and coordinate the release.
+      parameters:
+        - name: modelId
+          in: path
+          required: true
+          schema: { type: string }
+        - name: version
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/model-release-request.schema.json'
+      responses:
+        '202':
+          description: Release request accepted for owner, privacy, security and model-risk review.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/model-releases/{releaseId}:
+    get:
+      tags: [AIModelGovernance]
+      operationId: getModelReleaseManifest
+      summary: Retrieve an immutable signed model release manifest.
+      parameters:
+        - name: releaseId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Signed model release manifest reference.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/model-release-manifest.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/model-releases/{releaseId}/deployment-approvals:
+    post:
+      tags: [AIModelGovernance]
+      operationId: submitModelDeploymentApproval
+      summary: Record human deployment approval for an exact release digest and target site.
+      description: The deployment approval is site-bound and time-bounded. No automatic promotion or Edge lease extension is permitted.
+      parameters:
+        - name: releaseId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/model-deployment-approval.schema.json'
+      responses:
+        '201':
+          description: Deployment approval recorded.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/models/{modelId}/drift-assessments:
+    post:
+      tags: [AIModelGovernance]
+      operationId: submitModelDriftAssessment
+      summary: Register aggregate model health and drift evidence.
+      description: Drift signals may trigger HOLD, quarantine or human review; they cannot self-train or promote a model.
+      parameters:
+        - name: modelId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/model-drift-assessment.schema.json'
+      responses:
+        '202':
+          description: Drift assessment accepted for review and monitoring correlation.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '422':
           $ref: '#/components/responses/ValidationFailure'
 
