@@ -51,7 +51,6 @@
     "classification",
     "retentionPolicyReference",
     "occurredAt",
-    "publishedAt",
     "correlationId",
     "idempotencyKey",
     "partitionKey",
@@ -65,7 +64,8 @@
     "No direct writes into FUS, DEC, PLN or F0 stores.",
     "Transactional outbox and idempotent inbox are required.",
     "No raw evidence payload, secrets or access tokens in events.",
-    "Replay requires current authorization, purpose and retention checks."
+    "Replay requires current authorization, purpose and retention checks.",
+    "publishedAt is absent while an event is pending in the transactional outbox; the dispatcher adds it only after successful broker publication."
   ],
   "unresolved": [
     "owner approval",
