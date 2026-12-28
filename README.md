@@ -101,9 +101,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 ## Executable implementation status
 
 - `implementation/` now contains two controlled runnable vertical-slice prototypes: Source Intake and KNW-01 Analysis.
-- KNW-01 includes a FastAPI API, SQLAlchemy persistence model, PostgreSQL runtime target, SQLite API tests, idempotency, transactional outbox and an Alembic initial migration. It records method requests but does not execute analytical workers.
-- KNW-01 CI runs compilation, database migration, 17 API tests and repository-wide baseline checks. The completed 2026-12-29 run on commit `ea75778` passed all stages after the outbox timestamp correction; the test suite reported 17 passed and one dependency deprecation warning.
-- These are prototypes, not production services: trusted-gateway headers are not cryptographic authentication; OIDC/JWT integration, FUS-05 verifier, SYS-PLT-004 approval adapter, outbox dispatcher, broker conformance, telemetry, retention enforcement and recovery qualification remain open.
+- KNW-01 includes a FastAPI API, SQLAlchemy persistence, PostgreSQL target, SQLite tests, idempotency, Alembic migrations, deny-by-default trust/governance adapter ports and a leased at-least-once outbox dispatcher with retry and dead-letter states. It records method requests but does not execute analytical workers.
+- The prototype rejects gateway header claims unless an explicit trusted authorization adapter is injected. The local-only header adapter requires two development-only environment flags. FUS-05, method-profile, SYS-PLT-004 and dataset-readiness verifiers default to DENY.
+- The outbox relay is provider-neutral and tested; no concrete broker publisher/channel is configured. Delivery is at-least-once and consumers must deduplicate by eventId.
+- Production OIDC/JWT and policy adapters, live FUS-05 and SYS-PLT-004 integrations, dataset-readiness authority, broker provider, PostgreSQL concurrency qualification, telemetry, retention enforcement and recovery qualification remain open.
 
 ## Repository map
 
