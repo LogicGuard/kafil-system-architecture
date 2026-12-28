@@ -16,7 +16,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | Design system | High-density, hybrid, teal accent |
 | Edge architecture | Proposed bounded federated reference only; ADR-006–009 remain proposed and Edge technology is not selected |
 
-## Engineering baseline status — 2026-12-27
+## Engineering baseline status — 2026-12-29
 
 ### Source preservation and functional architecture
 - 69/69 source modules imported with unique canonical IDs and original source identifiers.
@@ -31,7 +31,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 17 top-level system requirements modelled and allocated to six SysML verification cases.
 - 40 general engineering-derived architecture requirements modelled separately from source requirements.
 - 16 engineering-derived Edge requirements modelled and allocated to eight SysML verification cases.
-- The unified requirement digital thread contains 73 rows: 17 system + 40 general derived + 16 Edge derived.
+- A separate KNW-01 increment adds 12 proposed engineering-derived requirements and 20 verification cases (all NOT_RUN); it does not inflate the existing 73-row digital thread.
+- The existing unified requirement digital thread contains 73 rows: 17 system + 40 general derived + 16 Edge derived.
 - The legacy source code claims 90 requirements (50 IR + 40 OR), but all 90 fully expanded source statements have not been recovered. Eight explicit legacy requirement examples are recorded separately.
 - Source requirement totals are not inflated by engineering-derived requirements.
 
@@ -39,9 +40,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - The first detailed logical system definition, SYS-DOM-001 Source Acquisition & Registration, is drafted with 11 logical components, 12 interface records, connector/job state models and failure handling.
 - This definition remains PROPOSED; module-internal designs, technology choices and service deployment boundaries remain open.
 - A proposed 3-partition decomposition has been recorded: Domain Capability, Platform Foundation and Federated Edge.
-- 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units. SYS-PLT-001/002/003 now have proposed internal system definitions with 6/10/10 components and 12/12/12 logical interfaces respectively; all remain unaccepted and technology-unselected.
-- All 69 source modules have a provisional primary system traceability link. Four guarded L1 modules (M1-E, M1-F, M1-G and M1-I) have proposed internal-design drafts; the other 65 remain NOT_DESIGNED.
-- A dedicated module internal-design register, four L1 and seven L2 design sheets and diagrams, two SysML module-structure packages, system interface register and controlled design templates are available.
+- 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units. SYS-PLT-001/002/003 have proposed system definitions with 6/10/10 components and 12/12/12 logical interfaces. SYS-DOM-003 now has a proposed 12-component / 12-interface L3 definition; all remain unaccepted and technology-unselected.
+- All 69 source modules have a provisional primary system traceability link. Four guarded L1, seven guarded L2 and three guarded L3 modules (M3-A, M3-B and M3-J) have proposed internal-design drafts; 55 modules remain NOT_DESIGNED.
+- The internal-design register now indexes 14 guarded module drafts. M3-J detailed source I/O was not recovered; its detailed contracts are engineering-derived and review-required. Restricted M3-D/E/F/G remain source-trace only.
+- SYS-DOM-003 has 12 logical components and 12 logical interface classes; KNW-01 has a proposed service realization, 12 derived requirements and 20 NOT_RUN verification cases.
 - The system-level logical interface register contains 13 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
 
 ### Application, domain and data architecture
@@ -53,9 +55,9 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
 ### Interfaces and integration
-- 39 draft JSON Schemas.
-- OpenAPI 3.1 logical API contract: 41 paths.
-- AsyncAPI 3.0 logical event contract: 21 channels (14 domain messages + 7 Edge messages).
+- 54 draft JSON Schemas.
+- Platform OpenAPI 3.1 logical API contract: 41 paths; a separate KNW-01 OpenAPI 3.1 logical contract defines nine service paths.
+- AsyncAPI 3.0 logical event contract: 21 channels (14 domain messages + 7 Edge messages). KNW-01 event input/output contracts are separately drafted but are not yet provisioned as AsyncAPI channels.
 - Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a service producer mapping; PolicyBundlePublished has a separate system-level GOV-C10 publisher candidate; four domain messages remain without any producer assignment.
 - Central–Edge interface control and seven Edge event families are included.
 - All API paths and event addresses are logical drafts; no endpoint or broker topic is provisioned.
@@ -79,13 +81,13 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 26 SysML packages registered in `sysml/model-manifest.json`, including proposed SYS-PLT-002/003 structures and lifecycle models; the manifest remains NOT_PARSER_VALIDATED.
+- 36 SysML packages registered in `sysml/model-manifest.json`, including proposed SYS-DOM-003 and KNW-01 requirements, structure, service and verification models; the manifest remains NOT_PARSER_VALIDATED.
 - 37 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
 
 ### Architecture governance
-- Architecture issue register currently tracks 57 open issues.
+- Architecture issue register currently tracks 62 open issues, including OPEN-060 through OPEN-062 for dependency typing, L2 contract readiness and KNW-01 analytical validity.
 - ADR-006 through ADR-009 define proposed Edge decisions; they are not yet approved by the System Owner.
 - No production service, Edge site, hardware platform or numerical performance target is claimed as implemented or verified.
 
@@ -105,7 +107,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 ## Repository map
 
-- `architecture-decisions/` — ADR-001 through ADR-009
+- `architecture-decisions/` — ADR-001 onward, including proposed ADR-018; decisions retain their individual acceptance status
 - `docs/00-governance/` — SEMP, modelling rules and SysML toolchain plan
 - `docs/01-system-context/` — system boundary and CONOPS
 - `docs/02-stakeholder-needs/` — stakeholder needs and concerns
@@ -118,11 +120,11 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - `docs/09-operational-architecture/` — governed workflows, service operations, incident, on-call and Edge runbooks
 - `docs/10-verification-validation/` — system V&V, quality attributes, SLOs and Edge test campaign
 - `docs/diagrams/` — 37 curated Mermaid architecture views
-- `interfaces/` — 39 JSON Schema drafts, OpenAPI and AsyncAPI contracts
+- `interfaces/` — 54 JSON Schema drafts, platform and KNW-01 OpenAPI drafts, AsyncAPI and logical event contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service/Edge crosswalks
 - `requirements/` — system, derived architecture and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
-- `sysml/` — 26 textual SysML v2 packages
+- `sysml/` — 36 textual SysML v2 packages
 - `traceability/` — requirement digital thread, service, Edge and SLO mappings
 - `tooling/` — static consistency and contract checks
 - `validation/` — architecture issue register, FMEA and test evidence registers
