@@ -1,0 +1,114 @@
+{
+  "auditId": "KAFIL-ARCH-CTX-AUDIT-0002",
+  "version": "0.1.0",
+  "date": "2026-12-29",
+  "status": "PROPOSED_ENGINEERING_AUDIT",
+  "source": "module-catalog/candidate-service-operating-profiles.json",
+  "baseline": {
+    "candidateServices": 38,
+    "serviceDependencyEdges": 49,
+    "sourceModules": 69,
+    "functionalLayers": 7
+  },
+  "semantics": {
+    "candidateDependencies": "UN_TYPED; must not be interpreted as an approved synchronous runtime graph",
+    "reciprocalPairs": "review required; process-level feedback is allowed only when modeled as asynchronous workflow"
+  },
+  "reciprocalPairs": [
+    {
+      "serviceA": "KAFIL-SVC-FUS-03",
+      "serviceB": "KAFIL-SVC-FUS-05",
+      "disposition": "PROPOSED_ASYNC_PRODUCT_TO_EVIDENCE; remove reverse synchronous dependency unless justified"
+    },
+    {
+      "serviceA": "KAFIL-SVC-FUS-04",
+      "serviceB": "KAFIL-SVC-FUS-05",
+      "disposition": "PROPOSED_ASYNC_PRODUCT_TO_EVIDENCE; remove reverse synchronous dependency unless justified"
+    },
+    {
+      "serviceA": "KAFIL-SVC-DEC-04",
+      "serviceB": "KAFIL-SVC-OPS-04",
+      "disposition": "PROPOSED_DECISION_FACT_TO_AUDIT_SUBSCRIPTION; no synchronous dependency"
+    },
+    {
+      "serviceA": "KAFIL-SVC-PLN-01",
+      "serviceB": "KAFIL-SVC-SIM-01",
+      "disposition": "WORKFLOW_PARTICIPATION; asynchronous scenario/calibration process"
+    },
+    {
+      "serviceA": "KAFIL-SVC-PLN-01",
+      "serviceB": "KAFIL-SVC-SIM-02",
+      "disposition": "WORKFLOW_PARTICIPATION; asynchronous request/result process"
+    },
+    {
+      "serviceA": "KAFIL-SVC-PLN-01",
+      "serviceB": "KAFIL-SVC-SIM-03",
+      "disposition": "WORKFLOW_PARTICIPATION; asynchronous aggregate simulation process"
+    },
+    {
+      "serviceA": "KAFIL-SVC-PLN-01",
+      "serviceB": "KAFIL-SVC-SIM-04",
+      "disposition": "WORKFLOW_PARTICIPATION; asynchronous aggregate resilience process"
+    },
+    {
+      "serviceA": "KAFIL-SVC-OPS-04",
+      "serviceB": "KAFIL-SVC-OPS-05",
+      "disposition": "HELD; OPS-05 remains restricted source-trace only"
+    }
+  ],
+  "unresolvedEventProducers": [
+    "DecisionContextApproved",
+    "SimulationRequested",
+    "ModelVersionPublished",
+    "PolicyBundlePublished",
+    "ServiceHealthSignal",
+    "SecurityTelemetrySignal",
+    "DataQualitySignal"
+  ],
+  "restrictedProducerConsumers": [
+    {
+      "producer": "KAFIL-SVC-OPS-05",
+      "events": [
+        "AlertRaised",
+        "AlertResolved",
+        "IncidentClosed"
+      ],
+      "consumers": [
+        "KAFIL-SVC-OPS-03",
+        "KAFIL-SVC-OPS-04"
+      ],
+      "status": "HELD_NO_ACTIVE_PRODUCER"
+    }
+  ],
+  "ownershipRules": [
+    "one authoritative bounded-context owner per aggregate root",
+    "no cross-context shared database writes",
+    "read models do not confer aggregate ownership",
+    "F0 is horizontal and does not absorb domain ownership",
+    "no service or platform layer may weaken source-module implementation gates"
+  ],
+  "requiredRelationTypes": [
+    "SYNCHRONOUS_RUNTIME",
+    "ASYNCHRONOUS_EVENT",
+    "DATA_PRODUCT_READ",
+    "WORKFLOW_PARTICIPATION",
+    "GOVERNANCE_CONTROL"
+  ],
+  "acceptanceGates": [
+    "CTX-01",
+    "AGG-02",
+    "EDGE-03",
+    "EVT-04",
+    "SEC-05",
+    "SYSML-06",
+    "CONTRACT-07",
+    "DEPLOY-08"
+  ],
+  "nonClaims": [
+    "No service is approved or deployed by this audit",
+    "No owner assignment is accepted",
+    "No SysML parser validation is claimed",
+    "No event producer is authorized by name alone",
+    "No performance or production readiness claim"
+  ]
+}
