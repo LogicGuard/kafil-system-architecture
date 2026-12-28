@@ -58,7 +58,8 @@
     },
     "publishedAt": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "description": "Set by an outbox dispatcher only after broker publication is confirmed; absent while the event is pending in the transactional outbox."
     },
     "correlationId": {
       "type": "string",
@@ -106,7 +107,6 @@
     "classification",
     "retentionPolicyReference",
     "occurredAt",
-    "publishedAt",
     "correlationId",
     "idempotencyKey",
     "partitionKey",
