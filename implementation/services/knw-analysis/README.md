@@ -2,21 +2,64 @@
 
 Status: executable vertical-slice prototype; not production-approved.
 
-Implements the KNW-01 case/evidence-reference/hypothesis/review/publication control path. It does not execute LLM hypothesis generation, causal discovery, or counterfactual computation. Method-run requests are recorded as RECORDED_NOT_EXECUTED_WORKER_AND_SYS_PLT_004_VERIFIER_PENDING.
+KNW-01 implements the guarded AnalysisCase → evidence binding → analyst hypothesis → independent review → immutable AnalysisPackage/outbox-intent path. It does not execute LLM hypothesis generation, causal discovery, counterfactual computation or downstream operational actions.
 
-## Included in this slice
+## Implemented control path
 
-- Create/read AnalysisCase with declared aggregate scope, purpose, classification and retention reference.
-- Bind immutable FUS-05 EvidencePackage references by package ID, version, manifest digest and integrity receipt reference. The slice stores references only; it does not ingest raw evidence payloads.
-- Evidence verification adapter is fail-closed by default. Without a configured FUS-05 verifier, cases enter HOLD and cannot accept hypotheses or publish.
-- Add analyst-authored HypothesisCandidate with falsifiable implication, supporting and contradicting references, assumptions and limitations.
-- Record method-run requests only for one of the six registered profile IDs and exact catalog version. Persist profile status (`PROPOSED_NOT_APPROVED`), model approval status (`UNVERIFIED_BY_SYS_PLT_004`) and dataset-readiness status (`REFERENCE_ONLY_NOT_ASSESSED`) separately. No model or statistical algorithm is executed.
-- Submit case for human review, enforce author/reviewer separation and exact aggregate-version review.
-- On approved publication only, persist immutable AnalysisPackage and AnalysisPackagePublished transactional outbox event in one database transaction.
-- PostgreSQL runtime target and SQLite tests; Alembic initial migration; idempotency keys and aggregate-version checks.
-- Method requests are validated against the six versioned KNW catalogue identifiers (profile version 0.1.0); profile-family mismatch and unknown profiles are rejected.
-- Accepted requests are audit receipts only: execution remains RECORDED_NOT_EXECUTABLE_WORKER_AND_GOVERNANCE_ADAPTERS_PENDING; profile approval is PROPOSED_NOT_APPROVED, SYS-PLT-004 approval is UNVERIFIED_BY_SYS_PLT_004, and dataset readiness remains REFERENCE_ONLY_NOT_ASSESSED.
-- Method workers, model-release verification, dataset-readiness evaluation and broker dispatch are not implemented.
+- Create/read AnalysisCase with an explicit aggregate scope, declared purpose, classification, retention reference and immutable FUS-05 EvidencePackage references.
+- Bind EvidencePackage ID, exact package version, manifest digest and integrity receipt reference. Raw source payloads are not copied into KNW-01.
+- FUS-05 verification defaults to DENY. Missing, negative or exception-throwing verifier responses produce HOLD; evidence is revalidated before hypotheses or publication.
+- Record analyst-authored, falsifiable HypothesisCandidates with supporting/contradicting evidence, assumptions, gaps and uncertainty description.
+- Record method-run requests only for the six registered KNW profile identifiers and exact catalog version 0.1.0.
+- Enforce AnalysisCase owner-only writes, author/reviewer separation, exact aggregate-version review, purpose checks and named downstream consumer scopes.
+- Publish an immutable AnalysisPackage and an AnalysisPackagePublished intent in the same database transaction after independent human acceptance.
+- Use PostgreSQL as the runtime target, SQLite for fast tests, SQLAlchemy persistence, Alembic migrations 0001 and 0002, idempotency receipts and aggregate-version checks.
+
+## Trust and governance adapters
+
+All trust integrations are explicit ports in `app/adapters.py`; all defaults deny:
+
+- `AuthorizationContextAdapter`: resolves a verified principal, scopes, purpose and authorization receipt. The runtime default rejects all request claims (401) until a trusted implementation is injected.
+- `EvidencePackageVerifier`: validates the immutable FUS-05 package version, digest, integrity receipt and policy metadata. Default: DENY.
+- `MethodProfileApprovalVerifier`: verifies the exact method-profile ID/version and purpose against the authoritative profile registry. Default: DENY.
+- `ModelApprovalVerifier`: verifies exact model version, approval receipt, intended profile, purpose and classification against SYS-PLT-004. Default: DENY.
+- `DatasetReadinessVerifier`: checks a version-bound readiness reference against dataset, scope, purpose and classification. Default: DENY.
+
+A verifier must return the Boolean value `True`; exceptions, timeouts and malformed responses are treated as DENY. Successful governance receipts are reflected separately in the MethodRunRequest status fields. Even when all adapters are green, requests remain `RECORDED_NOT_EXECUTABLE_WORKER_NOT_IMPLEMENTED`: no method worker is included.
+
+### Local-only header adapter
+
+The `PrototypeHeaderAuthorizationContextAdapter` is untrusted and exists only for isolated tests/local demonstrations. It is not a production identity mechanism.
+
+To enable it for local development only:
+
+    export KAFIL_ENVIRONMENT=development
+    export KAFIL_ALLOW_UNTRUSTED_TEST_HEADERS=true
+
+Without both explicit settings, the application defaults to `DenyAllAuthorizationContextAdapter`. Production deployment must inject an OIDC/JWT or workload-identity adapter that verifies signatures, issuer, audience, expiry, authorization receipt, purpose and scopes; ingress must strip caller-supplied copies of all `X-KAFIL-*` headers.
+
+## Transactional outbox relay
+
+The outbox stores publication intent in the same transaction as the immutable package. `app/outbox_dispatcher.py` provides a broker-neutral at-least-once relay:
+
+- Dispatch states: `PENDING`, `IN_FLIGHT`, `RETRYABLE`, `PUBLISHED`, `DEAD_LETTER`.
+- Workers claim bounded batches under row locks and a time-limited lease. Expired leases can be recovered by another worker.
+- A publisher adapter must return `True` only after durable broker acknowledgement. A false result or exception is not treated as publication.
+- Failed sends use bounded exponential backoff; attempts are bounded and terminal failures enter `DEAD_LETTER`.
+- The database records `published_at` only after broker acknowledgement. It is not inserted into the pending event payload.
+- Delivery is at-least-once, not exactly-once. A crash after broker acknowledgement but before the database update can cause redelivery; consumers must deduplicate on stable `eventId`.
+
+The dispatcher is implemented and tested, but no concrete Kafka, RabbitMQ, NATS or cloud-broker publisher is configured. No broker channel is provisioned.
+
+Example integration point (a concrete publisher must be supplied by the deployment):
+
+    from app.outbox_dispatcher import OutboxDispatcher
+
+    dispatcher = OutboxDispatcher(
+        app.state.session_factory,
+        provider_specific_publisher,  # publish(event) returns True only after broker acknowledgement
+    )
+    report = dispatcher.dispatch_once()
 
 ## Local run
 
@@ -27,6 +70,8 @@ Requires Python 3.12+.
     . .venv/bin/activate
     pip install -e '.[test]'
     export KAFIL_DATABASE_URL='sqlite+pysqlite:///./knw-analysis-dev.db'
+    export KAFIL_ENVIRONMENT=development
+    export KAFIL_ALLOW_UNTRUSTED_TEST_HEADERS=true
     alembic upgrade head
     KAFIL_AUTO_CREATE_SCHEMA=false uvicorn app.main:app --reload --port 8081
 
@@ -34,26 +79,18 @@ Tests:
 
     pytest
 
-API docs: /docs. Database schema creation is for local/test use only; production uses reviewed Alembic migrations.
+API docs: `/docs`. Database schema creation is for local/test use only; production uses reviewed Alembic migrations. Never set the local-header environment flags in production.
 
-## Trust and integration limitations
+## Remaining integration and acceptance gates
 
-- X-KAFIL-* gateway headers are prototype context claims, not cryptographic authentication. Production ingress must strip caller-supplied copies, validate identity and authority and inject verified context over a private authenticated service network.
-- The EvidenceVerifier callback defaults to DENY. A trusted FUS-05 adapter must verify exact package version, digest, integrity receipt, purpose and retention status before analysis or publication.
-- Method profile and dataset-readiness requests are recorded but not independently verified. SYS-PLT-004 model/profile approval and a trusted readiness-validation adapter are not integrated; requests remain explicitly non-executable.
-- No LLM, embedding, causal-discovery, counterfactual or agent runtime is included.
-- No broker dispatcher exists. The outbox is the durable handoff point; delivery must be at-least-once and consumers idempotent.
-- No direct cross-context database writes, external actions or actuation endpoints exist.
+1. Production OIDC/JWT or workload identity adapter plus SYS-PLT-002/003 purpose/policy decision adapter.
+2. Live FUS-05 evidence verifier for authoritative package, digest, receipt, purpose, classification and retention state.
+3. Authoritative SYS-PLT-003 method-profile registry and SYS-PLT-004 model-release/approval adapter.
+4. Dataset-readiness service and versioned readiness evidence.
+5. Concrete broker publisher, schema registry, AsyncAPI/provider-consumer conformance, retry budget and operational DLQ handling.
+6. PostgreSQL integration and concurrency/race/failover tests for row locking, leases and duplicate delivery.
+7. Structured audit/telemetry, quotas, rate limiting, backup/restore and failure injection.
+8. Enforced retention, legal-hold, deletion and derived-index propagation.
+9. SysML v2 parser/semantic validation, independent requirement verification and security/privacy/causal-method governance acceptance.
 
-## Production blockers
-
-1. Cryptographic OIDC/JWT identity adapter and SYS-PLT-003 policy enforcement.
-2. FUS-05 evidence-verification adapter with signature/integrity and current authorization checks.
-3. SYS-PLT-004 approved method/model registry integration and worker execution boundary.
-4. Broker dispatcher, event schema registry and AsyncAPI/provider-consumer conformance.
-5. PostgreSQL integration, concurrency/race testing and migration qualification.
-6. Structured audit/telemetry, quotas, rate limiting, backup/restore and failure injection.
-7. Approved retention, legal-hold, deletion and derived-index propagation.
-8. Security, privacy, causal-method validity and human-governance review.
-
-Do not mark production-ready until all blockers and system acceptance gates pass.
+Do not mark production-ready until all external integrations and system acceptance gates are implemented and independently verified.
