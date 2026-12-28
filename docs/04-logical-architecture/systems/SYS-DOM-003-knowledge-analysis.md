@@ -216,3 +216,46 @@ No service is accepted or deployed. No model or method is approved for productio
 
 Twelve proposed KNW-01 requirements are maintained separately in `requirements/knw-01-derived-requirements.csv`. The 20-case verification campaign is maintained in `traceability/knw-01-requirements-verification.csv`. These IDs are proposed engineering requirements and do not replace or inflate the repository's source requirement inventory. All cases remain NOT_RUN.
 
+
+
+## Method governance and statistical validity — proposed extension
+
+KNW-01 uses a governed method catalogue rather than binding the service to one LLM or one statistical algorithm. The machine-readable catalogue is [`knw-method-catalog.json`](../../../module-catalog/knw-method-catalog.json). Its six profiles remain `PROPOSED_NOT_APPROVED`:
+
+| Module | Method profile | Logical result | Critical validity constraint |
+|---|---|---|---|
+| M3-A | Evidence-grounded abductive candidate generation | HypothesisCandidate | Each proposition is falsifiable, citation-grounded and reviewable; not a fact or probability |
+| M3-B | PC constraint-based discovery | CPDAG | Causal sufficiency and faithfulness assumptions must be defensible; equivalence is preserved |
+| M3-B | FCI latent-confounding-aware discovery | PAG | Latent confounding and unresolved endpoints remain explicit |
+| M3-B | Greedy Equivalence Search | CPDAG | Score, penalty, model class and stability sensitivities are reported |
+| M3-J | Parametric g-computation | CounterfactualAssessment | Exact estimand, consistency, sequential exchangeability, positivity and model specification must pass |
+| M3-J | Cross-fitted doubly robust estimation | CounterfactualAssessment | Overlap, nuisance model validation, cross-fitting and identification assumptions must pass |
+
+### Dataset readiness gate
+
+Before causal discovery or counterfactual estimation, a versioned DatasetReadinessAssessment records variable semantics, time ordering, sample support, missingness, measurement quality, selection bias, potential confounders, temporal leakage and aggregation compliance. A `HOLD` or `REJECTED` result blocks execution. A method cannot override a dataset-readiness failure.
+
+### Causal discovery output semantics
+
+- PC and GES produce equivalence-class structures; unresolved orientations are not converted into asserted causal directions.
+- FCI produces a PAG where latent confounding may remain; ambiguous endpoints are retained.
+- Graph adjacency is not a causal effect estimate.
+- Stability, assumptions, negative controls and sensitivity analyses are part of the validation report.
+
+### Counterfactual identification gate
+
+A numerical counterfactual estimate is permitted only where the declared aggregate estimand is identified under reviewed assumptions, with adequate positivity/support, measurement and temporal validity. Otherwise the output uses an explicit non-estimated decision; no numeric estimate is emitted.
+
+### Approval and lifecycle
+
+A method profile has its own lifecycle (`DRAFT → TECHNICAL_REVIEW → VALIDATION_PENDING → APPROVED_FOR_INTENDED_USE`, with SUSPENDED/REVOKED/RETIRED states). Approval is scoped to method version, exact model version, purpose, classification and deployment profile. SYS-PLT-004 owns model artifact/release authority; SYS-PLT-003 controls purpose/classification/retention. Neither a profile nor a model output grants authority or publishes an AnalysisPackage without an independent human decision.
+
+Contracts and models:
+- [Method governance schemas](../../../interfaces/json-schema/knw-method-profile.schema.json)
+- [Dataset readiness schema](../../../interfaces/json-schema/knw-dataset-readiness.schema.json)
+- [Causal validation report schema](../../../interfaces/json-schema/knw-causal-validation-report.schema.json)
+- [Counterfactual identification report schema](../../../interfaces/json-schema/knw-counterfactual-identification-report.schema.json)
+- [SysML method contracts](../../../sysml/05-interfaces/07_KNW_Method_Governance_Contracts.sysml)
+- [SysML method lifecycle](../../../sysml/06-behavior/05_KNW_Method_Lifecycle_State_Machines.sysml)
+
+All profiles, contracts and method verification cases are proposals; no worker is deployed and all tests remain NOT_RUN.
