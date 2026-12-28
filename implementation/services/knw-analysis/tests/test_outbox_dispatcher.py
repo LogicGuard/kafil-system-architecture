@@ -101,6 +101,27 @@ def test_dispatcher_marks_published_only_after_broker_acknowledgement() -> None:
     engine.dispose()
 
 
+def test_dispatcher_accepts_omitted_optional_causation_id() -> None:
+    engine, factory = database()
+    insert_outbox_event(factory)
+    with factory() as session:
+        row = session.get(OutboxEventRow, "EVENT-OUTBOX-001")
+        assert row is not None
+        payload = json.loads(row.payload_json)
+        payload.pop("causationId")
+        row.payload_json = json.dumps(payload)
+        session.commit()
+
+    publisher = RecordingPublisher()
+    dispatcher = OutboxDispatcher(factory, publisher, worker_id="worker-optional-field")
+    report = dispatcher.dispatch_once()
+
+    assert report.published == 1
+    assert len(publisher.events) == 1
+    assert "causationId" not in publisher.events[0]
+    engine.dispose()
+
+
 def test_dispatcher_retries_unacknowledged_event_with_bounded_backoff() -> None:
     engine, factory = database()
     insert_outbox_event(factory)
