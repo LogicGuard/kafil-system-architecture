@@ -189,3 +189,10 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - [SYS-PLT-002 — Identity, Access & Trust](docs/04-logical-architecture/systems/SYS-PLT-002-identity-access-trust.md): 10 logical components and 12 interface classes; OIDC federation, workload identity, ABAC/PDP and revocation are candidate patterns, not selected products.
 - [SYS-PLT-003 — Governance, Privacy & Assurance](docs/04-logical-architecture/systems/SYS-PLT-003-governance-privacy-assurance.md): 10 logical components and 12 interface classes; policy authority, purpose/classification, privacy, retention/legal hold and assurance lifecycle.
 - [Implementation Gate Semantics](docs/00-governance/06-implementation-gate-semantics.md): typed module/service gate combination and no-weakening rule.
+
+
+### Bounded-context ownership and dependency integrity — 2026-12-29
+- [ADR-016 — Bounded-Context Ownership and Dependency-Direction Integrity](architecture-decisions/ADR-016-context-ownership-and-dependency-direction.md): proposed typed service relationships, no weakening of module gates, and event/workflow direction rules.
+- [Bounded-Context Ownership and Dependency Integrity](docs/04-logical-architecture/10-context-ownership-and-dependency-integrity.md): proposed BC-COL/FUS/KNW/DEC/PLN/SIM/OPS and F0 responsibility boundaries, aggregate ownership interpretation, event semantics and next design gates.
+- [Machine-readable context/dependency audit](validation/context-dependency-audit.json): 38 candidate services, 49 dependency edges and eight reciprocal service pairs.
+- OPEN-060 records the untyped reciprocal dependency graph as an explicit architecture issue. These additions are proposed engineering artifacts only; they do not approve services, owners, contracts or deployment.
