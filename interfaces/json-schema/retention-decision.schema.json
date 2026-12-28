@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:retention-decision:1.0.0",
+  "title": "KAFIL Retention, Disposition and Legal Hold Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decisionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjectType": {
+      "enum": [
+        "RECORD",
+        "DATA_PRODUCT",
+        "EVENT",
+        "INDEX",
+        "CACHE",
+        "EXPORT",
+        "MODEL_ARTIFACT",
+        "EDGE_REPLICA"
+      ]
+    },
+    "subjectReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retentionPolicyReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retentionStartTrigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retentionDurationReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dispositionAction": {
+      "enum": [
+        "RETAIN",
+        "ARCHIVE",
+        "DELETE",
+        "CRYPTOGRAPHIC_ERASURE",
+        "TOMBSTONE_AND_RESTRICT",
+        "HOLD"
+      ]
+    },
+    "legalHoldActive": {
+      "type": "boolean"
+    },
+    "legalHoldReference": {
+      "type": "string"
+    },
+    "downstreamPropagationRequired": {
+      "type": "boolean"
+    },
+    "dispositionEvidenceReference": {
+      "type": "string"
+    },
+    "decisionAuthorityReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decidedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "decisionId",
+    "subjectType",
+    "subjectReference",
+    "retentionPolicyReference",
+    "retentionStartTrigger",
+    "retentionDurationReference",
+    "dispositionAction",
+    "legalHoldActive",
+    "downstreamPropagationRequired",
+    "decisionAuthorityReference",
+    "decidedAt"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "legalHoldActive": {
+            "const": true
+          }
+        },
+        "required": [
+          "legalHoldActive"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dispositionAction": {
+            "const": "HOLD"
+          }
+        },
+        "required": [
+          "legalHoldReference"
+        ]
+      }
+    }
+  ]
+}
