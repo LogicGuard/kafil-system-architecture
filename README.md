@@ -199,3 +199,7 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 
 - [Typed service relationship register](module-catalog/service-relationship-register.json): all 49 existing candidate dependency edges preserved as unclassified review items; no inferred runtime semantics.
 - [Service relationship JSON Schema](interfaces/json-schema/service-relationship.schema.json): controlled vocabulary for synchronous runtime, asynchronous event, data-product read, workflow participation and governance-control relationships.
+
+- [ADR-018 — Bounded-Context Ownership and Dependency-Direction Integrity](architecture-decisions/ADR-018-context-ownership-and-dependency-direction.md): renumbered to avoid collision with the existing ADR-016 identity/policy separation decision.
+- [L2 Service Realization](docs/04-logical-architecture/11-l2-service-realization.md): detailed internal decomposition, aggregate invariants, lifecycle, failure modes, security, observability and verification for FUS-03..FUS-07.
+- [L2 Event Contract Candidates](interfaces/l2-event-contract-candidates.json): logical event contract set for TradeFlowReconciled, FusionResultPublished, GraphProjectionPublished and EvidencePackagePublished; no broker channels are provisioned.
