@@ -2,6 +2,7 @@ package KAFIL_SYS_DOM_004_Requirements {
     public import ScalarValues::*;
     public import KAFIL_Functional_Architecture::*;
     public import KAFIL_Decision_Support_Architecture::*;
+    public import KAFIL_Decision_Support_Contracts::*;
 
     requirement def <'DEC-REQ-001'> DecisionCasePurposeAndAuthorityBinding {
         doc /* Every DecisionCase binds verified principal, delegated authority, declared purpose, scope, classification, retention and authorization receipt. */
