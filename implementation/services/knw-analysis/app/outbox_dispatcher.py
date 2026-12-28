@@ -105,8 +105,7 @@ class OutboxDispatcher:
             session.close()
 
         published = retryable = dead_letter = lease_lost = 0
-        for event_id, payload_json, attempt_number in claimed:
-            permanent_error: Exception | None = None
+        for event_id, payload_json, _attempt_number in claimed:
             try:
                 envelope = json.loads(payload_json)
                 if not isinstance(envelope, dict):
@@ -122,7 +121,6 @@ class OutboxDispatcher:
                     raise RuntimeError("publisher did not confirm broker acknowledgement")
                 outcome = self._finish(event_id, success=True, error=None, permanent=False)
             except PermanentOutboxPayloadError as exc:
-                permanent_error = exc
                 outcome = self._finish(event_id, success=False, error=exc, permanent=True)
             except Exception as exc:
                 outcome = self._finish(event_id, success=False, error=exc, permanent=False)
