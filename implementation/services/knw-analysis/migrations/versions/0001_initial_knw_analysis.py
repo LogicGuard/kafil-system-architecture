@@ -1,4 +1,4 @@
-"""KNW-01 initial relational model.
+"""KNW-01 initial relational model."""
 
 from alembic import op
 import sqlalchemy as sa
