@@ -598,15 +598,15 @@
         "M6-J"
       ],
       "implementationGate": "GUARDED_HIGH_LEVEL",
-      "boundary": "Economic/infrastructure resilience models with documented validation and uncertainty.",
+      "boundary": "Execute bounded, reproducible calibration experiments for approved economic/infrastructure models and produce CalibrationEvidence and CalibratedModelCandidate. The authoritative ModelRegistry, ModelVersion release lifecycle, model card, evaluation approval and deployment manifest are owned by SYS-PLT-004; SIM-01 may only submit a candidate with exact lineage and uncertainty.",
       "aggregateRoots": [
-        "ModelVersion"
-      ],
-      "ownedDataProducts": [
         "CalibrationRun"
       ],
+      "ownedDataProducts": [
+        "CalibrationEvidence",
+        "CalibratedModelCandidate"
+      ],
       "producedLogicalEvents": [
-        "ModelVersionPublished",
         "ModelCalibrated"
       ],
       "consumedLogicalEvents": [
@@ -617,7 +617,7 @@
         "KAFIL-SVC-OPS-02",
         "KAFIL-F0-SVC-02"
       ],
-      "runtimeProfile": "model registry + controlled worker",
+      "runtimeProfile": "isolated calibration experiment job; no model registry authority, promotion or serving runtime",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
@@ -626,7 +626,10 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "systemDependencies": [
+        "KAFIL-SYS-PLT-004"
+      ]
     },
     {
       "serviceId": "KAFIL-SVC-SIM-02",
