@@ -6,11 +6,18 @@
   "parserValidationStatus": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
   "toolchain": {
     "parser": "Systems-Modeling/SysML-v2-Pilot-Implementation",
-    "version": "2026-10 / commit 82d26f18a72569263f1971e1156c0f5f100e0b05",
-    "kernel": "Jupyter SysML kernel 0.64.0",
-    "java": "21",
+    "version": "0.64.0",
+    "javaVersion": "21",
+    "validationStatus": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
     "validationRunId": "52405975463",
-    "validationRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52405975463"
+    "validationRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52405975463",
+    "validationCommitSha": "398ea205e7fe57b362bd62795846f45088f7558f",
+    "validationArtifactId": "18094594419",
+    "validationArtifactName": "sysml-v2-parser-report-57195014446047ace2ca82d3b54190820d69e27f.zip",
+    "validationArtifactSha256": "cb58c9e91066767eaa577a52a3abb3728a65c0280f157c14a2e6a5b13275a4d8",
+    "validationTimestampUtc": "2026-12-28T23:12:40Z",
+    "passedPackages": 39,
+    "failedPackages": 0
   },
   "packages": [
     {
@@ -383,8 +390,13 @@
     "release": "2026-10",
     "eclipseIntegration": "0.64.0",
     "eclipseBaseline": "2025-12",
-    "status": "PINNED_HEADLESS_CI_KERNEL_EXECUTED; ECLIPSE_IDE_INTEGRATION_NOT_INSTALLED",
-    "installationGuide": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/master/INSTALL.md"
+    "status": "PARSER_EXECUTED_SUCCESSFULLY_PENDING_ENGINEERING_REVIEW",
+    "installationGuide": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/master/INSTALL.md",
+    "releaseCommitSha": "82d26f18a72569263f1971e1156c0f5f100e0b05",
+    "releaseRepositoryTagCommitSha": "15e8a465123a86a928d0021febdcaddcd8294679",
+    "jupyterKernelVersion": "0.64.0",
+    "jupyterKernelSha256": "f6d1a50d1446396c8a1c060d84a448fbb498f178ceea99d7e232a50354afa7ac",
+    "javaVersion": "21"
   },
   "parserValidationEvidence": {
     "status": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
