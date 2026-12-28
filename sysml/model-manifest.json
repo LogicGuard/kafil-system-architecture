@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -312,23 +312,6 @@
         "KAFIL_KNW_Analysis_Contracts"
       ],
       "purpose": "Governed AnalysisCase lifecycle including explicit human publication approval, HOLD, quarantine, reject and terminal stop."
-    },
-    {
-      "package": "KAFIL_KNW_01_Requirements",
-      "path": "sysml/03-requirements/04_KNW_01_Requirements.sysml",
-      "dependsOn": [
-        "KAFIL_Functional_Architecture"
-      ],
-      "purpose": "Twelve engineering-derived KNW-01 requirements for evidence binding, hypothesis grounding, causal validity, counterfactual identification, model governance, human publication and prompt-injection boundaries."
-    },
-    {
-      "package": "KAFIL_KNW_01_Verification_Architecture",
-      "path": "sysml/07-verification/03_KNW_01_Verification_Cases.sysml",
-      "dependsOn": [
-        "KAFIL_KNW_01_Requirements",
-        "VerificationCases library"
-      ],
-      "purpose": "Five grouped verification cases allocating all twelve KNW-01 requirements to the 20-case NOT_RUN verification matrix."
     },
     {
       "package": "KAFIL_KNW_01_Requirements",
