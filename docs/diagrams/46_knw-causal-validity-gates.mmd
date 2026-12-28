@@ -1,0 +1,34 @@
+flowchart TD
+  Start["Causal / counterfactual request"]
+  Scope{"Purpose, classification and aggregate scope valid?"}
+  Evidence{"FUS-05 evidence versions verified?"}
+  Readiness{"Dataset readiness passed?"}
+  Leakage{"Temporal leakage detected?"}
+  Profile{"Exact method profile approved?"}
+  Model{"Exact SYS-PLT-004 model approved?"}
+  Assumptions{"Method assumptions reviewed?"}
+  Identify{"Estimand identified under assumptions?"}
+  Positivity{"Positivity / support adequate?"}
+  Result["Validated estimate / graph with uncertainty"]
+  Hold["HOLD — no execution / no numeric estimate"]
+  Review["Independent human review"]
+  Start --> Scope
+  Scope -- No --> Hold
+  Scope -- Yes --> Evidence
+  Evidence -- No --> Hold
+  Evidence -- Yes --> Readiness
+  Readiness -- No --> Hold
+  Readiness -- Yes --> Leakage
+  Leakage -- Yes --> Hold
+  Leakage -- No --> Profile
+  Profile -- No --> Hold
+  Profile -- Yes --> Model
+  Model -- No --> Hold
+  Model -- Yes --> Assumptions
+  Assumptions -- No --> Hold
+  Assumptions -- Yes --> Identify
+  Identify -- No --> Hold
+  Identify -- Yes --> Positivity
+  Positivity -- No --> Hold
+  Positivity -- Yes --> Result
+  Result --> Review
