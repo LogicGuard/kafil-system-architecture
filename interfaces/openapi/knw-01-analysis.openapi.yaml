@@ -4,10 +4,14 @@ info:
   version: 0.2.0
   description: >
     Logical OpenAPI contract aligned with the KNW-01 workflow prototype.
-    Evidence references are verified through a fail-closed FUS-05 adapter.
-    Method runs are recorded only; no LLM, causal or counterfactual worker is
-    provided. Publication requires independent human approval for the exact
-    AnalysisCase aggregate version and named purpose.
+    Authorization is denied by default unless an injected trusted context
+    adapter verifies identity, scopes, purpose and authorization receipt.
+    FUS-05, method-profile, model-approval and dataset-readiness adapters also
+    default to DENY. The local header adapter is development-only and must not
+    be enabled at production ingress. Method requests are never executed:
+    there is no LLM, causal or counterfactual worker. Publication requires
+    independent human approval for the exact AnalysisCase aggregate version,
+    purpose and named consumer scopes.
 servers:
   - url: https://kafil.invalid
     description: Placeholder only; no production host or endpoint is selected.
@@ -339,9 +343,11 @@ components:
       in: header
       name: X-KAFIL-Principal
       description: >
-        Prototype gateway-injected context only. Not cryptographic
-        authentication; production ingress must strip caller copies and
-        inject claims only after identity verification.
+        Claims consumed only after an injected AuthorizationContextAdapter verifies them.
+        The runtime default denies all requests. The local prototype header
+        adapter is opt-in for isolated development/tests only and is not
+        cryptographic authentication. Production ingress must strip caller
+        copies and inject verified context over a private authenticated channel.
     KafilGatewayScopes:
       type: apiKey
       in: header
