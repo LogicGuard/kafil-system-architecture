@@ -418,6 +418,11 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
         require_scope(context, scope)
         if row.declared_purpose != context["purpose"]:
             raise HTTPException(status_code=403, detail="AnalysisCase is outside authorized purpose")
+        owner_only_scopes = {
+            "analysis-case:revalidate", "hypothesis:write", "method-run:request", "analysis-case:submit"
+        }
+        if scope in owner_only_scopes and row.created_by != str(context["principal"]):
+            raise HTTPException(status_code=403, detail="only the AnalysisCase owner may perform this operation")
 
     @app.get("/health/live", tags=["health"])
     def liveness() -> dict[str, str]:
@@ -618,13 +623,13 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
                           session: Session = Depends(get_session)) -> dict[str, str]:
         row = get_case(session, analysis_case_id)
         authorize_case(context, row, "method-run:request")
-        if body.methodType not in row.requested_methods:
-            raise HTTPException(status_code=403, detail="method was not declared in the AnalysisCase")
         expected_method_type = METHOD_PROFILE_METHOD_TYPES.get(body.methodProfileReference)
         if expected_method_type is None:
             raise HTTPException(status_code=422, detail="method profile is not present in the governed KNW method catalogue")
         if expected_method_type != body.methodType or body.methodProfileVersion != METHOD_PROFILE_VERSION:
             raise HTTPException(status_code=422, detail="method profile family or exact version does not match the request")
+        if body.methodType not in row.requested_methods:
+            raise HTTPException(status_code=403, detail="method was not declared in the AnalysisCase")
         if row.lifecycle_state not in {"EVIDENCE_BOUND", "DRAFT"} or not all_evidence_verified(session, app, analysis_case_id):
             raise HTTPException(status_code=423, detail="evidence and case must be verified before method request")
         payload = body.model_dump(mode="json")
@@ -817,7 +822,12 @@ def create_app(database_url: str | None = None, create_schema: bool = False,
         require_scope(context, "analysis-package:read")
         if package.approved_purpose != context["purpose"]:
             raise HTTPException(status_code=403, detail="AnalysisPackage is outside authorized purpose")
-        return json.loads(package.payload_json)
+        package_payload = json.loads(package.payload_json)
+        approved_scopes = package_payload.get("approvedConsumerScopes", [])
+        claimed_consumer_scopes = {f"consumer-scope:{scope}" for scope in approved_scopes}
+        if not (claimed_consumer_scopes & context["scopes"]):
+            raise HTTPException(status_code=403, detail="no approved consumer scope is present in the caller authorization context")
+        return package_payload
 
     return app
 
