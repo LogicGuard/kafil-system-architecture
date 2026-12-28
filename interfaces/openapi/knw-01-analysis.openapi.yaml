@@ -22,7 +22,27 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '../json-schema/knw-analysis-case.schema.json'
+              type: object
+              additionalProperties: false
+              required: [declaredPurpose, scope, outcomeDefinition, analysisHorizon, evidencePackageReferences, requestedMethods, classification, purposeAuthorizationReference, retentionPolicyReference, idempotencyKey]
+              properties:
+                declaredPurpose: { type: string, minLength: 1 }
+                scope: { enum: [aggregate_economic, enterprise_system, infrastructure_resilience, public_policy, service_resilience] }
+                outcomeDefinition: { type: string, minLength: 1 }
+                analysisHorizon: { type: string, minLength: 1 }
+                evidencePackageReferences:
+                  type: array
+                  minItems: 1
+                  uniqueItems: true
+                  items: { type: string, minLength: 1 }
+                requestedMethods:
+                  type: array
+                  uniqueItems: true
+                  items: { enum: [ABDUCTIVE_HYPOTHESIS, CAUSAL_DISCOVERY, COUNTERFACTUAL_ASSESSMENT] }
+                classification: { type: string, minLength: 1 }
+                purposeAuthorizationReference: { type: string, minLength: 1 }
+                retentionPolicyReference: { type: string, minLength: 1 }
+                idempotencyKey: { type: string, minLength: 1 }
       responses:
         '201':
           description: Case created in DRAFT or EVIDENCE_BOUND state.
@@ -194,6 +214,8 @@ paths:
   /analysis-cases/{analysisCaseId}/review-decisions:
     post:
       operationId: recordAnalysisReviewDecision
+      parameters:
+        - $ref: '#/components/parameters/analysisCaseId'
       summary: Record explicit human review decision
       requestBody:
         required: true
