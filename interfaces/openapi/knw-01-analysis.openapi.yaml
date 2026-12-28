@@ -129,6 +129,21 @@ paths:
           description: Case purpose or read scope is not authorized.
         '404':
           description: Case not found.
+  /v1/analysis-cases/{analysisCaseId}/revalidate-evidence:
+    post:
+      operationId: revalidateEvidenceBindings
+      summary: Revalidate held evidence references through the FUS-05 adapter
+      description: Only the AnalysisCase owner may request revalidation. A case returns to EVIDENCE_BOUND only if every immutable evidence reference passes the configured authority/integrity adapter.
+      parameters:
+        - $ref: '#/components/parameters/AnalysisCaseId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '202':
+          description: Evidence verification completed; case remains HOLD or returns to EVIDENCE_BOUND.
+        '403':
+          description: Caller is not the case owner or lacks revalidation scope.
+        '409':
+          description: Case is not in HOLD or EVIDENCE_BOUND state.
   /v1/analysis-cases/{analysisCaseId}/hypotheses:
     get:
       operationId: listHypothesisCandidates
