@@ -195,7 +195,12 @@
         "KAFIL-SVC-KNW-05",
         "KAFIL-SVC-KNW-06"
       ],
-      "allocationNote": "KNW-01 is the detailed guarded analysis candidate; KNW-02/03 remain restricted trace-only placeholders; KNW-04/05 are guarded theory/trend candidates; KNW-06 is authorized defensive-only. Ownership and service approval remain pending."
+      "allocationNote": "KNW-01 is the detailed guarded analysis candidate; KNW-02/03 remain restricted trace-only placeholders; KNW-04/05 are guarded theory/trend candidates; KNW-06 is authorized defensive-only. Ownership and service approval remain pending.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "logicalComponentCount": 12,
+      "logicalInterfaceCount": 12,
+      "implementationStatus": "PROPOSED_LOGICAL_DESIGN_NOT_DEPLOYED",
+      "technologyStatus": "NOT_SELECTED"
     },
     {
       "systemId": "KAFIL-SYS-DOM-004",
