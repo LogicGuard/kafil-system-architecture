@@ -2,7 +2,9 @@
 
 Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and governance model.
 
-## Current schema set (28)
+## Current schema set
+
+The repository currently contains 54 JSON Schema Draft 2020-12 files. The count is enforced by `tooling/validate_baseline.py`; schema validity is structural only and does not establish semantic, legal or production approval.
 
 - `event-envelope.schema.json`
 - `source-record.schema.json`
@@ -63,3 +65,15 @@ Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and 
 Breaking field or semantic changes require a major version and migration plan. Additive fields require compatibility testing against consumers. Contract owner and producer/consumer obligations must be approved before production use.
 
 - `policy-bundle-release-request.schema.json` — governance release request; only GOV-C10 may publish after approvals.
+
+
+## KNW-01 schemas
+
+- `knw-analysis-case.schema.json` — AnalysisCase aggregate and lifecycle metadata.
+- `knw-hypothesis-candidate.schema.json` — falsifiable proposition with separate supporting/contradicting evidence and uncertainty.
+- `knw-causal-model-assessment.schema.json` — graph representation, assumptions, confounder limitations and identifiability status.
+- `knw-counterfactual-assessment.schema.json` — explicit aggregate estimand and guarded estimate / NOT_IDENTIFIED contract.
+- `knw-analysis-package.schema.json` — immutable human-reviewed analytical product.
+- `knw-analysis-event.schema.json` — FUS-05 evidence notification and KNW-01 human-approved publication envelope.
+
+The six KNW schemas are proposals. They do not authorize a producer, event channel, model, method or consumer.
