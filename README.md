@@ -31,7 +31,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 17 top-level system requirements modelled and allocated to six SysML verification cases.
 - 52 general engineering-derived architecture requirements modelled separately from source requirements.
 - 16 engineering-derived Edge requirements modelled and allocated to eight SysML verification cases.
-- A separate KNW-01 increment adds 16 proposed engineering-derived requirements and 28 verification cases (all NOT_RUN); it does not inflate the existing 73-row digital thread.
+- A separate KNW-01 increment adds 16 proposed engineering-derived requirements and 28 verification cases (all NOT_RUN); it does not inflate the existing 85-row digital thread.
 - The existing unified requirement digital thread contains 85 rows: 17 system + 52 general derived + 16 Edge derived.
 - The legacy source code claims 90 requirements (50 IR + 40 OR), but all 90 fully expanded source statements have not been recovered. Eight explicit legacy requirement examples are recorded separately.
 - Source requirement totals are not inflated by engineering-derived requirements.
@@ -43,7 +43,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units. SYS-PLT-001/002/003 have proposed system definitions with 6/10/10 components and 12/12/12 logical interfaces. SYS-DOM-003 now has a proposed 12-component / 12-interface L3 definition; all remain unaccepted and technology-unselected.
 - All 69 source modules have a provisional primary system traceability link. Four guarded L1, seven guarded L2 and three guarded L3 modules (M3-A, M3-B and M3-J) have proposed internal-design drafts; 55 modules remain NOT_DESIGNED.
 - The internal-design register now indexes 14 guarded module drafts. M3-J detailed source I/O was not recovered; its detailed contracts are engineering-derived and review-required. Restricted M3-D/E/F/G remain source-trace only.
-- SYS-DOM-003 has 12 logical components and 12 logical interface classes; KNW-01 has a proposed service realization, 12 derived requirements and 20 NOT_RUN verification cases.
+- SYS-DOM-003 has 12 logical components and 12 logical interface classes; KNW-01 has a proposed service realization, 16 derived requirements and 28 NOT_RUN verification cases.
 - The system-level logical interface register contains 15 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
 
 ### Application, domain and data architecture
@@ -55,8 +55,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
 ### Interfaces and integration
-- 54 draft JSON Schemas.
-- Platform OpenAPI 3.1 logical API contract: 41 paths; a separate KNW-01 OpenAPI 3.1 logical contract defines nine service paths.
+- 58 draft JSON Schemas.
+- Platform OpenAPI 3.1 logical API contract: 49 paths; a separate KNW-01 OpenAPI 3.1 logical contract defines ten service paths.
 - AsyncAPI 3.0 logical event contract: 22 channels (15 domain messages + 7 Edge messages). KNW-01 event input/output contracts are separately drafted but are not yet provisioned as AsyncAPI channels.
 - Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a service producer mapping; PolicyBundlePublished has a separate system-level GOV-C10 publisher candidate; four domain messages remain without any producer assignment.
 - Central–Edge interface control and seven Edge event families are included.
@@ -81,10 +81,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 39 SysML packages registered in `sysml/model-manifest.json`, including proposed SYS-DOM-003 and KNW-01 requirements, structure, service and verification models; the manifest remains NOT_PARSER_VALIDATED.
+- 39 SysML packages registered in `sysml/model-manifest.json`; all 39 parsed and resolved successfully with the pinned official SysML v2 pilot parser on 2026-12-29. Status is PARSER_PASSED_NOT_ENGINEERING_ACCEPTED; the result is not formal conformance or design acceptance.
 - 43 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
-- **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
+- **SysML v2 parser validation:** 39/39 manifest packages parsed and resolved, 0 failures (run `52405975463`, validation commit `5719501`). Parser success is not semantic engineering acceptance, requirement verification or stakeholder validation.
 
 ### Architecture governance
 - Architecture issue register currently tracks 64 open issues, including OPEN-060 through OPEN-064 for dependency typing, L2 contract readiness, KNW-01 analytical validity, method governance and broker delivery guarantees.
@@ -232,6 +232,6 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - **Traceability:** the pre-existing requirement digital thread contains 85 rows (17 system + 52 general derived + 16 Edge). The 16 KNW-01 requirements are separately tracked and do not silently alter that thread.
 - **Architecture issues:** 64 open issues, including OPEN-060–OPEN-064.
 - **Execution status:** KNW-01 supports immutable evidence binding, analyst-authored hypotheses, independent exact-version human review and immutable AnalysisPackage publication intent. Authorization and external governance adapters default to DENY; local header identity is explicit development-only. Six method profiles are version checked; no analytical worker executes. The provider-neutral outbox relay supports leases, bounded retries and dead-letter handling with at-least-once delivery semantics; no concrete broker publisher is connected.
-- **Verification:** the 2026-12-29 CI run on commit `d181919` passed 26 tests, including the PostgreSQL 17 two-worker `SKIP LOCKED` concurrency test; Alembic migrations passed on SQLite and PostgreSQL; static architecture checks passed. The separate 28-case analytical/system verification matrix remains NOT_RUN.
-- **SysML validation:** a separate CI workflow now installs the official 2026-10 SysML v2 pilot Jupyter kernel (0.64.0) after SHA-256 verification, parses/loads all 39 manifest packages in dependency order, and uploads a commit-pinned diagnostic report. The current manifest remains NOT_PARSER_VALIDATED until that workflow passes and the model receives engineering review.
+- **Verification:** the 2026-12-29 CI run on branch head `398ea20` passed 26 tests, including the PostgreSQL 17 two-worker `SKIP LOCKED` concurrency test; Alembic migrations passed on SQLite and PostgreSQL; static architecture checks passed. The separate 28-case analytical/system verification matrix remains NOT_RUN.
+- **SysML validation:** the pinned official 2026-10 SysML v2 pilot Jupyter kernel (0.64.0) passed all 39 manifest packages in dependency order (0 failures) and uploaded a commit-pinned diagnostic report. Status is PARSER_PASSED_NOT_ENGINEERING_ACCEPTED; semantic engineering review and owner acceptance remain pending.
 - No production readiness is claimed.
