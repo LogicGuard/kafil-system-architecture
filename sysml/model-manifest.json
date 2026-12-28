@@ -265,6 +265,16 @@
         "KAFIL_AI_Model_Lifecycle_Contracts"
       ],
       "purpose": "Proposed model release lifecycle with data, build, evaluation, security review, human approval, signing, central/Edge qualification, canary, activation, HOLD, quarantine, revocation and retirement."
+    },
+    {
+      "package": "KAFIL_L2_Service_Realization",
+      "path": "sysml/04-application/02_L2_Service_Realization.sysml",
+      "dependsOn": [
+        "KAFIL_Application_Architecture",
+        "KAFIL_L2_Guarded_Module_Designs",
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Proposed service-level composition of FUS-03..FUS-07 from existing guarded L2 module designs; asynchronous event direction into FUS-05; no source feed, service approval or deployment implied."
     }
   ],
   "notes": [
@@ -280,7 +290,8 @@
     "KAFIL_L2_Guarded_Module_Designs records proposed module structures only; seven L2 module sheets are drafts, not accepted or implemented. SysML parser validation remains NOT_PARSER_VALIDATED.",
     "KAFIL_Identity_Trust_Architecture and KAFIL_Governance_Privacy_Assurance_Architecture are proposed logical structures for SYS-PLT-002/003. Identity provider, token/session service, SPIFFE issuer implementation, PDP engine, PKI/HSM and policy registry products remain unselected; no owner or operational authority is created by the model.",
     "Identity/gov schemas and SysML contracts are engineering-derived proposed contracts. They remain subject to policy-owner acceptance, interface compatibility review, test evidence and parser validation.",
-    "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation."
+    "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation.",
+    "KAFIL_L2_Service_Realization refines candidate BC-FUS service composition; source contracts, event channels and service approval remain pending."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",
