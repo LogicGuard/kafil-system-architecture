@@ -49,3 +49,8 @@ jobs:
         run: alembic upgrade head
       - name: Run KNW-01 tests
         run: pytest
+      - name: Run repository-wide architecture baseline checks
+        working-directory: .
+        run: |
+          python -m pip install -r tooling/requirements-dev.txt
+          python tooling/validate_baseline.py
