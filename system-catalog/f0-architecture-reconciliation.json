@@ -149,9 +149,9 @@
     "replay": "EXPLICITLY_AUTHORIZED_AND_AUDITED",
     "commandsVersusFacts": "COMMANDS/REQUESTS MUST NOT BE_MISLABELLED_AS_COMPLETED_DOMAIN_FACT_EVENTS.",
     "eventCoverageCurrent": {
-      "candidateProducedEventNames": 31,
+      "candidateProducedEventNames": 30,
       "mappedToAsyncApi": 8,
-      "notMapped": 23,
+      "notMapped": 22,
       "asyncApiDomainMessagesWithoutProducerMapping": 5
     },
     "note": "These are current contract coverage counts, not broker topic counts or provisioned infrastructure.",
@@ -160,7 +160,13 @@
         "event": "PolicyBundlePublished",
         "producerSystem": "KAFIL-SYS-PLT-003",
         "producerComponent": "GOV-C10",
-        "status": "CANDIDATE_NO_RUNTIME"
+        "status": "CANDIDATE_SYSTEM_PRODUCER_NO_RUNTIME"
+      },
+      {
+        "event": "ModelVersionPublished",
+        "producerSystem": "KAFIL-SYS-PLT-004",
+        "producerComponent": "MLG-C09",
+        "status": "CANDIDATE_SYSTEM_PRODUCER_NO_RUNTIME"
       }
     ]
   },
