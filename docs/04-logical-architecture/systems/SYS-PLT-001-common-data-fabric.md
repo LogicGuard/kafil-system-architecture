@@ -141,12 +141,15 @@ The current AsyncAPI SimulationRequested channel is still marked as a producer/c
 
 ### 6.3 Current event coverage gap
 
-The current candidate service register reports 37 distinct produced event names:
-- 11 map to the current AsyncAPI 3.0 catalogue;
-- 26 are not yet represented;
-- two current AsyncAPI domain messages lack an authoritative candidate producer mapping.
+The 38 candidate service profiles report 31 distinct produced event names:
+- eight map to current AsyncAPI domain messages;
+- 23 service-produced names are not yet represented in AsyncAPI;
+- five existing AsyncAPI domain messages have no candidate-service publisher mapping.
 
-These counts describe contract coverage only. They are not broker topics, deployed channels or proof that all event meanings are approved. F0 must not create topics just to close a count gap.
+A separate system-level candidate producer exists for `PolicyBundlePublished`: SYS-PLT-003/GOV-C10 publishes an immutable signed bundle reference to SYS-PLT-002/PDP and trusted enforcement consumers. This event is not counted as a service-produced event. Fourteen domain message contracts and seven Edge message contracts are now catalogued. None of these counts proves a broker, runtime, endpoint or production publisher exists.
+
+The remaining five service-producer gaps are `DecisionContextApproved`, `SimulationRequested`, `SourceRecordRegistered`, `IngestionCompleted` and `WorkflowStateChanged`. The two Collection events and generic WorkflowStateChanged are held because their former source-service candidates are restricted placeholders. DecisionContextApproved requires an authoritative human-decision producer mapping; SimulationRequested requires explicit command-versus-event modelling.
+
 
 ## 7. Schema and contract lifecycle
 
