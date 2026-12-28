@@ -244,6 +244,12 @@ def main() -> int:
         plt002 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-002"), {})
         plt003 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-003"), {})
         plt004 = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-PLT-004"), {})
+        check(len(sys_plt_004_components) == 10 and
+              len({x.get("component_id") for x in sys_plt_004_components}) == 10,
+              "SYS-PLT-004 must contain 10 unique proposed logical components")
+        check(len(sys_plt_004_interfaces) == 12 and
+              len({x.get("interface_id") for x in sys_plt_004_interfaces}) == 12,
+              "SYS-PLT-004 must contain 12 unique logical interfaces")
         check(plt004.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT" and
               plt004.get("logicalComponentCount") == 10 and plt004.get("logicalInterfaceCount") == 12,
               "SYS-PLT-004 must remain a proposed 10-component/12-interface logical design draft")
