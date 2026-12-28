@@ -441,10 +441,10 @@ def main() -> int:
     if knw_requirements and knw_verification:
         knw_req_ids = {row.get("requirement_id") for row in knw_requirements}
         knw_test_ids = {row.get("test_id") for row in knw_verification}
-        check(len(knw_requirements) == 12 and len(knw_req_ids) == 12,
-              "KNW-01 must define 12 unique proposed engineering requirements")
-        check(len(knw_verification) == 20 and len(knw_test_ids) == 20,
-              "KNW-01 must define 20 unique verification cases")
+        check(len(knw_requirements) == 16 and len(knw_req_ids) == 16,
+              "KNW-01 must define 16 unique proposed engineering requirements")
+        check(len(knw_verification) == 28 and len(knw_test_ids) == 28,
+              "KNW-01 must define 28 unique verification cases")
         check({row.get("requirement_id") for row in knw_verification} <= knw_req_ids,
               "KNW-01 verification matrix references an unknown requirement")
         check(all(row.get("status") == "NOT_RUN" for row in knw_verification),
@@ -735,13 +735,13 @@ def main() -> int:
           "KNW lifecycle must include HOLD and terminal STOP")
     knw_sysml_req_ids = set(re.findall(r"requirement\s+def\s+<'([^']+)'>", knw_req_model))
     knw_csv_req_ids = {row.get("requirement_id") for row in knw_requirements}
-    check(len(knw_sysml_req_ids) == 12 and knw_sysml_req_ids == knw_csv_req_ids,
+    check(len(knw_sysml_req_ids) == 16 and knw_sysml_req_ids == knw_csv_req_ids,
           "KNW-01 SysML requirement IDs must match the 12 proposed requirement CSV rows")
     check(len(re.findall(r"verification\s+def\s+", knw_verify_model)) == 5,
           "KNW-01 SysML package must define five verification cases")
     knw_verify_links = set(re.findall(r"verify\s+([A-Za-z_][A-Za-z0-9_]*)\s*;", knw_verify_model))
-    expected_knw_verify_links = {"AnalysisCasePurposeAndEvidenceBinding","HypothesisEvidenceAndFalsifiability","CitationGrounding","FactInferenceSeparation","CausalAssumptionsAndIdentifiability","CounterfactualIdentificationGate","ApprovedModelIntendedUse","HumanPublicationApproval","KNW01ScopeExclusions","AnalyticalReproducibility","DerivedDataGovernancePropagation","UntrustedEvidenceAndPromptInjection"}
-    check(len(knw_verify_links) == 12 and expected_knw_verify_links <= knw_verify_links,
+    expected_knw_verify_links = {"AnalysisCasePurposeAndEvidenceBinding","HypothesisEvidenceAndFalsifiability","CitationGrounding","FactInferenceSeparation","CausalAssumptionsAndIdentifiability","CounterfactualIdentificationGate","ApprovedModelIntendedUse","HumanPublicationApproval","KNW01ScopeExclusions","AnalyticalReproducibility","DerivedDataGovernancePropagation","UntrustedEvidenceAndPromptInjection","MethodProfileAndIntendedUseApproval","DatasetReadinessGate","CausalEquivalenceAndUncertaintyPreservation","CounterfactualIdentificationAndSupportGate"}
+    check(len(knw_verify_links) == 16 and expected_knw_verify_links <= knw_verify_links,
           "KNW-01 SysML verification cases must allocate all 12 requirement definitions")
     check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
           "Expected 3 behavioral state machine definitions")
@@ -789,7 +789,7 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 54, f"Expected 54 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 58, f"Expected 58 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
