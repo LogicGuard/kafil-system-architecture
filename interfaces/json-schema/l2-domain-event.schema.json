@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kafil.local/schemas/l2-domain-event.schema.json",
+  "title": "KAFIL L2 governed domain event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "eventType",
+    "eventVersion",
+    "producerServiceId",
+    "productId",
+    "productVersion",
+    "schemaRef",
+    "authorizationReceiptRef",
+    "purposeId",
+    "classification",
+    "retentionPolicyRef",
+    "occurredAt",
+    "publishedAt",
+    "correlationId",
+    "idempotencyKey",
+    "partitionKey",
+    "lineageRef",
+    "qualityRef",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eventType": {
+      "enum": [
+        "TradeFlowReconciled",
+        "FusionResultPublished",
+        "GraphProjectionPublished",
+        "EvidencePackagePublished"
+      ]
+    },
+    "eventVersion": {
+      "const": "1.0"
+    },
+    "producerServiceId": {
+      "enum": [
+        "KAFIL-SVC-FUS-03",
+        "KAFIL-SVC-FUS-04",
+        "KAFIL-SVC-FUS-05",
+        "KAFIL-SVC-FUS-06"
+      ]
+    },
+    "productId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "productVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorizationReceiptRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purposeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retentionPolicyRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causationId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "partitionKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lineageRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qualityRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/tradeFlowReconciled"
+        },
+        {
+          "$ref": "#/$defs/fusionResultPublished"
+        },
+        {
+          "$ref": "#/$defs/graphProjectionPublished"
+        },
+        {
+          "$ref": "#/$defs/evidencePackagePublished"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "tradeFlowReconciled": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measureCode",
+        "aggregateScope",
+        "reportingPeriod",
+        "unitCode",
+        "currencyCode",
+        "reconciliationStatus",
+        "coverage",
+        "uncertaintyRef"
+      ],
+      "properties": {
+        "measureCode": {
+          "type": "string"
+        },
+        "aggregateScope": {
+          "type": "string"
+        },
+        "reportingPeriod": {
+          "type": "string"
+        },
+        "unitCode": {
+          "type": "string"
+        },
+        "currencyCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reconciliationStatus": {
+          "enum": [
+            "RECONCILED",
+            "PARTIAL",
+            "CONFLICT_REVIEW_REQUIRED"
+          ]
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "uncertaintyRef": {
+          "type": "string"
+        }
+      }
+    },
+    "fusionResultPublished": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projectionRef",
+        "modalityTypes",
+        "sourceAssetCount",
+        "conflictCount",
+        "qualityRef",
+        "limitations"
+      ],
+      "properties": {
+        "projectionRef": {
+          "type": "string"
+        },
+        "modalityTypes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "TEXT",
+              "TABLE",
+              "CHART",
+              "NUMERIC",
+              "NON_PERSONAL_IMAGE",
+              "DOCUMENT"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "sourceAssetCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "conflictCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "qualityRef": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "graphProjectionPublished": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projectionRef",
+        "granularity",
+        "timeWindow",
+        "nodeCount",
+        "edgeCount",
+        "inferredRelationshipCount",
+        "qualityRef"
+      ],
+      "properties": {
+        "projectionRef": {
+          "type": "string"
+        },
+        "granularity": {
+          "enum": [
+            "SECTOR",
+            "INSTITUTIONAL_AGGREGATE",
+            "ECONOMIC_DOMAIN"
+          ]
+        },
+        "timeWindow": {
+          "type": "string"
+        },
+        "nodeCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "edgeCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inferredRelationshipCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "qualityRef": {
+          "type": "string"
+        }
+      }
+    },
+    "evidencePackagePublished": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidencePackageRef",
+        "manifestDigest",
+        "integrityReceiptRef",
+        "evidenceReferenceCount",
+        "chainStatus"
+      ],
+      "properties": {
+        "evidencePackageRef": {
+          "type": "string"
+        },
+        "manifestDigest": {
+          "type": "string"
+        },
+        "integrityReceiptRef": {
+          "type": "string"
+        },
+        "evidenceReferenceCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chainStatus": {
+          "enum": [
+            "VERIFIED_REFERENCE_INTEGRITY",
+            "HOLD",
+            "REVIEW_REQUIRED"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "TradeFlowReconciled"
+          }
+        },
+        "required": [
+          "eventType"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producerServiceId": {
+            "const": "KAFIL-SVC-FUS-03"
+          },
+          "payload": {
+            "$ref": "#/$defs/tradeFlowReconciled"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "FusionResultPublished"
+          }
+        },
+        "required": [
+          "eventType"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producerServiceId": {
+            "const": "KAFIL-SVC-FUS-04"
+          },
+          "payload": {
+            "$ref": "#/$defs/fusionResultPublished"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "GraphProjectionPublished"
+          }
+        },
+        "required": [
+          "eventType"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producerServiceId": {
+            "const": "KAFIL-SVC-FUS-06"
+          },
+          "payload": {
+            "$ref": "#/$defs/graphProjectionPublished"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "EvidencePackagePublished"
+          }
+        },
+        "required": [
+          "eventType"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producerServiceId": {
+            "const": "KAFIL-SVC-FUS-05"
+          },
+          "payload": {
+            "$ref": "#/$defs/evidencePackagePublished"
+          }
+        }
+      }
+    }
+  ]
+}
