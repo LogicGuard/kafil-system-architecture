@@ -200,7 +200,7 @@ class MethodRunInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     methodType: str = Field(pattern=r"^(ABDUCTIVE_HYPOTHESIS|CAUSAL_DISCOVERY|COUNTERFACTUAL_ASSESSMENT)$")
     methodProfileReference: str = Field(min_length=1, max_length=512)
-    methodProfileVersion: str = Field(pattern=r"^[0-9]+\\.[0-9]+\\.[0-9]+$")
+    methodProfileVersion: str = Field(pattern=r"^[0-9]+\.[0-9]+\.[0-9]+$")
     datasetReadinessReference: str = Field(min_length=1, max_length=512)
     modelVersionReference: str = Field(min_length=1, max_length=512)
     modelApprovalReference: str = Field(min_length=1, max_length=512)
