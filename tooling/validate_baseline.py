@@ -297,8 +297,8 @@ def main() -> int:
             check((ROOT / package_path).is_file(), f"{package_path} is missing")
         check(any(x.get("package") == "KAFIL_Source_Acquisition_Architecture" for x in manifest.get("packages", [])),
               "SYS-DOM-001 SysML structure package is missing from the manifest")
-        check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
-              "Registering a SysML package must not imply parser validation")
+        check(manifest.get("parserValidationStatus") == "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
+              "All 39 manifest packages must pass the pinned parser before engineering review")
         package_names = {x.get("package") for x in manifest.get("packages", [])}
         external_sysml_dependencies = {"VerificationCases library"}
         unresolved_manifest_dependencies = sorted({
@@ -378,8 +378,8 @@ def main() -> int:
               "Edge component mappings must remain NOT_VERIFIED")
         check(any(x.get("package") == "KAFIL_Edge_Technology_Architecture" for x in manifest.get("packages", [])),
               "Edge technology SysML package missing from manifest")
-        check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
-              "Edge technology package registration must not imply SysML parser validation")
+        check(manifest.get("parserValidationStatus") == "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
+              "Edge package parser status must match the pinned 39-package parser result")
         tech_doc = read_text("docs/08-deployment-infrastructure/16-edge-technology-architecture.md")
         check("NO PRODUCT OR HARDWARE SELECTED" in tech_doc,
               "Edge technology document must explicitly state no product/hardware selected")
@@ -445,8 +445,8 @@ def main() -> int:
               "F0 system catalogue component/interface counts do not match")
         check(any(x.get("package") == "KAFIL_Common_Data_Fabric_Architecture" for x in manifest.get("packages", [])),
               "F0 SysML package is missing from the manifest")
-        check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
-              "F0 SysML registration must not imply parser validation")
+        check(manifest.get("parserValidationStatus") == "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
+              "F0 package parser status must match the pinned 39-package parser result")
         print(f"PASS F0: 3 source variants (2/7/8); {len(f0_components)} proposed components; {len(f0_interfaces)} logical interfaces; {len(f0_source_crosswalk)} source crosswalk rows")
 
     # KNW-01 requirements, verification and event-contract inventory.
@@ -791,11 +791,20 @@ def main() -> int:
           "Edge SysML architecture package missing from model manifest")
     check(any(x.get("package") == "KAFIL_Edge_Requirements" for x in manifest.get("packages", [])),
           "Edge requirements package missing from model manifest")
-    check(manifest is not None and manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
-          "Model manifest must explicitly show parser validation pending")
+    check(manifest is not None and manifest.get("parserValidationStatus") == "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
+          "Model manifest must record a successful parser run without implying engineering acceptance")
+    parser_evidence = manifest.get("toolchain", {}) if manifest else {}
+    check(parser_evidence.get("validationRunId") == "52405975463" and
+          parser_evidence.get("validationCommitSha") == "398ea205e7fe57b362bd62795846f45088f7558f" and
+          parser_evidence.get("passedPackages") == 39 and parser_evidence.get("failedPackages") == 0,
+          "SysML parser evidence must identify the exact successful 39/39 run and commit")
+    check(parser_evidence.get("validationArtifactSha256") == "cb58c9e91066767eaa577a52a3abb3728a65c0280f157c14a2e6a5b13275a4d8",
+          "SysML parser artifact checksum must match the archived validation report")
     tool_candidate = manifest.get("toolchainCandidate", {}) if manifest else {}
-    check(tool_candidate.get("release") == "2026-10" and tool_candidate.get("status") == "CANDIDATE_NOT_INSTALLED_OR_EXECUTED",
-          "SysML pilot implementation candidate must remain explicit and unexecuted")
+    check(tool_candidate.get("release") == "2026-10" and
+          tool_candidate.get("jupyterKernelVersion") == "0.64.0" and
+          tool_candidate.get("status") == "PARSER_EXECUTED_SUCCESSFULLY_PENDING_ENGINEERING_REVIEW",
+          "SysML pilot parser candidate must remain pinned and pending engineering review")
     print("PASS SysML structure inventory (static checks only; no SysML parser invoked)")
 
     # JSON Schema structural validation.
