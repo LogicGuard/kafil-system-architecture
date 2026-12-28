@@ -6,7 +6,7 @@ This directory contains logical interface contracts for the central KAFIL platfo
 
 - `openapi/kafil-platform.openapi.yaml` — proposed OpenAPI 3.1 synchronous REST API (31 logical paths).
 - `asyncapi/kafil-events.asyncapi.yaml` — proposed AsyncAPI 3.0 event catalogue (20 logical channels).
-- `json-schema/` — 30 versioned payload, data-product, governance, model and Edge schemas.
+- `json-schema/` — 54 versioned payload, data-product, governance, model, Edge and KNW-01 schemas.
 
 ## Edge interface coverage
 
