@@ -178,7 +178,9 @@ def test_method_run_request_is_recorded_but_never_executed_by_prototype() -> Non
         case = create_case(c)
         request = {
             "methodType": "CAUSAL_DISCOVERY",
-            "methodProfileReference": "METHOD-PC-FCI-DRAFT-01",
+            "methodProfileReference": "KNW-M3B-PC-001",
+            "methodProfileVersion": "0.1.0",
+            "datasetReadinessReference": "readiness:case-001@1",
             "modelVersionReference": "MODEL-REF-01",
             "modelApprovalReference": "SYS-PLT-004-APPROVAL-REF-TBD",
             "requestPayload": {"datasetReference": "aggregate-dataset@1", "causalQuestion": "test"},
@@ -348,7 +350,7 @@ def test_owner_can_revalidate_held_case_after_fus05_verifier_is_available() -> N
         evidence_verifier=lambda _reference: verifier_state["allowed"],
     )
     with TestClient(app) as client:
-        created = client.post(
+        created = c.post(
             "/v1/analysis-cases",
             json=CASE,
             headers={**ANALYST, "Idempotency-Key": "idem-revalidate-create"},
@@ -364,7 +366,7 @@ def test_owner_can_revalidate_held_case_after_fus05_verifier_is_available() -> N
             "X-KAFIL-Scopes": ANALYST["X-KAFIL-Scopes"] + " analysis-case:revalidate",
             "Idempotency-Key": "idem-revalidate-evidence-01",
         }
-        revalidated = client.post(
+        revalidated = c.post(
             f"/v1/analysis-cases/{case_id}/revalidate-evidence",
             headers=revalidation_headers,
         )
@@ -373,7 +375,7 @@ def test_owner_can_revalidate_held_case_after_fus05_verifier_is_available() -> N
         assert revalidated.json()["aggregateVersion"] == 2
         assert revalidated.json()["evidencePackageReferences"][0]["verificationStatus"] == "VERIFIED_BY_CONFIGURED_ADAPTER"
 
-        hypothesis = client.post(
+        hypothesis = c.post(
             f"/v1/analysis-cases/{case_id}/hypotheses",
             json=HYPOTHESIS,
             headers={**ANALYST, "Idempotency-Key": "idem-revalidate-hypothesis"},
@@ -382,15 +384,15 @@ def test_owner_can_revalidate_held_case_after_fus05_verifier_is_available() -> N
 
 
 def test_published_package_requires_named_consumer_scope() -> None:
-    with client() as client:
+    with client() as c:
         case = create_case(client)
-        candidate = client.post(
+        candidate = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
             json=HYPOTHESIS,
             headers={**ANALYST, "Idempotency-Key": "idem-hyp-scope-gate"},
         )
         assert candidate.status_code == 201
-        submitted = client.post(
+        submitted = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/submit-for-review",
             headers={**ANALYST, "Idempotency-Key": "idem-submit-scope-gate"},
         )
@@ -402,7 +404,7 @@ def test_published_package_requires_named_consumer_scope() -> None:
             "approvedConsumerScopes": ["ENTERPRISE_REVIEW"],
             "reviewerIdentityReference": "reviewer-02",
         }
-        accepted = client.post(
+        accepted = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/review-decisions",
             json=review,
             headers={**REVIEWER, "Idempotency-Key": "idem-review-scope-gate"},
@@ -411,12 +413,12 @@ def test_published_package_requires_named_consumer_scope() -> None:
         package_id = accepted.json()["analysisPackageId"]
         no_scope = dict(REVIEWER)
         no_scope["X-KAFIL-Scopes"] = "analysis-package:read"
-        denied = client.get(f"/v1/analysis-packages/{package_id}", headers=no_scope)
+        denied = c.get(f"/v1/analysis-packages/{package_id}", headers=no_scope)
         assert denied.status_code == 403
 
 
 def test_only_case_owner_can_add_hypothesis_or_submit_for_review() -> None:
-    with client() as client:
+    with client() as c:
         case = create_case(client)
         collaborator = {
             "X-KAFIL-Principal": "analyst-03",
@@ -424,13 +426,13 @@ def test_only_case_owner_can_add_hypothesis_or_submit_for_review() -> None:
             "X-KAFIL-Purpose": PURPOSE,
             "X-KAFIL-Authorization-Ref": "AUTH-KNW-COLLAB",
         }
-        hypothesis = client.post(
+        hypothesis = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
             json=HYPOTHESIS,
             headers={**collaborator, "Idempotency-Key": "idem-nonowner-hypothesis"},
         )
         assert hypothesis.status_code == 403
-        submitted = client.post(
+        submitted = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/submit-for-review",
             headers={**collaborator, "Idempotency-Key": "idem-nonowner-submit"},
         )
@@ -438,14 +440,14 @@ def test_only_case_owner_can_add_hypothesis_or_submit_for_review() -> None:
 
 
 def test_evidence_retention_policy_must_match_case_contract() -> None:
-    with client() as client:
+    with client() as c:
         changed = {
             **CASE,
             "evidencePackageReferences": [
                 {**EVIDENCE, "retentionPolicyReference": "RET-OTHER"}
             ],
         }
-        response = client.post(
+        response = c.post(
             "/v1/analysis-cases",
             json=changed,
             headers={**ANALYST, "Idempotency-Key": "idem-retention-mismatch"},
@@ -455,7 +457,7 @@ def test_evidence_retention_policy_must_match_case_contract() -> None:
 
 
 def test_method_run_rejects_unregistered_profile_and_mismatched_family() -> None:
-    with client() as client:
+    with client() as c:
         case = create_case(client)
         base = {
             "methodType": "CAUSAL_DISCOVERY",
@@ -466,14 +468,14 @@ def test_method_run_rejects_unregistered_profile_and_mismatched_family() -> None
             "modelApprovalReference": "SYS-PLT-004-APPROVAL-REF-TBD",
             "requestPayload": {"datasetReference": "aggregate-data@1", "causalQuestion": "bounded aggregate question"},
         }
-        unknown = client.post(
+        unknown = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/method-runs",
             json={**base, "methodProfileReference": "UNREGISTERED-PROFILE"},
             headers={**ANALYST, "Idempotency-Key": "idem-method-unknown-profile"},
         )
         assert unknown.status_code == 422
 
-        mismatch = client.post(
+        mismatch = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/method-runs",
             json={**base, "methodType": "COUNTERFACTUAL_ASSESSMENT"},
             headers={**ANALYST, "Idempotency-Key": "idem-method-family-mismatch"},
