@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-DDD-OWNERSHIP-RECONCILIATION-0001",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "PROPOSED_ENGINEERING_RECONCILIATION",
   "authorityModel": {
     "sourceFacts": "Preserved in source-register/ddd-context-source-variants.json and the existing 15-root aggregate proposal.",
@@ -16,7 +16,7 @@
     "readModelOrDataProductReview": 14,
     "ownershipConflicts": 0,
     "legacyContextAggregateRoots": 15,
-    "legacyCrossCuttingGovernanceCandidates": 4,
+    "legacyCrossCuttingGovernanceCandidates": 5,
     "esvProducts": 1,
     "restrictedSourceTraceOnly": 8
   },
@@ -169,9 +169,9 @@
       "serviceId": "KAFIL-SVC-SIM-01",
       "contextId": "BC-SIM",
       "layer": "L6",
-      "candidateRoot": "ModelVersion",
+      "candidateRoot": "CalibrationRun",
       "disposition": "AGGREGATE_ROOT_CANDIDATE",
-      "invariantSummary": "Model version binds code/config/data lineage, model card, evaluation, approval and permitted-use constraints; only centrally approved versions are deployable.",
+      "invariantSummary": "CalibrationRun binds a domain model candidate, immutable input/model parameter snapshot, calibration method and code version, execution environment, random seed where relevant, evaluation observations, uncertainty and reproducibility evidence. The run cannot publish a production ModelVersion or authorize deployment; it submits a CalibratedModelCandidate reference to SYS-PLT-004.",
       "ownershipStatus": "PROPOSED_NOT_APPROVED"
     },
     {
@@ -428,8 +428,8 @@
     {
       "root": "ModelVersion",
       "legacyStatus": "PROPOSED_AGGREGATE_ROOT",
-      "serviceMapping": "KAFIL-SVC-SIM-01",
-      "reconciliation": "ALIGNED"
+      "serviceMapping": "KAFIL-SYS-PLT-004 / MLG-C01 central ModelRegistry; SIM-01 owns CalibrationRun and CalibratedModelCandidate reference only",
+      "reconciliation": "LEGACY_ROOT_REASSIGNED_TO_PLATFORM_MODEL_GOVERNANCE; DOMAIN_CALIBRATION_STAYS_SIM_01"
     },
     {
       "root": "SimulationRun",
@@ -484,6 +484,13 @@
       "authority": "SYS-PLT-003 Governance, Privacy & Assurance",
       "implementationOwner": "GOV-C02 Policy & Control Catalogue and GOV-C10 Signed Policy Release; accountable owner/approver roles TBD",
       "rule": "Immutable bundle content and manifest; four-eyes human approval; policy version, digest, scope, purpose/class constraints, engine compatibility, validity, revocation and signature references required. SYS-PLT-002 evaluates; enforcement points apply; OPS-02 is not the owner."
+    },
+    {
+      "concept": "ModelRegistry",
+      "sourceStatus": "PROPOSED_CROSS_CUTTING_PLATFORM_PRODUCT",
+      "authority": "KAFIL-SYS-PLT-004 AI/ML Enablement & Model Governance",
+      "implementationOwner": "MLG-C01 Model Catalog & Registration; release/approval under MLG-C07/08/09; accountable model owner remains TBD",
+      "rule": "ModelVersion is a platform registry/release entity binding immutable artifact digest, model card, dataset/build provenance, evaluations, risk approvals and release manifest. Domain contexts own calibration/simulation/evaluation facts and reference the registry; runtime systems execute only signed, site-bound releases."
     }
   ],
   "dataProducts": [
