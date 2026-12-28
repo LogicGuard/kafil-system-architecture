@@ -259,3 +259,21 @@ Contracts and models:
 - [SysML method lifecycle](../../../sysml/06-behavior/05_KNW_Method_Lifecycle_State_Machines.sysml)
 
 All profiles, contracts and method verification cases are proposals; no worker is deployed and all tests remain NOT_RUN.
+
+
+## Outbox dispatch and event-delivery semantics
+
+KNW-01 publication creates a durable outbox intent in the same transaction as the AnalysisPackage and review receipt. A separate dispatcher claims due rows under a database row lock and a time-limited lease; the dispatcher does not execute analytical methods and has no direct domain write authority.
+
+The implementation and logical contract are separated deliberately:
+
+- Persisted states are `PENDING`, `IN_FLIGHT`, `RETRYABLE`, `PUBLISHED` and `DEAD_LETTER`.
+- A publisher adapter must return a positive acknowledgement only after broker durability/acceptance is confirmed. No acknowledgement means no published state.
+- Transient failures use bounded exponential backoff; expired leases are recoverable; maximum attempts and permanent envelope failures lead to `DEAD_LETTER`.
+- Broker acknowledgement time is recorded as `brokerAcknowledgedAt` on the outbox dispatch receipt. It is not asserted inside the pending event payload.
+- Delivery is **at-least-once**. A process crash after broker acknowledgement but before the database commit can cause redelivery. Consumers must deduplicate on stable `eventId`; exactly-once delivery is not claimed.
+- The provider-specific publisher, broker, event registry, consumer inbox and operational dead-letter/replay authority remain unselected/unconnected.
+
+Implementation: [KNW-01 outbox relay](../../../implementation/services/knw-analysis/app/outbox_dispatcher.py). Logical receipt: `KAFIL_OutboxDispatchReceipt` in [KNW-01 contracts](../../../sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml). Lifecycle: [outbox dispatch SysML state machine](../../../sysml/06-behavior/06_KNW_Outbox_Dispatch_State_Machines.sysml). View: [DGM-048](../../diagrams/48_knw-outbox-dispatch-lifecycle.mmd).
+
+This is a provider-neutral implementation slice, not evidence that a broker is deployed or that event delivery is operationally accepted.
