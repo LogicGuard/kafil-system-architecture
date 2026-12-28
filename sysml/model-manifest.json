@@ -1,24 +1,25 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.5.10",
+  "version": "0.6.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
-  "parserValidationStatus": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
+  "parserValidationStatus": "NOT_PARSER_VALIDATED",
   "toolchain": {
     "parser": "Systems-Modeling/SysML-v2-Pilot-Implementation",
     "version": "0.64.0",
     "javaVersion": "21",
-    "validationStatus": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
-    "validationRunId": "52408939564",
-    "validationRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52408939564",
-    "validationBranchHeadSha": "206872020980ac1b5b1444e806784e166c165651",
-    "validationCommitSha": "86d0ae074bc90f75728216d5838c4396d2c44fb2",
-    "validationArtifactId": "18098350122",
-    "validationArtifactName": "sysml-v2-parser-report-86d0ae074bc90f75728216d5838c4396d2c44fb2.zip",
-    "validationArtifactSha256": "4550cf1f817b667c4202524142e6664d53f2df494e7aa7e75e57753e9f9d5792",
-    "validationTimestampUtc": "2026-12-28T23:31:35.015114+00:00",
-    "passedPackages": 39,
-    "failedPackages": 0
+    "validationStatus": "NOT_RUN_AFTER_MANIFEST_EXPANSION",
+    "validationRunId": null,
+    "validationRunUrl": null,
+    "validationBranchHeadSha": null,
+    "validationCommitSha": null,
+    "validationArtifactId": null,
+    "validationArtifactName": null,
+    "validationArtifactSha256": null,
+    "validationTimestampUtc": null,
+    "passedPackages": 0,
+    "failedPackages": 0,
+    "previousValidatedManifestVersion": "0.5.10"
   },
   "packages": [
     {
@@ -364,6 +365,105 @@
         "KAFIL_KNW_Analysis_Contracts"
       ],
       "purpose": "Proposed leased outbox delivery lifecycle covering broker acknowledgement, at-least-once redelivery, bounded retry, expired-lease recovery and dead-letter disposition."
+    },
+    {
+      "package": "KAFIL_L3_Governed_Module_Designs",
+      "path": "sysml/02-structure/11_L3_Governed_Module_Designs.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Knowledge_Analysis_Architecture"
+      ],
+      "purpose": "Proposed module-level structures for guarded M3-C/M3-I and authorized defensive-only M3-H; no operational gate changes."
+    },
+    {
+      "package": "KAFIL_Decision_Support_Architecture",
+      "path": "sysml/02-structure/12_L4_Decision_Support_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Application_Architecture",
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Seven-component logical definition of SYS-DOM-004 with human approval and advisory-only outputs."
+    },
+    {
+      "package": "KAFIL_Planning_Resilience_Architecture",
+      "path": "sysml/02-structure/13_L5_Planning_Resilience_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Data_Contracts",
+        "KAFIL_Decision_Support_Architecture"
+      ],
+      "purpose": "Seven-component high-level civilian/economic resilience, continuity and policy-planning logical definition of SYS-DOM-005."
+    },
+    {
+      "package": "KAFIL_Simulation_Digital_Twin_Architecture",
+      "path": "sysml/02-structure/14_L6_Simulation_Digital_Twin_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Data_Contracts",
+        "KAFIL_Knowledge_Analysis_Architecture",
+        "KAFIL_Planning_Resilience_Architecture",
+        "KAFIL_AI_Model_Lifecycle_Contracts"
+      ],
+      "purpose": "Nine-component aggregate and nonviolent system simulation logical definition of SYS-DOM-006; no live actuation or target optimization."
+    },
+    {
+      "package": "KAFIL_Workflow_Accountable_Coordination_Architecture",
+      "path": "sysml/02-structure/15_L7_Workflow_Accountable_Coordination_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Data_Contracts",
+        "KAFIL_Identity_Governance_Contracts",
+        "KAFIL_Decision_Support_Architecture"
+      ],
+      "purpose": "Seven-component human-governed workflow and coordination logical definition of SYS-DOM-007."
+    },
+    {
+      "package": "KAFIL_Integration_API_Mediation_Architecture",
+      "path": "sysml/02-structure/16_PLT005_Integration_API_Mediation_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Application_Architecture",
+        "KAFIL_Identity_Governance_Contracts"
+      ],
+      "purpose": "Seven-component API mediation, connector lifecycle, schema routing, quotas, egress guard and callback logical definition of SYS-PLT-005."
+    },
+    {
+      "package": "KAFIL_Runtime_Service_Operations_Architecture",
+      "path": "sysml/02-structure/17_PLT006_Runtime_Service_Operations_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Deployment_Architecture",
+        "KAFIL_Identity_Governance_Contracts",
+        "KAFIL_AI_Model_Lifecycle_Contracts"
+      ],
+      "purpose": "Eight-component on-prem runtime, release, observability, incident, backup and capacity logical definition of SYS-PLT-006."
+    },
+    {
+      "package": "KAFIL_Central_Edge_Fleet_Release_Architecture",
+      "path": "sysml/02-structure/18_EDG001_Central_Edge_Fleet_Release_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Edge_Intelligence_Architecture",
+        "KAFIL_Edge_Site_Qualification",
+        "KAFIL_Identity_Governance_Contracts",
+        "KAFIL_AI_Model_Lifecycle_Contracts"
+      ],
+      "purpose": "Eight-component central Edge control-plane logical design; authority for policy/model approval remains with SYS-PLT-003/004."
+    },
+    {
+      "package": "KAFIL_Federated_Edge_Site_Execution_Architecture",
+      "path": "sysml/02-structure/19_EDG002_Federated_Edge_Site_Execution_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Edge_Intelligence_Architecture",
+        "KAFIL_Edge_Site_Qualification",
+        "KAFIL_Edge_Technology_Architecture",
+        "KAFIL_AI_Model_Lifecycle_Contracts",
+        "KAFIL_Identity_Governance_Contracts",
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Ten-component Edge site execution logical design with trust-bound local execution, minimization, advisory inference and replay-safe sync."
     }
   ],
   "notes": [
@@ -384,7 +484,8 @@
     "KAFIL_SYS_DOM_003_knowledge_analysis and KNW-01 design packages are proposed; detailed source I/O for M3-J was not recovered and is marked engineering-derived.",
     "KAFIL_KNW_01_Requirements and KAFIL_KNW_01_Verification_Architecture are engineering-derived model packages; all 16 requirements remain proposed and all 28 verification cases remain NOT_RUN. The package parser pass is recorded separately.",
     "KNW-01 has 16 proposed derived requirements and 28 verification cases; all verification cases remain NOT_RUN.",
-    "KNW method governance contracts and lifecycle state machines are proposed; no method/model profile is approved and no method worker is implemented."
+    "KNW method governance contracts and lifecycle state machines are proposed; no method/model profile is approved and no method worker is implemented.",
+    "v0.6.0 adds nine logical system/module architecture packages for L3 additional modules, L4-L7, SYS-PLT-005/006 and SYS-EDG-001/002. These are proposed logical structures; parser validation is reset pending a full 48-package run."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Pilot-Implementation",
@@ -401,26 +502,13 @@
     "languageReleaseRepository": "Systems-Modeling/SysML-v2-Release"
   },
   "parserValidationEvidence": {
-    "status": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
-    "branch": "work/arch-016-context-dependency-integrity",
-    "branchHeadSha": "206872020980ac1b5b1444e806784e166c165651",
-    "validationCommitSha": "86d0ae074bc90f75728216d5838c4396d2c44fb2",
-    "manifestVersion": "0.5.10",
-    "packageCount": 39,
-    "parsedPackages": 39,
-    "failedPackages": 0,
-    "workflowRunId": "52408939564",
-    "workflowRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52408939564",
-    "artifactId": "18098350122",
-    "artifactName": "sysml-v2-parser-report-86d0ae074bc90f75728216d5838c4396d2c44fb2.zip",
-    "artifactSha256": "4550cf1f817b667c4202524142e6664d53f2df494e7aa7e75e57753e9f9d5792",
-    "pilotImplementationCommit": "82d26f18a72569263f1971e1156c0f5f100e0b05",
-    "kernelVersion": "0.64.0",
-    "javaVersion": 21,
-    "engineeringAcceptanceStatus": "NOT_ACCEPTED_PENDING_SEMANTIC_ENGINEERING_REVIEW",
-    "limitations": [
-      "The official 2026-10 pilot parser confirms syntax parsing and package/type resolution only; this is not formal OMG conformance certification.",
-      "Parser success does not prove architecture correctness, requirement satisfaction, execution of verification cases, stakeholder acceptance or deployment readiness."
-    ]
+    "status": "STALE_FOR_EXPANDED_MANIFEST",
+    "previousManifestVersion": "0.5.10",
+    "previousPackageCount": 39,
+    "previousParsedPackages": 39,
+    "previousFailedPackages": 0,
+    "previousWorkflowRunId": "52408939564",
+    "previousWorkflowRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52408939564",
+    "note": "The prior parser pass applies only to the 39-package v0.5.10 manifest. Nine new logical architecture packages were added in v0.6.0; the expanded 48-package manifest must pass the parser again."
   }
 }
