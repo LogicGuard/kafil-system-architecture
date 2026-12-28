@@ -19,7 +19,8 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 6. `KAFIL_System_Requirements` — 17 derived system requirements.
 7. `KAFIL_System_Context` — actors and external context.
 10. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings, API/event ports.
-11. `KAFIL_Behavior_Architecture` — governed state machines.
+11. `KAFIL_L2_Service_Realization` — proposed service-level composition of FUS-03..FUS-07 from guarded L2 module designs; asynchronous event direction into FUS-05.
+12. `KAFIL_Behavior_Architecture` — governed state machines.
 12. `KAFIL_Verification_Architecture` — verification cases using the standard `VerificationCases` library.
 13. `KAFIL_Edge_Verification_Architecture` — eight Edge verification cases covering the 16 Edge-derived requirements.
 13. `KAFIL_Deployment_Architecture` — on-premises zones, environments, control plane and worker pools.
@@ -32,6 +33,7 @@ The exact package/import resolution must be validated with a conformant parser. 
 
 - Functional model: source-aligned structural baseline.
 - Application model: candidate decomposition, not accepted deployment design.
+- L2 service realization: proposed FUS-03..FUS-07 composition; source contracts and service approvals pending.
 - DDD map: seven candidate contexts, pending source conflict resolution.
 - ESV ownership: proposed; pending ADR-003 acceptance.
 - Behavioral model: safe governed workflow abstraction.
