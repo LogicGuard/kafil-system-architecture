@@ -29,9 +29,9 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 ### Requirements and traceability
 - 17 top-level system requirements modelled and allocated to six SysML verification cases.
-- 16 general engineering-derived architecture requirements modelled separately from source requirements.
+- 40 general engineering-derived architecture requirements modelled separately from source requirements.
 - 16 engineering-derived Edge requirements modelled and allocated to eight SysML verification cases.
-- The unified requirement digital thread contains 49 rows: 17 system + 16 general derived + 16 Edge derived.
+- The unified requirement digital thread contains 73 rows: 17 system + 40 general derived + 16 Edge derived.
 - The legacy source code claims 90 requirements (50 IR + 40 OR), but all 90 fully expanded source statements have not been recovered. Eight explicit legacy requirement examples are recorded separately.
 - Source requirement totals are not inflated by engineering-derived requirements.
 
@@ -53,7 +53,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
 ### Interfaces and integration
-- 30 draft JSON Schemas.
+- 38 draft JSON Schemas.
 - OpenAPI 3.1 logical API contract: 31 paths.
 - AsyncAPI 3.0 logical event contract: 20 channels (13 domain messages + 7 Edge messages).
 - Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a candidate-service producer mapping.
@@ -79,7 +79,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 24 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
+- 26 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
 - 37 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
