@@ -43,8 +43,6 @@ package KAFIL_Behavior_Architecture {
 
         port operatorPort;
 
-        first start then idle;
-        then idle;
 
         state idle;
         state assessing;
