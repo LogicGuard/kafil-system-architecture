@@ -26,6 +26,8 @@ package KAFIL_KNW_01_Verification_Architecture {
         subject knowledge : KAFIL_Platform;
         objective causalValidityObjective {
             verify CausalAssumptionsAndIdentifiability;
+            verify DatasetReadinessGate;
+            verify CausalEquivalenceAndUncertaintyPreservation;
             verify AnalyticalReproducibility;
         }
         doc /* Test cases KNW01-V08, V09, V10, V11 and V19. All are NOT_RUN until evidence is recorded. */
@@ -35,6 +37,7 @@ package KAFIL_KNW_01_Verification_Architecture {
         subject knowledge : KAFIL_Platform;
         objective counterfactualObjective {
             verify CounterfactualIdentificationGate;
+            verify CounterfactualIdentificationAndSupportGate;
         }
         doc /* Test cases KNW01-V12, V13 and V14. All are NOT_RUN until evidence is recorded. */
     }
@@ -43,6 +46,7 @@ package KAFIL_KNW_01_Verification_Architecture {
         subject knowledge : KAFIL_Platform;
         objective modelAndHumanGovernanceObjective {
             verify ApprovedModelIntendedUse;
+            verify MethodProfileAndIntendedUseApproval;
             verify HumanPublicationApproval;
             verify KNW01ScopeExclusions;
         }
