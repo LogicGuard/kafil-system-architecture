@@ -104,7 +104,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - KNW-01 includes a FastAPI API, SQLAlchemy persistence, PostgreSQL target, SQLite tests, idempotency, Alembic migrations, deny-by-default trust/governance adapter ports and a leased at-least-once outbox dispatcher with retry and dead-letter states. It records method requests but does not execute analytical workers.
 - The prototype rejects gateway header claims unless an explicit trusted authorization adapter is injected. The local-only header adapter requires two development-only environment flags. FUS-05, method-profile, SYS-PLT-004 and dataset-readiness verifiers default to DENY.
 - The outbox relay is provider-neutral and tested; no concrete broker publisher/channel is configured. Delivery is at-least-once and consumers must deduplicate by eventId.
-- Production OIDC/JWT and policy adapters, live FUS-05 and SYS-PLT-004 integrations, dataset-readiness authority, broker provider, PostgreSQL concurrency qualification, telemetry, retention enforcement and recovery qualification remain open.
+- Production OIDC/JWT and policy adapters, live FUS-05 and SYS-PLT-004 integrations, dataset-readiness authority and broker provider remain open. A PostgreSQL 17 two-worker `SKIP LOCKED` integration test passed; broader concurrency, failover, retention, telemetry and recovery qualification remain open.
 
 ## Repository map
 
@@ -216,7 +216,7 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - [L3 module design index](module-catalog/internal-designs/l3-README.md): source provenance, scope and restrictions.
 - [KNW-01 API draft](interfaces/openapi/knw-01-analysis.openapi.yaml) and [KNW-01 event contracts](interfaces/knw-01-event-contracts.json): logical contracts; not provisioned.
 - [KNW-01 derived requirements](requirements/knw-01-derived-requirements.csv) and [verification matrix](traceability/knw-01-requirements-verification.csv): proposed traceability, all tests NOT_RUN.
-- [SysML v2 Knowledge architecture](sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml), [contracts](sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml), [service realization](sysml/04-application/03_KNW_01_Service_Realization.sysml) and [lifecycle state machine](sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml): package status NOT_PARSER_VALIDATED.
+- [SysML v2 Knowledge architecture](sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml), [contracts](sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml), [service realization](sysml/04-application/03_KNW_01_Service_Realization.sysml) and [lifecycle state machine](sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml): included in the 39/39 pilot parser pass; the design remains proposed and semantic engineering acceptance is pending.
 
 - [KNW method catalogue](module-catalog/knw-method-catalog.json): six proposed method profiles across M3-A/M3-B/M3-J, with assumptions, preconditions, validation controls, stop conditions and approval lifecycle.
 
