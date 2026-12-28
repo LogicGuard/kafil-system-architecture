@@ -258,26 +258,27 @@ package KAFIL_Application_Architecture {
         part commonFabric : F0_CrossCutting_Services;
 
         // Representative event-bus connections; each still requires a versioned AsyncAPI/schema contract.
-        interface event_exchange_01 : KAFIL_EventExchange connect collection.col_01.eventOut to commonFabric.f0_01.eventIn; // Inbound intake events from source-registration service to event backbone.
+        // COL-01 remains a restricted source-trace placeholder; it exposes no operational event port.
+        // No event-bus path is allocated until its source/module gate is explicitly approved.
         // EntitySnapshotPublished from restricted FUS-01 is held: no authorized consumer path is modelled.
-        interface event_exchange_03 : KAFIL_EventExchange connect fusion.fus_05.eventOut to commonFabric.f0_01.eventIn; // Evidence-package publication to shared event backbone.
-        interface event_exchange_04 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to knowledge.knw_01.eventIn; // Evidence package events delivered to Knowledge analysis.
-        interface event_exchange_05 : KAFIL_EventExchange connect knowledge.knw_01.eventOut to commonFabric.f0_01.eventIn; // Analysis package publication to shared event backbone.
-        interface event_exchange_06 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to decisionGovernance.dec_01.eventIn; // Analysis package events delivered to human-governed decision case.
-        interface event_exchange_07 : KAFIL_EventExchange connect decisionGovernance.dec_04.eventOut to commonFabric.f0_01.eventIn; // Approved decision record publication.
-        interface event_exchange_08 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to planning.pln_01.eventIn; // Approved decision context delivered to planning.
-        interface event_exchange_09 : KAFIL_EventExchange connect planning.pln_01.eventOut to commonFabric.f0_01.eventIn; // Scenario and planning events publication.
-        interface event_exchange_10 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to simulation.sim_02.eventIn; // Bounded simulation request delivery.
-        interface event_exchange_11 : KAFIL_EventExchange connect simulation.sim_02.eventOut to commonFabric.f0_01.eventIn; // Simulation result publication.
+        interface event_exchange_03 : KAFIL_EventExchange connect fusion.fus_05.eventOut to commonFabric.svc_01.eventIn; // Evidence-package publication to shared event backbone.
+        interface event_exchange_04 : KAFIL_EventExchange connect commonFabric.svc_01.eventOut to knowledge.knw_01.eventIn; // Evidence package events delivered to Knowledge analysis.
+        interface event_exchange_05 : KAFIL_EventExchange connect knowledge.knw_01.eventOut to commonFabric.svc_01.eventIn; // Analysis package publication to shared event backbone.
+        interface event_exchange_06 : KAFIL_EventExchange connect commonFabric.svc_01.eventOut to decisionGovernance.dec_01.eventIn; // Analysis package events delivered to human-governed decision case.
+        interface event_exchange_07 : KAFIL_EventExchange connect decisionGovernance.dec_04.eventOut to commonFabric.svc_01.eventIn; // Approved decision record publication.
+        interface event_exchange_08 : KAFIL_EventExchange connect commonFabric.svc_01.eventOut to planning.pln_01.eventIn; // Approved decision context delivered to planning.
+        interface event_exchange_09 : KAFIL_EventExchange connect planning.pln_01.eventOut to commonFabric.svc_01.eventIn; // Scenario and planning events publication.
+        interface event_exchange_10 : KAFIL_EventExchange connect commonFabric.svc_01.eventOut to simulation.sim_02.eventIn; // Bounded simulation request delivery.
+        interface event_exchange_11 : KAFIL_EventExchange connect simulation.sim_02.eventOut to commonFabric.svc_01.eventIn; // Simulation result publication.
 
         // Representative synchronous contracts; API schemas and authorization claims remain external contract artifacts.
         interface policy_decision_check : KAFIL_SynchronousApiInterface connect operationsCoordination.ops_02.apiProvided to decisionGovernance.dec_01.apiRequired;
         interface evidence_query : KAFIL_SynchronousApiInterface connect fusion.fus_05.apiProvided to decisionGovernance.dec_03.apiRequired;
         interface simulation_submission : KAFIL_SynchronousApiInterface connect simulation.sim_02.apiProvided to planning.pln_01.apiRequired;
 
-        interface event_exchange_12 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to planning.pln_01.eventIn; // Simulation result event delivery to planning.
-        interface event_exchange_13 : KAFIL_EventExchange connect fusion.fus_06.eventOut to commonFabric.f0_01.eventIn; // Proposed GraphProjectionPublished; producer contract remains pending.
-        interface event_exchange_14 : KAFIL_EventExchange connect commonFabric.f0_01.eventOut to fusion.fus_05.eventIn; // Proposed graph projection consumption; no broker or runtime is deployed.
+        interface event_exchange_12 : KAFIL_EventExchange connect commonFabric.svc_01.eventOut to planning.pln_01.eventIn; // Simulation result event delivery to planning.
+        interface event_exchange_13 : KAFIL_EventExchange connect fusion.fus_06.eventOut to commonFabric.svc_01.eventIn; // Proposed GraphProjectionPublished; producer contract remains pending.
+        interface event_exchange_14 : KAFIL_EventExchange connect commonFabric.svc_01.eventOut to fusion.fus_05.eventIn; // Proposed graph projection consumption; no broker or runtime is deployed.
     }
 
     part applicationPlatform : KAFIL_Application_Platform;
