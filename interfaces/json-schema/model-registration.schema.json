@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:model-registration:1.0.0",
+  "title": "KAFIL Immutable Model Registration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "modelFamilyReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelOwnerReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domainSystemReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelType": {
+      "enum": [
+        "CLASSICAL_ML",
+        "STATISTICAL",
+        "TIME_SERIES",
+        "GRAPH_ANALYTICS",
+        "SIMULATION",
+        "EMBEDDING",
+        "RERANKER",
+        "LLM",
+        "MULTIMODAL",
+        "RAG_COMPOSITION",
+        "OTHER"
+      ]
+    },
+    "artifactReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "runtimeImageReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtimeImageDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "sourceRepositoryReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceCommitReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "buildRecipeReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "buildProvenanceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sbomReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelCardReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datasetSnapshotReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "featureLineageReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "promptTemplateReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retrievalIndexReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inputContractReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outputContractReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "allowedPurposeReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "classificationMarkingReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceModuleIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "implementationGate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "registrationStatus": {
+      "enum": [
+        "PROPOSED",
+        "REGISTERED",
+        "CANDIDATE_FOR_EVALUATION",
+        "QUARANTINED",
+        "RELEASED",
+        "REVOKED",
+        "RETIRED"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "createdByPrincipalReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "registryRecordDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    }
+  },
+  "required": [
+    "modelId",
+    "modelVersion",
+    "modelOwnerReference",
+    "domainSystemReference",
+    "modelType",
+    "artifactReference",
+    "artifactDigest",
+    "sourceRepositoryReference",
+    "sourceCommitReference",
+    "buildRecipeReference",
+    "buildProvenanceReference",
+    "sbomReference",
+    "modelCardReference",
+    "datasetSnapshotReferences",
+    "inputContractReference",
+    "outputContractReference",
+    "allowedPurposeReferences",
+    "classificationMarkingReference",
+    "sourceModuleIds",
+    "implementationGate",
+    "registrationStatus",
+    "createdAt",
+    "createdByPrincipalReference",
+    "registryRecordDigest"
+  ]
+}
