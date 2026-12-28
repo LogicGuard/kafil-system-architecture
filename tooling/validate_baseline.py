@@ -66,6 +66,8 @@ def main() -> int:
     aggregate_catalog = read_json("module-catalog/ddd-aggregate-catalog.json")
     ownership_reconciliation = read_json("module-catalog/ddd-ownership-reconciliation.json")
     service_profiles = read_json("module-catalog/candidate-service-operating-profiles.json")
+    service_relationships = read_json("module-catalog/service-relationship-register.json")
+    l2_event_contracts = read_json("interfaces/l2-event-contract-candidates.json")
     event_gap_register = read_json("interfaces/event-contract-gap-register.json")
     service_slo_rows = read_csv("traceability/service-slo-register.csv")
     service_gate_conformance = read_csv("module-catalog/service-module-gate-conformance.csv")
@@ -232,6 +234,13 @@ def main() -> int:
               "System Decomposition SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_L2_Guarded_Module_Designs" for x in manifest.get("packages", [])),
               "L2 guarded module design SysML package is missing from the manifest")
+        l2_service_package = next((x for x in manifest.get("packages", []) if x.get("package") == "KAFIL_L2_Service_Realization"), None)
+        check(l2_service_package is not None and
+              l2_service_package.get("path") == "sysml/04-application/02_L2_Service_Realization.sysml" and
+              set(l2_service_package.get("dependsOn", [])) == {"KAFIL_Application_Architecture", "KAFIL_L2_Guarded_Module_Designs", "KAFIL_Data_Contracts"},
+              "L2 service realization package is missing or has invalid dependencies in the SysML manifest")
+        check((ROOT / "sysml/04-application/02_L2_Service_Realization.sysml").is_file(),
+              "L2 service realization SysML file is missing")
         check(any(x.get("package") == "KAFIL_L1_Guarded_Module_Designs" for x in manifest.get("packages", [])),
               "L1 guarded module design SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_Source_Acquisition_Architecture" for x in manifest.get("packages", [])),
@@ -661,7 +670,7 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 39, f"Expected 39 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 40, f"Expected 40 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
@@ -760,6 +769,29 @@ def main() -> int:
         ERRORS.append("Missing PyYAML dependency; install tooling/requirements-dev.txt")
     except Exception as exc:
         ERRORS.append(f"Interface YAML validation failed: {exc}")
+
+    # Typed service relationship and L2 event contract integrity.
+    if service_relationships:
+        relationships = service_relationships.get("relationships", [])
+        check(service_relationships.get("counts", {}).get("services") == 38 and
+              service_relationships.get("counts", {}).get("relationships") == 49 and
+              len(relationships) == 49,
+              "Typed service relationship register must preserve 38 services and all 49 candidate dependency edges")
+        check(all(x.get("relationType") == "UNCLASSIFIED" and x.get("status") == "REVIEW_REQUIRED"
+                  for x in relationships),
+              "Candidate dependency edges must remain unclassified until owner adjudication")
+        check(len({x.get("relationshipId") for x in relationships}) == 49,
+              "Typed service relationship register contains duplicate relationship IDs")
+    if l2_event_contracts:
+        contracts = l2_event_contracts.get("contracts", [])
+        expected_events = {"TradeFlowReconciled", "FusionResultPublished", "GraphProjectionPublished", "EvidencePackagePublished"}
+        check(len(contracts) == 4 and {x.get("eventType") for x in contracts} == expected_events,
+              "L2 event contract candidates must define the four approved logical event names")
+        check(l2_event_contracts.get("status") == "DRAFT_LOGICAL_CONTRACTS_NOT_PROVISIONED",
+              "L2 event contract candidates must remain unprovisioned until source and owner approval")
+        check(all(x.get("producer") in {"KAFIL-SVC-FUS-03", "KAFIL-SVC-FUS-04", "KAFIL-SVC-FUS-05", "KAFIL-SVC-FUS-06"}
+                  for x in contracts),
+              "L2 event candidate has an invalid producer service")
 
     # DDD aggregate catalogue.
     if aggregate_catalog:
