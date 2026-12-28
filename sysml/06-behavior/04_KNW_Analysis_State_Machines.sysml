@@ -4,6 +4,7 @@ package KAFIL_KNW_Analysis_State_Machines {
     item def AnalysisCaseCreated;
     item def EvidenceBound;
     item def AnalysisRequested;
+    item def AnalysisWorkerStarted;
     item def AnalysisComputed;
     item def MethodReviewPassed;
     item def HumanReviewAccepted;
@@ -66,7 +67,7 @@ package KAFIL_KNW_Analysis_State_Machines {
 
         transition startAnalysis
             first analysisQueued
-            accept AnalysisRequested via analystAndReviewerPort
+            accept AnalysisWorkerStarted via analystAndReviewerPort
             if identityAndAuthorityValid and purposeValid
             then analysisRunning;
 
