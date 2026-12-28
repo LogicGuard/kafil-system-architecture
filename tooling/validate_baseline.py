@@ -263,6 +263,8 @@ def main() -> int:
             ("KAFIL_Knowledge_Analysis_Architecture", "sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml"),
             ("KAFIL_KNW_01_Service_Realization", "sysml/04-application/03_KNW_01_Service_Realization.sysml"),
             ("KAFIL_KNW_Analysis_State_Machines", "sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml"),
+            ("KAFIL_KNW_01_Requirements", "sysml/03-requirements/04_KNW_01_Requirements.sysml"),
+            ("KAFIL_KNW_01_Verification_Architecture", "sysml/07-verification/03_KNW_01_Verification_Cases.sysml"),
         ]:
             entry = next((x for x in manifest.get("packages", []) if x.get("package") == package_name), None)
             check(entry is not None and entry.get("path") == package_path,
@@ -642,6 +644,7 @@ def main() -> int:
         "sysml/02-structure/10_Knowledge_Analysis_Architecture.sysml",
         "sysml/03-requirements/01_System_Requirements.sysml",
         "sysml/03-requirements/02_Derived_Architecture_Requirements.sysml",
+        "sysml/03-requirements/04_KNW_01_Requirements.sysml",
         "sysml/04-application/01_Candidate_Service_Architecture.sysml",
         "sysml/04-application/02_L2_Service_Realization.sysml",
         "sysml/04-application/03_KNW_01_Service_Realization.sysml",
@@ -658,6 +661,7 @@ def main() -> int:
         "sysml/09-edge/01_Edge_Intelligence_Architecture.sysml",
         "sysml/09-edge/02_Edge_Site_Qualification_And_Hardware.sysml",
         "sysml/07-verification/02_Edge_Verification_Cases.sysml",
+        "sysml/07-verification/03_KNW_01_Verification_Cases.sysml",
     ]
     sysml_sources = {p: read_text(p) for p in sysml_paths}
     structure = sysml_sources["sysml/02-structure/01_Functional_Architecture.sysml"]
@@ -674,6 +678,8 @@ def main() -> int:
     knw_contracts = sysml_sources["sysml/05-interfaces/06_KNW_Analysis_Contracts.sysml"]
     knw_service = sysml_sources["sysml/04-application/03_KNW_01_Service_Realization.sysml"]
     knw_behavior = sysml_sources["sysml/06-behavior/04_KNW_Analysis_State_Machines.sysml"]
+    knw_req_model = sysml_sources["sysml/03-requirements/04_KNW_01_Requirements.sysml"]
+    knw_verify_model = sysml_sources["sysml/07-verification/03_KNW_01_Verification_Cases.sysml"]
     check(len(re.findall(r"part\s+def\s+KAFIL_MOD_", structure)) == 69,
           "Functional SysML model must define 69 canonical module part types")
     check("part f0 : F0_Common_Data_Fabric;" in structure, "F0 part missing from functional model")
@@ -700,6 +706,16 @@ def main() -> int:
           "KNW AnalysisCase lifecycle and human publication gate are missing")
     check("state stopped;" in knw_behavior and "state hold;" in knw_behavior,
           "KNW lifecycle must include HOLD and terminal STOP")
+    knw_sysml_req_ids = set(re.findall(r"requirement\s+def\s+<'([^']+)'>", knw_req_model))
+    knw_csv_req_ids = {row.get("requirement_id") for row in knw_requirements}
+    check(len(knw_sysml_req_ids) == 12 and knw_sysml_req_ids == knw_csv_req_ids,
+          "KNW-01 SysML requirement IDs must match the 12 proposed requirement CSV rows")
+    check(len(re.findall(r"verification\s+def\s+", knw_verify_model)) == 5,
+          "KNW-01 SysML package must define five verification cases")
+    knw_verify_links = set(re.findall(r"verify\s+([A-Za-z_][A-Za-z0-9_]*)\s*;", knw_verify_model))
+    expected_knw_verify_links = {"KNW_REQ_001","KNW_REQ_002","KNW_REQ_003","KNW_REQ_004","KNW_REQ_005","KNW_REQ_006","KNW_REQ_007","KNW_REQ_008","KNW_REQ_009","KNW_REQ_010","KNW_REQ_011","KNW_REQ_012"}
+    check(len(knw_verify_links) == 12 and expected_knw_verify_links <= knw_verify_links,
+          "KNW-01 SysML verification cases must allocate all 12 requirement definitions")
     check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
           "Expected 3 behavioral state machine definitions")
     check("state hold;" in behavior and "state stopped;" in behavior,
