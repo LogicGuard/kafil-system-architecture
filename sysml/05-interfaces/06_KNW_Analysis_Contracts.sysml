@@ -1,4 +1,5 @@
 package KAFIL_KNW_Analysis_Contracts {
+    public import ScalarValues::*;
     public import KAFIL_Data_Contracts::*;
 
     // Logical contracts only; serialization schemas live under interfaces/json-schema.
