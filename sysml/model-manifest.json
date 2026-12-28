@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -464,6 +464,37 @@
         "KAFIL_Data_Contracts"
       ],
       "purpose": "Ten-component Edge site execution logical design with trust-bound local execution, minimization, advisory inference and replay-safe sync."
+    },
+    {
+      "package": "KAFIL_Decision_Support_Contracts",
+      "path": "sysml/02-structure/11_Decision_Support_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_KNW_Analysis_Contracts"
+      ],
+      "purpose": "Decision Support domain item definitions, evidence/decision records and bounded system part definition."
+    },
+    {
+      "package": "KAFIL_SYS_DOM_004_Requirements",
+      "path": "sysml/03-requirements/05_SYS_DOM_004_Requirements.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_Decision_Support_Architecture",
+        "KAFIL_Decision_Support_Contracts"
+      ],
+      "purpose": "Twelve engineering-derived Decision Support requirements for authority, evidence, evaluation transparency, human approval and publication controls."
+    },
+    {
+      "package": "KAFIL_SYS_DOM_004_Verification_Architecture",
+      "path": "sysml/07-verification/04_SYS_DOM_004_Verification_Cases.sysml",
+      "dependsOn": [
+        "KAFIL_SYS_DOM_004_Requirements",
+        "KAFIL_Decision_Support_Architecture",
+        "KAFIL_Decision_Support_Contracts",
+        "KAFIL_Functional_Architecture",
+        "VerificationCases library"
+      ],
+      "purpose": "Six grouped verification cases allocating all twelve Decision Support requirements; all execution remains NOT_RUN."
     }
   ],
   "notes": [
@@ -508,8 +539,9 @@
     "previousPackageCount": 39,
     "previousParsedPackages": 39,
     "previousFailedPackages": 0,
-    "previousWorkflowRunId": "52408939564",
-    "previousWorkflowRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52408939564",
-    "note": "The prior parser pass applies only to the 39-package v0.5.10 manifest. Nine new logical architecture packages were added in v0.6.0; the expanded 48-package manifest must pass the parser again."
+    "currentManifestVersion": "0.6.1",
+    "currentManifestPackageCount": 51,
+    "currentSysMLSourceFileCount": 51,
+    "note": "The successful 39-package v0.5.10 parser result does not apply to v0.6.1. The current manifest registers all 51 SysML source files; a fresh parser run is required before claiming parser success."
   }
 }
