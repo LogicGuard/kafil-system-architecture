@@ -154,7 +154,15 @@
       "notMapped": 23,
       "asyncApiDomainMessagesWithoutProducerMapping": 5
     },
-    "note": "These are current contract coverage counts, not broker topic counts or provisioned infrastructure."
+    "note": "These are current contract coverage counts, not broker topic counts or provisioned infrastructure.",
+    "systemProducerMappings": [
+      {
+        "event": "PolicyBundlePublished",
+        "producerSystem": "KAFIL-SYS-PLT-003",
+        "producerComponent": "GOV-C10",
+        "status": "CANDIDATE_NO_RUNTIME"
+      }
+    ]
   },
   "dataOwnershipRules": [
     "F0 owns fabric technical metadata and delivery state only; domain producers own authoritative facts and transactional state.",
