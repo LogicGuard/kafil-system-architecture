@@ -829,12 +829,10 @@
         "M7-B"
       ],
       "implementationGate": "GUARDED_HUMAN_GOVERNED",
-      "boundary": "Human approval is mandatory for policy definition and publication; runtime evaluates only signed, versioned bundles; deny/hold remains the default on missing, stale or invalid policy; no policy decision grants human delegated authority.",
-      "aggregateRoots": [
-        "PolicyBundle"
-      ],
+      "boundary": "Evaluate signed, immutable, versioned policies published by SYS-PLT-003 for bounded L7 workflow transitions. Identity and principal context come from SYS-PLT-002. The service records its own workflow-scoped decision receipt, but does not own PolicyBundle, identity proofing, policy authoring/signing or trust roots.",
+      "aggregateRoots": [],
       "ownedDataProducts": [
-        "PolicyDecision"
+        "PolicyDecisionReceipt"
       ],
       "producedLogicalEvents": [
         "PolicyDecisionRecorded"
@@ -847,7 +845,7 @@
         "KAFIL-F0-SVC-02",
         "KAFIL-F0-SVC-08"
       ],
-      "runtimeProfile": "policy evaluation API; fail closed",
+      "runtimeProfile": "workflow policy evaluation adapter; signed policy version required; human-gated state transitions; deny/hold on unavailable or inconclusive policy",
       "persistenceSelection": "TBD",
       "apiContractPath": "TBD",
       "eventChannelName": "TBD",
@@ -856,7 +854,8 @@
       "criticalityTier": "TBD",
       "sliSloProfile": "TBD",
       "recoveryProfile": "TBD",
-      "status": "CANDIDATE_PROFILE_NOT_APPROVED"
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "policyBundleAuthority": "CONSUMER_ONLY_SYS_PLT_003_GOV_C02_C10"
     },
     {
       "serviceId": "KAFIL-SVC-OPS-03",
