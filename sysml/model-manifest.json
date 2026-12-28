@@ -1,13 +1,16 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
-  "parserValidationStatus": "NOT_PARSER_VALIDATED",
+  "parserValidationStatus": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
   "toolchain": {
-    "parser": null,
-    "version": null,
-    "validationRunId": null
+    "parser": "Systems-Modeling/SysML-v2-Pilot-Implementation",
+    "version": "2026-10 / commit 82d26f18a72569263f1971e1156c0f5f100e0b05",
+    "kernel": "Jupyter SysML kernel 0.64.0",
+    "java": "21",
+    "validationRunId": "52405975463",
+    "validationRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52405975463"
   },
   "packages": [
     {
@@ -319,7 +322,7 @@
       "dependsOn": [
         "KAFIL_Functional_Architecture"
       ],
-      "purpose": "Twelve engineering-derived KNW-01 requirements for evidence binding, hypothesis grounding, causal validity, counterfactual identification, model governance, human publication and prompt-injection boundaries."
+      "purpose": "Sixteen engineering-derived KNW-01 requirements for evidence binding, hypothesis grounding, causal validity, counterfactual identification, model governance, human publication and prompt-injection boundaries."
     },
     {
       "package": "KAFIL_KNW_01_Verification_Architecture",
@@ -328,7 +331,7 @@
         "KAFIL_KNW_01_Requirements",
         "VerificationCases library"
       ],
-      "purpose": "Five grouped verification cases allocating all twelve KNW-01 requirements to the 20-case NOT_RUN verification matrix."
+      "purpose": "Five grouped verification cases allocating all sixteen KNW-01 requirements to the 28-case NOT_RUN verification matrix."
     },
     {
       "package": "KAFIL_KNW_Method_Governance_Contracts",
@@ -356,23 +359,23 @@
     }
   ],
   "notes": [
-    "Package dependencies are intended load order; validate exact name resolution with the selected SysML v2 parser.",
+    "Package dependencies are intended load order; all 39 manifest packages parsed and resolved with the pinned 2026-10 SysML v2 pilot kernel (0.64.0) on the recorded validation commit. Re-run parser CI on every model change.",
     "The VerificationCases library package is an OMG SysML standard library dependency and is not copied into this repository.",
     "Source-derived and engineering-derived model elements are distinguished in comments, source register, and requirements IDs.",
     "Candidate DDD contexts and candidate services remain proposed; this manifest does not approve their deployment.",
-    "KAFIL_System_Decomposition is a proposed structural candidate package; its system boundaries and allocations require System Owner review. The manifest remains NOT_PARSER_VALIDATED.",
-    "KAFIL_Source_Acquisition_Architecture is a proposed logical component package; component boundaries and interface semantics require design review. Manifest remains NOT_PARSER_VALIDATED.",
-    "KAFIL_Edge_Technology_Architecture is a candidate technology reference; no device/OS/runtime/store/broker/model engine/network/key product is selected. Manifest remains NOT_PARSER_VALIDATED.",
-    "KAFIL_L1_Guarded_Module_Designs records proposed module structure only; all four drafts remain unaccepted and unimplemented. SysML parser validation remains NOT_PARSER_VALIDATED.",
-    "KAFIL_Common_Data_Fabric_Architecture defines a proposed F0 internal logical decomposition; F0 source variants remain partially unresolved, ESV ownership is pending ADR-003, and SysML parser validation remains NOT_PARSER_VALIDATED.",
-    "KAFIL_L2_Guarded_Module_Designs records proposed module structures only; seven L2 module sheets are drafts, not accepted or implemented. SysML parser validation remains NOT_PARSER_VALIDATED.",
+    "KAFIL_System_Decomposition is a proposed structural candidate package; its system boundaries and allocations require System Owner review. The pinned SysML v2 pilot parser passed 39/39 packages; engineering acceptance remains pending.",
+    "KAFIL_Source_Acquisition_Architecture is a proposed logical component package; component boundaries and interface semantics require design review. The pinned SysML v2 pilot parser passed 39/39 packages; engineering acceptance remains pending.",
+    "KAFIL_Edge_Technology_Architecture is a candidate technology reference; no device/OS/runtime/store/broker/model engine/network/key product is selected. The pinned SysML v2 pilot parser passed 39/39 packages; engineering acceptance remains pending.",
+    "KAFIL_L1_Guarded_Module_Designs records proposed module structure only; all four drafts remain unaccepted and unimplemented. SysML v2 pilot parsing passed 39/39 packages; semantic engineering review remains pending.",
+    "KAFIL_Common_Data_Fabric_Architecture defines a proposed F0 internal logical decomposition; F0 source variants remain partially unresolved, ESV ownership is pending ADR-003, and SysML v2 pilot parsing passed 39/39 packages; semantic engineering review remains pending.",
+    "KAFIL_L2_Guarded_Module_Designs records proposed module structures only; seven L2 module sheets are drafts, not accepted or implemented. SysML v2 pilot parsing passed 39/39 packages; semantic engineering review remains pending.",
     "KAFIL_Identity_Trust_Architecture and KAFIL_Governance_Privacy_Assurance_Architecture are proposed logical structures for SYS-PLT-002/003. Identity provider, token/session service, SPIFFE issuer implementation, PDP engine, PKI/HSM and policy registry products remain unselected; no owner or operational authority is created by the model.",
     "Identity/gov schemas and SysML contracts are engineering-derived proposed contracts. They remain subject to policy-owner acceptance, interface compatibility review, test evidence and parser validation.",
     "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation.",
     "KAFIL_L2_Service_Realization refines candidate BC-FUS service composition; source contracts, event channels and service approval remain pending.",
     "KAFIL_SYS_DOM_003_knowledge_analysis and KNW-01 design packages are proposed; detailed source I/O for M3-J was not recovered and is marked engineering-derived.",
-    "KAFIL_KNW_01_Requirements and KAFIL_KNW_01_Verification_Architecture are engineering-derived model packages; requirements are proposed and all verification cases remain NOT_RUN.",
-    "KNW-01 requirement and verification packages were added; requirements are proposed and verification remains NOT_RUN.",
+    "KAFIL_KNW_01_Requirements and KAFIL_KNW_01_Verification_Architecture are engineering-derived model packages; all 16 requirements remain proposed and all 28 verification cases remain NOT_RUN. The package parser pass is recorded separately.",
+    "KNW-01 has 16 proposed derived requirements and 28 verification cases; all verification cases remain NOT_RUN.",
     "KNW method governance contracts and lifecycle state machines are proposed; no method/model profile is approved and no method worker is implemented."
   ],
   "toolchainCandidate": {
@@ -380,7 +383,30 @@
     "release": "2026-10",
     "eclipseIntegration": "0.64.0",
     "eclipseBaseline": "2025-12",
-    "status": "CANDIDATE_NOT_INSTALLED_OR_EXECUTED",
+    "status": "PINNED_HEADLESS_CI_KERNEL_EXECUTED; ECLIPSE_IDE_INTEGRATION_NOT_INSTALLED",
     "installationGuide": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/master/INSTALL.md"
+  },
+  "parserValidationEvidence": {
+    "status": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
+    "branch": "work/arch-016-context-dependency-integrity",
+    "branchHeadSha": "398ea205e7fe57b362bd62795846f45088f7558f",
+    "validationCommitSha": "57195014446047ace2ca82d3b54190820d69e27f",
+    "manifestVersion": "0.5.7",
+    "packageCount": 39,
+    "parsedPackages": 39,
+    "failedPackages": 0,
+    "workflowRunId": "52405975463",
+    "workflowRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52405975463",
+    "artifactId": "18094594419",
+    "artifactName": "sysml-v2-parser-report-57195014446047ace2ca82d3b54190820d69e27f.zip",
+    "artifactSha256": "cb58c9e91066767eaa577a52a3abb3728a65c0280f157c14a2e6a5b13275a4d8",
+    "pilotImplementationCommit": "82d26f18a72569263f1971e1156c0f5f100e0b05",
+    "kernelVersion": "0.64.0",
+    "javaVersion": "21",
+    "engineeringAcceptanceStatus": "NOT_ACCEPTED_PENDING_SEMANTIC_ENGINEERING_REVIEW",
+    "limitations": [
+      "This is a successful parse and package/type-resolution run using the pinned OMG SysML v2 pilot implementation, not a formal OMG conformance certification.",
+      "Parser success does not prove architecture correctness, requirement satisfaction, verification completion, stakeholder acceptance or deployment readiness."
+    ]
   }
 }
