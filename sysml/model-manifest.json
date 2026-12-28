@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -206,9 +206,8 @@
       "package": "KAFIL_Identity_Trust_Architecture",
       "path": "sysml/02-structure/07_Identity_Trust_Architecture.sysml",
       "dependsOn": [
-        "KAFIL_Core",
         "KAFIL_System_Decomposition",
-        "KAFIL_Candidate_Service_Architecture"
+        "KAFIL_Identity_Governance_Contracts"
       ],
       "purpose": "Proposed SYS-PLT-002 human/workload/device identity, trust, assurance, ABAC context, PDP integration, credential lifecycle and revocation architecture; no technology selection."
     },
