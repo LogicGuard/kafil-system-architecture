@@ -410,3 +410,42 @@ def test_published_package_requires_named_consumer_scope() -> None:
         no_scope["X-KAFIL-Scopes"] = "analysis-package:read"
         denied = client.get(f"/v1/analysis-packages/{package_id}", headers=no_scope)
         assert denied.status_code == 403
+
+
+def test_only_case_owner_can_add_hypothesis_or_submit_for_review() -> None:
+    with client() as client:
+        case = create_case(client)
+        collaborator = {
+            "X-KAFIL-Principal": "analyst-03",
+            "X-KAFIL-Scopes": ANALYST["X-KAFIL-Scopes"],
+            "X-KAFIL-Purpose": PURPOSE,
+            "X-KAFIL-Authorization-Ref": "AUTH-KNW-COLLAB",
+        }
+        hypothesis = client.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
+            json=HYPOTHESIS,
+            headers={**collaborator, "Idempotency-Key": "idem-nonowner-hypothesis"},
+        )
+        assert hypothesis.status_code == 403
+        submitted = client.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/submit-for-review",
+            headers={**collaborator, "Idempotency-Key": "idem-nonowner-submit"},
+        )
+        assert submitted.status_code == 403
+
+
+def test_evidence_retention_policy_must_match_case_contract() -> None:
+    with client() as client:
+        changed = {
+            **CASE,
+            "evidencePackageReferences": [
+                {**EVIDENCE, "retentionPolicyReference": "RET-OTHER"}
+            ],
+        }
+        response = client.post(
+            "/v1/analysis-cases",
+            json=changed,
+            headers={**ANALYST, "Idempotency-Key": "idem-retention-mismatch"},
+        )
+        assert response.status_code == 403
+
