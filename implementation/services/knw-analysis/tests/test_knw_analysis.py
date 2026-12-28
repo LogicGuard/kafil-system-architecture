@@ -89,8 +89,8 @@ def test_create_case_and_bind_immutable_evidence_references() -> None:
         body = response.json()
         assert body["state"] == "EVIDENCE_BOUND"
         assert body["aggregateVersion"] == 1
-        assert body["evidencePackageReferences"][0]["reference"] == EVIDENCE["evidencePackageReference"]
-        assert body["evidencePackageReferences"][0]["version"] == 3
+        assert body["evidencePackageReferences"][0]["evidencePackageReference"] == EVIDENCE["evidencePackageReference"]
+        assert body["evidencePackageReferences"][0]["packageVersion"] == 3
         assert body["evidencePackageReferences"][0]["verificationStatus"] == "VERIFIED_BY_CONFIGURED_ADAPTER"
 
 
