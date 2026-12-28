@@ -63,3 +63,15 @@ The repository separately preserves **133 source diagram specifications across 1
 ## Related controlled baseline
 
 See `docs/00-governance/06-controlled-architecture-baseline.md` for the frozen decisions, current design maturity, explicit design gaps and next system/module/Edge technology design sequence.
+
+## KNW-01 engineering views
+
+| ID | View | Purpose |
+|---|---|---|
+| 43 | [KNW-01 component architecture](43_knw01-component-architecture.mmd) | L7 review, KNW-01 services and F0 authorities |
+| 44 | [KNW method lifecycle](44_knw-method-lifecycle.mmd) | Method profile approval, suspension, revocation and retirement |
+| 45 | [KNW data lineage](45_knw-data-lineage.mmd) | Evidence-to-analysis lineage and human publication |
+| 46 | [KNW causal validity gates](46_knw-causal-validity-gates.mmd) | Dataset readiness, model/method approval and identification gates |
+| 47 | [KNW trust boundaries](47_knw-trust-boundaries.mmd) | Untrusted content, identity, policy, evidence and reviewer boundaries |
+
+These views describe proposed logical architecture. They are not proof of deployed services, approved methods or verified model performance.
