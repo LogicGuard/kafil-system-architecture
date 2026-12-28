@@ -164,6 +164,12 @@ class OutboxEventRow(Base):
     payload_json: Mapped[str] = mapped_column(Text, nullable=False)
     correlation_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    dispatch_status: Mapped[str] = mapped_column(String(32), nullable=False, default="PENDING")
+    dispatch_attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    next_attempt_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    lease_owner: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    last_dispatch_error: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class IdempotencyRow(Base):
