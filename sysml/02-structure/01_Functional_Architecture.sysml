@@ -334,30 +334,30 @@ package KAFIL_Functional_Architecture {
         part f0 : F0_Common_Data_Fabric;
 
         // Principal information progression; contracts govern actual exchanges.
-        connection flow_l1_l2 : InformationProgression { connect self.l1 to self.l2; }
-        connection flow_l2_l3 : InformationProgression { connect self.l2 to self.l3; }
-        connection flow_l3_l4 : InformationProgression { connect self.l3 to self.l4; }
-        connection flow_l4_l5 : InformationProgression { connect self.l4 to self.l5; }
-        connection flow_l5_l6 : InformationProgression { connect self.l5 to self.l6; }
-        connection flow_l6_l7 : InformationProgression { connect self.l6 to self.l7; }
+        connection flow_l1_l2 : InformationProgression { connect source references self.l1 to target references self.l2; }
+        connection flow_l2_l3 : InformationProgression { connect source references self.l2 to target references self.l3; }
+        connection flow_l3_l4 : InformationProgression { connect source references self.l3 to target references self.l4; }
+        connection flow_l4_l5 : InformationProgression { connect source references self.l4 to target references self.l5; }
+        connection flow_l5_l6 : InformationProgression { connect source references self.l5 to target references self.l6; }
+        connection flow_l6_l7 : InformationProgression { connect source references self.l6 to target references self.l7; }
 
         // L7 feedback/control path means governed workflow requests and status,
         // never unrestricted low-level or autonomous execution authority.
-        connection feedback_l7_l1 : GovernedCommandFeedback { connect self.l7 to self.l1; }
-        connection feedback_l7_l2 : GovernedCommandFeedback { connect self.l7 to self.l2; }
-        connection feedback_l7_l3 : GovernedCommandFeedback { connect self.l7 to self.l3; }
-        connection feedback_l7_l4 : GovernedCommandFeedback { connect self.l7 to self.l4; }
-        connection feedback_l7_l5 : GovernedCommandFeedback { connect self.l7 to self.l5; }
-        connection feedback_l7_l6 : GovernedCommandFeedback { connect self.l7 to self.l6; }
+        connection feedback_l7_l1 : GovernedCommandFeedback { connect authority references self.l7 to recipient references self.l1; }
+        connection feedback_l7_l2 : GovernedCommandFeedback { connect authority references self.l7 to recipient references self.l2; }
+        connection feedback_l7_l3 : GovernedCommandFeedback { connect authority references self.l7 to recipient references self.l3; }
+        connection feedback_l7_l4 : GovernedCommandFeedback { connect authority references self.l7 to recipient references self.l4; }
+        connection feedback_l7_l5 : GovernedCommandFeedback { connect authority references self.l7 to recipient references self.l5; }
+        connection feedback_l7_l6 : GovernedCommandFeedback { connect authority references self.l7 to recipient references self.l6; }
 
         // F0 is horizontal and accessible to every functional layer.
-        connection fabric_l1 : CommonFabricAccess { connect self.l1 to self.f0; }
-        connection fabric_l2 : CommonFabricAccess { connect self.l2 to self.f0; }
-        connection fabric_l3 : CommonFabricAccess { connect self.l3 to self.f0; }
-        connection fabric_l4 : CommonFabricAccess { connect self.l4 to self.f0; }
-        connection fabric_l5 : CommonFabricAccess { connect self.l5 to self.f0; }
-        connection fabric_l6 : CommonFabricAccess { connect self.l6 to self.f0; }
-        connection fabric_l7 : CommonFabricAccess { connect self.l7 to self.f0; }
+        connection fabric_l1 : CommonFabricAccess { connect layer references self.l1 to fabric references self.f0; }
+        connection fabric_l2 : CommonFabricAccess { connect layer references self.l2 to fabric references self.f0; }
+        connection fabric_l3 : CommonFabricAccess { connect layer references self.l3 to fabric references self.f0; }
+        connection fabric_l4 : CommonFabricAccess { connect layer references self.l4 to fabric references self.f0; }
+        connection fabric_l5 : CommonFabricAccess { connect layer references self.l5 to fabric references self.f0; }
+        connection fabric_l6 : CommonFabricAccess { connect layer references self.l6 to fabric references self.f0; }
+        connection fabric_l7 : CommonFabricAccess { connect layer references self.l7 to fabric references self.f0; }
     }
 
     part kafil : KAFIL_Platform;
