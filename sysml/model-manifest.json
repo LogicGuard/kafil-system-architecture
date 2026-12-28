@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -329,6 +329,22 @@
         "VerificationCases library"
       ],
       "purpose": "Five grouped verification cases allocating all twelve KNW-01 requirements to the 20-case NOT_RUN verification matrix."
+    },
+    {
+      "package": "KAFIL_KNW_Method_Governance_Contracts",
+      "path": "sysml/05-interfaces/07_KNW_Method_Governance_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_KNW_Analysis_Contracts"
+      ],
+      "purpose": "Logical method profile, profile approval, dataset readiness, causal validation, counterfactual identification and method execution receipt contracts."
+    },
+    {
+      "package": "KAFIL_KNW_Method_Lifecycle_State_Machines",
+      "path": "sysml/06-behavior/05_KNW_Method_Lifecycle_State_Machines.sysml",
+      "dependsOn": [
+        "KAFIL_KNW_Method_Governance_Contracts"
+      ],
+      "purpose": "Proposed method profile approval/revocation lifecycle and method-run lifecycle with purpose, data readiness, method/model approvals, validation and human-review gates."
     }
   ],
   "notes": [
@@ -348,7 +364,8 @@
     "KAFIL_L2_Service_Realization refines candidate BC-FUS service composition; source contracts, event channels and service approval remain pending.",
     "KAFIL_SYS_DOM_003_knowledge_analysis and KNW-01 design packages are proposed; detailed source I/O for M3-J was not recovered and is marked engineering-derived.",
     "KAFIL_KNW_01_Requirements and KAFIL_KNW_01_Verification_Architecture are engineering-derived model packages; requirements are proposed and all verification cases remain NOT_RUN.",
-    "KNW-01 requirement and verification packages were added; requirements are proposed and verification remains NOT_RUN."
+    "KNW-01 requirement and verification packages were added; requirements are proposed and verification remains NOT_RUN.",
+    "KNW method governance contracts and lifecycle state machines are proposed; no method/model profile is approved and no method worker is implemented."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",
