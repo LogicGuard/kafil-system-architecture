@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: KAFIL Platform Logical API
-  version: 0.1.0
+  version: 0.2.0
   summary: Proposed logical API surface for governed KAFIL platform services.
   description: |
     Draft interface contract only. Paths and operations are proposed design artifacts,
@@ -24,6 +24,8 @@ tags:
   - name: Planning
   - name: Simulation
   - name: Operations
+  - name: IdentityTrust
+  - name: Governance
 paths:
   /v1/source-records:
     post:
@@ -847,6 +849,258 @@ paths:
       responses:
         '201':
           description: Deployment manifest registered for staged rollout.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+
+  /v1/identity/principals/{principalId}:
+    get:
+      tags: [IdentityTrust]
+      operationId: getPrincipalContext
+      summary: Retrieve a role-scoped principal context reference.
+      description: Returns minimal identity context only; it does not grant resource or data access.
+      parameters:
+        - name: principalId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Principal context.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/principal-context.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/authorization/decisions:
+    post:
+      tags: [IdentityTrust]
+      operationId: evaluateAuthorizationRequest
+      summary: Evaluate a typed zero-trust authorization request.
+      description: PDP request only. The PEP must enforce the decision and every obligation; unknown or unenforceable obligations result in DENY/HOLD.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/authorization-request.schema.json'
+      responses:
+        '200':
+          description: Authorization decision and obligations.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/authorization-decision.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+        '503':
+          description: PDP unavailable; protected operation must fail closed.
+  /v1/authorization/decisions/{decisionId}:
+    get:
+      tags: [IdentityTrust]
+      operationId: getAuthorizationDecision
+      summary: Retrieve a scoped authorization decision receipt.
+      parameters:
+        - name: decisionId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Authorization decision receipt.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/authorization-decision.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/governance/processing-purposes:
+    post:
+      tags: [Governance]
+      operationId: proposeProcessingPurpose
+      summary: Submit a processing-purpose proposal for accountable review.
+      description: Submission does not establish a legal basis or authorize processing. Approval remains a human governance decision.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/data-processing-purpose.schema.json'
+      responses:
+        '202':
+          description: Purpose proposal accepted for governance review.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/governance/processing-purposes/{purposeId}:
+    get:
+      tags: [Governance]
+      operationId: getProcessingPurpose
+      summary: Retrieve a governed processing-purpose reference.
+      parameters:
+        - name: purposeId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Purpose definition and lifecycle state.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/data-processing-purpose.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/governance/classification-markings:
+    post:
+      tags: [Governance]
+      operationId: registerClassificationMarking
+      summary: Submit a data classification and handling-mark proposal.
+      description: A payload-supplied label is not authority. Unknown or conflicting classifications cause HOLD/DENY pending review.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/data-classification-marking.schema.json'
+      responses:
+        '202':
+          description: Classification marking submitted for review.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/governance/approvals:
+    post:
+      tags: [Governance]
+      operationId: registerGovernanceApproval
+      summary: Record an approval bound to an exact governed object version and digest.
+      description: Self-approval and separation-of-duties violations are rejected; signer authority is distinct from approval.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/governance-approval.schema.json'
+      responses:
+        '201':
+          description: Approval record registered.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/governance/policy-bundle-release-requests:
+    post:
+      tags: [Governance]
+      operationId: submitPolicyBundleReleaseRequest
+      summary: Submit a policy-bundle release request for review and signing.
+      description: The caller cannot publish or sign a bundle. GOV-C10 compiles and publishes only after required human approvals and signer checks.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/policy-bundle-release-request.schema.json'
+      responses:
+        '202':
+          description: Release request accepted for owner/privacy/security review.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailure'
+  /v1/governance/policy-bundles/{bundleId}:
+    get:
+      tags: [Governance]
+      operationId: getPolicyBundleManifest
+      summary: Retrieve an immutable policy bundle manifest and validity state.
+      parameters:
+        - name: bundleId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Signed policy bundle manifest reference.
+          content:
+            application/json:
+              schema:
+                $ref: '../json-schema/policy-bundle-manifest.schema.json'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/governance/retention-decisions:
+    post:
+      tags: [Governance]
+      operationId: registerRetentionDecision
+      summary: Record a governed retention, disposition or legal-hold decision.
+      description: An active legal hold blocks destructive disposition; legal hold does not grant read or export permission.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../json-schema/retention-decision.schema.json'
+      responses:
+        '201':
+          description: Retention decision registered.
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
