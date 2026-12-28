@@ -308,6 +308,12 @@ def test_published_package_matches_json_schema() -> None:
         schema = json.loads((root / "interfaces/json-schema/knw-analysis-package.schema.json").read_text())
         Draft202012Validator.check_schema(schema)
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(package)
+        event_schema = json.loads((root / "interfaces/json-schema/knw-analysis-event.schema.json").read_text())
+        Draft202012Validator.check_schema(event_schema)
+        with c.app.state.session_factory() as session:
+            event_row = session.execute(select(OutboxEventRow)).scalar_one()
+            event_payload = json.loads(event_row.payload_json)
+        Draft202012Validator(event_schema, format_checker=FormatChecker()).validate(event_payload)
 
 
 def test_published_package_is_not_visible_outside_approved_purpose() -> None:
