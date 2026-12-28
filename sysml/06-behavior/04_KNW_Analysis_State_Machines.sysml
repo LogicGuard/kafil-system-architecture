@@ -1,4 +1,5 @@
 package KAFIL_KNW_Analysis_State_Machines {
+    public import ScalarValues::*;
     public import KAFIL_KNW_Analysis_Contracts::*;
 
     item def AnalysisCaseCreated;
@@ -30,7 +31,7 @@ package KAFIL_KNW_Analysis_State_Machines {
 
         port analystAndReviewerPort;
 
-        entry;
+        first start then draft;
         then draft;
 
         state draft;
