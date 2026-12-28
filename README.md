@@ -203,3 +203,6 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - [ADR-018 — Bounded-Context Ownership and Dependency-Direction Integrity](architecture-decisions/ADR-018-context-ownership-and-dependency-direction.md): renumbered to avoid collision with the existing ADR-016 identity/policy separation decision.
 - [L2 Service Realization](docs/04-logical-architecture/11-l2-service-realization.md): detailed internal decomposition, aggregate invariants, lifecycle, failure modes, security, observability and verification for FUS-03..FUS-07.
 - [L2 Event Contract Candidates](interfaces/l2-event-contract-candidates.json): logical event contract set for TradeFlowReconciled, FusionResultPublished, GraphProjectionPublished and EvidencePackagePublished; no broker channels are provisioned.
+
+- [SysML v2 L2 Service Realization](sysml/04-application/02_L2_Service_Realization.sysml): candidate service composition for FUS-03..FUS-07 using existing module designs; three asynchronous evidence exchanges into FUS-05.
+- [L2 Domain Event JSON Schema](interfaces/json-schema/l2-domain-event.schema.json): common governed event envelope and four event-specific payload contracts.
