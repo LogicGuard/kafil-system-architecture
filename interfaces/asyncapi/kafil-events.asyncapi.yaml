@@ -258,6 +258,36 @@ operations:
 
 components:
   messages:
+    PolicyBundlePublished:
+      name: PolicyBundlePublished
+      title: A centrally reviewed, signed and versioned governance policy bundle was published.
+      summary: Candidate system-level event produced by SYS-PLT-003 GOV-C10; consumers verify signature, digest, scope, validity and revocation before activation.
+      contentType: application/json
+      payload:
+        $ref: '../json-schema/event-envelope.schema.json'
+      examples:
+        - name: SignedBundleReferenceOnly
+          payload:
+            eventId: evt-policy-bundle-example
+            eventType: PolicyBundlePublished
+            schemaVersion: 1.0.0
+            producerContext: SYS-PLT-003
+            correlationId: corr-policy-release
+            occurredAt: '2026-12-29T00:00:00Z'
+            publishedAt: '2026-12-29T00:00:01Z'
+            classification: CONFIDENTIAL
+            purpose: governance-policy-distribution
+            payload:
+              bundleId: bundle-example
+              version: 1.0.0
+              contentDigest: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+              artifactReference: urn:kafil:policy-bundle:bundle-example:1.0.0
+              signerKeyReference: urn:kafil:key-handle:policy-signer
+              signatureReference: urn:kafil:signature:policy-bundle-example
+              approvalReferences: [approval-1, approval-2]
+              validFrom: '2026-12-29T00:00:00Z'
+              expiresAt: '2027-01-29T00:00:00Z'
+              revocationStatus: ACTIVE
     SourceRecordRegistered:
       name: SourceRecordRegistered
       title: Authorized source record registered.
