@@ -113,7 +113,7 @@ Phase 3:
 - JSON Schema checks: enabled.
 - OpenAPI/AsyncAPI YAML parsing and structural checks: enabled.
 - Dedicated OpenAPI/AsyncAPI conformance validators: not configured.
-- SysML v2 parser: **PASSED** for 39/39 manifest packages on validation commit `57195014446047ace2ca82d3b54190820d69e27f`; workflow run `52405975463`. This is a pilot parse/load result, not formal OMG conformance certification.
+- SysML v2 parser: **PASSED** for 39/39 manifest v0.5.8 packages on PR head `1b73fb8c21353b2471e73bcbc2f69942a759aba5`; parser report commit `f5ff4e1a9521486d144c3355df44f597db46295b`; workflow run `52406553467`; artifact `18096587894`. This is a pilot parse/load result, not formal OMG conformance certification.
 - SysML semantic engineering review: **IN PROGRESS**.
 - Requirement verification execution: **NOT RUN**.
 
@@ -124,8 +124,8 @@ The model manifest records `PARSER_PASSED_NOT_ENGINEERING_ACCEPTED` with the exa
 
 - Result: `PARSER_PASSED_NOT_ENGINEERING_ACCEPTED`.
 - Manifest v0.5.7: 39 packages loaded and resolved; 39 parsed; 0 failed.
-- PR head: `398ea205e7fe57b362bd62795846f45088f7558f`; parser validation commit: `57195014446047ace2ca82d3b54190820d69e27f`.
-- Workflow: https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52405975463
+- PR head: `1b73fb8c21353b2471e73bcbc2f69942a759aba5`; parser validation commit: `f5ff4e1a9521486d144c3355df44f597db46295b`.
+- Workflow: https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52406553467
 - Kernel: Jupyter SysML 0.64.0 from official 2026-10 pilot implementation; JDK 21. Kernel archive SHA-256 remains pinned in `.github/workflows/sysml-v2-parser-validation.yml`.
 - Artifact: `sysml-v2-parser-report-57195014446047ace2ca82d3b54190820d69e27f.zip`, artifact ID `18094594419`.
 - This confirms syntax parsing and package/type resolution only. It does not establish formal OMG conformance, semantic design correctness, requirement satisfaction or stakeholder approval.
