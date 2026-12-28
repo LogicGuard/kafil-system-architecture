@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:data-classification-marking:1.0.0",
+  "title": "KAFIL Multi-dimensional Data Classification and Handling Marking",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "markingId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxonomyVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "appliesToType": {
+      "enum": [
+        "DATA_PRODUCT",
+        "OBJECT",
+        "RELATIONSHIP",
+        "PROPERTY",
+        "EVENT",
+        "MODEL",
+        "EXPORT",
+        "EDGE_REPLICA"
+      ]
+    },
+    "appliesToReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sensitivityTier": {
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "RESTRICTED",
+        "UNKNOWN"
+      ]
+    },
+    "personalDataMarker": {
+      "enum": [
+        "NOT_ASSESSED",
+        "NO_PERSONAL_DATA",
+        "PERSONAL_DATA",
+        "SPECIAL_CATEGORY_REVIEW_REQUIRED",
+        "PSEUDONYMISED"
+      ]
+    },
+    "commercialMarkers": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "NONE",
+          "COMMERCIAL_SENSITIVE",
+          "TRADE_SECRET_REVIEW"
+        ]
+      }
+    },
+    "securityMarkers": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "NONE",
+          "SECURITY_SENSITIVE",
+          "VULNERABILITY_DETAIL",
+          "CREDENTIAL_OR_SECRET"
+        ]
+      }
+    },
+    "sourceAndContractMarkers": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "LICENSE_RESTRICTED",
+          "CONTRACT_RESTRICTED",
+          "SOURCE_ATTRIBUTION_REQUIRED"
+        ]
+      }
+    },
+    "jurisdictionAndTransferMarkers": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "JURISDICTION_RESTRICTED",
+          "CROSS_BORDER_REVIEW_REQUIRED",
+          "EXPORT_CONTROL_REVIEW"
+        ]
+      }
+    },
+    "handlingConstraints": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "NO_EXPORT",
+          "NO_REPLAY",
+          "AGGREGATE_ONLY",
+          "FIELD_MASKING",
+          "MINIMUM_COHORT",
+          "HUMAN_REVIEW_REQUIRED"
+        ]
+      }
+    },
+    "purposeReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "retentionPolicyReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classificationStatus": {
+      "enum": [
+        "PROPOSED",
+        "REVIEWED",
+        "APPROVED",
+        "UNKNOWN",
+        "CONFLICTED"
+      ]
+    },
+    "reviewerReference": {
+      "type": "string"
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "enforcementDisposition": {
+      "enum": [
+        "ALLOW_WITH_OBLIGATIONS",
+        "HOLD",
+        "DENY"
+      ]
+    }
+  },
+  "required": [
+    "markingId",
+    "taxonomyVersion",
+    "appliesToType",
+    "appliesToReference",
+    "sensitivityTier",
+    "personalDataMarker",
+    "commercialMarkers",
+    "securityMarkers",
+    "sourceAndContractMarkers",
+    "jurisdictionAndTransferMarkers",
+    "handlingConstraints",
+    "purposeReferences",
+    "retentionPolicyReference",
+    "sourceReference",
+    "classificationStatus",
+    "validFrom",
+    "enforcementDisposition"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sensitivityTier": {
+            "const": "UNKNOWN"
+          }
+        },
+        "required": [
+          "sensitivityTier"
+        ]
+      },
+      "then": {
+        "properties": {
+          "enforcementDisposition": {
+            "enum": [
+              "HOLD",
+              "DENY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "classificationStatus": {
+            "enum": [
+              "UNKNOWN",
+              "CONFLICTED"
+            ]
+          }
+        },
+        "required": [
+          "classificationStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "enforcementDisposition": {
+            "enum": [
+              "HOLD",
+              "DENY"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
