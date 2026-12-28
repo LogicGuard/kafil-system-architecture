@@ -39,16 +39,16 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - The first detailed logical system definition, SYS-DOM-001 Source Acquisition & Registration, is drafted with 11 logical components, 12 interface records, connector/job state models and failure handling.
 - This definition remains PROPOSED; module-internal designs, technology choices and service deployment boundaries remain open.
 - A proposed 3-partition decomposition has been recorded: Domain Capability, Platform Foundation and Federated Edge.
-- 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units.
+- 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units. SYS-PLT-001/002/003 now have proposed internal system definitions with 6/10/10 components and 12/12/12 logical interfaces respectively; all remain unaccepted and technology-unselected.
 - All 69 source modules have a provisional primary system traceability link. Four guarded L1 modules (M1-E, M1-F, M1-G and M1-I) have proposed internal-design drafts; the other 65 remain NOT_DESIGNED.
 - A dedicated module internal-design register, four L1 and seven L2 design sheets and diagrams, two SysML module-structure packages, system interface register and controlled design templates are available.
-- The system-level logical interface register contains 10 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
+- The system-level logical interface register contains 13 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
 
 ### Application, domain and data architecture
 - 38 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
 - Eight F0 cross-cutting service candidates are tracked separately. F0 now has a proposed six-component internal architecture, 12 logical interface classes and a source-to-canonical crosswalk preserving the 2 / 7 / 8 source variants; no F0 technology or service deployment boundary is selected.
 - 15 legacy context-level aggregate roots are preserved, with three separate cross-cutting governance candidates and one read-only ESV data product.
-- A separate 38-service ownership reconciliation classifies 16 aggregate-root candidates, 13 read-model/data-product reviews, eight restricted source-trace placeholders and one central PolicyBundle ownership conflict; none is approved merely by appearing in a candidate profile.
+- A separate 38-service ownership reconciliation classifies 16 aggregate-root candidates, 14 read-model/data-product reviews, eight restricted source-trace placeholders and zero service-level ownership conflicts; PolicyBundle is a SYS-PLT-003 governance product; none is approved merely by appearing in a candidate profile.
 - Candidate operating profiles define service-level ownership, logical events and dependencies; organizational owner, persistence, criticality and SLO remain TBD.
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
@@ -79,13 +79,13 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 22 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
+- 24 SysML packages registered in `sysml/model-manifest.json`; System Decomposition is the latest proposed package and remains NOT_PARSER_VALIDATED.
 - 37 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
 
 ### Architecture governance
-- Architecture issue register currently tracks 55 open issues.
+- Architecture issue register currently tracks 57 open issues.
 - ADR-006 through ADR-009 define proposed Edge decisions; they are not yet approved by the System Owner.
 - No production service, Edge site, hardware platform or numerical performance target is claimed as implemented or verified.
 
@@ -183,3 +183,9 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - [ADR-014 — DEC service boundary split and advisory evaluation](architecture-decisions/ADR-014-dec-option-evaluation.md)
 
 - [ADR-015 — Human-governed and defensive exercise service boundaries](architecture-decisions/ADR-015-ops-exercise-services.md)
+
+
+### New platform foundation definitions
+- [SYS-PLT-002 — Identity, Access & Trust](docs/04-logical-architecture/systems/SYS-PLT-002-identity-access-trust.md): 10 logical components and 12 interface classes; OIDC federation, workload identity, ABAC/PDP and revocation are candidate patterns, not selected products.
+- [SYS-PLT-003 — Governance, Privacy & Assurance](docs/04-logical-architecture/systems/SYS-PLT-003-governance-privacy-assurance.md): 10 logical components and 12 interface classes; policy authority, purpose/classification, privacy, retention/legal hold and assurance lifecycle.
+- [Implementation Gate Semantics](docs/00-governance/06-implementation-gate-semantics.md): typed module/service gate combination and no-weakening rule.
