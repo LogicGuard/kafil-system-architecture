@@ -1,0 +1,332 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+from jsonschema import Draft202012Validator, FormatChecker
+from sqlalchemy import select
+
+from app.main import AnalysisPackageRow, OutboxEventRow, create_app
+
+
+PURPOSE = "aggregate-resilience-analysis"
+ANALYST = {
+    "X-KAFIL-Principal": "analyst-01",
+    "X-KAFIL-Scopes": "analysis-case:write analysis-case:read hypothesis:write analysis-case:submit method-run:request",
+    "X-KAFIL-Purpose": PURPOSE,
+    "X-KAFIL-Authorization-Ref": "AUTH-KNW-001",
+}
+REVIEWER = {
+    "X-KAFIL-Principal": "reviewer-02",
+    "X-KAFIL-Scopes": "analysis-case:read analysis-case:review analysis-package:read",
+    "X-KAFIL-Purpose": PURPOSE,
+    "X-KAFIL-Authorization-Ref": "AUTH-KNW-REVIEW-001",
+}
+EVIDENCE = {
+    "evidencePackageReference": "FUS5:PACKAGE-0001",
+    "packageVersion": 3,
+    "manifestDigest": "sha256:example-manifest-digest",
+    "integrityReceiptReference": "FUS5:INTEGRITY-RECEIPT-001",
+    "purposeId": PURPOSE,
+    "classification": "INTERNAL",
+    "retentionPolicyReference": "RET-KNW-001",
+}
+CASE = {
+    "declaredPurpose": PURPOSE,
+    "scope": "infrastructure_resilience",
+    "outcomeDefinition": "Aggregate service continuity indicator",
+    "analysisHorizon": "2026-Q4",
+    "evidencePackageReferences": [EVIDENCE],
+    "requestedMethods": ["ABDUCTIVE_HYPOTHESIS", "CAUSAL_DISCOVERY"],
+    "classification": "INTERNAL",
+    "purposeAuthorizationReference": "AUTH-KNW-001",
+    "retentionPolicyReference": "RET-KNW-001",
+}
+HYPOTHESIS = {
+    "hypothesisId": "HYP-0001",
+    "statement": "A change in the aggregate reporting period is associated with a change in the continuity indicator.",
+    "falsifiableImplication": "The relationship is absent in a time-matched comparison dataset.",
+    "supportingEvidenceReferences": ["FUS5:PACKAGE-0001@3"],
+    "contradictingEvidenceReferences": [],
+    "assumptions": ["The reporting-period definition is stable across observations."],
+    "alternativeExplanations": ["A change in reporting coverage may explain the observed association."],
+    "testability": "TESTABLE",
+    "evidenceCoverage": 0.8,
+    "confidenceDescription": "Analyst-authored preliminary assessment; not a calibrated probability.",
+    "uncertaintyDescription": "Coverage and confounding limitations remain.",
+    "methodVersion": "manual-review-draft-1.0",
+}
+
+
+def client(verifier=None) -> TestClient:
+    app = create_app(
+        "sqlite+pysqlite:///:memory:",
+        create_schema=True,
+        evidence_verifier=verifier or (lambda _reference: True),
+    )
+    return TestClient(app)
+
+
+def create_case(c: TestClient) -> dict:
+    response = c.post(
+        "/v1/analysis-cases",
+        json=CASE,
+        headers={**ANALYST, "Idempotency-Key": "idem-case-0001"},
+    )
+    assert response.status_code == 201
+    return response.json()
+
+
+def test_create_case_and_bind_immutable_evidence_references() -> None:
+    with client() as c:
+        response = c.post(
+            "/v1/analysis-cases",
+            json=CASE,
+            headers={**ANALYST, "Idempotency-Key": "idem-case-create-01"},
+        )
+        assert response.status_code == 201
+        body = response.json()
+        assert body["state"] == "EVIDENCE_BOUND"
+        assert body["aggregateVersion"] == 1
+        assert body["evidencePackageReferences"][0]["reference"] == EVIDENCE["evidencePackageReference"]
+        assert body["evidencePackageReferences"][0]["version"] == 3
+        assert body["evidencePackageReferences"][0]["verificationStatus"] == "VERIFIED_BY_CONFIGURED_ADAPTER"
+
+
+def test_create_case_fails_closed_when_fus05_verifier_is_missing() -> None:
+    with client(verifier=lambda _reference: False) as c:
+        response = c.post(
+            "/v1/analysis-cases",
+            json=CASE,
+            headers={**ANALYST, "Idempotency-Key": "idem-case-hold-01"},
+        )
+        assert response.status_code == 202
+        assert response.json()["state"] == "HOLD"
+        assert response.json()["evidencePackageReferences"][0]["verificationStatus"] == "PENDING_VERIFICATION"
+
+
+def test_create_case_requires_trusted_gateway_context_contract() -> None:
+    with client() as c:
+        response = c.post(
+            "/v1/analysis-cases",
+            json=CASE,
+            headers={"Idempotency-Key": "idem-case-noauth"},
+        )
+        assert response.status_code == 401
+
+
+def test_create_case_rejects_purpose_and_classification_mismatch() -> None:
+    with client() as c:
+        changed = {**CASE, "declaredPurpose": "different-purpose"}
+        response = c.post(
+            "/v1/analysis-cases",
+            json=changed,
+            headers={**ANALYST, "Idempotency-Key": "idem-case-purpose"},
+        )
+        assert response.status_code == 403
+
+        changed = {**CASE, "evidencePackageReferences": [{**EVIDENCE, "classification": "RESTRICTED"}]}
+        response = c.post(
+            "/v1/analysis-cases",
+            json=changed,
+            headers={**ANALYST, "Idempotency-Key": "idem-case-class"},
+        )
+        assert response.status_code == 403
+
+
+def test_case_creation_idempotency_replays_original_case() -> None:
+    with client() as c:
+        headers = {**ANALYST, "Idempotency-Key": "idem-case-replay-001"}
+        first = c.post("/v1/analysis-cases", json=CASE, headers=headers)
+        replay = c.post("/v1/analysis-cases", json=CASE, headers=headers)
+        assert first.status_code == 201
+        assert replay.status_code == 200
+        assert replay.json()["analysisCaseId"] == first.json()["analysisCaseId"]
+
+
+def test_hypothesis_requires_case_bound_evidence_references() -> None:
+    with client() as c:
+        case = create_case(c)
+        bad = {**HYPOTHESIS, "supportingEvidenceReferences": ["OTHER-PACKAGE@1"]}
+        response = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
+            json=bad,
+            headers={**ANALYST, "Idempotency-Key": "idem-hypothesis-bad"},
+        )
+        assert response.status_code == 422
+
+
+def test_hypothesis_candidate_preserves_support_and_contradiction_fields() -> None:
+    with client() as c:
+        case = create_case(c)
+        payload = {**HYPOTHESIS, "contradictingEvidenceReferences": ["FUS5:PACKAGE-0001@3"]}
+        response = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
+            json=payload,
+            headers={**ANALYST, "Idempotency-Key": "idem-hypothesis-good"},
+        )
+        assert response.status_code == 201
+        assert response.json()["reviewState"] == "PENDING_REVIEW"
+        fetched = c.get(f"/v1/analysis-cases/{case['analysisCaseId']}", headers=ANALYST)
+        assert fetched.status_code == 200
+        assert fetched.json()["aggregateVersion"] == 2
+
+
+def test_method_run_request_is_recorded_but_never_executed_by_prototype() -> None:
+    with client() as c:
+        case = create_case(c)
+        request = {
+            "methodType": "CAUSAL_DISCOVERY",
+            "methodProfileReference": "METHOD-PC-FCI-DRAFT-01",
+            "modelVersionReference": "MODEL-REF-01",
+            "modelApprovalReference": "SYS-PLT-004-APPROVAL-REF-TBD",
+            "requestPayload": {"datasetReference": "aggregate-dataset@1", "question": "test"},
+        }
+        response = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/method-runs",
+            json=request,
+            headers={**ANALYST, "Idempotency-Key": "idem-method-run-01"},
+        )
+        assert response.status_code == 202
+        assert response.json()["executionStatus"] == "RECORDED_NOT_EXECUTED_WORKER_AND_SYS_PLT_004_VERIFIER_PENDING"
+
+
+def test_review_publication_requires_separate_human_authority_and_exact_version() -> None:
+    with client() as c:
+        case = create_case(c)
+        candidate = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
+            json=HYPOTHESIS,
+            headers={**ANALYST, "Idempotency-Key": "idem-hypothesis-review"},
+        )
+        assert candidate.status_code == 201
+        submitted = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/submit-for-review",
+            headers={**ANALYST, "Idempotency-Key": "idem-submit-review-01"},
+        )
+        assert submitted.status_code == 202
+        current_version = submitted.json()["aggregateVersion"]
+        review = {
+            "reviewedAggregateVersion": current_version,
+            "decision": "ACCEPT_FOR_PUBLICATION",
+            "rationale": "Evidence references, testability and limitations reviewed.",
+            "approvedPurpose": PURPOSE,
+            "approvedConsumerScopes": ["ENTERPRISE_REVIEW"],
+            "reviewerIdentityReference": "reviewer-02",
+        }
+        same_author = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/review-decisions",
+            json={**review, "reviewerIdentityReference": "analyst-01"},
+            headers={**ANALYST, "Idempotency-Key": "idem-review-author"},
+        )
+        assert same_author.status_code == 403
+
+        stale = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/review-decisions",
+            json={**review, "reviewedAggregateVersion": current_version - 1},
+            headers={**REVIEWER, "Idempotency-Key": "idem-review-stale"},
+        )
+        assert stale.status_code == 409
+
+        accepted = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/review-decisions",
+            json=review,
+            headers={**REVIEWER, "Idempotency-Key": "idem-review-accepted-01", "X-Correlation-ID": "corr-knw-001"},
+        )
+        assert accepted.status_code == 202
+        assert accepted.json()["state"] == "PUBLISHED"
+        package_id = accepted.json()["analysisPackageId"]
+        assert package_id
+
+        package_response = c.get(f"/v1/analysis-packages/{package_id}", headers=REVIEWER)
+        assert package_response.status_code == 200
+        package = package_response.json()
+        assert package["reviewState"] == "ACCEPTED_FOR_ANALYTICAL_USE"
+        assert package["reviewDecisionReference"] == accepted.json()["reviewDecisionReference"]
+        assert package["approvedConsumerScopes"] == ["ENTERPRISE_REVIEW"]
+        assert "does not execute LLM" in " ".join(package["limitations"])
+
+        from app.main import OutboxEventRow
+        with c.app.state.session_factory() as session:
+            events = session.execute(select(OutboxEventRow)).scalars().all()
+            assert len(events) == 1
+            assert events[0].event_type == "AnalysisPackagePublished"
+            event = json.loads(events[0].payload_json)
+            assert event["reviewDecisionReference"] == accepted.json()["reviewDecisionReference"]
+
+
+def test_rejected_review_does_not_publish_event() -> None:
+    with client() as c:
+        case = create_case(c)
+        c.post(f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
+               json=HYPOTHESIS, headers={**ANALYST, "Idempotency-Key": "idem-hypothesis-reject"})
+        submitted = c.post(f"/v1/analysis-cases/{case['analysisCaseId']}/submit-for-review",
+                           headers={**ANALYST, "Idempotency-Key": "idem-submit-reject"})
+        review = {
+            "reviewedAggregateVersion": submitted.json()["aggregateVersion"],
+            "decision": "REJECT",
+            "rationale": "Evidence coverage is insufficient for publication.",
+            "approvedPurpose": PURPOSE,
+            "approvedConsumerScopes": [],
+            "reviewerIdentityReference": "reviewer-02",
+        }
+        rejected = c.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/review-decisions",
+            json=review,
+            headers={**REVIEWER, "Idempotency-Key": "idem-review-reject"},
+        )
+        assert rejected.status_code == 202
+        assert rejected.json()["state"] == "REJECTED"
+        with c.app.state.session_factory() as session:
+            events = session.execute(select(OutboxEventRow)).scalars().all()
+            packages = session.execute(select(AnalysisPackageRow)).scalars().all()
+            assert events == []
+            assert packages == []
+
+
+def test_published_package_matches_json_schema() -> None:
+    with client() as c:
+        case = create_case(c)
+        c.post(f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
+               json=HYPOTHESIS, headers={**ANALYST, "Idempotency-Key": "idem-hyp-schema"})
+        submitted = c.post(f"/v1/analysis-cases/{case['analysisCaseId']}/submit-for-review",
+                           headers={**ANALYST, "Idempotency-Key": "idem-sub-schema"})
+        review = {
+            "reviewedAggregateVersion": submitted.json()["aggregateVersion"],
+            "decision": "ACCEPT_FOR_PUBLICATION",
+            "rationale": "Human review accepted the exact version.",
+            "approvedPurpose": PURPOSE,
+            "approvedConsumerScopes": ["ENTERPRISE_REVIEW"],
+            "reviewerIdentityReference": "reviewer-02",
+        }
+        accepted = c.post(f"/v1/analysis-cases/{case['analysisCaseId']}/review-decisions",
+                          json=review, headers={**REVIEWER, "Idempotency-Key": "idem-review-schema"})
+        package = c.get(f"/v1/analysis-packages/{accepted.json()['analysisPackageId']}",
+                        headers=REVIEWER).json()
+        root = Path(__file__).resolve().parents[4]
+        schema = json.loads((root / "interfaces/json-schema/knw-analysis-package.schema.json").read_text())
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(package)
+
+
+def test_published_package_is_not_visible_outside_approved_purpose() -> None:
+    with client() as c:
+        case = create_case(c)
+        c.post(f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
+               json=HYPOTHESIS, headers={**ANALYST, "Idempotency-Key": "idem-hyp-purpose"})
+        submitted = c.post(f"/v1/analysis-cases/{case['analysisCaseId']}/submit-for-review",
+                           headers={**ANALYST, "Idempotency-Key": "idem-sub-purpose"})
+        review = {
+            "reviewedAggregateVersion": submitted.json()["aggregateVersion"],
+            "decision": "ACCEPT_FOR_PUBLICATION",
+            "rationale": "Approved for enterprise review.",
+            "approvedPurpose": PURPOSE,
+            "approvedConsumerScopes": ["ENTERPRISE_REVIEW"],
+            "reviewerIdentityReference": "reviewer-02",
+        }
+        accepted = c.post(f"/v1/analysis-cases/{case['analysisCaseId']}/review-decisions",
+                          json=review, headers={**REVIEWER, "Idempotency-Key": "idem-review-purpose"})
+        other = {**REVIEWER, "X-KAFIL-Purpose": "other-purpose"}
+        denied = c.get(f"/v1/analysis-packages/{accepted.json()['analysisPackageId']}", headers=other)
+        assert denied.status_code == 403
