@@ -538,18 +538,16 @@
       "sourceModuleIds": [
         "M7-B"
       ],
-      "responsibility": "Evaluate signed, versioned access/workflow/compliance policies before protected state transitions. Policy authoring, amendment, publication and emergency override require an authorized human approval and separation of duties; the runtime fails closed and cannot self-authorize or mutate policy definitions.",
+      "responsibility": "Evaluate signed, centrally governed policy bundles for L7 workflow transitions. Return workflow-scoped policy decisions and enforce human-authorized state constraints; do not author, own, sign or revoke platform policy bundles or issue identity credentials.",
       "candidateOwnedData": [
-        "PolicyBundle",
-        "PolicyDecision",
-        "PolicyAudit"
+        "PolicyDecisionReceipt"
       ],
       "candidateEvents": [
         "PolicyDecisionRecorded"
       ],
       "deploymentProfile": "Highly available policy evaluation service; fail-closed for protected transitions",
       "implementationGate": "GUARDED_HUMAN_GOVERNED",
-      "implementationBoundary": "Human approval is mandatory for policy definition and publication; runtime evaluates only signed, versioned bundles; deny/hold remains the default on missing, stale or invalid policy; no policy decision grants human delegated authority.",
+      "implementationBoundary": "GUARDED_HUMAN_GOVERNED; L7 workflow decision evaluation only. Policy bundles are owned and published by SYS-PLT-003; identity/workload trust and central PDP are provided by SYS-PLT-002; F0-C06 applies relevant data/event/product decisions. OPS-02 cannot self-authorize, mutate policy definitions or replace human authority.",
       "persistenceTechnology": "NOT_SELECTED",
       "apiSchema": "NOT_DEFINED",
       "status": "CANDIDATE_NOT_APPROVED"
