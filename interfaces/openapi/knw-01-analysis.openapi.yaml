@@ -319,13 +319,17 @@ paths:
           schema: { type: string, minLength: 1 }
       responses:
         '200':
-          description: Package view; consumer purpose is checked independently.
+          description: >
+            Package view; purpose and at least one approved consumer scope are checked independently.
+            X-KAFIL-Scopes must include consumer-scope:<approvedConsumerScope> for this package.
           content:
             application/json:
               schema:
                 $ref: '../json-schema/knw-analysis-package.schema.json'
         '403':
-          description: Package is outside caller purpose.
+          description: >
+            Caller purpose mismatches or no approved consumer-scope:<scope> claim is present in
+            the verified gateway authorization context.
         '404':
           description: Package not found.
 components:
