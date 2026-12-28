@@ -236,7 +236,7 @@ paths:
                   description: Bounded parameter and reference object; raw evidence payloads are not accepted.
       responses:
         '202':
-          description: Request recorded, not executed.
+          description: Request recorded as non-executable; profile is unapproved, model approval unverified and dataset readiness reference unassessed.
         '403':
           description: Method was not declared in the AnalysisCase.
         '423':
