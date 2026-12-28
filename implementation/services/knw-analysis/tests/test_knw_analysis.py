@@ -19,7 +19,7 @@ ANALYST = {
 }
 REVIEWER = {
     "X-KAFIL-Principal": "reviewer-02",
-    "X-KAFIL-Scopes": "analysis-case:read analysis-case:review analysis-package:read",
+    "X-KAFIL-Scopes": "analysis-case:read analysis-case:review analysis-package:read consumer-scope:ENTERPRISE_REVIEW",
     "X-KAFIL-Purpose": PURPOSE,
     "X-KAFIL-Authorization-Ref": "AUTH-KNW-REVIEW-001",
 }
@@ -376,3 +376,37 @@ def test_owner_can_revalidate_held_case_after_fus05_verifier_is_available() -> N
             headers={**ANALYST, "Idempotency-Key": "idem-revalidate-hypothesis"},
         )
         assert hypothesis.status_code == 201
+
+
+def test_published_package_requires_named_consumer_scope() -> None:
+    with client() as client:
+        case = create_case(client)
+        candidate = client.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/hypotheses",
+            json=HYPOTHESIS,
+            headers={**ANALYST, "Idempotency-Key": "idem-hyp-scope-gate"},
+        )
+        assert candidate.status_code == 201
+        submitted = client.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/submit-for-review",
+            headers={**ANALYST, "Idempotency-Key": "idem-submit-scope-gate"},
+        )
+        review = {
+            "reviewedAggregateVersion": submitted.json()["aggregateVersion"],
+            "decision": "ACCEPT_FOR_PUBLICATION",
+            "rationale": "Approved for enterprise review only.",
+            "approvedPurpose": PURPOSE,
+            "approvedConsumerScopes": ["ENTERPRISE_REVIEW"],
+            "reviewerIdentityReference": "reviewer-02",
+        }
+        accepted = client.post(
+            f"/v1/analysis-cases/{case['analysisCaseId']}/review-decisions",
+            json=review,
+            headers={**REVIEWER, "Idempotency-Key": "idem-review-scope-gate"},
+        )
+        assert accepted.status_code == 202
+        package_id = accepted.json()["analysisPackageId"]
+        no_scope = dict(REVIEWER)
+        no_scope["X-KAFIL-Scopes"] = "analysis-package:read"
+        denied = client.get(f"/v1/analysis-packages/{package_id}", headers=no_scope)
+        assert denied.status_code == 403
