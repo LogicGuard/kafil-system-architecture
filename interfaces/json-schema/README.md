@@ -2,38 +2,64 @@
 
 Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and governance model.
 
-## Current schema set
+## Current schema set (54)
 
-The repository currently contains 54 JSON Schema Draft 2020-12 files. The count is enforced by `tooling/validate_baseline.py`; schema validity is structural only and does not establish semantic, legal or production approval.
+The repository contains 54 JSON Schema Draft 2020-12 files. The list below is generated from the current directory inventory and validated structurally by the static architecture baseline workflow.
 
-- `event-envelope.schema.json`
-- `source-record.schema.json`
-- `entity-record.schema.json`
-- `temporal-relation.schema.json`
-- `evidence-package.schema.json`
-- `analytical-claim.schema.json`
-- `hypothesis.schema.json`
-- `entity-state-snapshot.schema.json`
-- `decision-record.schema.json`
-- `scenario-set.schema.json`
-- `plan-alternative.schema.json`
-- `simulation-run.schema.json`
-- `simulation-result.schema.json`
 - `analysis-package.schema.json`
-- `decision-case.schema.json`
+- `analytical-claim.schema.json`
 - `approval-record.schema.json`
+- `audit-record.schema.json`
+- `authorization-decision.schema.json`
+- `authorization-request.schema.json`
+- `data-classification-marking.schema.json`
+- `data-processing-purpose.schema.json`
+- `decision-case.schema.json`
+- `decision-record.schema.json`
+- `edge-inference-result.schema.json`
+- `edge-model-release-manifest.schema.json`
+- `edge-node-status.schema.json`
+- `edge-policy-bundle.schema.json`
+- `edge-site-profile.schema.json`
+- `edge-sync-batch.schema.json`
+- `edge-workload-deployment-manifest.schema.json`
+- `entity-record.schema.json`
+- `entity-state-snapshot.schema.json`
+- `event-envelope.schema.json`
+- `evidence-package.schema.json`
+- `governance-approval.schema.json`
+- `hypothesis.schema.json`
+- `knw-analysis-case.schema.json`
+- `knw-analysis-event.schema.json`
+- `knw-analysis-package.schema.json`
+- `knw-causal-model-assessment.schema.json`
+- `knw-counterfactual-assessment.schema.json`
+- `knw-hypothesis-candidate.schema.json`
+- `l2-domain-event.schema.json`
+- `model-build-provenance.schema.json`
+- `model-card.schema.json`
+- `model-deployment-approval.schema.json`
+- `model-drift-assessment.schema.json`
+- `model-evaluation-report.schema.json`
+- `model-registration.schema.json`
+- `model-release-manifest.schema.json`
+- `model-release-request.schema.json`
 - `operational-alert.schema.json`
 - `operational-incident.schema.json`
-- `workflow-instance.schema.json`
-- `audit-record.schema.json`
+- `plan-alternative.schema.json`
+- `policy-bundle-manifest.schema.json`
+- `policy-bundle-release-request.schema.json`
+- `principal-context.schema.json`
+- `retention-decision.schema.json`
+- `scenario-set.schema.json`
 - `service-catalog-entry.schema.json`
-- `model-card.schema.json`
+- `service-relationship.schema.json`
 - `service-slo-profile.schema.json`
-- `edge-policy-bundle.schema.json`
-- `edge-sync-batch.schema.json`
-- `edge-model-release-manifest.schema.json`
-- `edge-inference-result.schema.json`
-- `edge-node-status.schema.json`
+- `simulation-result.schema.json`
+- `simulation-run.schema.json`
+- `source-record.schema.json`
+- `temporal-relation.schema.json`
+- `workflow-instance.schema.json`
 
 ## Contract rules
 
