@@ -121,17 +121,28 @@ def execute_source(client: Any, source: str, package_name: str) -> dict[str, Any
         elif message_type == "status" and content.get("execution_state") == "idle":
             idle_seen = True
 
-    reply = client.get_shell_msg(timeout=60)
-    reply_content = reply.get("content", {})
-    if reply.get("parent_header", {}).get("msg_id") != message_id:
-        diagnostics.append({"type": "protocol_error", "message": "Mismatched execute_reply message id."})
-    if reply_content.get("status") != "ok":
+    reply = None
+    reply_deadline = time.monotonic() + 60
+    while reply is None and time.monotonic() < reply_deadline:
+        candidate = client.get_shell_msg(timeout=max(1, int(reply_deadline - time.monotonic())))
+        if candidate.get("parent_header", {}).get("msg_id") == message_id:
+            reply = candidate
+        # Ignore and drain stale kernel_info/execute replies left by client startup or prior cells.
+    if reply is None:
         diagnostics.append({
-            "type": "execute_reply",
-            "status": reply_content.get("status"),
-            "ename": reply_content.get("ename"),
-            "evalue": reply_content.get("evalue"),
+            "type": "protocol_error",
+            "message": "No matching execute_reply was received for this SysML source cell.",
+            "expectedMessageId": message_id,
         })
+    else:
+        reply_content = reply.get("content", {})
+        if reply_content.get("status") != "ok":
+            diagnostics.append({
+                "type": "execute_reply",
+                "status": reply_content.get("status"),
+                "ename": reply_content.get("ename"),
+                "evalue": reply_content.get("evalue"),
+            })
     stderr_text = "".join(stderr)
     if stderr_text.strip():
         diagnostics.append({
