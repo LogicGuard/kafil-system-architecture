@@ -713,7 +713,7 @@ def main() -> int:
     check(len(re.findall(r"verification\s+def\s+", knw_verify_model)) == 5,
           "KNW-01 SysML package must define five verification cases")
     knw_verify_links = set(re.findall(r"verify\s+([A-Za-z_][A-Za-z0-9_]*)\s*;", knw_verify_model))
-    expected_knw_verify_links = {"KNW_REQ_001","KNW_REQ_002","KNW_REQ_003","KNW_REQ_004","KNW_REQ_005","KNW_REQ_006","KNW_REQ_007","KNW_REQ_008","KNW_REQ_009","KNW_REQ_010","KNW_REQ_011","KNW_REQ_012"}
+    expected_knw_verify_links = {"AnalysisCasePurposeAndEvidenceBinding","HypothesisEvidenceAndFalsifiability","CitationGrounding","FactInferenceSeparation","CausalAssumptionsAndIdentifiability","CounterfactualIdentificationGate","ApprovedModelIntendedUse","HumanPublicationApproval","KNW01ScopeExclusions","AnalyticalReproducibility","DerivedDataGovernancePropagation","UntrustedEvidenceAndPromptInjection"}
     check(len(knw_verify_links) == 12 and expected_knw_verify_links <= knw_verify_links,
           "KNW-01 SysML verification cases must allocate all 12 requirement definitions")
     check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
