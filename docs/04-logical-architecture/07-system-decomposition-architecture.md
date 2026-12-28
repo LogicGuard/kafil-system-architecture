@@ -23,7 +23,7 @@ This is not a final approved system count, a final bounded-context map, a micros
 | L2 | 15 logical system candidates | Proposed; system owner review required |
 | L3 | Internal subsystems / components / software elements | Not yet designed |
 | L4 | 69 source modules | Source catalogue only; internal design not completed |
-| L5 | Candidate microservice families and runtime units | 26 candidate service families; not approved deployable units |
+| L5 | Candidate microservice families and runtime units | 38 candidate service families; not approved deployable units |
 | L6 | Physical deployment, hardware and technology | On-prem direction accepted; products and physical realization not selected |
 
 The hierarchy is a modeling guide, not a claim that every logical system contains the same number of subsystems or services.
@@ -109,8 +109,8 @@ These systems provide horizontal capabilities. They are not additional functiona
 | System ID | Candidate system | Main responsibility | Current source/candidate relationship |
 |---|---|---|---|
 | KAFIL-SYS-PLT-001 | Common Data Fabric (F0) | Event transport, schemas, catalog/lineage, governed data products, evidence integrity | F0 capability variants and eight candidate slices remain unresolved |
-| KAFIL-SYS-PLT-002 | Identity, Access & Trust Services | Identity federation, service/device identity, authN/authZ integration, trust | F0-SVC-07 and policy-runtime ownership issue |
-| KAFIL-SYS-PLT-003 | Governance, Privacy & Assurance | Purpose, privacy, retention, classification, separation of duties, assurance | Cross-cutting governance proposal |
+| KAFIL-SYS-PLT-002 | Identity, Access & Trust Services | Human federation, workload/device identity, authentication assurance, ABAC context, central PDP and revocation | 10 logical components + 12 interface classes; proposed, candidate patterns only; identity provider/PDP/PKI-HSM not selected |
+| KAFIL-SYS-PLT-003 | Governance, Privacy & Assurance | Policy/control lifecycle, purpose/legal-basis references, classification, privacy/minimization, retention/legal hold, human approvals and control assurance | 10 logical components + 12 interface classes; authority remains with accountable humans; policy/workflow/registry products not selected |
 | KAFIL-SYS-PLT-004 | AI/ML Enablement & Model Governance | Model inventory, evaluation, approval, signing, release, monitoring and rollback | Boundary with simulation/calibration remains open |
 | KAFIL-SYS-PLT-005 | Integration & API Mediation | Approved external interfaces, gateways, adapters, schema validation and egress controls | F0-SVC-06 candidate |
 | KAFIL-SYS-PLT-006 | Platform Runtime & Service Operations | On-prem runtime, delivery pipeline, observability, backup/restore, DR and capacity | F0-SVC-08 candidate; physical stack not selected |
