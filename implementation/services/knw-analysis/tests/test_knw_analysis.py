@@ -330,3 +330,43 @@ def test_published_package_is_not_visible_outside_approved_purpose() -> None:
         other = {**REVIEWER, "X-KAFIL-Purpose": "other-purpose"}
         denied = c.get(f"/v1/analysis-packages/{accepted.json()['analysisPackageId']}", headers=other)
         assert denied.status_code == 403
+
+def test_owner_can_revalidate_held_case_after_fus05_verifier_is_available() -> None:
+    verifier_state = {"allowed": False}
+    app = create_app(
+        "sqlite+pysqlite:///:memory:",
+        create_schema=True,
+        evidence_verifier=lambda _reference: verifier_state["allowed"],
+    )
+    with TestClient(app) as client:
+        created = client.post(
+            "/v1/analysis-cases",
+            json=CASE,
+            headers={**ANALYST, "Idempotency-Key": "idem-revalidate-create"},
+        )
+        assert created.status_code == 202
+        case_id = created.json()["analysisCaseId"]
+        assert created.json()["state"] == "HOLD"
+        assert created.json()["aggregateVersion"] == 1
+
+        verifier_state["allowed"] = True
+        revalidation_headers = {
+            **ANALYST,
+            "X-KAFIL-Scopes": ANALYST["X-KAFIL-Scopes"] + " analysis-case:revalidate",
+            "Idempotency-Key": "idem-revalidate-evidence-01",
+        }
+        revalidated = client.post(
+            f"/v1/analysis-cases/{case_id}/revalidate-evidence",
+            headers=revalidation_headers,
+        )
+        assert revalidated.status_code == 202
+        assert revalidated.json()["state"] == "EVIDENCE_BOUND"
+        assert revalidated.json()["aggregateVersion"] == 2
+        assert revalidated.json()["evidencePackageReferences"][0]["verificationStatus"] == "VERIFIED_BY_CONFIGURED_ADAPTER"
+
+        hypothesis = client.post(
+            f"/v1/analysis-cases/{case_id}/hypotheses",
+            json=HYPOTHESIS,
+            headers={**ANALYST, "Idempotency-Key": "idem-revalidate-hypothesis"},
+        )
+        assert hypothesis.status_code == 201
