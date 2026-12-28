@@ -14,18 +14,18 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 1. `KAFIL_Core` — shared core vocabulary.
 2. `KAFIL_Functional_Architecture` — seven layers, all 69 module parts and horizontal F0.
 3. `KAFIL_Data_Contracts` — canonical data objects, API envelopes and domain events.
-4. `KAFIL_Domain_Model` — entity, temporal relation, hypothesis, causal model, plan, model, workflow and incident concepts.
-5. `KAFIL_Data_Persistence_Architecture` — context-owned write stores and F0/derived data platforms.
-6. `KAFIL_System_Requirements` — 17 derived system requirements.
-7. `KAFIL_System_Context` — actors and external context.
-10. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings, API/event ports.
-11. `KAFIL_L2_Service_Realization` — proposed service-level composition of FUS-03..FUS-07 from guarded L2 module designs; asynchronous event direction into FUS-05.
-12. `KAFIL_Behavior_Architecture` — governed state machines.
-12. `KAFIL_Verification_Architecture` — verification cases using the standard `VerificationCases` library.
-13. `KAFIL_Edge_Verification_Architecture` — eight Edge verification cases covering the 16 Edge-derived requirements.
-13. `KAFIL_Deployment_Architecture` — on-premises zones, environments, control plane and worker pools.
-14. `KAFIL_Edge_Intelligence_Architecture` — central Edge management, node components, signed contracts and Edge lifecycle state machines.
-15. `KAFIL_Edge_Site_Qualification` — hardware trust, compute/storage/network baseline and site acceptance.
+4. `KAFIL_Domain_Model` — domain concepts including hypothesis, causal model, plan and workflow.
+5. `KAFIL_KNW_Analysis_Contracts` — AnalysisCase, HypothesisCandidate, CausalModelAssessment, CounterfactualAssessment and AnalysisPackage contracts.
+6. `KAFIL_Data_Persistence_Architecture` — context-owned write stores and F0/derived data platforms.
+7. `KAFIL_System_Decomposition` — proposed 3-partition / 15-logical-system candidate breakdown.
+8. `KAFIL_System_Requirements`, `KAFIL_Derived_Architecture_Requirements` and `KAFIL_Edge_Requirements`.
+9. `KAFIL_System_Context` — actors and external context.
+10. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings and API/event ports.
+11. `KAFIL_L1_Guarded_Module_Designs`, `KAFIL_L2_Guarded_Module_Designs` and `KAFIL_Knowledge_Analysis_Architecture`.
+12. `KAFIL_L2_Service_Realization` and `KAFIL_KNW_01_Service_Realization`.
+13. `KAFIL_Behavior_Architecture`, `KAFIL_KNW_Analysis_State_Machines` and the identity/governance/model lifecycle state-machine packages.
+14. `KAFIL_Verification_Architecture` and `KAFIL_Edge_Verification_Architecture`.
+15. `KAFIL_Deployment_Architecture`, `KAFIL_Edge_Intelligence_Architecture`, `KAFIL_Edge_Site_Qualification` and `KAFIL_Edge_Technology_Architecture`.
 
 The exact package/import resolution must be validated with a conformant parser. See `model-manifest.json`. The current recommended parser candidate and version-pinning process are documented in [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
 
@@ -34,6 +34,7 @@ The exact package/import resolution must be validated with a conformant parser. 
 - Functional model: source-aligned structural baseline.
 - Application model: candidate decomposition, not accepted deployment design.
 - L2 service realization: proposed FUS-03..FUS-07 composition; source contracts and service approvals pending.
+- L3 Knowledge architecture: proposed 12-component SYS-DOM-003 model; KNW-01 composed from guarded M3-A/M3-B/M3-J drafts.
 - DDD map: seven candidate contexts, pending source conflict resolution.
 - ESV ownership: proposed; pending ADR-003 acceptance.
 - Behavioral model: safe governed workflow abstraction.
