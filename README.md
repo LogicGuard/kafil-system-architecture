@@ -81,13 +81,13 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 38 SysML packages registered in `sysml/model-manifest.json`, including proposed SYS-DOM-003 and KNW-01 requirements, structure, service and verification models; the manifest remains NOT_PARSER_VALIDATED.
-- 42 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
+- 39 SysML packages registered in `sysml/model-manifest.json`, including proposed SYS-DOM-003 and KNW-01 requirements, structure, service and verification models; the manifest remains NOT_PARSER_VALIDATED.
+- 43 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation has not yet been executed.** Static checks are not a parser pass, semantic model validation, requirement verification or stakeholder validation.
 
 ### Architecture governance
-- Architecture issue register currently tracks 63 open issues, including OPEN-060 through OPEN-063 for dependency typing, L2 contract readiness, KNW-01 analytical validity and method governance.
+- Architecture issue register currently tracks 64 open issues, including OPEN-060 through OPEN-064 for dependency typing, L2 contract readiness, KNW-01 analytical validity, method governance and broker delivery guarantees.
 - ADR-006 through ADR-009 define proposed Edge decisions; they are not yet approved by the System Owner.
 - No production service, Edge site, hardware platform or numerical performance target is claimed as implemented or verified.
 
@@ -120,7 +120,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - `docs/08-deployment-infrastructure/` — on-prem topology, Edge site qualification, hardware, network, sync and DevSecOps
 - `docs/09-operational-architecture/` — governed workflows, service operations, incident, on-call and Edge runbooks
 - `docs/10-verification-validation/` — system V&V, quality attributes, SLOs and Edge test campaign
-- `docs/diagrams/` — 42 curated Mermaid architecture views
+- `docs/diagrams/` — 43 curated Mermaid architecture views
 - `interfaces/` — 58 JSON Schema drafts, platform and KNW-01 OpenAPI drafts, AsyncAPI and logical event contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service/Edge crosswalks
 - `requirements/` — system, derived architecture and source requirement inventories
@@ -228,7 +228,8 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - **Knowledge subsystem:** SYS-DOM-003 with 12 proposed logical components and 12 logical interfaces; KNW-01 guarded service design and executable vertical-slice prototype.
 - **L3 design coverage:** 14 guarded module drafts across L1/L2/L3; M3-A, M3-B and M3-J are the three L3 drafts. Restricted and defensive-only module gates remain intact.
 - **KNW analytical governance:** 16 engineering-derived requirements and 28 verification cases, all proposed / NOT_RUN; six versioned method profiles remain PROPOSED_NOT_APPROVED.
-- **Data and models:** 58 JSON Schemas; 22 platform AsyncAPI channels; 10 logical KNW-01 OpenAPI paths; 38 SysML v2 packages in the current branch manifest.
+- **Data and models:** 58 JSON Schemas; 22 platform AsyncAPI channels; 10 logical KNW-01 OpenAPI paths; 39 SysML v2 packages in the current branch manifest.
 - **Traceability:** the pre-existing requirement digital thread contains 85 rows (17 system + 52 general derived + 16 Edge). The 16 KNW-01 requirements are separately tracked and do not silently alter that thread.
-- **Architecture issues:** 63 open issues, including OPEN-060–OPEN-063.
-- **Execution status:** KNW-01 can create cases, bind immutable evidence references, record analyst hypotheses, submit for independent human review and publish an approved immutable AnalysisPackage with a transactional outbox event. Owner-only writes, author/reviewer separation, exact aggregate-version review, purpose checks and approved consumer-scope checks are enforced in the prototype. FUS-05 verification defaults to HOLD; six method profiles are version-checked but remain unapproved and non-executable. CI passed on merge commit `43acfe2` (17 API tests passed); SysML parser validation remains NOT_RUN and no production readiness is claimed.
+- **Architecture issues:** 64 open issues, including OPEN-060–OPEN-064.
+- **Execution status:** KNW-01 supports immutable evidence binding, analyst-authored hypotheses, independent exact-version human review and immutable AnalysisPackage publication intent. Authorization and external governance adapters default to DENY; local header identity is explicit development-only. Six method profiles are version checked; no analytical worker executes. The provider-neutral outbox relay supports leases, bounded retries and dead-letter handling with at-least-once delivery semantics; no concrete broker publisher is connected.
+- **Verification:** the 2026-12-29 CI run on commit `d181919` passed 26 tests, including the PostgreSQL 17 two-worker `SKIP LOCKED` concurrency test; Alembic migrations passed on SQLite and PostgreSQL; static architecture checks passed. The separate 28-case analytical/system verification matrix remains NOT_RUN. SysML v2 parser validation remains NOT_RUN; no production readiness is claimed.
