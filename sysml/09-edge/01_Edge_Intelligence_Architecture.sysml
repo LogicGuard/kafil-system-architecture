@@ -127,9 +127,18 @@ package KAFIL_Edge_Intelligence_Architecture {
         out item nodeStatus : KAFIL_EdgeNodeStatus;
     }
 
+    item def KAFIL_EdgeSyncReceipt {
+        attribute receiptId : String;
+        attribute nodeId : String;
+        attribute acknowledgedSequence : String;
+        attribute receivedAt : String;
+        attribute integrityStatus : String;
+        attribute reconciliationStatus : String;
+    }
+
     port def KAFIL_EdgeSyncPort {
         out item syncBatch : KAFIL_EdgeSyncBatch;
-        in item syncReceipt : String;
+        in item syncReceipt : KAFIL_EdgeSyncReceipt;
         out item inferenceResult : KAFIL_EdgeInferenceResult;
     }
 
