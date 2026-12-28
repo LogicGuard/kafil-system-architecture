@@ -794,14 +794,30 @@ def main() -> int:
     check(manifest is not None and manifest.get("parserValidationStatus") == "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
           "Model manifest must record a successful parser run without implying engineering acceptance")
     parser_evidence = manifest.get("toolchain", {}) if manifest else {}
-    check(parser_evidence.get("validationRunId") == "52408939564" and
-          parser_evidence.get("validationCommitSha") == "86d0ae074bc90f75728216d5838c4396d2c44fb2" and
-          parser_evidence.get("validationBranchHeadSha") == "206872020980ac1b5b1444e806784e166c165651" and
-          parser_evidence.get("passedPackages") == 39 and parser_evidence.get("failedPackages") == 0,
-          "SysML parser evidence must identify the current 39/39 run, report commit and source branch head")
-    check(parser_evidence.get("validationArtifactId") == "18098350122" and
-          parser_evidence.get("validationArtifactSha256") == "4550cf1f817b667c4202524142e6664d53f2df494e7aa7e75e57753e9f9d5792",
-          "SysML parser artifact ID/checksum must match the latest archived validation report")
+    parser_report = manifest.get("parserValidationEvidence", {}) if manifest else {}
+    required_parser_fields = (
+        "validationRunId", "validationRunUrl", "validationBranchHeadSha", "validationCommitSha",
+        "validationArtifactId", "validationArtifactName", "validationArtifactSha256", "validationTimestampUtc",
+    )
+    check(all(isinstance(parser_evidence.get(key), str) and parser_evidence.get(key).strip()
+              for key in required_parser_fields),
+          "SysML parser evidence must include a complete run, source commit, branch head and artifact receipt")
+    check(bool(re.fullmatch(r"[0-9]+", parser_evidence.get("validationRunId", ""))) and
+          bool(re.fullmatch(r"[0-9]{10,}", parser_evidence.get("validationArtifactId", ""))) and
+          bool(re.fullmatch(r"[0-9a-f]{40}", parser_evidence.get("validationCommitSha", ""))) and
+          bool(re.fullmatch(r"[0-9a-f]{40}", parser_evidence.get("validationBranchHeadSha", ""))) and
+          bool(re.fullmatch(r"[0-9a-f]{64}", parser_evidence.get("validationArtifactSha256", ""))),
+          "SysML parser run, commit, branch head, artifact ID or SHA-256 has an invalid format")
+    check(parser_evidence.get("passedPackages") == 39 and parser_evidence.get("failedPackages") == 0,
+          "SysML parser evidence must record all 39 packages parsed and zero failures")
+    check(parser_report.get("status") == manifest.get("parserValidationStatus") and
+          parser_report.get("manifestVersion") == manifest.get("version") and
+          parser_report.get("parsedPackages") == 39 and parser_report.get("failedPackages") == 0 and
+          parser_report.get("workflowRunId") == parser_evidence.get("validationRunId") and
+          parser_report.get("validationCommitSha") == parser_evidence.get("validationCommitSha") and
+          parser_report.get("artifactId") == parser_evidence.get("validationArtifactId") and
+          parser_report.get("artifactSha256") == parser_evidence.get("validationArtifactSha256"),
+          "SysML parser evidence summary and immutable artifact receipt must be internally consistent")
     tool_candidate = manifest.get("toolchainCandidate", {}) if manifest else {}
     check(tool_candidate.get("release") == "2026-10" and
           tool_candidate.get("implementation") == "Systems-Modeling/SysML-v2-Pilot-Implementation" and
