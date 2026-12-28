@@ -1,4 +1,5 @@
 package KAFIL_Identity_Governance_State_Machines {
+    public import ScalarValues::*;
     public import KAFIL_Identity_Trust_Architecture::*;
     public import KAFIL_Governance_Privacy_Assurance_Architecture::*;
 
@@ -22,6 +23,7 @@ package KAFIL_Identity_Governance_State_Machines {
     item def HoldReleased;
 
     state def HumanPrincipalLifecycle {
+        first start then pending;
         state pending;
         state active;
         state suspended;
@@ -60,6 +62,7 @@ package KAFIL_Identity_Governance_State_Machines {
     }
 
     state def WorkloadCredentialLifecycle {
+        first start then registered;
         state registered;
         state attesting;
         state credentialIssued;
@@ -105,6 +108,7 @@ package KAFIL_Identity_Governance_State_Machines {
     }
 
     state def GovernancePolicyBundleLifecycle {
+        first start then draft;
         state draft;
         state ownerReview;
         state privacySecurityReview;
