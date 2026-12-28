@@ -181,7 +181,7 @@ def test_method_run_request_is_recorded_but_never_executed_by_prototype() -> Non
             "methodProfileReference": "METHOD-PC-FCI-DRAFT-01",
             "modelVersionReference": "MODEL-REF-01",
             "modelApprovalReference": "SYS-PLT-004-APPROVAL-REF-TBD",
-            "requestPayload": {"datasetReference": "aggregate-dataset@1", "question": "test"},
+            "requestPayload": {"datasetReference": "aggregate-dataset@1", "causalQuestion": "test"},
         }
         response = c.post(
             f"/v1/analysis-cases/{case['analysisCaseId']}/method-runs",
