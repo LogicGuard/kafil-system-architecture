@@ -73,5 +73,6 @@ See `docs/00-governance/06-controlled-architecture-baseline.md` for the frozen d
 | 45 | [KNW data lineage](45_knw-data-lineage.mmd) | Evidence-to-analysis lineage and human publication |
 | 46 | [KNW causal validity gates](46_knw-causal-validity-gates.mmd) | Dataset readiness, model/method approval and identification gates |
 | 47 | [KNW trust boundaries](47_knw-trust-boundaries.mmd) | Untrusted content, identity, policy, evidence and reviewer boundaries |
+| 48 | [KNW outbox dispatch lifecycle](48_knw-outbox-dispatch-lifecycle.mmd) | At-least-once delivery, leases, retry/backoff, broker acknowledgement and dead-letter states |
 
 These views describe proposed logical architecture. They are not proof of deployed services, approved methods or verified model performance.
