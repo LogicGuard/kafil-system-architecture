@@ -4,17 +4,17 @@
 
 ## Executed validation
 
-- PR branch head parsed: `1b73fb8c21353b2471e73bcbc2f69942a759aba5`
-- Parser execution commit (GitHub pull-request merge ref): `f5ff4e1a9521486d144c3355df44f597db46295b`
-- Manifest version recorded in the evidence: `0.5.8`; current manifest metadata was advanced to `0.5.9` without changing the 39 package source files or dependency graph.
-- Workflow: [KAFIL SysML v2 Parser Validation — run 52406553467](https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52406553467)
+- Parsed PR branch head: `d67b6f401bfd943eaa392f5d0455b2497116948c`
+- Parser execution commit (GitHub pull-request merge ref): `74b530ba459e341e6a8ef88628c56249412c8608`
+- Manifest version: `0.5.10`; registered packages: 39
+- Workflow: [KAFIL SysML v2 Parser Validation — run 52407729911](https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52407729911)
 - Parser: official `Systems-Modeling/SysML-v2-Pilot-Implementation`, release `2026-10`, commit `82d26f18a72569263f1971e1156c0f5f100e0b05`
 - Jupyter kernel: `0.64.0`
 - SysML v2 Release tag commit: `15e8a465123a86a928d0021febdcaddcd8294679`
 - Java: Temurin JDK 21
 - Kernel package SHA-256: `f6d1a50d1446396c8a1c060d84a448fbb498f178ceea99d7e232a50354afa7ac`
 - Result: **39 parsed, 0 failed**
-- Archived report: artifact `18096587894`, SHA-256 `2c16435bebf62d4a1b50b4a98e8adb2d71f3c8f30d1395608d01ede1bbea15b2`.
+- Archived report: artifact `18098110185`, SHA-256 `dc7b3621f2965ac6753924e5d92abde2a10039d7803964f2a9b7bcb16e504a32`.
 
 ## Interpretation and limitations
 
