@@ -88,3 +88,47 @@ Trace every included responsibility and component to system/derived requirements
 8. Execute independent verification and record objective evidence.
 
 This document closes the initial logical decomposition artifact only, not semantic acceptance, service approval, production implementation or operational readiness.
+
+
+## Internal component orchestration — proposed realization
+
+### Processing path and collaboration
+
+1. **DIE-C01 intake** accepts only an authorized source/evidence envelope from SYS-DOM-001/F0. It records an intake receipt and binds producer, purpose, correlation and source revision; it does not interpret source truth.
+2. **DIE-C02 and DIE-C03 normalization** resolve the declared schema/reference vocabulary and separately preserve valid-time, observed-time, ingest-time and effective-time. Normalization records a transformation version and preserves original values.
+3. **DIE-C04 scope enforcement** applies the centrally supplied decision from SYS-PLT-002/003. It produces an allowed/minimized projection or DENY/HOLD; it cannot broaden policy.
+4. **DIE-C05/C06/C07 analytical construction** produces aggregate domain graphs, cross-modal projections and temporal knowledge snapshots from authorized normalized facts. These outputs are independent products; they do not write into source-owner stores.
+5. **DIE-C08 resilience analytics** consumes authorized aggregate trade/rail/capacity data and produces descriptive balance and continuity products only.
+6. **DIE-C09 quality/conflict management** assembles source coverage, disagreement, missingness, uncertainty and review status. Unresolved conflict is retained as a first-class product state.
+7. **DIE-C10 integrity ledger** binds the final canonical envelope and product references to digests, lineage and signing-service receipts. A valid digest proves integrity of the referenced content, not truth or legal admissibility.
+8. **DIE-C11 publication** accepts only quality-reviewed, integrity-bound products and emits an immutable publication intent through the controlled outbox to F0/approved L3 consumers.
+9. **DIE-C12 quarantine** receives invalid schema, policy, temporal, quality or integrity cases from any preceding stage. Only a separately authorized reviewer can release or terminally disposition a quarantined case.
+
+### Proposed processing state model
+
+`RECEIVED → AUTHORITY_CHECKED → SCHEMA_VALIDATED → NORMALIZED → SCOPE_MINIMIZED → PRODUCT_BUILT → QUALITY_REVIEWED → INTEGRITY_SEALED → PUBLICATION_PENDING → PUBLISHED`
+
+Alternative terminal/holding states are `DENIED`, `QUARANTINED`, `HOLD_REVIEW` and `REJECTED`. A retry does not bypass a prior quarantine or change the source revision. A re-opened item must retain its prior state history and use a new processing attempt ID.
+
+### Invariants and component contracts
+
+- Source references and original values remain immutable; corrections append a new source revision.
+- Every normalized attribute carries source schema, transformation version, units and temporal meaning.
+- Unknown time, missing units, conflicting evidence and incomplete coverage remain explicit; they are never silently imputed.
+- A graph edge or fused attribute must retain provenance, quality and temporal validity; the system does not create natural-person graphs or identity resolutions.
+- Product publication is idempotent and owner-scoped; downstream consumers receive versioned read-only products.
+- No analytical worker receives unminimized/quarantined input; no consumer gets direct database access.
+
+### Interface realization map
+
+- `DIE-IF-001..004`: intake, identity/purpose validation, trusted vocabularies and normalized scoped envelope.
+- `DIE-IF-005..007`: candidate module evidence, integrity input and quality-approved publication input.
+- `DIE-IF-008`: published evidence product/event to F0 and authorized L3.
+- `DIE-IF-009..010`: quarantine and minimized operational/governance telemetry.
+- `DIE-IF-011..012`: graph/fusion and trade/rail resilience data products.
+
+All interfaces remain logical; schema version, protocol and deployment are unselected. The source interface-register status is not promoted by this proposed flow.
+
+### Verification focus
+
+Test policy denial before normalization release, unknown schema quarantine, temporal-field separation, normalization reproducibility, conflict retention, aggregate-only output, provenance completeness, digest mismatch, quarantine non-bypass, publication idempotency and stale consumer authorization. Every test requires a named requirement, fixture and recorded result before the system can pass verification.
