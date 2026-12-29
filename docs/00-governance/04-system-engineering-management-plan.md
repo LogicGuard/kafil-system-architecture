@@ -4,7 +4,7 @@
 - Version: 0.1.0
 - Status: Proposed engineering-management baseline
 - System of Interest: KAFIL platform, including centrally operated and governed federated Edge subsystems
-- Configuration baseline: `main` branch; see repository commit history
+- Candidate architecture-closure baseline: `work/arch-016-context-dependency-integrity`; merge/release baseline remains subject to Architecture Review Board acceptance
 
 ## 1. Purpose and engineering approach
 
@@ -195,7 +195,7 @@ Metrics must identify denominator, measurement window, source and status. A dash
 | ISO/IEC/IEEE 15288:2023 | System life-cycle process framework | Tailored; no certification claim |
 | ISO/IEC/IEEE 42010:2022 | Architecture description, viewpoints and concerns | Adopted as architecture-description method |
 | ISO/IEC/IEEE 29148:2018 | Requirements engineering information and process guidance | Current published edition observed; DIS 29148 third edition is under development and is not treated as published |
-| OMG SysML v2.0 / KerML 1.0 | Formal system model language | Language baseline; parser validation still required |
+| OMG SysML v2.0 / KerML 1.0 | Formal system model language | Language baseline; 39/39 packages parsed in v0.5.10; expanded v0.6.0/48-package model requires a fresh parser run; no conformance claim |
 | ISO/IEC 25010:2023 | Product quality characteristics for quality requirements | Used as quality taxonomy, tailored to KAFIL |
 | ISO/IEC 42001:2023 | AI management system governance | Guidance for AI governance design; certification not claimed |
 | ISO/IEC 23894:2023 | AI risk management | Used for AI risk process design |
@@ -207,5 +207,18 @@ Metrics must identify denominator, measurement window, source and status. A dash
 - Full source requirement recovery is incomplete.
 - Bounded-context decisions and several service boundaries remain proposed.
 - Edge autonomy policy requires stakeholder, safety and legal approval.
-- SysML parser validation has not been executed.
+- SysML v2 parser validation passed 39/39 packages on manifest v0.5.10; nine cross-layer packages were then added in manifest v0.6.0. The current 48-package manifest is pending a fresh parser run. Semantic model review and stakeholder acceptance remain open.
 - No production hardware BOM, node count, numerical capacity or service SLO is approved.
+
+
+## 14. Architecture closure status — 2026-12-29
+
+The architecture-closure program is governed by [KAFIL-ACP-0001](05-architecture-completion-program.md) and its itemized execution backlog at `validation/architecture-completion-backlog.csv`.
+
+- Fifteen system candidates now have component/interface register pairs and draft system definitions: 134 logical components and 152 logical interfaces.
+- Forty-eight gate-eligible modules have internal-design drafts; 20 restricted modules and one operational exclusion have boundary-only dispositions and remain NOT_DESIGNED operationally.
+- All system components remain proposed logical elements; interfaces remain LOGICAL_ONLY_NOT_DESIGNED; technology and deployment product selections are not approved.
+- Service dependency classification, system interface-control documents, event/schema crosswalk, semantic SysML review, threat/privacy/safety review and requirement V&V remain open.
+- The 48-package SysML manifest v0.6.0 is pending parser validation. The historical v0.5.10 result of 39/39 packages does not validate the expanded model.
+- The KNW-01 software CI baseline passed 28 tests including PostgreSQL 17 migration and outbox concurrency tests; its separate 28-case analytical/system verification matrix remains NOT_RUN.
+- This proposed architecture baseline is not yet a released next-phase baseline. Exit requires WP-10 through WP-80 evidence and an Architecture Review Board decision at WP-90.
