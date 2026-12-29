@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor Sponsor
+  participant OPS as DOM-007 Workflow
+  participant GOV as PLT-003 Governance
+  participant RED as L7-001 Defensive Exercise
+  participant LOG as L7-008 Operational Record
+  participant AAR as L7-010 After-Action Review
+  actor Reviewer
+  Sponsor->>OPS: Request tabletop / isolated lab exercise
+  OPS->>GOV: Verify purpose, participants, environment and stop rules
+  GOV-->>OPS: Policy receipt / deny
+  OPS->>RED: Issue signed exercise charter
+  RED->>RED: Validate exact allow-list, time window and isolation
+  alt Charter invalid / expired / scope mismatch
+    RED-->>OPS: REJECT / STOP
+  else Authorized defensive exercise
+    RED->>LOG: Record start and scope evidence
+    RED->>RED: Run approved abstract control/failure injects
+    RED->>LOG: Record sanitized observations and control gaps
+    RED-->>OPS: Exercise completed or safe-stop receipt
+    OPS->>AAR: Open evidence-bound review
+    AAR->>AAR: Separate observations, interpretation, hypotheses and lessons
+    AAR-->>Reviewer: Findings + uncertainty + proposed remediation
+    Reviewer->>AAR: Accept / return / hold remediation
+    AAR->>LOG: Append review and closure evidence
+  end
+  Note over RED, AAR: No exploit execution, external targeting or autonomous remediation.

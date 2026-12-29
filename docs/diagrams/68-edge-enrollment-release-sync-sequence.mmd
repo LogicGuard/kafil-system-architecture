@@ -1,0 +1,33 @@
+sequenceDiagram
+  autonumber
+  actor SiteOwner
+  participant FLE as EDG-001 Fleet Control
+  participant ID as PLT-002 Trust / Identity
+  participant GOV as PLT-003 Governance
+  participant SITE as EDG-002 Site Agent
+  participant SRC as PLT-006 Runtime
+  SiteOwner->>FLE: Enroll site and named node
+  FLE->>ID: Verify owner delegation and node identity
+  ID-->>FLE: Identity / attestation challenge
+  FLE->>SITE: Fresh nonce and attestation request
+  SITE-->>FLE: Signed boot measurements and device evidence
+  FLE->>GOV: Site qualification, data scope and offline-lease review
+  GOV-->>FLE: Signed policy scope or reject
+  FLE->>FLE: Approve site and sign exact workload/model release
+  FLE-->>SITE: Site profile + release + bounded lease
+  SITE->>SITE: Verify signature, sequence, validity and anti-rollback
+  SITE->>SRC: Start only allow-listed workload
+  alt WAN available
+    SITE->>FLE: Signed sync batch + monotonic sequence
+    FLE-->>SITE: Receipt / acknowledged cursor
+  else WAN disconnected within lease
+    SITE->>SITE: Continue only within signed scope and queue budget
+    Note over SITE: No local lease extension or policy expansion
+  end
+  alt Lease expires / time uncertain / revocation
+    SITE->>SITE: Stop protected processing; safe maintenance state
+    SITE-->>FLE: Signed safe-state receipt when connection returns
+  else Sequence gap or signature conflict
+    SITE->>SITE: HOLD / QUARANTINE
+  end
+  FLE->>SITE: Rejoin order only after central requalification

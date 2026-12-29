@@ -1,0 +1,34 @@
+sequenceDiagram
+  autonumber
+  actor Analyst
+  participant A as DOM-003 Analytics
+  participant D as DOM-004 Decision
+  participant M as L4 Evaluation / Explanation
+  participant P as PLT-003 Policy
+  participant R as L7 Doctrine Constraint Check
+  participant W as DOM-007 Workflow
+  actor Reviewer
+  participant F0 as PLT-001 F0
+  Analyst->>A: Request authorized analysis
+  A-->>D: Analysis package + evidence lineage
+  D->>D: Create case; bind options and criteria versions
+  D->>P: Request purpose / policy obligations
+  P-->>D: Policy receipt
+  D->>M: Evaluate options and uncertainty
+  M-->>D: Scorecard + sensitivity + explanations
+  D->>R: Evaluate signed constraints (no policy authoring)
+  R->>P: Load approved policy bundle
+  P-->>R: Signed policy reference
+  R-->>D: PASS_CANDIDATE / FAIL / INDETERMINATE / HOLD
+  D->>W: Create exact-version review work item
+  W-->>Reviewer: Review package and authority checklist
+  alt Human approves exact version
+    Reviewer->>W: APPROVE + rationale + signature
+    W->>D: Signed human disposition
+    D->>F0: Register decision reference and lineage
+    F0-->>D: Publication receipt
+  else Reject / defer / hold
+    Reviewer->>W: REJECT / DEFER / HOLD + rationale
+    W->>D: Human disposition; no execution
+  end
+  Note over R,W: Solver PASS is not human approval or action authority.

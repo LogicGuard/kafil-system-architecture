@@ -1,0 +1,33 @@
+sequenceDiagram
+  autonumber
+  actor Owner as Source Owner
+  participant API as PLT-005 Integration
+  participant IAM as PLT-002 Identity
+  participant GOV as PLT-003 Governance
+  participant SRC as DOM-001 Source Acquisition
+  participant EVD as DOM-002 Evidence
+  participant F0 as PLT-001 F0
+  participant CON as Authorized Consumer
+  Owner->>API: Register source contract and purpose
+  API->>IAM: Authenticate workload / audience
+  IAM-->>API: Identity receipt
+  API->>GOV: Evaluate purpose, class, retention and destination
+  GOV-->>API: Policy decision + obligations
+  alt Authorization / purpose denied or unknown
+    API-->>Owner: DENY / HOLD with audit reference
+  else Authorized scope
+    API->>SRC: Deliver allow-listed source envelope
+    SRC->>EVD: Submit immutable source reference
+    EVD->>EVD: Validate schema, digest, provenance, time
+    alt Evidence invalid or conflicting
+      EVD-->>SRC: QUARANTINE / reconciliation needed
+    else Evidence admissible
+      EVD->>F0: Register domain-owned product candidate
+      F0->>GOV: Recheck purpose, classification and retention
+      GOV-->>F0: Obligations receipt
+      F0->>F0: Validate schema, owner, lineage and product metadata
+      F0-->>CON: Publish versioned product reference
+      CON->>IAM: Recheck consumer authorization
+      IAM-->>CON: Permit / deny receipt
+    end
+  end

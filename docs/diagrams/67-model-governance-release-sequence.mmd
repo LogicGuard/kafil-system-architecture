@@ -1,0 +1,30 @@
+sequenceDiagram
+  autonumber
+  participant DOM as Domain / Simulation Model Author
+  participant MLG as PLT-004 Model Governance
+  participant GOV as PLT-003 Governance
+  participant SEC as Independent Security / Risk Review
+  participant EVAL as Validation Harness
+  participant FLE as EDG-001 Fleet Control
+  participant SITE as EDG-002 Site Runtime
+  DOM->>MLG: Submit candidate model + provenance
+  MLG->>GOV: Check data rights, purpose and intended use
+  GOV-->>MLG: Policy and data obligations
+  MLG->>SEC: Request model risk / security review
+  SEC-->>MLG: Review findings
+  MLG->>EVAL: Run benchmark, calibration and safety evaluation
+  EVAL-->>MLG: Metrics, uncertainty, limitations and reproducibility
+  alt Rejected / evidence incomplete
+    MLG-->>DOM: Reject or return for remediation
+  else Approved and signed
+    MLG->>MLG: Register immutable ModelVersion / release digest
+    MLG-->>DOM: Approved release reference
+    opt Edge distribution requested
+      FLE->>MLG: Resolve intended use and compatibility
+      MLG-->>FLE: Signed release and model card
+      FLE->>SITE: Send site-bound signed release envelope
+      SITE->>SITE: Verify signature, lease, audience and anti-rollback
+      SITE-->>FLE: Installed / rejected receipt
+    end
+  end
+  Note over MLG,SITE: No domain or Edge module is allowed to promote the model registry.

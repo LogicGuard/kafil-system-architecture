@@ -1,0 +1,36 @@
+sequenceDiagram
+  autonumber
+  actor Planner
+  participant PLN as DOM-005 Planning
+  participant DEC as DOM-004 Decision
+  participant GOV as PLT-003 Policy
+  participant MLG as PLT-004 Model Governance
+  participant SIM as DOM-006 Simulation
+  participant RUN as PLT-006 Runtime
+  participant F0 as PLT-001 F0
+  Planner->>PLN: Submit bounded planning request
+  PLN->>DEC: Verify approved decision context
+  DEC-->>PLN: Exact-version human approval or HOLD
+  PLN->>GOV: Validate purpose, classification, scope and budget
+  GOV-->>PLN: Policy receipt
+  PLN->>SIM: Submit scenario and simulation request
+  SIM->>MLG: Resolve approved model release and intended use
+  MLG-->>SIM: Signed model version / reject
+  SIM->>RUN: Request isolated bounded execution
+  RUN->>GOV: Recheck run authorization and obligations
+  GOV-->>RUN: Permit / deny
+  alt Deny / model revoked / invalid input
+    RUN-->>SIM: HOLD / REJECTED
+  else Authorized
+    RUN->>RUN: Execute pinned model, data, parameters and seed
+    RUN-->>SIM: Run result + diagnostics
+    SIM->>SIM: Validate numerical quality, lineage and uncertainty
+    alt Complete and valid
+      SIM->>F0: Publish immutable result reference
+      F0-->>PLN: Result reference + receipt
+      PLN-->>Planner: Reviewable outcome distributions
+    else Partial / failed / unstable
+      SIM-->>PLN: INCOMPLETE / FAILED / INDETERMINATE
+    end
+  end
+  Note over SIM,MLG: Calibration candidate does not self-promote a model release.
