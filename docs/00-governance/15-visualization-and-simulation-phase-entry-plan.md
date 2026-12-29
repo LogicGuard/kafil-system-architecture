@@ -23,7 +23,7 @@ The phase must preserve source gates, human authority boundaries, data rights, t
 | Functional architecture | 7 functional layers, 69 source module records | 48 gate-eligible design drafts; 20 restricted + 1 excluded remain gated |
 | Application/service decomposition | 38 service candidates | Proposed DDD/operating profiles; owner appointments pending |
 | DDD model | 7 bounded-context candidates; 24 aggregate-root candidates; 14 explicit no-local-root dispositions | Domain approval and aggregate invariants pending |
-| SysML v2 model | 44 packages registered | MontiCore validation is being remediated; semantic conformance remains separate |
+| SysML v2 model | 46 packages registered (after SYS-DOM-002 internal architecture and shared interface contracts) | MontiCore validation is being remediated; semantic conformance remains separate |
 | API/event contracts | OpenAPI 3.1.0 and AsyncAPI 3.0.0 | Redocly lint successful; one license-metadata warning remains, provider/consumer tests pending |
 | JSON Schemas | 46 Draft 2020-12 files | Strict compilation job not yet connected to CI |
 | Visual source views | 72 Mermaid diagrams | 72/72 previously rendered; visual and model-trace review pending |

@@ -1,13 +1,16 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
-  "parserValidationStatus": "PENDING_CI_MONTICORE_SYNTAX_VALIDATION",
+  "parserValidationStatus": "PENDING_CI_GLOBAL_MODEL_VALIDATION",
   "toolchain": {
-    "parser": null,
+    "parser": "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd",
     "version": null,
-    "validationRunId": null
+    "validationRunId": null,
+    "parserAdapter": "tooling/patch_monticore_sysmlv2.py",
+    "lastSuccessfulRunId": "52443325699",
+    "lastSuccessfulCommit": "49d59afa4341578b975ef7b4cad82d64143a0e46"
   },
   "packages": [
     {
@@ -399,6 +402,26 @@
         "KAFIL_Workflow_Coordination_Architecture"
       ],
       "purpose": "LL7 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_System_Interface_Contracts",
+      "path": "sysml/05-interfaces/06_System_Interface_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_Core",
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Shared typed API, event, evidence, data-product and audit ports/interfaces used by services and system internal models."
+    },
+    {
+      "package": "KAFIL_Data_Integration_Evidence_Architecture",
+      "path": "sysml/02-structure/17_Data_Integration_Evidence_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_Data_Contracts",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "12-component internal architecture for SYS-DOM-002; restricted M2-A, M2-D and M2-F remain excluded."
     }
   ],
   "notes": [

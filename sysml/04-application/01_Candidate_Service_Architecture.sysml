@@ -3,31 +3,10 @@ package KAFIL_Application_Architecture {
     public import KAFIL_Data_Contracts::*;
     public import KAFIL_Domain_Model::*;
 
-    // API/event interfaces reuse canonical data-contract definitions.
+    public import KAFIL_System_Interface_Contracts::*;
+
     // Restricted source-trace placeholders intentionally expose no operational ports.
     part def KAFIL_RestrictedServicePlaceholder;
-    port def KAFIL_SynchronousApiPort {
-        in item request : KAFILApiRequest;
-        out item response : KAFILApiResponse;
-    }
-    interface def KAFIL_SynchronousApiInterface {
-        end provider : KAFIL_SynchronousApiPort;
-        end consumer : ~KAFIL_SynchronousApiPort;
-        flow consumer.request to provider.request;
-        flow provider.response to consumer.response;
-    }
-
-    port def KAFIL_EventPublisherPort {
-        out item domainEvent : KAFILDomainEvent;
-    }
-    port def KAFIL_EventSubscriberPort {
-        in item domainEvent : KAFILDomainEvent;
-    }
-    interface def KAFIL_EventExchange {
-        end publisher : KAFIL_EventPublisherPort;
-        end subscriber : KAFIL_EventSubscriberPort;
-        flow publisher.domainEvent to subscriber.domainEvent;
-    }
     part def KAFIL_ServiceEndpoint {
         port apiProvided : KAFIL_SynchronousApiPort;
         port apiRequired : ~KAFIL_SynchronousApiPort;

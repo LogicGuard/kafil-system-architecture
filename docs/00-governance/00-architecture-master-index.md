@@ -104,3 +104,6 @@ Document coverage is broad but draft. No claim is made that the architecture is 
 
 - [SYS-DOM-002 internal interface architecture](../04-logical-architecture/systems/SYS-DOM-002-internal-interface-architecture.md)
 - [SYS-DOM-002 interface control register](../../system-catalog/SYS-DOM-002-internal-interface-control-register.csv)
+
+- [SYS-DOM-002 SysML internal architecture](../../sysml/02-structure/17_Data_Integration_Evidence_Architecture.sysml)
+- [Shared SysML system interface contracts](../../sysml/05-interfaces/06_System_Interface_Contracts.sysml)

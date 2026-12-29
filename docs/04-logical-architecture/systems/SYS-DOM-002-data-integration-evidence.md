@@ -1,7 +1,7 @@
 # KAFIL System Definition — Data Integration & Evidence
 - Document ID: `KAFIL-SYSDEF-DOM-002`
 - System ID: `KAFIL-SYS-DOM-002`
-- Version: `0.1.0`
+- Version: `0.2.0`
 - Status: **PROPOSED SYSTEM DEFINITION — INTERNAL LOGICAL DESIGN DRAFT**
 - Primary functional alignment: L2 — Fusion
 - Candidate services: FUS-01…FUS-05 (not approved deployable boundaries)
@@ -113,8 +113,13 @@ Invariants:
 
 ## 8. Interfaces, assurance and technology status
 
-Twelve logical interface classes are registered in `system-catalog/SYS-DOM-002-interface-register.csv`. No physical route, event topic, protocol, port, database or storage engine is selected.
+Legacy high-level interface classes remain in `system-catalog/SYS-DOM-002-interface-register.csv`; the detailed 24-row component and authority interaction register is `system-catalog/SYS-DOM-002-internal-interface-control-register.csv`. The SysML package `KAFIL_Data_Integration_Evidence_Architecture` adds 12 component roles and typed API/event/evidence/product/audit ports. No physical route, event topic, protocol, port number, database or storage engine is selected.
 
 Candidate verification includes authorization/purpose deny cases, schema/integrity and temporal semantics, source conflict preservation, aggregate privacy, graph provenance, modality non-identification, trade/rail aggregate correctness, Merkle proof correctness, outbox/replay idempotency, and end-to-end L1→L2→F0→L3 contracts. All remain NOT_RUN.
 
 **System status:** PROPOSED. **Technology:** NOT_SELECTED. **Implementation:** NOT_ESTABLISHED. **Integration and operational qualification:** NOT_ESTABLISHED.
+
+
+## 9. SysML internal architecture
+
+The proposed 12-component composition and its typed logical flows are captured in `sysml/02-structure/17_Data_Integration_Evidence_Architecture.sysml`. Shared interface types are maintained in `sysml/05-interfaces/06_System_Interface_Contracts.sysml`. The model remains proposed; parser, semantic and owner validation are required before acceptance.
