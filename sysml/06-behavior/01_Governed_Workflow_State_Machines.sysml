@@ -1,4 +1,5 @@
 package KAFIL_Behavior_Architecture {
+    public import ScalarValues::*;
     public import KAFIL_Application_Architecture::*;
 
     // Trigger items are typed workflow signals; they do not represent unrestricted external commands.
@@ -42,8 +43,7 @@ package KAFIL_Behavior_Architecture {
 
         port operatorPort;
 
-        entry;
-        then idle;
+        first start then idle;
 
         state idle;
         state assessing;
@@ -213,8 +213,7 @@ package KAFIL_Behavior_Architecture {
 
         port reviewPort;
 
-        entry;
-        then draft;
+        first start then draft;
 
         state draft;
         state evaluated;
@@ -309,8 +308,7 @@ package KAFIL_Behavior_Architecture {
 
         port alertPort;
 
-        entry;
-        then raised;
+        first start then raised;
 
         state raised;
         state triaged;

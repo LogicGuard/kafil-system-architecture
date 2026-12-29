@@ -1,0 +1,93 @@
+{
+  "baselineId": "KAFIL-ARCH-COMPLETION-BASELINE-0001",
+  "asOf": "2026-12-29",
+  "branch": "work/arch-016-context-dependency-integrity",
+  "status": "ACTIVE_ARCHITECTURE_CLOSURE",
+  "acceptedConstraints": {
+    "systemBoundary": "PLATFORM",
+    "deployment": "ON_PREMISES",
+    "softwareArchitecture": "MICROSERVICES",
+    "functionalLayers": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7"
+    ],
+    "commonFabric": "F0_HORIZONTAL_NOT_L8"
+  },
+  "verified": {
+    "sysmlPackages": 39,
+    "sysmlParsed": 39,
+    "parserStatus": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED",
+    "architectureStaticCI": "PASS",
+    "knw01Tests": 28,
+    "knw01CI": "PASS",
+    "postgresql17Migrations": "PASS",
+    "postgresql17ConcurrentOutboxClaim": "PASS"
+  },
+  "current": {
+    "canonicalModules": 69,
+    "internalDesignDrafts": 14,
+    "notDesignedModules": 55,
+    "logicalSystems": 15,
+    "detailedSystemComponentInterfacePairs": 7,
+    "missingSystemComponentInterfacePairs": 8,
+    "systemInterfaces": 15,
+    "systemInterfacesDetailed": 0,
+    "candidateServices": 38,
+    "serviceDependencyEdges": 49,
+    "serviceDependencyEdgesClassified": 0,
+    "reciprocalServicePairs": 8,
+    "producedEventNames": 31,
+    "eventsMappedToAsyncApi": 8,
+    "eventsNotMappedToAsyncApi": 23,
+    "jsonSchemas": 58,
+    "asyncApiChannels": 22,
+    "platformOpenApiPaths": 49,
+    "knw01OpenApiPaths": 10,
+    "architectureIssues": 64,
+    "requirementsInBaseline": 101
+  },
+  "targets": {
+    "modulesWithDesignOrBoundaryDisposition": 69,
+    "gateEligibleInternalDesigns": 48,
+    "restrictedBoundaryDispositions": 20,
+    "excludedOperationalDispositions": 1,
+    "systemComponentInterfacePairs": 15,
+    "systemInterfaceContracts": 15,
+    "typedServiceDependencyEdges": 49,
+    "producerEventsMappedOrHeld": 31,
+    "schemasWithOwnerAndContractTrace": 58,
+    "requirementsWithBidirectionalTrace": 101,
+    "sysmlPackagesParsedAndResolved": "100%"
+  },
+  "completionRules": {
+    "internalDesignAllowedGates": [
+      "ALLOWED_WITH_GUARDS",
+      "GUARDED_HIGH_LEVEL",
+      "GUARDED_HUMAN_GOVERNED",
+      "AUTHORIZED_DEFENSIVE_ONLY"
+    ],
+    "restrictedGate": "RESTRICTED_REDESIGN => boundary-only; no operational design",
+    "excludedGate": "EXCLUDE_OPERATIONAL_IMPLEMENTATION => explicit exclusion; no service/deployment allocation",
+    "technologyStatus": "NOT_SELECTED_UNTIL_ADR",
+    "verificationStatus": "NOT_RUN_UNTIL_OBJECTIVE_EVIDENCE",
+    "parserStatus": "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED"
+  },
+  "workPackageOrder": [
+    "WP-00",
+    "WP-10",
+    "WP-20A",
+    "WP-20B",
+    "WP-30",
+    "WP-40",
+    "WP-50",
+    "WP-60",
+    "WP-70",
+    "WP-80",
+    "WP-90"
+  ]
+}

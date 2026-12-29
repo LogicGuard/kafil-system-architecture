@@ -1,4 +1,5 @@
 package KAFIL_Core {
+    public import ScalarValues::*;
     doc /* Shared base vocabulary only.
        System structure is defined in KAFIL_Functional_Architecture.
        Application/service structure is defined in KAFIL_Application_Architecture.

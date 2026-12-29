@@ -16,6 +16,7 @@
 | LA-GATE-SEM | [../00-governance/06-implementation-gate-semantics.md](../00-governance/06-implementation-gate-semantics.md) | Typed gate semantics, additional-control rule and fail-closed conformance cases |
 | LA-SYS-DOM-001 | [systems/SYS-DOM-001-source-acquisition-registration.md](systems/SYS-DOM-001-source-acquisition-registration.md) | First detailed logical system definition and 11-component internal design draft |
 | LA-SYS-DOM-002 | [systems/SYS-DOM-002-data-integration-evidence.md](systems/SYS-DOM-002-data-integration-evidence.md) | Proposed L2 internal architecture with 12 logical components and 12 interface classes |
+| LA-SYS-DOM-003 | [systems/SYS-DOM-003-knowledge-analysis.md](systems/SYS-DOM-003-knowledge-analysis.md) | Proposed L3 Knowledge & Analytical Products architecture with 12 logical components and 12 interface classes |
 | LA-SYS-PLT-001 | [systems/SYS-PLT-001-common-data-fabric.md](systems/SYS-PLT-001-common-data-fabric.md) | Proposed F0 six-component horizontal fabric, source crosswalk and 12 interface classes |
 | LA-MOD-L1-GUARDED | [../../module-catalog/internal-designs/README.md](../../module-catalog/internal-designs/README.md) | Four proposed internal design sheets for guarded L1 modules M1-E, M1-F, M1-G and M1-I |
 | LA-MOD-L2-GUARDED | [../../module-catalog/internal-designs/l2-README.md](../../module-catalog/internal-designs/l2-README.md) | Seven proposed internal design sheets for guarded L2 modules; FUS-02 service boundary remains restricted |
@@ -34,3 +35,6 @@
 
 | LA-SYS-PLT-002 | [systems/SYS-PLT-002-identity-access-trust.md](systems/SYS-PLT-002-identity-access-trust.md) | Proposed identity, workload/device trust, ABAC/PDP and revocation architecture |
 | LA-SYS-PLT-003 | [systems/SYS-PLT-003-governance-privacy-assurance.md](systems/SYS-PLT-003-governance-privacy-assurance.md) | Proposed policy, purpose, classification, privacy, retention and assurance architecture |
+
+
+| LA-MOD-L3-GUARDED | [../../module-catalog/internal-designs/l3-README.md](../../module-catalog/internal-designs/l3-README.md) | Three proposed guarded L3 module designs for M3-A, M3-B and M3-J; remaining L3 gates preserved |

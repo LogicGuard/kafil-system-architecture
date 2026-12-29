@@ -1,0 +1,380 @@
+%% DGM-039 — KAFIL complete system interface map
+%% Status: SOURCE-REGISTER-ALIGNED LOGICAL INTERFACE INVENTORY; contracts and transports remain unapproved.
+flowchart TB
+  ROOT["KAFIL Platform · 15 logical systems · 157 system interface classes"]
+  subgraph KAFIL_SYS_DOM_001["SYS-DOM-001 · Source Acquisition & Registration · 12 interfaces"]
+    direction TB
+    SAA_IF_001["SAA-IF-001<br/>SourceRegistrationCommand<br/>INBOUND"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_001
+    SAA_IF_002["SAA-IF-002<br/>AuthorizationReferenceCheck<br/>INTERNAL"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_002
+    SAA_IF_003["SAA-IF-003<br/>IdentityAndApprovedConnectorContext<br/>CONTROL_TO_DATA"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_003
+    SAA_IF_004["SAA-IF-004<br/>ConnectorExecutionRequest<br/>INTERNAL"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_004
+    SAA_IF_005["SAA-IF-005<br/>ProviderPayload<br/>INBOUND_TO_CONNECTOR"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_005
+    SAA_IF_006["SAA-IF-006<br/>ConnectorPayloadEnvelope<br/>INTERNAL"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_006
+    SAA_IF_007["SAA-IF-007<br/>IngestionEnvelope<br/>INTERNAL"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_007
+    SAA_IF_008["SAA-IF-008<br/>ValidatedSourceEnvelope<br/>INTERNAL"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_008
+    SAA_IF_009["SAA-IF-009<br/>QuarantineCaseCreate<br/>INTERNAL"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_009
+    SAA_IF_010["SAA-IF-010<br/>SourceRecordCommitAndOutbox<br/>INTERNAL_TRANSACTION"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_010
+    SAA_IF_011["SAA-IF-011<br/>SourceRecordRegistered<br/>OUTBOUND"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_011
+    SAA_IF_012["SAA-IF-012<br/>ConnectorOperationalTelemetry<br/>OUTBOUND_TELEMETRY"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_IF_012
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_DOM_001
+  subgraph KAFIL_SYS_DOM_002["SYS-DOM-002 · Data Integration & Evidence · 12 interfaces"]
+    direction TB
+    DIE_IF_001["DIE-IF-001<br/>Contract TBD<br/>INBOUND"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_001
+    DIE_IF_002["DIE-IF-002<br/>Contract TBD<br/>CONTROL"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_002
+    DIE_IF_003["DIE-IF-003<br/>Contract TBD<br/>INBOUND"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_003
+    DIE_IF_004["DIE-IF-004<br/>Contract TBD<br/>INTERNAL"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_004
+    DIE_IF_005["DIE-IF-005<br/>Contract TBD<br/>INBOUND"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_005
+    DIE_IF_006["DIE-IF-006<br/>Contract TBD<br/>INBOUND"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_006
+    DIE_IF_007["DIE-IF-007<br/>Contract TBD<br/>INTERNAL"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_007
+    DIE_IF_008["DIE-IF-008<br/>Contract TBD<br/>OUTBOUND"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_008
+    DIE_IF_009["DIE-IF-009<br/>Contract TBD<br/>INTERNAL"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_009
+    DIE_IF_010["DIE-IF-010<br/>Contract TBD<br/>OUTBOUND"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_010
+    DIE_IF_011["DIE-IF-011<br/>Contract TBD<br/>OUTBOUND"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_011
+    DIE_IF_012["DIE-IF-012<br/>Contract TBD<br/>OUTBOUND"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_IF_012
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_DOM_002
+  subgraph KAFIL_SYS_DOM_003["SYS-DOM-003 · Knowledge & Analytical Products · 12 interfaces"]
+    direction TB
+    KNA_IF_001["KNA-IF-001<br/>Contract TBD<br/>INBOUND"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_001
+    KNA_IF_002["KNA-IF-002<br/>Contract TBD<br/>CONTROL"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_002
+    KNA_IF_003["KNA-IF-003<br/>Contract TBD<br/>INBOUND"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_003
+    KNA_IF_004["KNA-IF-004<br/>Contract TBD<br/>INTERNAL"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_004
+    KNA_IF_005["KNA-IF-005<br/>Contract TBD<br/>INTERNAL"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_005
+    KNA_IF_006["KNA-IF-006<br/>Contract TBD<br/>INTERNAL"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_006
+    KNA_IF_007["KNA-IF-007<br/>Contract TBD<br/>INTERNAL"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_007
+    KNA_IF_008["KNA-IF-008<br/>Contract TBD<br/>INTERNAL"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_008
+    KNA_IF_009["KNA-IF-009<br/>Contract TBD<br/>INTERNAL"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_009
+    KNA_IF_010["KNA-IF-010<br/>Contract TBD<br/>CONTROL"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_010
+    KNA_IF_011["KNA-IF-011<br/>Contract TBD<br/>OUTBOUND"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_011
+    KNA_IF_012["KNA-IF-012<br/>Contract TBD<br/>OUTBOUND"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_IF_012
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_DOM_003
+  subgraph KAFIL_SYS_DOM_004["SYS-DOM-004 · Decision Support & Human Review · 14 interfaces"]
+    direction TB
+    DEC_IF_001["DEC-IF-001<br/>PrincipalPurposeAndAuthorityDecision<br/>CONTROL_INBOUND"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_001
+    DEC_IF_002["DEC-IF-002<br/>AnalysisAndEvidenceReferenceBinding<br/>INBOUND_EVIDENCE"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_002
+    DEC_IF_003["DEC-IF-003<br/>DecisionCaseAndOptionSet<br/>INBOUND_CASE_AND_OPTIONS"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_003
+    DEC_IF_004["DEC-IF-004<br/>VersionedCriteriaAndOptions<br/>INTERNAL_EVALUATION"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_004
+    DEC_IF_005["DEC-IF-005<br/>EvaluationAndRiskEvidence<br/>INTERNAL_EXPLANATION"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_005
+    DEC_IF_006["DEC-IF-006<br/>DecisionReviewPackage<br/>INTERNAL_REVIEW_PACKAGE"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_006
+    DEC_IF_007["DEC-IF-007<br/>HumanDecisionCommand<br/>CONTROL_DECISION"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_007
+    DEC_IF_008["DEC-IF-008<br/>DecisionRecordPublished<br/>OUTBOUND_APPROVED_DECISION"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_008
+    DEC_IF_009["DEC-IF-009<br/>DecisionAuditAndTelemetry<br/>OUTBOUND_AUDIT"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_009
+    DEC_IF_010["DEC-IF-010<br/>DecisionPurposePolicyRevalidation<br/>POLICY_REVALIDATION"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_010
+    DEC_IF_011["DEC-IF-011<br/>ApprovedMethodAndModelQualification<br/>METHOD_MODEL_QUALIFICATION"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_011
+    DEC_IF_012["DEC-IF-012<br/>EvaluationReproducibilityManifest<br/>REPRODUCIBILITY_MANIFEST"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_012
+    DEC_IF_013["DEC-IF-013<br/>DecisionReviewWorkflowState<br/>WORKFLOW_STATE_EXCHANGE"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_013
+    DEC_IF_014["DEC-IF-014<br/>DecisionRecordConsumerReceipt<br/>PUBLICATION_ACKNOWLEDGEMENT"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_IF_014
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_DOM_004
+  subgraph KAFIL_SYS_DOM_005["SYS-DOM-005 · Planning & Resilience Analysis · 8 interfaces"]
+    direction TB
+    PLN_IF_001["PLN-IF-001<br/>ResiliencePlanningRequest<br/>INBOUND_PLANNING_REQUEST"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_IF_001
+    PLN_IF_002["PLN-IF-002<br/>EvidenceAndModelAssumptionReferences<br/>INBOUND_ANALYTICAL_CONTEXT"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_IF_002
+    PLN_IF_003["PLN-IF-003<br/>ScenarioAndConstraintManifest<br/>INTERNAL_SCENARIO_ANALYSIS"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_IF_003
+    PLN_IF_004["PLN-IF-004<br/>ResilienceEnvelopeAndMilestones<br/>INTERNAL_RESOURCE_TIMELINE"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_IF_004
+    PLN_IF_005["PLN-IF-005<br/>BoundedSimulationRequest<br/>OUTBOUND_SIMULATION_REQUEST"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_IF_005
+    PLN_IF_006["PLN-IF-006<br/>SimulationResultAndValidation<br/>INBOUND_SIMULATION_RESULTS"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_IF_006
+    PLN_IF_007["PLN-IF-007<br/>ResiliencePlanPublished<br/>OUTBOUND_RESILIENCE_PLAN"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_IF_007
+    PLN_IF_008["PLN-IF-008<br/>PlanningAuditTelemetry<br/>OUTBOUND_AUDIT"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_IF_008
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_DOM_005
+  subgraph KAFIL_SYS_DOM_006["SYS-DOM-006 · Simulation & Digital Twin · 8 interfaces"]
+    direction TB
+    SIM_IF_001["SIM-IF-001<br/>BoundedSimulationRunRequest<br/>INBOUND_RUN_REQUEST"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_IF_001
+    SIM_IF_002["SIM-IF-002<br/>AggregateObservationAndVariableSet<br/>INBOUND_MODEL_DATA"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_IF_002
+    SIM_IF_003["SIM-IF-003<br/>ApprovedTwinAndModelManifest<br/>CONTROL_MODEL_RELEASE"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_IF_003
+    SIM_IF_004["SIM-IF-004<br/>SimulationExecutionManifest<br/>INTERNAL_RUN_DISPATCH"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_IF_004
+    SIM_IF_005["SIM-IF-005<br/>SimulationResultEnvelope<br/>INTERNAL_RESULT_VALIDATION"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_IF_005
+    SIM_IF_006["SIM-IF-006<br/>SimulationValidationPackage<br/>OUTBOUND_VALIDATED_RESULT"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_IF_006
+    SIM_IF_007["SIM-IF-007<br/>ModelAndPurposeDecision<br/>CONTROL_GOVERNANCE"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_IF_007
+    SIM_IF_008["SIM-IF-008<br/>SimulationAuditTelemetry<br/>OUTBOUND_AUDIT"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_IF_008
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_DOM_006
+  subgraph KAFIL_SYS_DOM_007["SYS-DOM-007 · Workflow & Accountable Coordination · 8 interfaces"]
+    direction TB
+    OPS_IF_001["OPS-IF-001<br/>GovernedWorkflowRequest<br/>INBOUND_WORKFLOW_REQUEST"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_IF_001
+    OPS_IF_002["OPS-IF-002<br/>HumanReviewTask<br/>INTERNAL_REVIEW_ASSIGNMENT"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_IF_002
+    OPS_IF_003["OPS-IF-003<br/>PolicyAndAuthorityDecision<br/>CONTROL_DECISION"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_IF_003
+    OPS_IF_004["OPS-IF-004<br/>HumanWorkflowDecision<br/>CONTROL_HUMAN_TRANSITION"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_IF_004
+    OPS_IF_005["OPS-IF-005<br/>OperationalAlert<br/>INBOUND_ALERT"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_IF_005
+    OPS_IF_006["OPS-IF-006<br/>DefensiveExerciseReport<br/>OUTBOUND_DEFENSIVE_EXERCISE_RESULT"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_IF_006
+    OPS_IF_007["OPS-IF-007<br/>IncidentDispositionAndLesson<br/>INTERNAL_INCIDENT_AND_LEARNING"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_IF_007
+    OPS_IF_008["OPS-IF-008<br/>WorkflowAuditEvent<br/>OUTBOUND_AUDIT"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_IF_008
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_DOM_007
+  subgraph KAFIL_SYS_PLT_001["SYS-PLT-001 · Common Data Fabric (F0) · 12 interfaces"]
+    direction TB
+    F0_IF_001["F0-IF-001<br/>DomainEventPublish<br/>OUTBOUND_PUBLISH"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_001
+    F0_IF_002["F0-IF-002<br/>DomainEventSubscription<br/>INBOUND_SUBSCRIBE"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_002
+    F0_IF_003["F0-IF-003<br/>SchemaRegistration<br/>CONTROL_REGISTER"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_003
+    F0_IF_004["F0-IF-004<br/>SchemaResolutionAndCompatibility<br/>CONTROL_RESOLVE"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_004
+    F0_IF_005["F0-IF-005<br/>DataProductDescriptorRegistration<br/>OUTBOUND_REGISTER"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_005
+    F0_IF_006["F0-IF-006<br/>LineageReferenceAppend<br/>OUTBOUND_LINEAGE"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_006
+    F0_IF_007["F0-IF-007<br/>ImmutableProductPublish<br/>OUTBOUND_PUBLISH"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_007
+    F0_IF_008["F0-IF-008<br/>GovernedProductRead<br/>INBOUND_READ"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_008
+    F0_IF_009["F0-IF-009<br/>IntegrityOperationRequest<br/>OUTBOUND_INTEGRITY"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_009
+    F0_IF_010["F0-IF-010<br/>IdentityAndPurposeDecision<br/>BIDIRECTIONAL_AUTHZ"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_010
+    F0_IF_011["F0-IF-011<br/>FabricOperationalTelemetry<br/>OUTBOUND_TELEMETRY_AUDIT"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_011
+    F0_IF_012["F0-IF-012<br/>ReplayRequest<br/>CONTROL_REPLAY"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_IF_012
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_PLT_001
+  subgraph KAFIL_SYS_PLT_002["SYS-PLT-002 · Identity, Access & Trust Services · 12 interfaces"]
+    direction TB
+    IDT_IF_001["IDT-IF-001<br/>FederatedIdentityAssertion<br/>INBOUND_FEDERATION"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_001
+    IDT_IF_002["IDT-IF-002<br/>IdentityLifecycleProvisioning<br/>INBOUND_LIFECYCLE"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_002
+    IDT_IF_003["IDT-IF-003<br/>AuthenticatedPrincipalContext<br/>INTERNAL_AUTHENTICATION_CONTEXT"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_003
+    IDT_IF_004["IDT-IF-004<br/>AuthenticationAssuranceResult<br/>INBOUND_AUTHENTICATOR"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_004
+    IDT_IF_005["IDT-IF-005<br/>WorkloadSVIDRequest<br/>WORKLOAD_IDENTITY_ISSUANCE"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_005
+    IDT_IF_006["IDT-IF-006<br/>DevicePostureEvidence<br/>DEVICE_ATTESTATION"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_006
+    IDT_IF_007["IDT-IF-007<br/>PrincipalAndEntitlementAttributes<br/>ATTRIBUTE_RESOLUTION"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_007
+    IDT_IF_008["IDT-IF-008<br/>AuthorizationRequest<br/>AUTHORIZATION_REQUEST"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_008
+    IDT_IF_009["IDT-IF-009<br/>SignedPolicyBundleReference<br/>POLICY_BUNDLE_INGEST"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_009
+    IDT_IF_010["IDT-IF-010<br/>AuthorizationDecision<br/>OUTBOUND_POLICY_DECISION"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_010
+    IDT_IF_011["IDT-IF-011<br/>KeyAndCertificateLifecycle<br/>CRYPTOGRAPHIC_KEY_LIFECYCLE"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_011
+    IDT_IF_012["IDT-IF-012<br/>TrustStateAndRevocationEvent<br/>OUTBOUND_TRUST_REVOCATION_AND_AUDIT"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_IF_012
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_PLT_002
+  subgraph KAFIL_SYS_PLT_003["SYS-PLT-003 · Governance, Privacy & Assurance · 12 interfaces"]
+    direction TB
+    GOV_IF_001["GOV-IF-001<br/>AuthorityDelegationRequest<br/>INBOUND_AUTHORITY_REGISTRATION"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_001
+    GOV_IF_002["GOV-IF-002<br/>PolicyDefinitionDraft<br/>INBOUND_POLICY_DRAFT"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_002
+    GOV_IF_003["GOV-IF-003<br/>ProcessingPurposeProposal<br/>INBOUND_PURPOSE_REGISTRATION"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_003
+    GOV_IF_004["GOV-IF-004<br/>DataClassificationProposal<br/>INBOUND_CLASSIFICATION_MARKING"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_004
+    GOV_IF_005["GOV-IF-005<br/>PrivacyImpactAndMinimizationAssessment<br/>INBOUND_PRIVACY_REVIEW"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_005
+    GOV_IF_006["GOV-IF-006<br/>RetentionAndDispositionPolicy<br/>INBOUND_RETENTION_RULE"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_006
+    GOV_IF_007["GOV-IF-007<br/>GovernanceApprovalRequest<br/>HUMAN_APPROVAL_WORKFLOW"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_007
+    GOV_IF_008["GOV-IF-008<br/>RiskExceptionDecision<br/>RISK_AND_EXCEPTION_ASSESSMENT"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_008
+    GOV_IF_009["GOV-IF-009<br/>ControlAssessmentEvidence<br/>CONTROL_ASSURANCE_EVIDENCE"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_009
+    GOV_IF_010["GOV-IF-010<br/>ApprovedPolicyReleaseInput<br/>POLICY_RELEASE_ELIGIBILITY"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_010
+    GOV_IF_011["GOV-IF-011<br/>PolicyBundlePublished<br/>OUTBOUND_SIGNED_POLICY_BUNDLE"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_011
+    GOV_IF_012["GOV-IF-012<br/>GovernedDataProductPolicyDescriptor<br/>OUTBOUND_PRODUCT_GOVERNANCE_METADATA"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_IF_012
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_PLT_003
+  subgraph KAFIL_SYS_PLT_004["SYS-PLT-004 · AI/ML Enablement & Model Governance · 12 interfaces"]
+    direction TB
+    MLG_IF_001["MLG-IF-001<br/>ModelRegistrationProposal<br/>INBOUND_MODEL_REGISTRATION"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_001
+    MLG_IF_002["MLG-IF-002<br/>ModelCardSubmission<br/>INBOUND_MODEL_CARD"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_002
+    MLG_IF_003["MLG-IF-003<br/>ModelDatasetLineage<br/>INBOUND_LINEAGE_AND_DATA_ADMISSIBILITY"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_003
+    MLG_IF_004["MLG-IF-004<br/>ReproducibleBuildRequest<br/>BUILD_TRAINING_REQUEST"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_004
+    MLG_IF_005["MLG-IF-005<br/>ModelBuildProvenance<br/>OUTBOUND_BUILD_ATTESTATION"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_005
+    MLG_IF_006["MLG-IF-006<br/>ModelEvaluationReport<br/>OUTBOUND_MODEL_EVALUATION"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_006
+    MLG_IF_007["MLG-IF-007<br/>ModelSafetySecurityAssessment<br/>OUTBOUND_MODEL_SAFETY_SECURITY_REPORT"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_007
+    MLG_IF_008["MLG-IF-008<br/>ModelReleaseApproval<br/>RELEASE_APPROVAL"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_008
+    MLG_IF_009["MLG-IF-009<br/>SignedModelArtifact<br/>ARTIFACT_SIGNING_AND_VERIFICATION"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_009
+    MLG_IF_010["MLG-IF-010<br/>ModelReleaseManifest<br/>OUTBOUND_MODEL_RELEASE_MANIFEST"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_010
+    MLG_IF_011["MLG-IF-011<br/>ModelDeploymentStatus<br/>INBOUND_DEPLOYMENT_AND_ROLLOUT_STATUS"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_011
+    MLG_IF_012["MLG-IF-012<br/>ModelHealthAndDriftEvent<br/>OUTBOUND_MODEL_HEALTH_AND_DRIFT"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_IF_012
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_PLT_004
+  subgraph KAFIL_SYS_PLT_005["SYS-PLT-005 · Integration & API Mediation · 8 interfaces"]
+    direction TB
+    INT_IF_001["INT-IF-001<br/>ConnectorRegistration<br/>INBOUND_ADAPTER_REGISTRATION"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_IF_001
+    INT_IF_002["INT-IF-002<br/>MediatedApiRequest<br/>INBOUND_API_REQUEST"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_IF_002
+    INT_IF_003["INT-IF-003<br/>ApiEventSchemaResolution<br/>CONTROL_SCHEMA_RESOLUTION"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_IF_003
+    INT_IF_004["INT-IF-004<br/>ValidatedVersionedPayload<br/>OUTBOUND_VALIDATED_REQUEST"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_IF_004
+    INT_IF_005["INT-IF-005<br/>ExternalEgressAuthorization<br/>CONTROL_EGRESS_DECISION"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_IF_005
+    INT_IF_006["INT-IF-006<br/>ApprovedCallbackEvent<br/>INBOUND_CALLBACK_EVENT"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_IF_006
+    INT_IF_007["INT-IF-007<br/>SignedCallbackDelivery<br/>OUTBOUND_CALLBACK"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_IF_007
+    INT_IF_008["INT-IF-008<br/>IntegrationAuditAndHealth<br/>OUTBOUND_INTEGRATION_TELEMETRY"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_IF_008
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_PLT_005
+  subgraph KAFIL_SYS_PLT_006["SYS-PLT-006 · Platform Runtime & Service Operations · 8 interfaces"]
+    direction TB
+    RTO_IF_001["RTO-IF-001<br/>SignedWorkloadRelease<br/>INBOUND_RELEASE"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_IF_001
+    RTO_IF_002["RTO-IF-002<br/>WorkloadIdentityAndPolicyDecision<br/>CONTROL_WORKLOAD_AUTHORITY"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_IF_002
+    RTO_IF_003["RTO-IF-003<br/>RuntimeConfigurationAndSecretLease<br/>OUTBOUND_RUNTIME_CONFIG"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_IF_003
+    RTO_IF_004["RTO-IF-004<br/>MinimizedServiceTelemetry<br/>INBOUND_TELEMETRY"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_IF_004
+    RTO_IF_005["RTO-IF-005<br/>ServiceHealthAndIncidentReference<br/>OUTBOUND_HEALTH_INCIDENT"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_IF_005
+    RTO_IF_006["RTO-IF-006<br/>BackupAndRecoveryPolicy<br/>CONTROL_BACKUP_REQUEST"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_IF_006
+    RTO_IF_007["RTO-IF-007<br/>RestoreAndCapacityEvidence<br/>OUTBOUND_RECOVERY_EVIDENCE"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_IF_007
+    RTO_IF_008["RTO-IF-008<br/>PlatformOperationsAudit<br/>OUTBOUND_OPERATIONAL_AUDIT"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_IF_008
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_PLT_006
+  subgraph KAFIL_SYS_EDG_001["SYS-EDG-001 · Central Edge Fleet & Release Management · 9 interfaces"]
+    direction TB
+    ECF_IF_001["ECF-IF-001<br/>EdgeSiteAndNodeRegistration<br/>INBOUND_SITE_ENROLLMENT"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_IF_001
+    ECF_IF_002["ECF-IF-002<br/>EdgeAttestationEvidence<br/>INBOUND_ATTESTATION"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_IF_002
+    ECF_IF_003["ECF-IF-003<br/>ApprovedPolicyAndModelRelease<br/>CONTROL_SIGNED_RELEASE_INPUT"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_IF_003
+    ECF_IF_004["ECF-IF-004<br/>SignedEdgePolicyConfigAndRelease<br/>OUTBOUND_SIGNED_SITE_BUNDLE"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_IF_004
+    ECF_IF_005["ECF-IF-005<br/>SignedEdgeSyncBatch<br/>INBOUND_EDGE_SYNC_BATCH"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_IF_005
+    ECF_IF_006["ECF-IF-006<br/>EdgeSyncAcknowledgement<br/>OUTBOUND_SYNC_RECEIPT"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_IF_006
+    ECF_IF_007["ECF-IF-007<br/>EdgeFleetHealthTelemetry<br/>INBOUND_FLEET_TELEMETRY"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_IF_007
+    ECF_IF_008["ECF-IF-008<br/>FleetHealthAndQuarantineReference<br/>OUTBOUND_QUARANTINE_AND_HEALTH"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_IF_008
+    ECF_IF_009["ECF-IF-009<br/>EdgeFleetAuditEvent<br/>OUTBOUND_FLEET_AUDIT"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_IF_009
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_EDG_001
+  subgraph KAFIL_SYS_EDG_002["SYS-EDG-002 · Federated Edge Site Execution · 10 interfaces"]
+    direction TB
+    ESE_IF_001["ESE-IF-001<br/>SignedPolicyAndWorkloadBundle<br/>INBOUND_SIGNED_SITE_POLICY"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_001
+    ESE_IF_002["ESE-IF-002<br/>DeviceAttestationEvidence<br/>OUTBOUND_ATTESTATION"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_002
+    ESE_IF_003["ESE-IF-003<br/>ApprovedLocalSourceEnvelope<br/>INBOUND_APPROVED_SOURCE"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_003
+    ESE_IF_004["ESE-IF-004<br/>MinimizedAggregateInput<br/>INTERNAL_MINIMIZED_AGGREGATE"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_004
+    ESE_IF_005["ESE-IF-005<br/>ApprovedModelAndFeatureManifest<br/>CONTROL_APPROVED_MODEL_INPUT"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_005
+    ESE_IF_006["ESE-IF-006<br/>AdvisoryAggregateProduct<br/>OUTBOUND_LOCAL_PRODUCT"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_006
+    ESE_IF_007["ESE-IF-007<br/>SignedBoundedSyncBatch<br/>INTERNAL_SYNC_BATCH"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_007
+    ESE_IF_008["ESE-IF-008<br/>EdgeSyncBatch<br/>OUTBOUND_CENTRAL_SYNC"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_008
+    ESE_IF_009["ESE-IF-009<br/>EdgeSyncReceipt<br/>INBOUND_DURABLE_RECEIPT"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_009
+    ESE_IF_010["ESE-IF-010<br/>EdgeSiteHealthTelemetry<br/>OUTBOUND_HEALTH_SECURITY"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_IF_010
+  end
+  ROOT -. interface catalogue .-> KAFIL_SYS_EDG_002
+  LEGEND["Producer/consumer endpoint text, payload semantics and failure rules remain in the exchange model and source registers. No protocol/transport is selected."]
+  ROOT -.-> LEGEND

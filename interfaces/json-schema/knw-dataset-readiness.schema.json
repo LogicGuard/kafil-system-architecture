@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:knw-dataset-readiness:1.0.0",
+  "title": "KNW Dataset Readiness Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessmentId",
+    "analysisCaseReference",
+    "datasetReference",
+    "datasetDigest",
+    "variableDictionaryReference",
+    "scope",
+    "observationUnit",
+    "sampleSize",
+    "timeSemantics",
+    "missingnessAssessment",
+    "measurementAssessment",
+    "selectionBiasAssessment",
+    "temporalLeakageStatus",
+    "confounderInventoryReference",
+    "aggregationCompliance",
+    "readinessDecision",
+    "limitations",
+    "assessedAt"
+  ],
+  "properties": {
+    "assessmentId": {
+      "type": "string"
+    },
+    "analysisCaseReference": {
+      "type": "string"
+    },
+    "datasetReference": {
+      "type": "string"
+    },
+    "datasetDigest": {
+      "type": "string"
+    },
+    "variableDictionaryReference": {
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "aggregate_economic",
+        "enterprise_system",
+        "infrastructure_resilience",
+        "public_policy",
+        "service_resilience"
+      ]
+    },
+    "observationUnit": {
+      "type": "string"
+    },
+    "sampleSize": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timeSemantics": {
+      "enum": [
+        "ORDERED_AND_DOCUMENTED",
+        "PARTIAL_OR_UNCERTAIN",
+        "UNAVAILABLE"
+      ]
+    },
+    "missingnessAssessment": {
+      "enum": [
+        "LOW_AND_CHARACTERIZED",
+        "MATERIAL_BUT_MODELED",
+        "HIGH_OR_UNCHARACTERIZED",
+        "NOT_ASSESSED"
+      ]
+    },
+    "measurementAssessment": {
+      "enum": [
+        "VALIDATED",
+        "LIMITED_BUT_DOCUMENTED",
+        "UNRELIABLE",
+        "NOT_ASSESSED"
+      ]
+    },
+    "selectionBiasAssessment": {
+      "enum": [
+        "ASSESSED_AND_BOUNDED",
+        "POTENTIAL_UNRESOLVED",
+        "SEVERE_OR_UNKNOWN",
+        "NOT_ASSESSED"
+      ]
+    },
+    "temporalLeakageStatus": {
+      "enum": [
+        "NOT_DETECTED",
+        "DETECTED",
+        "NOT_ASSESSED"
+      ]
+    },
+    "confounderInventoryReference": {
+      "type": "string"
+    },
+    "overlapSupportStatus": {
+      "enum": [
+        "ADEQUATE",
+        "LIMITED",
+        "FAILURE",
+        "NOT_APPLICABLE",
+        "NOT_ASSESSED"
+      ]
+    },
+    "aggregationCompliance": {
+      "enum": [
+        "COMPLIANT",
+        "BELOW_MINIMUM_THRESHOLD",
+        "PERSON_LEVEL_OR_OUT_OF_SCOPE",
+        "NOT_ASSESSED"
+      ]
+    },
+    "readinessDecision": {
+      "enum": [
+        "READY_WITH_LIMITATIONS",
+        "HOLD",
+        "REJECTED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assessedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

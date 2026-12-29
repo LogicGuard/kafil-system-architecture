@@ -1,0 +1,3946 @@
+{
+  "modelId": "KAFIL-SYS-BEHAVIOR-MODEL-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED_BEHAVIORAL_ARCHITECTURE_FOR_VISUALIZATION",
+  "semantics": "These are proposed logical lifecycle models derived from the 15 system definition documents. They are not executable workflows, deployment states or approved operational runbooks.",
+  "systems": [
+    {
+      "systemId": "KAFIL-SYS-DOM-001",
+      "name": "Source Acquisition & Registration",
+      "stateMachineId": "SM-DOM-001",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "REQUESTED",
+      "normalCompletionState": "PUBLISHED",
+      "states": [
+        {
+          "stateId": "REQUESTED",
+          "name": "requested",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "AUTHORITY_CHECKED",
+          "name": "authority checked",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUEUED",
+          "name": "queued",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ACQUIRING",
+          "name": "acquiring",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RAW_SEALED",
+          "name": "raw sealed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SCHEMA_VALIDATED",
+          "name": "schema validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "NORMALIZED",
+          "name": "normalized",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUALITY_REVIEWED",
+          "name": "quality reviewed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REGISTERED",
+          "name": "registered",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PUBLICATION_PENDING",
+          "name": "publication pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PUBLISHED",
+          "name": "published",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "DENIED",
+          "name": "denied",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUARANTINED",
+          "name": "quarantined",
+          "kind": "SECURITY_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "FAILED_RETRYABLE",
+          "name": "failed retryable",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "FAILED_TERMINAL",
+          "name": "failed terminal",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "CANCELLED",
+          "name": "cancelled",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "EXPIRED",
+          "name": "expired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-01",
+          "from": "REQUESTED",
+          "to": "AUTHORITY_CHECKED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-02",
+          "from": "AUTHORITY_CHECKED",
+          "to": "QUEUED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-03",
+          "from": "QUEUED",
+          "to": "ACQUIRING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-04",
+          "from": "ACQUIRING",
+          "to": "RAW_SEALED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-05",
+          "from": "RAW_SEALED",
+          "to": "SCHEMA_VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-06",
+          "from": "SCHEMA_VALIDATED",
+          "to": "NORMALIZED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-07",
+          "from": "NORMALIZED",
+          "to": "QUALITY_REVIEWED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-08",
+          "from": "QUALITY_REVIEWED",
+          "to": "REGISTERED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-09",
+          "from": "REGISTERED",
+          "to": "PUBLICATION_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-10",
+          "from": "PUBLICATION_PENDING",
+          "to": "PUBLISHED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-HOLD",
+          "from": "QUEUED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-RESUME",
+          "from": "HOLD",
+          "to": "AUTHORITY_CHECKED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-DENIED",
+          "from": "QUEUED",
+          "to": "DENIED",
+          "trigger": "DENIED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "DENIED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-QUARANTINED",
+          "from": "QUEUED",
+          "to": "QUARANTINED",
+          "trigger": "QUARANTINED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "QUARANTINED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-FAILED_RETRYABLE",
+          "from": "QUEUED",
+          "to": "FAILED_RETRYABLE",
+          "trigger": "FAILED_RETRYABLE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "FAILED_RETRYABLE reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-FAILED_TERMINAL",
+          "from": "QUEUED",
+          "to": "FAILED_TERMINAL",
+          "trigger": "FAILED_TERMINAL condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "FAILED_TERMINAL reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-CANCELLED",
+          "from": "QUEUED",
+          "to": "CANCELLED",
+          "trigger": "CANCELLED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "CANCELLED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-001:T-EXPIRED",
+          "from": "QUEUED",
+          "to": "EXPIRED",
+          "trigger": "EXPIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "EXPIRED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-002",
+      "name": "Data Integration & Evidence",
+      "stateMachineId": "SM-DOM-002",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "RECEIVED",
+      "normalCompletionState": "PUBLISHED",
+      "states": [
+        {
+          "stateId": "RECEIVED",
+          "name": "received",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "AUTHORITY_CHECKED",
+          "name": "authority checked",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SCHEMA_VALIDATED",
+          "name": "schema validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "NORMALIZED",
+          "name": "normalized",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SCOPE_MINIMIZED",
+          "name": "scope minimized",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PRODUCT_BUILT",
+          "name": "product built",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUALITY_REVIEWED",
+          "name": "quality reviewed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "INTEGRITY_SEALED",
+          "name": "integrity sealed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PUBLICATION_PENDING",
+          "name": "publication pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PUBLISHED",
+          "name": "published",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "DENIED",
+          "name": "denied",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUARANTINED",
+          "name": "quarantined",
+          "kind": "SECURITY_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REJECTED",
+          "name": "rejected",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "FAILED_RETRYABLE",
+          "name": "failed retryable",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-01",
+          "from": "RECEIVED",
+          "to": "AUTHORITY_CHECKED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-02",
+          "from": "AUTHORITY_CHECKED",
+          "to": "SCHEMA_VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-03",
+          "from": "SCHEMA_VALIDATED",
+          "to": "NORMALIZED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-04",
+          "from": "NORMALIZED",
+          "to": "SCOPE_MINIMIZED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-05",
+          "from": "SCOPE_MINIMIZED",
+          "to": "PRODUCT_BUILT",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-06",
+          "from": "PRODUCT_BUILT",
+          "to": "QUALITY_REVIEWED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-07",
+          "from": "QUALITY_REVIEWED",
+          "to": "INTEGRITY_SEALED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-08",
+          "from": "INTEGRITY_SEALED",
+          "to": "PUBLICATION_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-09",
+          "from": "PUBLICATION_PENDING",
+          "to": "PUBLISHED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-HOLD",
+          "from": "SCHEMA_VALIDATED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-RESUME",
+          "from": "HOLD",
+          "to": "AUTHORITY_CHECKED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-DENIED",
+          "from": "SCHEMA_VALIDATED",
+          "to": "DENIED",
+          "trigger": "DENIED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "DENIED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-QUARANTINED",
+          "from": "SCHEMA_VALIDATED",
+          "to": "QUARANTINED",
+          "trigger": "QUARANTINED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "QUARANTINED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-REJECTED",
+          "from": "SCHEMA_VALIDATED",
+          "to": "REJECTED",
+          "trigger": "REJECTED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REJECTED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-002:T-FAILED_RETRYABLE",
+          "from": "SCHEMA_VALIDATED",
+          "to": "FAILED_RETRYABLE",
+          "trigger": "FAILED_RETRYABLE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "FAILED_RETRYABLE reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-003",
+      "name": "Knowledge & Analytical Products",
+      "stateMachineId": "SM-DOM-003",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "INGEST_REFERENCE",
+      "normalCompletionState": "PUBLISHED",
+      "states": [
+        {
+          "stateId": "INGEST_REFERENCE",
+          "name": "ingest reference",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "AUTHORITY_VALIDATED",
+          "name": "authority validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "name": "schema and lineage validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SEMANTICALLY_MAPPED",
+          "name": "semantically mapped",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "TEMPORALIZED",
+          "name": "temporalized",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PROJECTED",
+          "name": "projected",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUALITY_CHECKED",
+          "name": "quality checked",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SEALED",
+          "name": "sealed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PUBLISHED",
+          "name": "published",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "INSUFFICIENT_PROVENANCE",
+          "name": "insufficient provenance",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "AMBIGUOUS_REFERENCE",
+          "name": "ambiguous reference",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CONFLICTED",
+          "name": "conflicted",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "STALE",
+          "name": "stale",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUARANTINED",
+          "name": "quarantined",
+          "kind": "SECURITY_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REJECTED",
+          "name": "rejected",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-01",
+          "from": "INGEST_REFERENCE",
+          "to": "AUTHORITY_VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-02",
+          "from": "AUTHORITY_VALIDATED",
+          "to": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-03",
+          "from": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "to": "SEMANTICALLY_MAPPED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-04",
+          "from": "SEMANTICALLY_MAPPED",
+          "to": "TEMPORALIZED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-05",
+          "from": "TEMPORALIZED",
+          "to": "PROJECTED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-06",
+          "from": "PROJECTED",
+          "to": "QUALITY_CHECKED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-07",
+          "from": "QUALITY_CHECKED",
+          "to": "SEALED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-08",
+          "from": "SEALED",
+          "to": "PUBLISHED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-HOLD",
+          "from": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-RESUME",
+          "from": "HOLD",
+          "to": "AUTHORITY_VALIDATED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-INSUFFICIENT_PROVENANCE",
+          "from": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "to": "INSUFFICIENT_PROVENANCE",
+          "trigger": "INSUFFICIENT_PROVENANCE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "INSUFFICIENT_PROVENANCE reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-AMBIGUOUS_REFERENCE",
+          "from": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "to": "AMBIGUOUS_REFERENCE",
+          "trigger": "AMBIGUOUS_REFERENCE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "AMBIGUOUS_REFERENCE reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-CONFLICTED",
+          "from": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "to": "CONFLICTED",
+          "trigger": "CONFLICTED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "CONFLICTED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-STALE",
+          "from": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "to": "STALE",
+          "trigger": "STALE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "STALE reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-QUARANTINED",
+          "from": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "to": "QUARANTINED",
+          "trigger": "QUARANTINED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "QUARANTINED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-003:T-REJECTED",
+          "from": "SCHEMA_AND_LINEAGE_VALIDATED",
+          "to": "REJECTED",
+          "trigger": "REJECTED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REJECTED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-004",
+      "name": "Decision Support & Human Review",
+      "stateMachineId": "SM-DOM-004",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "DRAFT",
+      "normalCompletionState": "PUBLISHED",
+      "states": [
+        {
+          "stateId": "DRAFT",
+          "name": "draft",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "EVIDENCE_BOUND",
+          "name": "evidence bound",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "OPTIONS_VERSIONED",
+          "name": "options versioned",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "POLICY_ELIGIBLE",
+          "name": "policy eligible",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "METHOD_QUALIFIED",
+          "name": "method qualified",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "EVALUATED",
+          "name": "evaluated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REPRODUCIBILITY_CHECKED",
+          "name": "reproducibility checked",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REVIEW_READY",
+          "name": "review ready",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HUMAN_DECIDED",
+          "name": "human decided",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PUBLICATION_ELIGIBLE",
+          "name": "publication eligible",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PUBLISHED",
+          "name": "published",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REJECTED",
+          "name": "rejected",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "DEFERRED",
+          "name": "deferred",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "NOT_REPRODUCIBLE",
+          "name": "not reproducible",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "EXPIRED",
+          "name": "expired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-01",
+          "from": "DRAFT",
+          "to": "EVIDENCE_BOUND",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-02",
+          "from": "EVIDENCE_BOUND",
+          "to": "OPTIONS_VERSIONED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-03",
+          "from": "OPTIONS_VERSIONED",
+          "to": "POLICY_ELIGIBLE",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-04",
+          "from": "POLICY_ELIGIBLE",
+          "to": "METHOD_QUALIFIED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-05",
+          "from": "METHOD_QUALIFIED",
+          "to": "EVALUATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-06",
+          "from": "EVALUATED",
+          "to": "REPRODUCIBILITY_CHECKED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-07",
+          "from": "REPRODUCIBILITY_CHECKED",
+          "to": "REVIEW_READY",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-08",
+          "from": "REVIEW_READY",
+          "to": "HUMAN_DECIDED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-09",
+          "from": "HUMAN_DECIDED",
+          "to": "PUBLICATION_ELIGIBLE",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-10",
+          "from": "PUBLICATION_ELIGIBLE",
+          "to": "PUBLISHED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-HOLD",
+          "from": "OPTIONS_VERSIONED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-RESUME",
+          "from": "HOLD",
+          "to": "EVIDENCE_BOUND",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-REJECTED",
+          "from": "OPTIONS_VERSIONED",
+          "to": "REJECTED",
+          "trigger": "REJECTED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REJECTED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-DEFERRED",
+          "from": "OPTIONS_VERSIONED",
+          "to": "DEFERRED",
+          "trigger": "DEFERRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "DEFERRED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-NOT_REPRODUCIBLE",
+          "from": "OPTIONS_VERSIONED",
+          "to": "NOT_REPRODUCIBLE",
+          "trigger": "NOT_REPRODUCIBLE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "NOT_REPRODUCIBLE reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-004:T-EXPIRED",
+          "from": "OPTIONS_VERSIONED",
+          "to": "EXPIRED",
+          "trigger": "EXPIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "EXPIRED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-005",
+      "name": "Planning & Resilience Analysis",
+      "stateMachineId": "SM-DOM-005",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "REQUESTED",
+      "normalCompletionState": "PUBLISHED",
+      "states": [
+        {
+          "stateId": "REQUESTED",
+          "name": "requested",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "SCOPE_AUTHORIZED",
+          "name": "scope authorized",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SCENARIO_VERSIONED",
+          "name": "scenario versioned",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ASSUMPTIONS_REVIEWED",
+          "name": "assumptions reviewed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ANALYSIS_READY",
+          "name": "analysis ready",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SIMULATION_PENDING",
+          "name": "simulation pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RESULTS_VALIDATED",
+          "name": "results validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PLAN_ASSEMBLED",
+          "name": "plan assembled",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HUMAN_REVIEW",
+          "name": "human review",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PUBLISHED",
+          "name": "published",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "NOT_FEASIBLE",
+          "name": "not feasible",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "INSUFFICIENT_EVIDENCE",
+          "name": "insufficient evidence",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CANCELLED",
+          "name": "cancelled",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "EXPIRED",
+          "name": "expired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-01",
+          "from": "REQUESTED",
+          "to": "SCOPE_AUTHORIZED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-02",
+          "from": "SCOPE_AUTHORIZED",
+          "to": "SCENARIO_VERSIONED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-03",
+          "from": "SCENARIO_VERSIONED",
+          "to": "ASSUMPTIONS_REVIEWED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-04",
+          "from": "ASSUMPTIONS_REVIEWED",
+          "to": "ANALYSIS_READY",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-05",
+          "from": "ANALYSIS_READY",
+          "to": "SIMULATION_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-06",
+          "from": "SIMULATION_PENDING",
+          "to": "RESULTS_VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-07",
+          "from": "RESULTS_VALIDATED",
+          "to": "PLAN_ASSEMBLED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-08",
+          "from": "PLAN_ASSEMBLED",
+          "to": "HUMAN_REVIEW",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-09",
+          "from": "HUMAN_REVIEW",
+          "to": "PUBLISHED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-HOLD",
+          "from": "SCENARIO_VERSIONED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-RESUME",
+          "from": "HOLD",
+          "to": "SCOPE_AUTHORIZED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-NOT_FEASIBLE",
+          "from": "SCENARIO_VERSIONED",
+          "to": "NOT_FEASIBLE",
+          "trigger": "NOT_FEASIBLE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "NOT_FEASIBLE reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-INSUFFICIENT_EVIDENCE",
+          "from": "SCENARIO_VERSIONED",
+          "to": "INSUFFICIENT_EVIDENCE",
+          "trigger": "INSUFFICIENT_EVIDENCE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "INSUFFICIENT_EVIDENCE reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-CANCELLED",
+          "from": "SCENARIO_VERSIONED",
+          "to": "CANCELLED",
+          "trigger": "CANCELLED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "CANCELLED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-005:T-EXPIRED",
+          "from": "SCENARIO_VERSIONED",
+          "to": "EXPIRED",
+          "trigger": "EXPIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "EXPIRED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-006",
+      "name": "Simulation & Digital Twin",
+      "stateMachineId": "SM-DOM-006",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "MODEL_DRAFT",
+      "normalCompletionState": "VALIDATED",
+      "states": [
+        {
+          "stateId": "MODEL_DRAFT",
+          "name": "model draft",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "MODEL_REVIEWED",
+          "name": "model reviewed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "DATASET_READY",
+          "name": "dataset ready",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CALIBRATION_PENDING",
+          "name": "calibration pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CALIBRATED_OR_LIMITED",
+          "name": "calibrated or limited",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RUN_REQUESTED",
+          "name": "run requested",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "POLICY_CHECKED",
+          "name": "policy checked",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUEUED",
+          "name": "queued",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RUNNING",
+          "name": "running",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "VALIDATING",
+          "name": "validating",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "VALIDATED",
+          "name": "validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "NOT_IDENTIFIED",
+          "name": "not identified",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "NOT_CONVERGED",
+          "name": "not converged",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "INSUFFICIENT_SUPPORT",
+          "name": "insufficient support",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUARANTINED",
+          "name": "quarantined",
+          "kind": "SECURITY_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CANCELLED",
+          "name": "cancelled",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "FAILED",
+          "name": "failed",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-01",
+          "from": "MODEL_DRAFT",
+          "to": "MODEL_REVIEWED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-02",
+          "from": "MODEL_REVIEWED",
+          "to": "DATASET_READY",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-03",
+          "from": "DATASET_READY",
+          "to": "CALIBRATION_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-04",
+          "from": "CALIBRATION_PENDING",
+          "to": "CALIBRATED_OR_LIMITED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-05",
+          "from": "CALIBRATED_OR_LIMITED",
+          "to": "RUN_REQUESTED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-06",
+          "from": "RUN_REQUESTED",
+          "to": "POLICY_CHECKED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-07",
+          "from": "POLICY_CHECKED",
+          "to": "QUEUED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-08",
+          "from": "QUEUED",
+          "to": "RUNNING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-09",
+          "from": "RUNNING",
+          "to": "VALIDATING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-10",
+          "from": "VALIDATING",
+          "to": "VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-HOLD",
+          "from": "DATASET_READY",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-RESUME",
+          "from": "HOLD",
+          "to": "MODEL_REVIEWED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-NOT_IDENTIFIED",
+          "from": "DATASET_READY",
+          "to": "NOT_IDENTIFIED",
+          "trigger": "NOT_IDENTIFIED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "NOT_IDENTIFIED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-NOT_CONVERGED",
+          "from": "DATASET_READY",
+          "to": "NOT_CONVERGED",
+          "trigger": "NOT_CONVERGED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "NOT_CONVERGED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-INSUFFICIENT_SUPPORT",
+          "from": "DATASET_READY",
+          "to": "INSUFFICIENT_SUPPORT",
+          "trigger": "INSUFFICIENT_SUPPORT condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "INSUFFICIENT_SUPPORT reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-QUARANTINED",
+          "from": "DATASET_READY",
+          "to": "QUARANTINED",
+          "trigger": "QUARANTINED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "QUARANTINED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-CANCELLED",
+          "from": "DATASET_READY",
+          "to": "CANCELLED",
+          "trigger": "CANCELLED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "CANCELLED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-006:T-FAILED",
+          "from": "DATASET_READY",
+          "to": "FAILED",
+          "trigger": "FAILED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "FAILED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-007",
+      "name": "Workflow & Accountable Coordination",
+      "stateMachineId": "SM-DOM-007",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "CREATED",
+      "normalCompletionState": "COMPLETED",
+      "states": [
+        {
+          "stateId": "CREATED",
+          "name": "created",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "AUTHORITY_CHECKED",
+          "name": "authority checked",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ASSIGNED",
+          "name": "assigned",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "IN_PROGRESS",
+          "name": "in progress",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REVIEW_PENDING",
+          "name": "review pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "COMPLETED",
+          "name": "completed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "STOPPED",
+          "name": "stopped",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "CANCELLED",
+          "name": "cancelled",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "EXPIRED",
+          "name": "expired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "REJECTED",
+          "name": "rejected",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-01",
+          "from": "CREATED",
+          "to": "AUTHORITY_CHECKED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-02",
+          "from": "AUTHORITY_CHECKED",
+          "to": "ASSIGNED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-03",
+          "from": "ASSIGNED",
+          "to": "IN_PROGRESS",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-04",
+          "from": "IN_PROGRESS",
+          "to": "REVIEW_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-05",
+          "from": "REVIEW_PENDING",
+          "to": "COMPLETED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-HOLD",
+          "from": "ASSIGNED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-RESUME",
+          "from": "HOLD",
+          "to": "AUTHORITY_CHECKED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-STOPPED",
+          "from": "ASSIGNED",
+          "to": "STOPPED",
+          "trigger": "STOPPED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "STOPPED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-CANCELLED",
+          "from": "ASSIGNED",
+          "to": "CANCELLED",
+          "trigger": "CANCELLED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "CANCELLED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-EXPIRED",
+          "from": "ASSIGNED",
+          "to": "EXPIRED",
+          "trigger": "EXPIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "EXPIRED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-DOM-007:T-REJECTED",
+          "from": "ASSIGNED",
+          "to": "REJECTED",
+          "trigger": "REJECTED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REJECTED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "STOPPED is terminal for the workflow instance.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-001",
+      "name": "Common Data Fabric (F0)",
+      "stateMachineId": "SM-PLT-001",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "ASSET_REGISTERED",
+      "normalCompletionState": "FRESHNESS_MONITORED",
+      "states": [
+        {
+          "stateId": "ASSET_REGISTERED",
+          "name": "asset registered",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "OWNER_VALIDATED",
+          "name": "owner validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PURPOSE_CLASSIFIED",
+          "name": "purpose classified",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CONTRACT_REVIEWED",
+          "name": "contract reviewed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CONSUMER_AUTHORIZED",
+          "name": "consumer authorized",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "DISTRIBUTION_ENABLED",
+          "name": "distribution enabled",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "FRESHNESS_MONITORED",
+          "name": "freshness monitored",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CONTRACT_INCOMPATIBLE",
+          "name": "contract incompatible",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REVOKED",
+          "name": "revoked",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "RETIRED",
+          "name": "retired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-01",
+          "from": "ASSET_REGISTERED",
+          "to": "OWNER_VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-02",
+          "from": "OWNER_VALIDATED",
+          "to": "PURPOSE_CLASSIFIED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-03",
+          "from": "PURPOSE_CLASSIFIED",
+          "to": "CONTRACT_REVIEWED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-04",
+          "from": "CONTRACT_REVIEWED",
+          "to": "CONSUMER_AUTHORIZED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-05",
+          "from": "CONSUMER_AUTHORIZED",
+          "to": "DISTRIBUTION_ENABLED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-06",
+          "from": "DISTRIBUTION_ENABLED",
+          "to": "FRESHNESS_MONITORED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-HOLD",
+          "from": "PURPOSE_CLASSIFIED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-RESUME",
+          "from": "HOLD",
+          "to": "OWNER_VALIDATED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-CONTRACT_INCOMPATIBLE",
+          "from": "PURPOSE_CLASSIFIED",
+          "to": "CONTRACT_INCOMPATIBLE",
+          "trigger": "CONTRACT_INCOMPATIBLE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "CONTRACT_INCOMPATIBLE reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-REVOKED",
+          "from": "PURPOSE_CLASSIFIED",
+          "to": "REVOKED",
+          "trigger": "REVOKED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REVOKED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-001:T-RETIRED",
+          "from": "PURPOSE_CLASSIFIED",
+          "to": "RETIRED",
+          "trigger": "RETIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "RETIRED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-002",
+      "name": "Identity, Access & Trust",
+      "stateMachineId": "SM-PLT-002",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "IDENTITY_PROPOSED",
+      "normalCompletionState": "ROTATED",
+      "states": [
+        {
+          "stateId": "IDENTITY_PROPOSED",
+          "name": "identity proposed",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "OWNER_VERIFIED",
+          "name": "owner verified",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ENROLLMENT_PENDING",
+          "name": "enrollment pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "AUTHENTICATION_READY",
+          "name": "authentication ready",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "TRUST_VALIDATED",
+          "name": "trust validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ACTIVE",
+          "name": "active",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ROTATION_PENDING",
+          "name": "rotation pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ROTATED",
+          "name": "rotated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUARANTINED",
+          "name": "quarantined",
+          "kind": "SECURITY_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REVOKED",
+          "name": "revoked",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "EXPIRED",
+          "name": "expired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "SUSPENDED",
+          "name": "suspended",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-01",
+          "from": "IDENTITY_PROPOSED",
+          "to": "OWNER_VERIFIED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-02",
+          "from": "OWNER_VERIFIED",
+          "to": "ENROLLMENT_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-03",
+          "from": "ENROLLMENT_PENDING",
+          "to": "AUTHENTICATION_READY",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-04",
+          "from": "AUTHENTICATION_READY",
+          "to": "TRUST_VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-05",
+          "from": "TRUST_VALIDATED",
+          "to": "ACTIVE",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-06",
+          "from": "ACTIVE",
+          "to": "ROTATION_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-07",
+          "from": "ROTATION_PENDING",
+          "to": "ROTATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-HOLD",
+          "from": "ENROLLMENT_PENDING",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-RESUME",
+          "from": "HOLD",
+          "to": "OWNER_VERIFIED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-QUARANTINED",
+          "from": "ENROLLMENT_PENDING",
+          "to": "QUARANTINED",
+          "trigger": "QUARANTINED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "QUARANTINED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-REVOKED",
+          "from": "ENROLLMENT_PENDING",
+          "to": "REVOKED",
+          "trigger": "REVOKED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REVOKED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-EXPIRED",
+          "from": "ENROLLMENT_PENDING",
+          "to": "EXPIRED",
+          "trigger": "EXPIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "EXPIRED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-002:T-SUSPENDED",
+          "from": "ENROLLMENT_PENDING",
+          "to": "SUSPENDED",
+          "trigger": "SUSPENDED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "SUSPENDED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-003",
+      "name": "Governance, Privacy & Assurance",
+      "stateMachineId": "SM-PLT-003",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "DRAFT",
+      "normalCompletionState": "EFFECTIVE",
+      "states": [
+        {
+          "stateId": "DRAFT",
+          "name": "draft",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "VALIDATED",
+          "name": "validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REVIEW_PENDING",
+          "name": "review pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "APPROVED",
+          "name": "approved",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SIGNED",
+          "name": "signed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PUBLISHED",
+          "name": "published",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "EFFECTIVE",
+          "name": "effective",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REJECTED",
+          "name": "rejected",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "SUPERSEDED",
+          "name": "superseded",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REVOKED",
+          "name": "revoked",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "EXPIRED",
+          "name": "expired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-01",
+          "from": "DRAFT",
+          "to": "VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-02",
+          "from": "VALIDATED",
+          "to": "REVIEW_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-03",
+          "from": "REVIEW_PENDING",
+          "to": "APPROVED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-04",
+          "from": "APPROVED",
+          "to": "SIGNED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-05",
+          "from": "SIGNED",
+          "to": "PUBLISHED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-06",
+          "from": "PUBLISHED",
+          "to": "EFFECTIVE",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-HOLD",
+          "from": "REVIEW_PENDING",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-RESUME",
+          "from": "HOLD",
+          "to": "VALIDATED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-REJECTED",
+          "from": "REVIEW_PENDING",
+          "to": "REJECTED",
+          "trigger": "REJECTED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REJECTED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-SUPERSEDED",
+          "from": "REVIEW_PENDING",
+          "to": "SUPERSEDED",
+          "trigger": "SUPERSEDED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "SUPERSEDED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-REVOKED",
+          "from": "REVIEW_PENDING",
+          "to": "REVOKED",
+          "trigger": "REVOKED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REVOKED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-003:T-EXPIRED",
+          "from": "REVIEW_PENDING",
+          "to": "EXPIRED",
+          "trigger": "EXPIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "EXPIRED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-004",
+      "name": "AI/ML Enablement & Model Governance",
+      "stateMachineId": "SM-PLT-004",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "REGISTERED",
+      "normalCompletionState": "MONITORED",
+      "states": [
+        {
+          "stateId": "REGISTERED",
+          "name": "registered",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "DATASET_QUALIFIED",
+          "name": "dataset qualified",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "BUILT",
+          "name": "built",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "EVALUATED",
+          "name": "evaluated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ASSURANCE_REVIEW",
+          "name": "assurance review",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HUMAN_APPROVED",
+          "name": "human approved",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SIGNED_RELEASE",
+          "name": "signed release",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "STAGED",
+          "name": "staged",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "DEPLOYMENT_ELIGIBLE",
+          "name": "deployment eligible",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "MONITORED",
+          "name": "monitored",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REJECTED",
+          "name": "rejected",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "REVOKED",
+          "name": "revoked",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "SUPERSEDED",
+          "name": "superseded",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RETIRED",
+          "name": "retired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-01",
+          "from": "REGISTERED",
+          "to": "DATASET_QUALIFIED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-02",
+          "from": "DATASET_QUALIFIED",
+          "to": "BUILT",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-03",
+          "from": "BUILT",
+          "to": "EVALUATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-04",
+          "from": "EVALUATED",
+          "to": "ASSURANCE_REVIEW",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-05",
+          "from": "ASSURANCE_REVIEW",
+          "to": "HUMAN_APPROVED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-06",
+          "from": "HUMAN_APPROVED",
+          "to": "SIGNED_RELEASE",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-07",
+          "from": "SIGNED_RELEASE",
+          "to": "STAGED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-08",
+          "from": "STAGED",
+          "to": "DEPLOYMENT_ELIGIBLE",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-09",
+          "from": "DEPLOYMENT_ELIGIBLE",
+          "to": "MONITORED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-HOLD",
+          "from": "BUILT",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-RESUME",
+          "from": "HOLD",
+          "to": "DATASET_QUALIFIED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-REJECTED",
+          "from": "BUILT",
+          "to": "REJECTED",
+          "trigger": "REJECTED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REJECTED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-REVOKED",
+          "from": "BUILT",
+          "to": "REVOKED",
+          "trigger": "REVOKED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REVOKED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-SUPERSEDED",
+          "from": "BUILT",
+          "to": "SUPERSEDED",
+          "trigger": "SUPERSEDED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "SUPERSEDED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-004:T-RETIRED",
+          "from": "BUILT",
+          "to": "RETIRED",
+          "trigger": "RETIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "RETIRED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-005",
+      "name": "Integration & API Mediation",
+      "stateMachineId": "SM-PLT-005",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "PROPOSED",
+      "normalCompletionState": "HEALTH_MONITORED",
+      "states": [
+        {
+          "stateId": "PROPOSED",
+          "name": "proposed",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "OWNER_VERIFIED",
+          "name": "owner verified",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PURPOSE_APPROVED",
+          "name": "purpose approved",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CONTRACT_REGISTERED",
+          "name": "contract registered",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CREDENTIAL_BOUND",
+          "name": "credential bound",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CONNECTOR_ENABLED",
+          "name": "connector enabled",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HEALTH_MONITORED",
+          "name": "health monitored",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SUSPENDED",
+          "name": "suspended",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "CREDENTIAL_EXPIRED",
+          "name": "credential expired",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SCHEMA_INCOMPATIBLE",
+          "name": "schema incompatible",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "EGRESS_HELD",
+          "name": "egress held",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUARANTINED",
+          "name": "quarantined",
+          "kind": "SECURITY_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RETIRED",
+          "name": "retired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-01",
+          "from": "PROPOSED",
+          "to": "OWNER_VERIFIED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-02",
+          "from": "OWNER_VERIFIED",
+          "to": "PURPOSE_APPROVED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-03",
+          "from": "PURPOSE_APPROVED",
+          "to": "CONTRACT_REGISTERED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-04",
+          "from": "CONTRACT_REGISTERED",
+          "to": "CREDENTIAL_BOUND",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-05",
+          "from": "CREDENTIAL_BOUND",
+          "to": "CONNECTOR_ENABLED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-06",
+          "from": "CONNECTOR_ENABLED",
+          "to": "HEALTH_MONITORED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-HOLD",
+          "from": "PURPOSE_APPROVED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-RESUME",
+          "from": "HOLD",
+          "to": "OWNER_VERIFIED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-SUSPENDED",
+          "from": "PURPOSE_APPROVED",
+          "to": "SUSPENDED",
+          "trigger": "SUSPENDED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "SUSPENDED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-CREDENTIAL_EXPIRED",
+          "from": "PURPOSE_APPROVED",
+          "to": "CREDENTIAL_EXPIRED",
+          "trigger": "CREDENTIAL_EXPIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "CREDENTIAL_EXPIRED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-SCHEMA_INCOMPATIBLE",
+          "from": "PURPOSE_APPROVED",
+          "to": "SCHEMA_INCOMPATIBLE",
+          "trigger": "SCHEMA_INCOMPATIBLE condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "SCHEMA_INCOMPATIBLE reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-EGRESS_HELD",
+          "from": "PURPOSE_APPROVED",
+          "to": "EGRESS_HELD",
+          "trigger": "EGRESS_HELD condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "EGRESS_HELD reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-QUARANTINED",
+          "from": "PURPOSE_APPROVED",
+          "to": "QUARANTINED",
+          "trigger": "QUARANTINED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "QUARANTINED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-005:T-RETIRED",
+          "from": "PURPOSE_APPROVED",
+          "to": "RETIRED",
+          "trigger": "RETIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "RETIRED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-006",
+      "name": "Platform Runtime & Service Operations",
+      "stateMachineId": "SM-PLT-006",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "SOURCE_BASELINED",
+      "normalCompletionState": "ACTIVE",
+      "states": [
+        {
+          "stateId": "SOURCE_BASELINED",
+          "name": "source baselined",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "BUILD_ATTESTED",
+          "name": "build attested",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "TESTED",
+          "name": "tested",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "APPROVAL_CHECKED",
+          "name": "approval checked",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RELEASE_SIGNED",
+          "name": "release signed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "DEPLOYMENT_ELIGIBLE",
+          "name": "deployment eligible",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "STAGED",
+          "name": "staged",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HEALTH_VERIFIED",
+          "name": "health verified",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ACTIVE",
+          "name": "active",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REJECTED",
+          "name": "rejected",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "QUARANTINED",
+          "name": "quarantined",
+          "kind": "SECURITY_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ROLLBACK_PENDING",
+          "name": "rollback pending",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "DEGRADED",
+          "name": "degraded",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "INCIDENT",
+          "name": "incident",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RECOVERY_PENDING",
+          "name": "recovery pending",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-01",
+          "from": "SOURCE_BASELINED",
+          "to": "BUILD_ATTESTED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-02",
+          "from": "BUILD_ATTESTED",
+          "to": "TESTED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-03",
+          "from": "TESTED",
+          "to": "APPROVAL_CHECKED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-04",
+          "from": "APPROVAL_CHECKED",
+          "to": "RELEASE_SIGNED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-05",
+          "from": "RELEASE_SIGNED",
+          "to": "DEPLOYMENT_ELIGIBLE",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-06",
+          "from": "DEPLOYMENT_ELIGIBLE",
+          "to": "STAGED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-07",
+          "from": "STAGED",
+          "to": "HEALTH_VERIFIED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-08",
+          "from": "HEALTH_VERIFIED",
+          "to": "ACTIVE",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-HOLD",
+          "from": "TESTED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-RESUME",
+          "from": "HOLD",
+          "to": "BUILD_ATTESTED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-REJECTED",
+          "from": "TESTED",
+          "to": "REJECTED",
+          "trigger": "REJECTED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REJECTED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-QUARANTINED",
+          "from": "TESTED",
+          "to": "QUARANTINED",
+          "trigger": "QUARANTINED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "QUARANTINED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-ROLLBACK_PENDING",
+          "from": "TESTED",
+          "to": "ROLLBACK_PENDING",
+          "trigger": "ROLLBACK_PENDING condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "ROLLBACK_PENDING reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-DEGRADED",
+          "from": "TESTED",
+          "to": "DEGRADED",
+          "trigger": "DEGRADED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "DEGRADED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-INCIDENT",
+          "from": "TESTED",
+          "to": "INCIDENT",
+          "trigger": "INCIDENT condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "INCIDENT reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-PLT-006:T-RECOVERY_PENDING",
+          "from": "TESTED",
+          "to": "RECOVERY_PENDING",
+          "trigger": "RECOVERY_PENDING condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "RECOVERY_PENDING reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-EDG-001",
+      "name": "Central Edge Fleet & Release Management",
+      "stateMachineId": "SM-EDG-001",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "REGISTERED",
+      "normalCompletionState": "ACTIVE",
+      "states": [
+        {
+          "stateId": "REGISTERED",
+          "name": "registered",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "ENROLLMENT_PENDING",
+          "name": "enrollment pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ATTESTATION_PENDING",
+          "name": "attestation pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUALIFIED",
+          "name": "qualified",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "POLICY_BOUND",
+          "name": "policy bound",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RELEASE_STAGED",
+          "name": "release staged",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "ACTIVE",
+          "name": "active",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SUSPENDED",
+          "name": "suspended",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "LEASE_EXPIRED",
+          "name": "lease expired",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUARANTINED",
+          "name": "quarantined",
+          "kind": "SECURITY_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RECOVERY_PENDING",
+          "name": "recovery pending",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REVOKED",
+          "name": "revoked",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        },
+        {
+          "stateId": "RETIRED",
+          "name": "retired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-01",
+          "from": "REGISTERED",
+          "to": "ENROLLMENT_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-02",
+          "from": "ENROLLMENT_PENDING",
+          "to": "ATTESTATION_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-03",
+          "from": "ATTESTATION_PENDING",
+          "to": "QUALIFIED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-04",
+          "from": "QUALIFIED",
+          "to": "POLICY_BOUND",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-05",
+          "from": "POLICY_BOUND",
+          "to": "RELEASE_STAGED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-06",
+          "from": "RELEASE_STAGED",
+          "to": "ACTIVE",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-SUSPENDED",
+          "from": "ATTESTATION_PENDING",
+          "to": "SUSPENDED",
+          "trigger": "SUSPENDED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "SUSPENDED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-LEASE_EXPIRED",
+          "from": "ATTESTATION_PENDING",
+          "to": "LEASE_EXPIRED",
+          "trigger": "LEASE_EXPIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "LEASE_EXPIRED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-QUARANTINED",
+          "from": "ATTESTATION_PENDING",
+          "to": "QUARANTINED",
+          "trigger": "QUARANTINED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "QUARANTINED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-RECOVERY_PENDING",
+          "from": "ATTESTATION_PENDING",
+          "to": "RECOVERY_PENDING",
+          "trigger": "RECOVERY_PENDING condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "RECOVERY_PENDING reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-REVOKED",
+          "from": "ATTESTATION_PENDING",
+          "to": "REVOKED",
+          "trigger": "REVOKED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REVOKED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-001:T-RETIRED",
+          "from": "ATTESTATION_PENDING",
+          "to": "RETIRED",
+          "trigger": "RETIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "RETIRED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "No generic resume is assumed; use the explicit owner-defined recovery or restart rule.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    },
+    {
+      "systemId": "KAFIL-SYS-EDG-002",
+      "name": "Federated Edge Site Execution",
+      "stateMachineId": "SM-EDG-002",
+      "status": "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW",
+      "initialState": "BOOT_VERIFY",
+      "normalCompletionState": "RECEIPT_RECONCILED",
+      "states": [
+        {
+          "stateId": "BOOT_VERIFY",
+          "name": "boot verify",
+          "kind": "HAPPY_PATH",
+          "initial": true,
+          "terminal": false
+        },
+        {
+          "stateId": "NODE_ATTESTED",
+          "name": "node attested",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "POLICY_VALIDATED",
+          "name": "policy validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "WORKLOAD_VALIDATED",
+          "name": "workload validated",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SOURCE_SCOPE_APPROVED",
+          "name": "source scope approved",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "DATA_MINIMIZED",
+          "name": "data minimized",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "LOCAL_PROCESSING",
+          "name": "local processing",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "PRODUCT_SEALED",
+          "name": "product sealed",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "SYNC_PENDING",
+          "name": "sync pending",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RECEIPT_RECONCILED",
+          "name": "receipt reconciled",
+          "kind": "HAPPY_PATH",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "HOLD",
+          "name": "hold",
+          "kind": "CONTROL_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "QUARANTINED",
+          "name": "quarantined",
+          "kind": "SECURITY_HOLD",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "LEASE_EXPIRED",
+          "name": "lease expired",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "OFFLINE_BOUNDED",
+          "name": "offline bounded",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "REJOIN_PENDING",
+          "name": "rejoin pending",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "UPDATE_ROLLBACK",
+          "name": "update rollback",
+          "kind": "ALTERNATE_OR_EXCEPTION",
+          "initial": false,
+          "terminal": false
+        },
+        {
+          "stateId": "RETIRED",
+          "name": "retired",
+          "kind": "TERMINAL_OR_EXCEPTION",
+          "initial": false,
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-01",
+          "from": "BOOT_VERIFY",
+          "to": "NODE_ATTESTED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-02",
+          "from": "NODE_ATTESTED",
+          "to": "POLICY_VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-03",
+          "from": "POLICY_VALIDATED",
+          "to": "WORKLOAD_VALIDATED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-04",
+          "from": "WORKLOAD_VALIDATED",
+          "to": "SOURCE_SCOPE_APPROVED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-05",
+          "from": "SOURCE_SCOPE_APPROVED",
+          "to": "DATA_MINIMIZED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-06",
+          "from": "DATA_MINIMIZED",
+          "to": "LOCAL_PROCESSING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-07",
+          "from": "LOCAL_PROCESSING",
+          "to": "PRODUCT_SEALED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-08",
+          "from": "PRODUCT_SEALED",
+          "to": "SYNC_PENDING",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-09",
+          "from": "SYNC_PENDING",
+          "to": "RECEIPT_RECONCILED",
+          "trigger": "Completion of the preceding logical responsibility",
+          "guard": "Required inputs, authority, data quality and owner-defined acceptance checks pass",
+          "authority": "Owning system component; external policy and approval authorities remain separate",
+          "evidence": "Versioned state receipt and source/provenance references"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-HOLD",
+          "from": "POLICY_VALIDATED",
+          "to": "HOLD",
+          "trigger": "Required authority, purpose, data quality, trust or policy becomes missing, stale or ambiguous",
+          "guard": "Fail closed; retain state and reason",
+          "authority": "Owning PEP plus SYS-PLT-003 policy decision",
+          "evidence": "HOLD reason and policy receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-RESUME",
+          "from": "HOLD",
+          "to": "NODE_ATTESTED",
+          "trigger": "Separate human-authorized resume",
+          "guard": "Fresh identity, authority, policy and state-version revalidation",
+          "authority": "Authorized human role and SYS-PLT-003",
+          "evidence": "Resume decision tied to exact version"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-QUARANTINED",
+          "from": "POLICY_VALIDATED",
+          "to": "QUARANTINED",
+          "trigger": "QUARANTINED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "QUARANTINED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-LEASE_EXPIRED",
+          "from": "POLICY_VALIDATED",
+          "to": "LEASE_EXPIRED",
+          "trigger": "LEASE_EXPIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "LEASE_EXPIRED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-OFFLINE_BOUNDED",
+          "from": "POLICY_VALIDATED",
+          "to": "OFFLINE_BOUNDED",
+          "trigger": "OFFLINE_BOUNDED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "OFFLINE_BOUNDED reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-REJOIN_PENDING",
+          "from": "POLICY_VALIDATED",
+          "to": "REJOIN_PENDING",
+          "trigger": "REJOIN_PENDING condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "REJOIN_PENDING reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-UPDATE_ROLLBACK",
+          "from": "POLICY_VALIDATED",
+          "to": "UPDATE_ROLLBACK",
+          "trigger": "UPDATE_ROLLBACK condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "UPDATE_ROLLBACK reason and immutable state receipt"
+        },
+        {
+          "transitionId": "KAFIL-SYS-EDG-002:T-RETIRED",
+          "from": "POLICY_VALIDATED",
+          "to": "RETIRED",
+          "trigger": "RETIRED condition or explicit disposition",
+          "guard": "Only the specific owner-defined guard may enter this state",
+          "authority": "Owning system and applicable platform authority",
+          "evidence": "RETIRED reason and immutable state receipt"
+        }
+      ],
+      "resumeRule": "HOLD resume requires separate human authorization, cleared hold condition and fresh identity/policy/data revalidation.",
+      "stopRule": "No STOP state is inferred unless explicitly defined by the owning system.",
+      "invariants": [
+        "State changes are versioned and auditable.",
+        "Candidate logical state is not evidence of runtime implementation.",
+        "No state transition grants authority beyond the exact owner/policy decision.",
+        "Failed or unknown guards result in HOLD, quarantine or explicit failure; never implicit success."
+      ],
+      "requirementRefs": [],
+      "verificationRefs": [],
+      "ownerDecision": "PENDING",
+      "openQuestions": [
+        "Confirm exact source component ownership for each transition.",
+        "Allocate every transition to requirement IDs and verification cases.",
+        "Confirm which states are externally visible and which remain internal."
+      ]
+    }
+  ],
+  "globalRules": [
+    "Identity authentication and action/purpose authorization are separate.",
+    "Policy authoring/approval remains SYS-PLT-003; model release approval remains SYS-PLT-004.",
+    "F0 transports/catalogues governed references and does not take ownership of domain writes.",
+    "Human decision authority is explicit in SYS-DOM-004 and human-governed workflow.",
+    "Restricted and excluded module gates do not acquire operational states by association with a system."
+  ]
+}

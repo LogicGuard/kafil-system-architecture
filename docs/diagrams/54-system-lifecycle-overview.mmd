@@ -1,0 +1,35 @@
+%% DGM-054 — 15-system logical lifecycle overview
+%% Status: PROPOSED BEHAVIORAL VIEW; owner review required.
+flowchart TB
+  ROOT["KAFIL Platform · 15 proposed system state machines"]
+  subgraph DOM["Domain capability lifecycles"]
+    S1["DOM-001<br/>Source acquisition<br/>REQUESTED → REGISTERED → PUBLISHED"]
+    S2["DOM-002<br/>Evidence integration<br/>RECEIVED → NORMALIZED → SEALED → PUBLISHED"]
+    S3["DOM-003<br/>Knowledge products<br/>MAPPED → PROJECTED → QUALITY_CHECKED → PUBLISHED"]
+    S4["DOM-004<br/>Decision support<br/>EVALUATED → HUMAN_DECIDED → PUBLISHED"]
+    S5["DOM-005<br/>Planning<br/>SCENARIO_VERSIONED → ANALYSIS_READY → HUMAN_REVIEW"]
+    S6["DOM-006<br/>Simulation<br/>RUN_REQUESTED → RUNNING → VALIDATING → VALIDATED"]
+    S7["DOM-007<br/>Workflow<br/>ASSIGNED → IN_PROGRESS → REVIEW_PENDING → COMPLETED"]
+  end
+  subgraph PLT["Platform lifecycles"]
+    P1["PLT-001 F0<br/>ASSET_REGISTERED → CONTRACT_REVIEWED → DISTRIBUTION_ENABLED"]
+    P2["PLT-002 Identity<br/>ENROLLED → TRUST_VALIDATED → ACTIVE"]
+    P3["PLT-003 Policy<br/>DRAFT → APPROVED → SIGNED → EFFECTIVE"]
+    P4["PLT-004 Model<br/>REGISTERED → EVALUATED → HUMAN_APPROVED → SIGNED_RELEASE"]
+    P5["PLT-005 Connector<br/>OWNER_VERIFIED → CONTRACT_REGISTERED → CONNECTOR_ENABLED"]
+    P6["PLT-006 Runtime<br/>BUILD_ATTESTED → RELEASE_SIGNED → HEALTH_VERIFIED → ACTIVE"]
+  end
+  subgraph EDGE["Federated Edge lifecycles"]
+    E1["EDG-001 Fleet<br/>REGISTERED → ATTESTED → POLICY_BOUND → ACTIVE"]
+    E2["EDG-002 Site<br/>BOOT_VERIFY → DATA_MINIMIZED → PRODUCT_SEALED → RECEIPT_RECONCILED"]
+  end
+  ROOT --> DOM
+  ROOT --> PLT
+  ROOT --> EDGE
+  HOLD["HOLD / QUARANTINE / REVOKED / EXPIRED / FAILED"]
+  HUMAN["Human authorization and fresh policy revalidation"]
+  ROOT -. any required guard fails .-> HOLD
+  HOLD -. resume only where defined .-> HUMAN
+  HUMAN -. version-bound revalidation .-> DOM
+  HUMAN -. version-bound revalidation .-> PLT
+  HUMAN -. version-bound revalidation .-> EDGE

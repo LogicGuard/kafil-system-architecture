@@ -1,0 +1,32 @@
+%% DGM-051 — Simulation run lifecycle
+%% Status: PROPOSED REPRODUCIBLE, QUOTA-BOUNDED AND NON-ACTUATING RUN LIFECYCLE.
+stateDiagram-v2
+  [*] --> REQUESTED
+  REQUESTED --> AUTHORITY_CHECK: request envelope received
+  AUTHORITY_CHECK --> MODEL_CHECK: identity, purpose and policy pass
+  AUTHORITY_CHECK --> HOLD: missing/expired/ambiguous authority
+  MODEL_CHECK --> DATA_CHECK: signed model/method release is valid
+  MODEL_CHECK --> REJECTED: model not approved or revoked
+  DATA_CHECK --> PARAMETER_CHECK: dataset snapshot and lineage ready
+  DATA_CHECK --> INSUFFICIENT_DATA: source quality or freshness fails
+  PARAMETER_CHECK --> RESOURCE_CHECK: types, units, ranges and constraints pass
+  PARAMETER_CHECK --> REJECTED: invalid parameter or prohibited objective
+  RESOURCE_CHECK --> QUEUED: quota and stop conditions accepted
+  RESOURCE_CHECK --> HOLD: quota/resource profile unavailable
+  QUEUED --> RUNNING: isolated worker starts
+  RUNNING --> VALIDATING: run completed or controlled stop
+  RUNNING --> FAILED: execution fault
+  RUNNING --> CANCELLED: authorized cancel
+  VALIDATING --> REVIEW_PENDING: reproducibility and validation pass
+  VALIDATING --> NOT_IDENTIFIED: causal/estimand gates fail
+  VALIDATING --> HOLD: uncertainty, calibration or integrity unresolved
+  REVIEW_PENDING --> ACCEPTED_FOR_INTENDED_USE: human review accepts exact run digest
+  REVIEW_PENDING --> REJECTED: human reviewer rejects
+  ACCEPTED_FOR_INTENDED_USE --> PUBLISHED: consumer policy and publication checks pass
+  ACCEPTED_FOR_INTENDED_USE --> HOLD: policy expired or destination changed
+  HOLD --> AUTHORITY_CHECK: human resume + fresh policy and scope validation
+  FAILED --> [*]
+  CANCELLED --> [*]
+  REJECTED --> [*]
+  NOT_IDENTIFIED --> [*]
+  PUBLISHED --> [*]

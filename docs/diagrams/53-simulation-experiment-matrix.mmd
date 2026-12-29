@@ -1,0 +1,29 @@
+%% DGM-053 — KAFIL simulation experiment portfolio
+%% Status: SCENARIO TEMPLATES ONLY; NO PARAMETER VALUES OR RUNS ARE APPROVED.
+flowchart TB
+  ROOT["Simulation Experiment Portfolio"]
+  S1["SCN-001<br/>Sector supply continuity"]
+  S2["SCN-002<br/>Essential service network continuity"]
+  S3["SCN-003<br/>Public / enterprise service recovery"]
+  S4["SCN-004<br/>Aggregate economic sensitivity"]
+  S5["SCN-005<br/>Policy/program counterfactual evaluation"]
+  S6["SCN-006<br/>Federated Edge availability and rejoin"]
+  ROOT --> S1
+  ROOT --> S2
+  ROOT --> S3
+  ROOT --> S4
+  ROOT --> S5
+  ROOT --> S6
+  S1 --> M1["System Dynamics / Aggregate ABM"]
+  S2 --> M2["Network & Service Resilience"]
+  S3 --> M3["System Dynamics / Recovery Models"]
+  S4 --> M4["System Dynamics / Sensitivity"]
+  S5 --> M5["Causal model — only after identification gates"]
+  S6 --> M6["Aggregate Availability / Queueing"]
+  M1 --> G["SIM-C08 validation gates"]
+  M2 --> G
+  M3 --> G
+  M4 --> G
+  M5 --> G
+  M6 --> G
+  G --> HUMAN["Human review before result publication"]

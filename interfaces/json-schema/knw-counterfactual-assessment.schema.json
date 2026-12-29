@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "$id": "urn:kafil:schema:knw-counterfactual-assessment:1.0.0",
+  "title": "KAFIL KNW-01 Counterfactual Assessment",
+  "type": "object",
+  "properties": {
+    "counterfactualAssessmentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "analysisCaseReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causalModelAssessmentReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcomeVariable",
+        "contrast",
+        "aggregateScope",
+        "timeHorizon",
+        "unit"
+      ],
+      "properties": {
+        "outcomeVariable": {
+          "type": "string"
+        },
+        "contrast": {
+          "type": "string"
+        },
+        "aggregateScope": {
+          "type": "string"
+        },
+        "timeHorizon": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "identificationStatus": {
+      "enum": [
+        "IDENTIFIED_UNDER_ASSUMPTIONS",
+        "NOT_IDENTIFIED",
+        "INSUFFICIENT_SUPPORT",
+        "ASSUMPTION_FAILURE"
+      ]
+    },
+    "baselineValue": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "counterfactualEstimate": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "uncertaintyInterval": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "level": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "method": {
+          "type": "string"
+        }
+      }
+    },
+    "sensitivityAssessmentReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supportAndOverlapAssessment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extrapolationWarnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "methodVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datasetReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewState": {
+      "enum": [
+        "DRAFT",
+        "PENDING_REVIEW",
+        "ACCEPTED_FOR_ANALYTICAL_USE",
+        "REJECTED",
+        "SUPERSEDED"
+      ]
+    },
+    "provenanceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "counterfactualAssessmentId",
+    "version",
+    "analysisCaseReference",
+    "causalModelAssessmentReference",
+    "estimand",
+    "identificationStatus",
+    "baselineValue",
+    "counterfactualEstimate",
+    "sensitivityAssessmentReference",
+    "supportAndOverlapAssessment",
+    "extrapolationWarnings",
+    "assumptions",
+    "limitations",
+    "methodVersion",
+    "datasetReference",
+    "reviewState",
+    "provenanceReference",
+    "createdAt"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "identificationStatus": {
+            "enum": [
+              "NOT_IDENTIFIED",
+              "INSUFFICIENT_SUPPORT",
+              "ASSUMPTION_FAILURE"
+            ]
+          }
+        },
+        "required": [
+          "identificationStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "counterfactualEstimate": {
+            "type": "null"
+          },
+          "baselineValue": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

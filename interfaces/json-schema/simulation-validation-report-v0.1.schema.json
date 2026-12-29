@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:simulation-validation-report:0.1.0",
+  "title": "KAFIL Simulation Validation Report v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reportId",
+    "runId",
+    "intendedUse",
+    "gates",
+    "overallDisposition",
+    "reviewStatus"
+  ],
+  "properties": {
+    "reportId": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string"
+    },
+    "intendedUse": {
+      "type": "string"
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gateId",
+          "status",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "gateId": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INCONCLUSIVE",
+              "NOT_APPLICABLE",
+              "NOT_RUN"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "thresholdRef": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "overallDisposition": {
+      "enum": [
+        "VALIDATED_FOR_INTENDED_USE",
+        "HOLD",
+        "NOT_IDENTIFIED",
+        "REJECTED",
+        "INCONCLUSIVE",
+        "NOT_RUN"
+      ]
+    },
+    "reviewStatus": {
+      "enum": [
+        "PENDING_HUMAN_REVIEW",
+        "ACCEPTED",
+        "REJECTED"
+      ]
+    },
+    "reviewerRef": {
+      "type": "string"
+    },
+    "reviewedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

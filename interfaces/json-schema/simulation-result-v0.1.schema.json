@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:simulation-result:0.1.0",
+  "title": "KAFIL Aggregate Simulation Result v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resultId",
+    "runId",
+    "scenarioRef",
+    "modelVersion",
+    "metrics",
+    "uncertainty",
+    "limitations",
+    "identificationStatus",
+    "validationStatus",
+    "provenanceRef"
+  ],
+  "properties": {
+    "resultId": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string"
+    },
+    "scenarioRef": {
+      "type": "string"
+    },
+    "modelVersion": {
+      "type": "string"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metricId",
+          "valueType",
+          "unit",
+          "resultStatus"
+        ],
+        "properties": {
+          "metricId": {
+            "type": "string"
+          },
+          "valueType": {
+            "enum": [
+              "SCALAR",
+              "DISTRIBUTION",
+              "INTERVAL",
+              "CATEGORICAL",
+              "ENVELOPE"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "integer",
+              "string",
+              "boolean",
+              "array",
+              "object"
+            ]
+          },
+          "lowerBound": {
+            "type": "number"
+          },
+          "upperBound": {
+            "type": "number"
+          },
+          "resultStatus": {
+            "enum": [
+              "VALID",
+              "MISSING",
+              "SUPPRESSED",
+              "NOT_IDENTIFIED",
+              "NOT_VALIDATED"
+            ]
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data",
+        "parameter",
+        "structural",
+        "stochastic"
+      ],
+      "properties": {
+        "data": {
+          "type": "string"
+        },
+        "parameter": {
+          "type": "string"
+        },
+        "structural": {
+          "type": "string"
+        },
+        "stochastic": {
+          "type": "string"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "identificationStatus": {
+      "enum": [
+        "NOT_APPLICABLE",
+        "NOT_ASSESSED",
+        "IDENTIFIED_FOR_INTENDED_USE",
+        "NOT_IDENTIFIED",
+        "REJECTED"
+      ]
+    },
+    "calibrationStatus": {
+      "enum": [
+        "NOT_ASSESSED",
+        "IN_REVIEW",
+        "CALIBRATED_FOR_INTENDED_USE",
+        "NOT_CALIBRATED",
+        "REJECTED"
+      ]
+    },
+    "validationStatus": {
+      "enum": [
+        "NOT_VALIDATED",
+        "IN_REVIEW",
+        "VALIDATED_FOR_INTENDED_USE",
+        "REJECTED"
+      ]
+    },
+    "provenanceRef": {
+      "type": "string"
+    },
+    "validationReportRef": {
+      "type": "string"
+    },
+    "humanAcceptanceRef": {
+      "type": "string"
+    }
+  }
+}

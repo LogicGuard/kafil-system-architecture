@@ -1,19 +1,68 @@
-# KAFIL L1 Module Internal Design Drafts
+# Module Internal Design Sheets — All Eligible Layers
 
-Only modules whose source implementation gate allows guarded use are drafted here. A draft does not override the source gate, resolve all source conflicts, select technology, or authorize production implementation.
+<text>48 proposed internal design drafts; none approves implementation, technology or production deployment.</text>
 
-| Source ID | Canonical module ID | Module | Design document | Status |
-|---|---|---|---|---|
-| M1-E | `KAFIL-MOD-L1-006` | Sales Channel Aggregate Monitor | [KAFIL-MOD-L1-006-M1-E.md](KAFIL-MOD-L1-006-M1-E.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
-| M1-F | `KAFIL-MOD-L1-007` | Technology Market & Patent Trend Monitor | [KAFIL-MOD-L1-007-M1-F.md](KAFIL-MOD-L1-007-M1-F.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
-| M1-G | `KAFIL-MOD-L1-008` | Economic Infrastructure Dependency Resilience Monitor | [KAFIL-MOD-L1-008-M1-G.md](KAFIL-MOD-L1-008-M1-G.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
-| M1-I | `KAFIL-MOD-L1-010` | Global Standards & Regulatory Change Monitor | [KAFIL-MOD-L1-010-M1-I.md](KAFIL-MOD-L1-010-M1-I.md) | PROPOSED_INTERNAL_DESIGN_DRAFT |
+Source implementation gates remain binding. The design sheets are logical, review-required engineering proposals. Missing source I/O is explicitly marked UNKNOWN/NOT_RECOVERED; source algorithm and target fields remain unverified source statements. Technology is NOT_SELECTED and verification is NOT_RUN.
 
-The remaining eight L1 source modules are classified `RESTRICTED_REDESIGN` and remain `NOT_DESIGNED` for operational implementation. They are preserved in the 69-module source catalogue and internal design register without being converted into executable workflows.
+| Layer | Source ID | Module | Design sheet | Source gate | Status |
+|---|---|---|---|---|---|
+| L1 | `M1-E` | رصد کانال فروش | [KAFIL-MOD-L1-006](KAFIL-MOD-L1-006-M1-E.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L1 | `M1-F` | ردیاب کسب فناوری | [KAFIL-MOD-L1-007](KAFIL-MOD-L1-007-M1-F.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L1 | `M1-G` | رصد اهرم‌ها | [KAFIL-MOD-L1-008](KAFIL-MOD-L1-008-M1-G.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L1 | `M1-I` | رصد استانداردها | [KAFIL-MOD-L1-010](KAFIL-MOD-L1-010-M1-I.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L2 | `M2` | S-Net (شبکه‌نگار اقتصادی) | [KAFIL-MOD-L2-001](KAFIL-MOD-L2-001-M2.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L2 | `M4` | S-Fusion (موتور همجوشی) | [KAFIL-MOD-L2-002](KAFIL-MOD-L2-002-M4.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L2 | `M2-B` | ردیاب تبادل | [KAFIL-MOD-L2-004](KAFIL-MOD-L2-004-M2-B.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L2 | `M2-C` | ردیاب ریل | [KAFIL-MOD-L2-005](KAFIL-MOD-L2-005-M2-C.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L2 | `M2-E` | گراف زمان‌مند (Temporal KG) | [KAFIL-MOD-L2-007](KAFIL-MOD-L2-007-M2-E.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L2 | `M2-G` | همجوشی چندوجهی | [KAFIL-MOD-L2-009](KAFIL-MOD-L2-009-M2-G.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L2 | `M2-H` | مدیر زنجیره شواهد | [KAFIL-MOD-L2-010](KAFIL-MOD-L2-010-M2-H.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L3 | `M3-A` | Hypothesis Generator | [KAFIL-MOD-L3-001](KAFIL-MOD-L3-001-M3-A.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L3 | `M3-B` | Causal Engine | [KAFIL-MOD-L3-002](KAFIL-MOD-L3-002-M3-B.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L3 | `M3-C` | Theory Extractor | [KAFIL-MOD-L3-003](KAFIL-MOD-L3-003-M3-C.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L3 | `M3-H` | Vulnerability Analyzer | [KAFIL-MOD-L3-008](KAFIL-MOD-L3-008-M3-H.md) | AUTHORIZED_DEFENSIVE_ONLY | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L3 | `M3-I` | Trend Analyzer | [KAFIL-MOD-L3-009](KAFIL-MOD-L3-009-M3-I.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L3 | `M3-J` | Counterfactual Reasoner | [KAFIL-MOD-L3-010](KAFIL-MOD-L3-010-M3-J.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L4 | `M7` | S-C2 | [KAFIL-MOD-L4-002](KAFIL-MOD-L4-002-M7.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L4 | `M4-B` | MCDM Engine | [KAFIL-MOD-L4-004](KAFIL-MOD-L4-004-M4-B.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L4 | `M4-C` | DSI Calculator | [KAFIL-MOD-L4-005](KAFIL-MOD-L4-005-M4-C.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L4 | `M4-D` | Explainability Engine | [KAFIL-MOD-L4-006](KAFIL-MOD-L4-006-M4-D.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L4 | `M4-E` | Risk Assessment | [KAFIL-MOD-L4-007](KAFIL-MOD-L4-007-M4-E.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L4 | `M4-F` | Decision Recording | [KAFIL-MOD-L4-008](KAFIL-MOD-L4-008-M4-F.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L4 | `M4-G` | Human-Machine Interface | [KAFIL-MOD-L4-009](KAFIL-MOD-L4-009-M4-G.md) | ALLOWED_WITH_GUARDS | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L5 | `M3` | S-Sim | [KAFIL-MOD-L5-001](KAFIL-MOD-L5-001-M3.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L5 | `M5-A` | Scenario Generator | [KAFIL-MOD-L5-002](KAFIL-MOD-L5-002-M5-A.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L5 | `M5-B` | Backcasting Engine | [KAFIL-MOD-L5-003](KAFIL-MOD-L5-003-M5-B.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L5 | `M5-C` | Wild Card Generator | [KAFIL-MOD-L5-004](KAFIL-MOD-L5-004-M5-C.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L5 | `M5-D` | Robustness Analyzer | [KAFIL-MOD-L5-005](KAFIL-MOD-L5-005-M5-D.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L5 | `M5-E` | DMDU Engine | [KAFIL-MOD-L5-006](KAFIL-MOD-L5-006-M5-E.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L5 | `M5-F` | Resource Allocation | [KAFIL-MOD-L5-007](KAFIL-MOD-L5-007-M5-F.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L5 | `M5-G` | Timeline Planner | [KAFIL-MOD-L5-008](KAFIL-MOD-L5-008-M5-G.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-A` | Digital Twin | [KAFIL-MOD-L6-001](KAFIL-MOD-L6-001-M6-A.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-B` | Impact Simulator | [KAFIL-MOD-L6-002](KAFIL-MOD-L6-002-M6-B.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-C` | Counterfactual Engine | [KAFIL-MOD-L6-003](KAFIL-MOD-L6-003-M6-C.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-D` | Mean-Field Engine | [KAFIL-MOD-L6-004](KAFIL-MOD-L6-004-M6-D.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-E` | MARL Engine | [KAFIL-MOD-L6-005](KAFIL-MOD-L6-005-M6-E.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-F` | Economic ABM | [KAFIL-MOD-L6-006](KAFIL-MOD-L6-006-M6-F.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-G` | System Dynamics | [KAFIL-MOD-L6-007](KAFIL-MOD-L6-007-M6-G.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-H` | Network Simulation | [KAFIL-MOD-L6-008](KAFIL-MOD-L6-008-M6-H.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-I` | Game Theory Engine | [KAFIL-MOD-L6-009](KAFIL-MOD-L6-009-M6-I.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L6 | `M6-J` | Calibration Engine | [KAFIL-MOD-L6-010](KAFIL-MOD-L6-010-M6-J.md) | GUARDED_HIGH_LEVEL | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L7 | `M9` | S-Red | [KAFIL-MOD-L7-001](KAFIL-MOD-L7-001-M9.md) | AUTHORIZED_DEFENSIVE_ONLY | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L7 | `M7-B` | Doctrine Runtime | [KAFIL-MOD-L7-003](KAFIL-MOD-L7-003-M7-B.md) | GUARDED_HUMAN_GOVERNED | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L7 | `M7-E` | War Room UI | [KAFIL-MOD-L7-006](KAFIL-MOD-L7-006-M7-E.md) | GUARDED_HUMAN_GOVERNED | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L7 | `M7-F` | Team Coordination | [KAFIL-MOD-L7-007](KAFIL-MOD-L7-007-M7-F.md) | GUARDED_HUMAN_GOVERNED | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L7 | `M7-G` | Operational Log | [KAFIL-MOD-L7-008](KAFIL-MOD-L7-008-M7-G.md) | GUARDED_HUMAN_GOVERNED | PROPOSED_INTERNAL_DESIGN_DRAFT |
+| L7 | `M7-I` | After-Action Review | [KAFIL-MOD-L7-010](KAFIL-MOD-L7-010-M7-I.md) | GUARDED_HUMAN_GOVERNED | PROPOSED_INTERNAL_DESIGN_DRAFT |
 
-All four drafts retain the source catalogue statement and the legacy architecture detail separately. The source target field is not an approved SLO. Technology, API paths, topics, persistence, runtime and deployment remain unselected.
+## Restricted and excluded modules
 
+20 restricted modules and one operational exclusion remain `NOT_DESIGNED` for operational implementation. Their boundary-only dispositions are in [restricted-boundaries](../restricted-boundaries/README.md). These are counted as architecture dispositions, not operational design coverage.
 
-## L2 module designs
+## Layer indexes
 
-See [l2-README.md](l2-README.md) for seven guarded L2 module design drafts. These do not imply service approval or implementation. Three restricted L2 modules remain NOT_DESIGNED.
+- [L3 Knowledge & Analytical Products](l3-README.md)
+- [L4 Decision Support](l4-README.md)
+- [L5 Planning & Resilience](l5-README.md)
+- [L6 Simulation & Digital Twin](l6-README.md)
+- [L7 Human-Governed Workflow](l7-README.md)

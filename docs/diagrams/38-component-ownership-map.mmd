@@ -1,0 +1,344 @@
+%% DGM-038 — KAFIL complete system-to-component ownership map
+%% Status: SOURCE-REGISTER-ALIGNED LOGICAL DECOMPOSITION; owner acceptance pending.
+flowchart TB
+  ROOT["KAFIL Platform · 15 logical systems · 139 proposed components"]
+  subgraph KAFIL_SYS_DOM_001["SYS-DOM-001 · Source Acquisition & Registration · 11 components"]
+    direction TB
+    SAA_C01["SAA-C01<br/>Source Registry & Catalogue"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C01
+    SAA_C02["SAA-C02<br/>Authorization Reference Adapter"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C02
+    SAA_C03["SAA-C03<br/>Connector Configuration Manager"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C03
+    SAA_C04["SAA-C04<br/>Ingestion Job Orchestrator"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C04
+    SAA_C05["SAA-C05<br/>Approved Connector Runtime"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C05
+    SAA_C06["SAA-C06<br/>Ingestion Gateway & Envelope Builder"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C06
+    SAA_C07["SAA-C07<br/>Schema, Integrity & Quality Validator"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C07
+    SAA_C08["SAA-C08<br/>SourceRecord & Provenance Manager"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C08
+    SAA_C09["SAA-C09<br/>Quarantine & Failure Disposition Manager"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C09
+    SAA_C10["SAA-C10<br/>Transactional Outbox Publisher"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C10
+    SAA_C11["SAA-C11<br/>Connector Observability & Audit Adapter"]
+    KAFIL_SYS_DOM_001 -. owns .-> SAA_C11
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_DOM_001
+  subgraph KAFIL_SYS_DOM_002["SYS-DOM-002 · Data Integration & Evidence · 12 components"]
+    direction TB
+    DIE_C01["DIE-C01<br/>Evidence Intake Adapter"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C01
+    DIE_C02["DIE-C02<br/>Schema & Reference Normalizer"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C02
+    DIE_C03["DIE-C03<br/>Temporal Semantics Manager"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C03
+    DIE_C04["DIE-C04<br/>Privacy & Scope Enforcement Adapter"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C04
+    DIE_C05["DIE-C05<br/>Aggregate Domain Graph Builder"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C05
+    DIE_C06["DIE-C06<br/>Cross-Modal Evidence Fusion"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C06
+    DIE_C07["DIE-C07<br/>Temporal Knowledge Graph Manager"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C07
+    DIE_C08["DIE-C08<br/>Trade & Rail Resilience Analytics"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C08
+    DIE_C09["DIE-C09<br/>Evidence Quality & Conflict Manager"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C09
+    DIE_C10["DIE-C10<br/>Evidence Provenance & Integrity Ledger"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C10
+    DIE_C11["DIE-C11<br/>Evidence Product Publisher"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C11
+    DIE_C12["DIE-C12<br/>Quarantine & Reconciliation Manager"]
+    KAFIL_SYS_DOM_002 -. owns .-> DIE_C12
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_DOM_002
+  subgraph KAFIL_SYS_DOM_003["SYS-DOM-003 · Knowledge & Analytical Products · 12 components"]
+    direction TB
+    KNA_C01["KNA-C01<br/>Evidence Package Intake & Binding"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C01
+    KNA_C02["KNA-C02<br/>Evidence Normalization & Claim Atomizer"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C02
+    KNA_C03["KNA-C03<br/>Semantic Context Builder"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C03
+    KNA_C04["KNA-C04<br/>Hypothesis Candidate Generator"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C04
+    KNA_C05["KNA-C05<br/>Evidence Grounding & Contradiction Evaluator"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C05
+    KNA_C06["KNA-C06<br/>Causal Discovery Orchestrator"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C06
+    KNA_C07["KNA-C07<br/>Causal Graph & Identifiability Validator"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C07
+    KNA_C08["KNA-C08<br/>Counterfactual Analysis Engine"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C08
+    KNA_C09["KNA-C09<br/>Uncertainty, Sensitivity & Robustness Evaluator"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C09
+    KNA_C10["KNA-C10<br/>AnalysisCase Lifecycle Manager"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C10
+    KNA_C11["KNA-C11<br/>Human Review & Explanation Adapter"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C11
+    KNA_C12["KNA-C12<br/>Analysis Package Publisher"]
+    KAFIL_SYS_DOM_003 -. owns .-> KNA_C12
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_DOM_003
+  subgraph KAFIL_SYS_DOM_004["SYS-DOM-004 · Decision Support & Human Review · 12 components"]
+    direction TB
+    DEC_C01["DEC-C01<br/>Decision Case & Review Package Manager"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C01
+    DEC_C02["DEC-C02<br/>Evidence & Provenance Binder"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C02
+    DEC_C03["DEC-C03<br/>Option & Criteria Registry"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C03
+    DEC_C04["DEC-C04<br/>Multi-Criteria Evaluation Engine"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C04
+    DEC_C05["DEC-C05<br/>Risk & Sensitivity Review"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C05
+    DEC_C06["DEC-C06<br/>Explanation & Rationale Composer"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C06
+    DEC_C07["DEC-C07<br/>Human Approval & Decision Ledger"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C07
+    DEC_C08["DEC-C08<br/>Purpose & Policy Eligibility Adapter"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C08
+    DEC_C09["DEC-C09<br/>Method & Model Qualification Adapter"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C09
+    DEC_C10["DEC-C10<br/>Decision Publication & Consumer Gate"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C10
+    DEC_C11["DEC-C11<br/>Audit, Retention & Legal-Hold Adapter"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C11
+    DEC_C12["DEC-C12<br/>Evaluation Reproducibility & Quality Ledger"]
+    KAFIL_SYS_DOM_004 -. owns .-> DEC_C12
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_DOM_004
+  subgraph KAFIL_SYS_DOM_005["SYS-DOM-005 · Planning & Resilience Analysis · 7 components"]
+    direction TB
+    PLN_C01["PLN-C01<br/>Scenario Set Registry"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_C01
+    PLN_C02["PLN-C02<br/>Assumption & Constraint Manager"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_C02
+    PLN_C03["PLN-C03<br/>Horizon & Backcasting Analyzer"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_C03
+    PLN_C04["PLN-C04<br/>Robustness & Sensitivity Evaluator"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_C04
+    PLN_C05["PLN-C05<br/>Resource Envelope Comparator"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_C05
+    PLN_C06["PLN-C06<br/>Timeline & Dependency Analyzer"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_C06
+    PLN_C07["PLN-C07<br/>Resilience Plan Package Builder"]
+    KAFIL_SYS_DOM_005 -. owns .-> PLN_C07
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_DOM_005
+  subgraph KAFIL_SYS_DOM_006["SYS-DOM-006 · Simulation & Digital Twin · 9 components"]
+    direction TB
+    SIM_C01["SIM-C01<br/>Digital Twin Registry & Version Manager"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_C01
+    SIM_C02["SIM-C02<br/>Calibration & Data Assimilation"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_C02
+    SIM_C03["SIM-C03<br/>System Dynamics Engine"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_C03
+    SIM_C04["SIM-C04<br/>Economic Agent-Based Model Engine"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_C04
+    SIM_C05["SIM-C05<br/>Network & Service Resilience Simulator"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_C05
+    SIM_C06["SIM-C06<br/>Impact & Counterfactual Sandbox"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_C06
+    SIM_C07["SIM-C07<br/>Simulation Batch Orchestrator"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_C07
+    SIM_C08["SIM-C08<br/>Result Validation & Uncertainty Assurance"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_C08
+    SIM_C09["SIM-C09<br/>Abstract Multi-Agent Experiment Sandbox"]
+    KAFIL_SYS_DOM_006 -. owns .-> SIM_C09
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_DOM_006
+  subgraph KAFIL_SYS_DOM_007["SYS-DOM-007 · Workflow & Accountable Coordination · 7 components"]
+    direction TB
+    OPS_C01["OPS-C01<br/>Workflow & Task State Manager"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_C01
+    OPS_C02["OPS-C02<br/>Human Review Queue & Assignment"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_C02
+    OPS_C03["OPS-C03<br/>Authorized Defensive Exercise Coordinator"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_C03
+    OPS_C04["OPS-C04<br/>Alert & Incident Lifecycle"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_C04
+    OPS_C05["OPS-C05<br/>Operational Audit Ledger"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_C05
+    OPS_C06["OPS-C06<br/>After-Action Review & Learning"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_C06
+    OPS_C07["OPS-C07<br/>HOLD / STOP / Release Guard"]
+    KAFIL_SYS_DOM_007 -. owns .-> OPS_C07
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_DOM_007
+  subgraph KAFIL_SYS_PLT_001["SYS-PLT-001 · Common Data Fabric (F0) · 6 components"]
+    direction TB
+    F0_C01["F0-C01<br/>Event Backbone"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_C01
+    F0_C02["F0-C02<br/>Schema Registry & Contract Governance"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_C02
+    F0_C03["F0-C03<br/>Data Product Catalogue & Lineage Index"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_C03
+    F0_C04["F0-C04<br/>Versioned Product Distribution & Read Serving"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_C04
+    F0_C05["F0-C05<br/>Integrity Infrastructure Adapter"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_C05
+    F0_C06["F0-C06<br/>Trust & Policy Enforcement Adapter"]
+    KAFIL_SYS_PLT_001 -. owns .-> F0_C06
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_PLT_001
+  subgraph KAFIL_SYS_PLT_002["SYS-PLT-002 · Identity, Access & Trust Services · 10 components"]
+    direction TB
+    IDT_C01["IDT-C01<br/>Human Identity Federation Adapter"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C01
+    IDT_C02["IDT-C02<br/>Identity Lifecycle & Provisioning"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C02
+    IDT_C03["IDT-C03<br/>Human Authentication & Session Assurance"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C03
+    IDT_C04["IDT-C04<br/>Workload Identity Authority Integration"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C04
+    IDT_C05["IDT-C05<br/>Device & Edge Attestation / Posture"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C05
+    IDT_C06["IDT-C06<br/>Attribute & Entitlement Resolver"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C06
+    IDT_C07["IDT-C07<br/>Authorization Context Resolver"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C07
+    IDT_C08["IDT-C08<br/>Central Authorization Decision Point Adapter"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C08
+    IDT_C09["IDT-C09<br/>Credential, Certificate & Key Lifecycle Adapter"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C09
+    IDT_C10["IDT-C10<br/>Trust State, Revocation & Audit Adapter"]
+    KAFIL_SYS_PLT_002 -. owns .-> IDT_C10
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_PLT_002
+  subgraph KAFIL_SYS_PLT_003["SYS-PLT-003 · Governance, Privacy & Assurance · 10 components"]
+    direction TB
+    GOV_C01["GOV-C01<br/>Accountable Authority & Delegation Registry"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C01
+    GOV_C02["GOV-C02<br/>Policy & Control Catalogue"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C02
+    GOV_C03["GOV-C03<br/>Processing Purpose & Legal-Basis Registry"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C03
+    GOV_C04["GOV-C04<br/>Data Classification & Handling Marking Registry"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C04
+    GOV_C05["GOV-C05<br/>Privacy Impact & Minimization Review"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C05
+    GOV_C06["GOV-C06<br/>Retention, Deletion & Legal-Hold Governance"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C06
+    GOV_C07["GOV-C07<br/>Human Authority & Separation-of-Duties Workflow"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C07
+    GOV_C08["GOV-C08<br/>Risk, Exception & Residual-Risk Register"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C08
+    GOV_C09["GOV-C09<br/>Control Assurance & Evidence Mapper"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C09
+    GOV_C10["GOV-C10<br/>Signed Policy Release & Distribution"]
+    KAFIL_SYS_PLT_003 -. owns .-> GOV_C10
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_PLT_003
+  subgraph KAFIL_SYS_PLT_004["SYS-PLT-004 · AI/ML Enablement & Model Governance · 10 components"]
+    direction TB
+    MLG_C01["MLG-C01<br/>Model Catalog & Registration"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C01
+    MLG_C02["MLG-C02<br/>Model Card & Intended-Use Governance"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C02
+    MLG_C03["MLG-C03<br/>Dataset, Feature & Retrieval Lineage Adapter"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C03
+    MLG_C04["MLG-C04<br/>Reproducible Build & Training Orchestration Adapter"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C04
+    MLG_C05["MLG-C05<br/>Evaluation & Benchmark Framework"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C05
+    MLG_C06["MLG-C06<br/>Model Safety, Robustness & Security Testing"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C06
+    MLG_C07["MLG-C07<br/>Human Model-Risk Approval Workflow"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C07
+    MLG_C08["MLG-C08<br/>Artifact Supply Chain, SBOM & Signing Adapter"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C08
+    MLG_C09["MLG-C09<br/>Model Release & Deployment Coordinator"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C09
+    MLG_C10["MLG-C10<br/>Model Observability, Drift, Rollback & Retirement"]
+    KAFIL_SYS_PLT_004 -. owns .-> MLG_C10
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_PLT_004
+  subgraph KAFIL_SYS_PLT_005["SYS-PLT-005 · Integration & API Mediation · 7 components"]
+    direction TB
+    INT_C01["INT-C01<br/>API Gateway & Service Mediation"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_C01
+    INT_C02["INT-C02<br/>Connector Registry & Adapter Lifecycle"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_C02
+    INT_C03["INT-C03<br/>Schema Validation & Version Router"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_C03
+    INT_C04["INT-C04<br/>Rate, Quota & Backpressure Controller"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_C04
+    INT_C05["INT-C05<br/>Egress & External Destination Guard"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_C05
+    INT_C06["INT-C06<br/>Webhook & Callback Delivery Adapter"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_C06
+    INT_C07["INT-C07<br/>Integration Health & Contract Discovery"]
+    KAFIL_SYS_PLT_005 -. owns .-> INT_C07
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_PLT_005
+  subgraph KAFIL_SYS_PLT_006["SYS-PLT-006 · Platform Runtime & Service Operations · 8 components"]
+    direction TB
+    RTO_C01["RTO-C01<br/>On-Prem Workload Orchestrator"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_C01
+    RTO_C02["RTO-C02<br/>Configuration & Secrets Integration"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_C02
+    RTO_C03["RTO-C03<br/>Build, CI/CD & Release Attestation"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_C03
+    RTO_C04["RTO-C04<br/>Observability & Audit Pipeline"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_C04
+    RTO_C05["RTO-C05<br/>Service Health & SLO Evidence"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_C05
+    RTO_C06["RTO-C06<br/>Incident & Problem Management"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_C06
+    RTO_C07["RTO-C07<br/>Backup, Restore & Disaster Recovery"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_C07
+    RTO_C08["RTO-C08<br/>Capacity & Resilience Qualification"]
+    KAFIL_SYS_PLT_006 -. owns .-> RTO_C08
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_PLT_006
+  subgraph KAFIL_SYS_EDG_001["SYS-EDG-001 · Central Edge Fleet & Release Management · 8 components"]
+    direction TB
+    ECF_C01["ECF-C01<br/>Fleet & Site Inventory"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_C01
+    ECF_C02["ECF-C02<br/>Node Enrollment & Lifecycle Coordinator"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_C02
+    ECF_C03["ECF-C03<br/>Attestation Evidence Gateway"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_C03
+    ECF_C04["ECF-C04<br/>Policy & Configuration Distribution Adapter"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_C04
+    ECF_C05["ECF-C05<br/>Model & Workload Release Orchestrator"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_C05
+    ECF_C06["ECF-C06<br/>Edge Synchronization Gateway"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_C06
+    ECF_C07["ECF-C07<br/>Fleet Health & Telemetry Collector"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_C07
+    ECF_C08["ECF-C08<br/>Quarantine & Recovery Coordinator"]
+    KAFIL_SYS_EDG_001 -. owns .-> ECF_C08
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_EDG_001
+  subgraph KAFIL_SYS_EDG_002["SYS-EDG-002 · Federated Edge Site Execution · 10 components"]
+    direction TB
+    ESE_C01["ESE-C01<br/>Hardware Root of Trust & Secure Boot"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C01
+    ESE_C02["ESE-C02<br/>Host Runtime & Workload Isolation"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C02
+    ESE_C03["ESE-C03<br/>Approved Local Source Gateway"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C03
+    ESE_C04["ESE-C04<br/>Data Minimization & Quality Gate"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C04
+    ESE_C05["ESE-C05<br/>Bounded Aggregate Preprocessing"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C05
+    ESE_C06["ESE-C06<br/>Advisory Local Model Runtime"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C06
+    ESE_C07["ESE-C07<br/>Encrypted Bounded Store & Event Buffer"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C07
+    ESE_C08["ESE-C08<br/>Replay-Safe Synchronization Agent"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C08
+    ESE_C09["ESE-C09<br/>Local Policy Enforcement Point"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C09
+    ESE_C10["ESE-C10<br/>Local Observability & Update Recovery"]
+    KAFIL_SYS_EDG_002 -. owns .-> ESE_C10
+  end
+  ROOT -. decomposes into .-> KAFIL_SYS_EDG_002
+  LEGEND["Containment follows component registers. Dependency and runtime call paths are not inferred by this ownership view."]
+  ROOT -.-> LEGEND

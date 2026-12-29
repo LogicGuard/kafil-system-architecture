@@ -38,42 +38,18 @@ package KAFIL_System_Context {
         part auditAuthority : AuditAndAssuranceAuthority;
         part onPremInfrastructure : OnPremInfrastructureBoundary;
 
-        connection analystAccess : PlatformContextInteraction {
-            connect platform to analyst;
-        }
-        connection seniorAnalystAccess : PlatformContextInteraction {
-            connect platform to seniorAnalyst;
-        }
-        connection operationsAccess : PlatformContextInteraction {
-            connect platform to operationsOfficer;
-        }
-        connection decisionAuthorityAccess : PlatformContextInteraction {
-            connect platform to decisionAuthority;
-        }
-        connection auditAccess : PlatformContextInteraction {
-            connect platform to observerAuditor;
-        }
-        connection administrationAccess : PlatformContextInteraction {
-            connect platform to platformAdministrator;
-        }
-        connection authorizedTestingAccess : PlatformContextInteraction {
-            connect platform to defensiveSecurityTester;
-        }
-        connection approvedIngestion : PlatformContextInteraction {
-            connect platform to approvedDataProviders;
-        }
-        connection enterpriseIntegration : PlatformContextInteraction {
-            connect platform to enterpriseSystems;
-        }
-        connection identityFederation : PlatformContextInteraction {
-            connect platform to identityProvider;
-        }
-        connection assuranceEvidence : PlatformContextInteraction {
-            connect platform to auditAuthority;
-        }
-        connection infrastructureServices : PlatformContextInteraction {
-            connect platform to onPremInfrastructure;
-        }
+        connection analystAccess : PlatformContextInteraction connect platform to analyst;
+        connection seniorAnalystAccess : PlatformContextInteraction connect platform to seniorAnalyst;
+        connection operationsAccess : PlatformContextInteraction connect platform to operationsOfficer;
+        connection decisionAuthorityAccess : PlatformContextInteraction connect platform to decisionAuthority;
+        connection auditAccess : PlatformContextInteraction connect platform to observerAuditor;
+        connection administrationAccess : PlatformContextInteraction connect platform to platformAdministrator;
+        connection authorizedTestingAccess : PlatformContextInteraction connect platform to defensiveSecurityTester;
+        connection approvedIngestion : PlatformContextInteraction connect platform to approvedDataProviders;
+        connection enterpriseIntegration : PlatformContextInteraction connect platform to enterpriseSystems;
+        connection identityFederation : PlatformContextInteraction connect platform to identityProvider;
+        connection assuranceEvidence : PlatformContextInteraction connect platform to auditAuthority;
+        connection infrastructureServices : PlatformContextInteraction connect platform to onPremInfrastructure;
     }
 
     part kafilContext : KAFILSystemContext;

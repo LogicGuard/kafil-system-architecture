@@ -6,7 +6,7 @@ This directory contains logical interface contracts for the central KAFIL platfo
 
 - `openapi/kafil-platform.openapi.yaml` — proposed OpenAPI 3.1 synchronous REST API (31 logical paths).
 - `asyncapi/kafil-events.asyncapi.yaml` — proposed AsyncAPI 3.0 event catalogue (20 logical channels).
-- `json-schema/` — 30 versioned payload, data-product, governance, model and Edge schemas.
+- `json-schema/` — 58 versioned payload, data-product, governance, model, Edge and KNW-01 schemas.
 
 ## Edge interface coverage
 
@@ -54,3 +54,13 @@ CI checks YAML syntax, basic OpenAPI/AsyncAPI structure and local JSON Schema re
 - The 26 service profiles publish 37 distinct logical event names: 11 are currently represented in AsyncAPI and 26 are not yet represented.
 - Two existing domain messages (`DecisionContextApproved`, `SimulationRequested`) have no producer mapping in the candidate service profiles.
 - These are coverage/ownership gaps only. No broker topics, schemas or production endpoints are implied.
+
+## KNW-01 logical interface package
+
+- `openapi/knw-01-analysis.openapi.yaml` — proposed OpenAPI 3.1 contract for AnalysisCase creation/binding, explicit method-run requests, human review and read-only AnalysisPackage access (nine logical paths; no host is provisioned).
+- `knw-01-event-contracts.json` — EvidencePackagePublished is an input notification only; AnalysisPackagePublished requires human approval for the exact aggregate version and named purpose.
+- `json-schema/knw-*.schema.json` — six KNW-01 contracts for AnalysisCase, HypothesisCandidate, CausalModelAssessment, CounterfactualAssessment, AnalysisPackage and event envelope.
+
+The KNW-01 API and event definitions remain logical drafts. Evidence notification does not autonomously start analysis. The event broker, channel names, identity claims, retention and consumer obligations remain unselected/unapproved.
+
+- `json-schema/knw-method-profile.schema.json`, `knw-dataset-readiness.schema.json`, `knw-causal-validation-report.schema.json`, and `knw-counterfactual-identification-report.schema.json` define proposed method governance and statistical validity contracts.

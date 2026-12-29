@@ -1,0 +1,24 @@
+%% DGM-052 — Model and result validation gates
+%% Status: PROPOSED V&V GATE MODEL; THRESHOLDS MUST BE SET BY DOMAIN OWNERS.
+flowchart TB
+  A["Model definition + intended use"] --> B["Structural and dimensional consistency"]
+  B --> C["Data provenance / quality / temporal readiness"]
+  C --> D["Calibration and hold-out assessment"]
+  D --> E["Parameter sensitivity and uncertainty"]
+  E --> F["Extreme-condition and boundary behavior"]
+  F --> G["Reproducibility and run-manifest integrity"]
+  G --> H["Causal identification/support gate, where applicable"]
+  H --> I["Aggregate output, privacy and limitation review"]
+  I --> J["Independent human validation review"]
+  J --> K["Validated for declared intended use"]
+  B -. failure .-> X["HOLD / REJECT / NOT_IDENTIFIED"]
+  C -. failure .-> X
+  D -. failure .-> X
+  E -. failure .-> X
+  F -. failure .-> X
+  G -. failure .-> X
+  H -. failure .-> X
+  I -. failure .-> X
+  J -. failure .-> X
+  NOTE["No numeric threshold is assumed here. Each metric, threshold, fixture and acceptance owner must be approved before a run."]
+  X -. disposition .-> NOTE

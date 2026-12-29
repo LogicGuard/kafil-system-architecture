@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "$id": "urn:kafil:schema:knw-hypothesis-candidate:1.0.0",
+  "title": "KAFIL KNW-01 Hypothesis Candidate",
+  "type": "object",
+  "properties": {
+    "hypothesisId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "analysisCaseReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "enum": [
+        "aggregate_economic",
+        "enterprise_system",
+        "infrastructure_resilience",
+        "public_policy",
+        "service_resilience"
+      ]
+    },
+    "falsifiableImplication": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supportingEvidenceReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contradictingEvidenceReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidenceGapReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "alternativeExplanations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "testability": {
+      "enum": [
+        "TESTABLE",
+        "PARTIALLY_TESTABLE",
+        "NOT_TESTABLE",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    "evidenceCoverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confidenceDescription": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertaintyDescription": {
+      "type": "string",
+      "minLength": 1
+    },
+    "methodVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersionReference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reviewState": {
+      "enum": [
+        "DRAFT",
+        "PENDING_REVIEW",
+        "ACCEPTED_FOR_ANALYTICAL_USE",
+        "REJECTED",
+        "SUPERSEDED"
+      ]
+    },
+    "provenanceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "hypothesisId",
+    "version",
+    "analysisCaseReference",
+    "statement",
+    "scope",
+    "falsifiableImplication",
+    "supportingEvidenceReferences",
+    "contradictingEvidenceReferences",
+    "assumptions",
+    "alternativeExplanations",
+    "testability",
+    "evidenceCoverage",
+    "confidenceDescription",
+    "uncertaintyDescription",
+    "methodVersion",
+    "reviewState",
+    "provenanceReference",
+    "createdAt"
+  ]
+}

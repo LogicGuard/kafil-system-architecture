@@ -2,36 +2,68 @@
 
 Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and governance model.
 
-## Current schema set (28)
+## Current schema set (58)
 
-- `event-envelope.schema.json`
-- `source-record.schema.json`
-- `entity-record.schema.json`
-- `temporal-relation.schema.json`
-- `evidence-package.schema.json`
-- `analytical-claim.schema.json`
-- `hypothesis.schema.json`
-- `entity-state-snapshot.schema.json`
-- `decision-record.schema.json`
-- `scenario-set.schema.json`
-- `plan-alternative.schema.json`
-- `simulation-run.schema.json`
-- `simulation-result.schema.json`
+The repository contains 58 JSON Schema Draft 2020-12 files. The list below is generated from the current directory inventory and validated structurally by the static architecture baseline workflow.
+
 - `analysis-package.schema.json`
-- `decision-case.schema.json`
+- `analytical-claim.schema.json`
 - `approval-record.schema.json`
+- `audit-record.schema.json`
+- `authorization-decision.schema.json`
+- `authorization-request.schema.json`
+- `data-classification-marking.schema.json`
+- `data-processing-purpose.schema.json`
+- `decision-case.schema.json`
+- `decision-record.schema.json`
+- `edge-inference-result.schema.json`
+- `edge-model-release-manifest.schema.json`
+- `edge-node-status.schema.json`
+- `edge-policy-bundle.schema.json`
+- `edge-site-profile.schema.json`
+- `edge-sync-batch.schema.json`
+- `edge-workload-deployment-manifest.schema.json`
+- `entity-record.schema.json`
+- `entity-state-snapshot.schema.json`
+- `event-envelope.schema.json`
+- `evidence-package.schema.json`
+- `governance-approval.schema.json`
+- `hypothesis.schema.json`
+- `knw-analysis-case.schema.json`
+- `knw-analysis-event.schema.json`
+- `knw-analysis-package.schema.json`
+- `knw-causal-model-assessment.schema.json`
+- `knw-causal-validation-report.schema.json`
+- `knw-counterfactual-assessment.schema.json`
+- `knw-counterfactual-identification-report.schema.json`
+- `knw-dataset-readiness.schema.json`
+- `knw-hypothesis-candidate.schema.json`
+- `knw-method-profile.schema.json`
+- `l2-domain-event.schema.json`
+- `model-build-provenance.schema.json`
+- `model-card.schema.json`
+- `model-deployment-approval.schema.json`
+- `model-drift-assessment.schema.json`
+- `model-evaluation-report.schema.json`
+- `model-registration.schema.json`
+- `model-release-manifest.schema.json`
+- `model-release-request.schema.json`
 - `operational-alert.schema.json`
 - `operational-incident.schema.json`
-- `workflow-instance.schema.json`
-- `audit-record.schema.json`
+- `plan-alternative.schema.json`
+- `policy-bundle-manifest.schema.json`
+- `policy-bundle-release-request.schema.json`
+- `principal-context.schema.json`
+- `retention-decision.schema.json`
+- `scenario-set.schema.json`
 - `service-catalog-entry.schema.json`
-- `model-card.schema.json`
+- `service-relationship.schema.json`
 - `service-slo-profile.schema.json`
-- `edge-policy-bundle.schema.json`
-- `edge-sync-batch.schema.json`
-- `edge-model-release-manifest.schema.json`
-- `edge-inference-result.schema.json`
-- `edge-node-status.schema.json`
+- `simulation-result.schema.json`
+- `simulation-run.schema.json`
+- `source-record.schema.json`
+- `temporal-relation.schema.json`
+- `workflow-instance.schema.json`
 
 ## Contract rules
 
@@ -63,3 +95,15 @@ Draft JSON Schema Draft 2020-12 contracts for the KAFIL logical data, event and 
 Breaking field or semantic changes require a major version and migration plan. Additive fields require compatibility testing against consumers. Contract owner and producer/consumer obligations must be approved before production use.
 
 - `policy-bundle-release-request.schema.json` — governance release request; only GOV-C10 may publish after approvals.
+
+
+## KNW-01 schemas
+
+- `knw-analysis-case.schema.json` — AnalysisCase aggregate and lifecycle metadata.
+- `knw-hypothesis-candidate.schema.json` — falsifiable proposition with separate supporting/contradicting evidence and uncertainty.
+- `knw-causal-model-assessment.schema.json` — graph representation, assumptions, confounder limitations and identifiability status.
+- `knw-counterfactual-assessment.schema.json` — explicit aggregate estimand and guarded estimate / NOT_IDENTIFIED contract.
+- `knw-analysis-package.schema.json` — immutable human-reviewed analytical product.
+- `knw-analysis-event.schema.json` — FUS-05 evidence notification and KNW-01 human-approved publication envelope.
+
+The six KNW schemas are proposals. They do not authorize a producer, event channel, model, method or consumer.

@@ -1,0 +1,80 @@
+{
+  "contractSetId": "KAFIL-KNW-01-EVENT-CONTRACTS-0001",
+  "version": "0.1.0",
+  "status": "DRAFT_LOGICAL_CONTRACTS_NOT_PROVISIONED",
+  "serviceId": "KAFIL-SVC-KNW-01",
+  "inbound": [
+    {
+      "eventType": "EvidencePackagePublished",
+      "version": "1.0",
+      "producer": "KAFIL-SVC-FUS-05",
+      "consumer": "KAFIL-SVC-KNW-01",
+      "semantics": "Immutable evidence package manifest, version, digest and lineage reference become available for case binding.",
+      "trigger": "No autonomous analysis. The event is discoverable; an authorized analyst must create/bind an AnalysisCase and explicitly request a method run.",
+      "schema": "interfaces/json-schema/knw-analysis-event.schema.json",
+      "failure": "Idempotent inbox; reject producer other than FUS-05; deny/HOLD if purpose, classification, retention or source authority unresolved."
+    }
+  ],
+  "outbound": [
+    {
+      "eventType": "AnalysisPackagePublished",
+      "version": "1.0",
+      "producer": "KAFIL-SVC-KNW-01",
+      "consumerCandidates": [
+        "KAFIL-SVC-DEC-01",
+        "KAFIL-SVC-PLN-01",
+        "authorized enterprise consumers"
+      ],
+      "semantics": "Immutable AnalysisPackage version accepted by an authorized human reviewer for an explicit downstream purpose.",
+      "preconditions": [
+        "all referenced evidence packages resolve and integrity checks pass",
+        "hypothesis/claim/causal/counterfactual references and limitations are complete",
+        "causal claims state assumptions and identifiability status",
+        "Explicit human approval by an authorized reviewer approves this exact AnalysisCase aggregate version and named consumer purpose.",
+        "SYS-PLT-003 policy re-evaluates destination, class and retention",
+        "transactional outbox persists with package version"
+      ],
+      "schema": "interfaces/json-schema/knw-analysis-event.schema.json",
+      "failure": "No event on rejection/HOLD; outbox retry after broker recovery; each consumer independently authorizes access."
+    }
+  ],
+  "commonRequiredFields": [
+    "eventId",
+    "eventType",
+    "eventVersion",
+    "producerServiceId",
+    "aggregateId",
+    "aggregateVersion",
+    "schemaRef",
+    "authorizationReceiptReference",
+    "purposeId",
+    "classification",
+    "retentionPolicyReference",
+    "occurredAt",
+    "correlationId",
+    "idempotencyKey",
+    "partitionKey",
+    "lineageReference",
+    "payloadReference"
+  ],
+  "rules": [
+    "Logical contracts only; no broker topic/channel is provisioned.",
+    "EvidencePackagePublished is not an execution trigger; explicit AnalysisCase request is required.",
+    "AnalysisPackagePublished requires human approval for the exact aggregate version and designated consumer purpose.",
+    "No direct writes into FUS, DEC, PLN or F0 stores.",
+    "Transactional outbox and idempotent inbox are required.",
+    "No raw evidence payload, secrets or access tokens in events.",
+    "Replay requires current authorization, purpose and retention checks.",
+    "publishedAt is absent while an event is pending in the transactional outbox; the dispatcher adds it only after successful broker publication."
+  ],
+  "unresolved": [
+    "owner approval",
+    "schema registry registration",
+    "AsyncAPI channel and transport",
+    "partition/order semantics",
+    "event retention and replay bounds",
+    "consumer contract tests",
+    "producer SLO/RPO/RTO",
+    "review separation-of-duties policy"
+  ]
+}

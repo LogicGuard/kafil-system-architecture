@@ -1,6 +1,6 @@
 {
   "catalogId": "KAFIL-CAT-SERVICE-PROFILES-0001",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "status": "PROPOSED_CANDIDATE_OPERATING_PROFILES",
   "counts": {
     "candidateServices": 38,
@@ -286,7 +286,7 @@
       ],
       "runtimeProfile": "async analytics + query API",
       "persistenceSelection": "TBD",
-      "apiContractPath": "TBD",
+      "apiContractPath": "interfaces/openapi/knw-01-analysis.openapi.yaml",
       "eventChannelName": "TBD",
       "serviceOwner": "TBD",
       "operationalOwner": "TBD",

@@ -1,0 +1,327 @@
+{
+  "catalogId": "KAFIL-SIM-SCENARIO-TEMPLATES-0001",
+  "version": "0.1.0",
+  "status": "SCENARIO_TEMPLATES_DRAFT_NOT_APPROVED",
+  "scenarios": [
+    {
+      "scenarioId": "SCN-001",
+      "scenarioVersion": "0.1.0",
+      "name": "Sector supply-chain continuity",
+      "description": "Compare aggregate sector flows and continuity envelopes using approved sector-class inputs.",
+      "ownerContext": "BC-PLN",
+      "scope": {
+        "analysisClass": "CIVILIAN_ECONOMIC_RESILIENCE",
+        "aggregationLevel": "SECTOR",
+        "intendedUse": "Compare aggregate sector flows and continuity envelopes using approved sector-class inputs.",
+        "dataClassification": "TBD"
+      },
+      "horizon": {
+        "startPeriodRef": "TBD",
+        "endPeriodRef": "TBD",
+        "timeStep": "TBD",
+        "calendarBasis": "TBD"
+      },
+      "baselineSnapshotRefs": [],
+      "assumptions": [
+        {
+          "assumptionId": "SCN-001-ASM-001",
+          "statement": "Baseline assumptions and evidence have not yet been supplied; this placeholder must be replaced by an owner-reviewed, evidence-linked assumption before model execution.",
+          "evidenceRefs": [],
+          "confidence": "UNASSESSED",
+          "status": "PROPOSED",
+          "sensitivityRequired": true
+        }
+      ],
+      "parameterSetRefs": [
+        "PARSET-SCN-001-TBD"
+      ],
+      "candidateModelFamilyIds": [
+        "MF-SD-001",
+        "MF-ABM-002"
+      ],
+      "constraintRefs": [],
+      "outputMetricIds": [
+        "MET-001",
+        "MET-005",
+        "MET-006",
+        "MET-007"
+      ],
+      "prohibitedScope": {
+        "personLevelData": false,
+        "targetSpecificOptimization": false,
+        "externalActuation": false,
+        "coerciveOptimization": false,
+        "sanctionsEvasionObjective": false
+      },
+      "policyDecisionRef": "TBD",
+      "humanApprovalRef": "TBD",
+      "lifecycleStatus": "DRAFT"
+    },
+    {
+      "scenarioId": "SCN-002",
+      "scenarioVersion": "0.1.0",
+      "name": "Essential service network continuity",
+      "description": "Evaluate aggregate capacity and continuity of an owned or explicitly authorized service network.",
+      "ownerContext": "BC-PLN",
+      "scope": {
+        "analysisClass": "OWNED_SERVICE_NETWORK_RESILIENCE",
+        "aggregationLevel": "SERVICE_CLASS",
+        "intendedUse": "Evaluate aggregate capacity and continuity of an owned or explicitly authorized service network.",
+        "dataClassification": "TBD"
+      },
+      "horizon": {
+        "startPeriodRef": "TBD",
+        "endPeriodRef": "TBD",
+        "timeStep": "TBD",
+        "calendarBasis": "TBD"
+      },
+      "baselineSnapshotRefs": [],
+      "assumptions": [
+        {
+          "assumptionId": "SCN-002-ASM-001",
+          "statement": "Baseline assumptions and evidence have not yet been supplied; this placeholder must be replaced by an owner-reviewed, evidence-linked assumption before model execution.",
+          "evidenceRefs": [],
+          "confidence": "UNASSESSED",
+          "status": "PROPOSED",
+          "sensitivityRequired": true
+        }
+      ],
+      "parameterSetRefs": [
+        "PARSET-SCN-002-TBD"
+      ],
+      "candidateModelFamilyIds": [
+        "MF-NET-003"
+      ],
+      "constraintRefs": [],
+      "outputMetricIds": [
+        "MET-002",
+        "MET-003",
+        "MET-005",
+        "MET-007"
+      ],
+      "prohibitedScope": {
+        "personLevelData": false,
+        "targetSpecificOptimization": false,
+        "externalActuation": false,
+        "coerciveOptimization": false,
+        "sanctionsEvasionObjective": false
+      },
+      "policyDecisionRef": "TBD",
+      "humanApprovalRef": "TBD",
+      "lifecycleStatus": "DRAFT"
+    },
+    {
+      "scenarioId": "SCN-003",
+      "scenarioVersion": "0.1.0",
+      "name": "Public and enterprise service recovery",
+      "description": "Compare aggregate service capacity, demand and recovery envelopes for public or enterprise services.",
+      "ownerContext": "BC-PLN",
+      "scope": {
+        "analysisClass": "PUBLIC_SERVICE_CONTINUITY",
+        "aggregationLevel": "PROGRAM_AGGREGATE",
+        "intendedUse": "Compare aggregate service capacity, demand and recovery envelopes for public or enterprise services.",
+        "dataClassification": "TBD"
+      },
+      "horizon": {
+        "startPeriodRef": "TBD",
+        "endPeriodRef": "TBD",
+        "timeStep": "TBD",
+        "calendarBasis": "TBD"
+      },
+      "baselineSnapshotRefs": [],
+      "assumptions": [
+        {
+          "assumptionId": "SCN-003-ASM-001",
+          "statement": "Baseline assumptions and evidence have not yet been supplied; this placeholder must be replaced by an owner-reviewed, evidence-linked assumption before model execution.",
+          "evidenceRefs": [],
+          "confidence": "UNASSESSED",
+          "status": "PROPOSED",
+          "sensitivityRequired": true
+        }
+      ],
+      "parameterSetRefs": [
+        "PARSET-SCN-003-TBD"
+      ],
+      "candidateModelFamilyIds": [
+        "MF-SD-001",
+        "MF-NET-003"
+      ],
+      "constraintRefs": [],
+      "outputMetricIds": [
+        "MET-002",
+        "MET-003",
+        "MET-004",
+        "MET-011"
+      ],
+      "prohibitedScope": {
+        "personLevelData": false,
+        "targetSpecificOptimization": false,
+        "externalActuation": false,
+        "coerciveOptimization": false,
+        "sanctionsEvasionObjective": false
+      },
+      "policyDecisionRef": "TBD",
+      "humanApprovalRef": "TBD",
+      "lifecycleStatus": "DRAFT"
+    },
+    {
+      "scenarioId": "SCN-004",
+      "scenarioVersion": "0.1.0",
+      "name": "Aggregate economic sensitivity",
+      "description": "Assess aggregate sensitivity to reviewed economic model assumptions and parameter ranges.",
+      "ownerContext": "BC-PLN",
+      "scope": {
+        "analysisClass": "CIVILIAN_ECONOMIC_RESILIENCE",
+        "aggregationLevel": "SECTOR",
+        "intendedUse": "Assess aggregate sensitivity to reviewed economic model assumptions and parameter ranges.",
+        "dataClassification": "TBD"
+      },
+      "horizon": {
+        "startPeriodRef": "TBD",
+        "endPeriodRef": "TBD",
+        "timeStep": "TBD",
+        "calendarBasis": "TBD"
+      },
+      "baselineSnapshotRefs": [],
+      "assumptions": [
+        {
+          "assumptionId": "SCN-004-ASM-001",
+          "statement": "Baseline assumptions and evidence have not yet been supplied; this placeholder must be replaced by an owner-reviewed, evidence-linked assumption before model execution.",
+          "evidenceRefs": [],
+          "confidence": "UNASSESSED",
+          "status": "PROPOSED",
+          "sensitivityRequired": true
+        }
+      ],
+      "parameterSetRefs": [
+        "PARSET-SCN-004-TBD"
+      ],
+      "candidateModelFamilyIds": [
+        "MF-SD-001",
+        "MF-ABM-002"
+      ],
+      "constraintRefs": [],
+      "outputMetricIds": [
+        "MET-005",
+        "MET-006",
+        "MET-007",
+        "MET-008"
+      ],
+      "prohibitedScope": {
+        "personLevelData": false,
+        "targetSpecificOptimization": false,
+        "externalActuation": false,
+        "coerciveOptimization": false,
+        "sanctionsEvasionObjective": false
+      },
+      "policyDecisionRef": "TBD",
+      "humanApprovalRef": "TBD",
+      "lifecycleStatus": "DRAFT"
+    },
+    {
+      "scenarioId": "SCN-005",
+      "scenarioVersion": "0.1.0",
+      "name": "Policy or program counterfactual evaluation",
+      "description": "Evaluate one pre-registered aggregate estimand only after causal identification and support gates pass.",
+      "ownerContext": "BC-PLN",
+      "scope": {
+        "analysisClass": "LAWFUL_AGGREGATE_POLICY_EVALUATION",
+        "aggregationLevel": "PROGRAM_AGGREGATE",
+        "intendedUse": "Evaluate one pre-registered aggregate estimand only after causal identification and support gates pass.",
+        "dataClassification": "TBD"
+      },
+      "horizon": {
+        "startPeriodRef": "TBD",
+        "endPeriodRef": "TBD",
+        "timeStep": "TBD",
+        "calendarBasis": "TBD"
+      },
+      "baselineSnapshotRefs": [],
+      "assumptions": [
+        {
+          "assumptionId": "SCN-005-ASM-001",
+          "statement": "Baseline assumptions and evidence have not yet been supplied; this placeholder must be replaced by an owner-reviewed, evidence-linked assumption before model execution.",
+          "evidenceRefs": [],
+          "confidence": "UNASSESSED",
+          "status": "PROPOSED",
+          "sensitivityRequired": true
+        }
+      ],
+      "parameterSetRefs": [
+        "PARSET-SCN-005-TBD"
+      ],
+      "candidateModelFamilyIds": [
+        "MF-CAUSAL-004"
+      ],
+      "constraintRefs": [],
+      "outputMetricIds": [
+        "MET-010",
+        "MET-008",
+        "MET-009"
+      ],
+      "prohibitedScope": {
+        "personLevelData": false,
+        "targetSpecificOptimization": false,
+        "externalActuation": false,
+        "coerciveOptimization": false,
+        "sanctionsEvasionObjective": false
+      },
+      "policyDecisionRef": "TBD",
+      "humanApprovalRef": "TBD",
+      "lifecycleStatus": "DRAFT"
+    },
+    {
+      "scenarioId": "SCN-006",
+      "scenarioVersion": "0.1.0",
+      "name": "Federated Edge availability and rejoin",
+      "description": "Evaluate abstract site-class availability, bounded offline queue behavior and rejoin convergence for an owned Edge fleet.",
+      "ownerContext": "BC-PLN",
+      "scope": {
+        "analysisClass": "AUTHORIZED_FEDERATED_EDGE_RESILIENCE",
+        "aggregationLevel": "SITE_CLASS",
+        "intendedUse": "Evaluate abstract site-class availability, bounded offline queue behavior and rejoin convergence for an owned Edge fleet.",
+        "dataClassification": "TBD"
+      },
+      "horizon": {
+        "startPeriodRef": "TBD",
+        "endPeriodRef": "TBD",
+        "timeStep": "TBD",
+        "calendarBasis": "TBD"
+      },
+      "baselineSnapshotRefs": [],
+      "assumptions": [
+        {
+          "assumptionId": "SCN-006-ASM-001",
+          "statement": "Baseline assumptions and evidence have not yet been supplied; this placeholder must be replaced by an owner-reviewed, evidence-linked assumption before model execution.",
+          "evidenceRefs": [],
+          "confidence": "UNASSESSED",
+          "status": "PROPOSED",
+          "sensitivityRequired": true
+        }
+      ],
+      "parameterSetRefs": [
+        "PARSET-SCN-006-TBD"
+      ],
+      "candidateModelFamilyIds": [
+        "MF-EDGE-006"
+      ],
+      "constraintRefs": [],
+      "outputMetricIds": [
+        "MET-002",
+        "MET-004",
+        "MET-011",
+        "MET-012"
+      ],
+      "prohibitedScope": {
+        "personLevelData": false,
+        "targetSpecificOptimization": false,
+        "externalActuation": false,
+        "coerciveOptimization": false,
+        "sanctionsEvasionObjective": false
+      },
+      "policyDecisionRef": "TBD",
+      "humanApprovalRef": "TBD",
+      "lifecycleStatus": "DRAFT"
+    }
+  ]
+}

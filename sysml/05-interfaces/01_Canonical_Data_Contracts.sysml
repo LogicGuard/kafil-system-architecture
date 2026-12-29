@@ -1,4 +1,5 @@
 package KAFIL_Data_Contracts {
+    public import ScalarValues::*;
     // Canonical data contracts are logical definitions. Physical schemas and serialization remain separate artifacts.
     item def SourceRecord {
         attribute sourceRecordId : String;
@@ -151,6 +152,7 @@ package KAFIL_Data_Contracts {
         attribute correlationId : String;
         attribute causationId : String;
         attribute occurredAt : String;
+        // Set by the dispatcher only after broker publication; not present on a pending outbox intent.
         attribute publishedAt : String;
         attribute classification : String;
         attribute purpose : String;

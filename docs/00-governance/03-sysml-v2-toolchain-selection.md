@@ -2,7 +2,7 @@
 
 - Document ID: `KAFIL-GOV-SYSML-TOOLCHAIN-0001`
 - Version: 0.1.0
-- Status: Recommended candidate toolchain; installation and repository parse not yet executed
+- Status: Pinned headless CI pilot kernel installed and executed successfully; formal conformance and engineering acceptance are not claimed
 
 ## 1. Language authority
 
@@ -14,14 +14,15 @@ The normative language baseline is OMG SysML v2.0. The official OMG specificatio
 
 ## 2. Recommended parser/tool candidate
 
-The latest official pilot implementation release observed during this architecture baseline review is **2026-10**. Its release notes identify the associated Eclipse integration version as **0.64.0** and the supported Eclipse IDE baseline as **2025-12**. The official installation guide must be consulted for the exact JDK and installation prerequisites.
+The pinned official pilot implementation is **2026-10**, tag commit `82d26f18a72569263f1971e1156c0f5f100e0b05`, published 2026-12-02. Its bundled Jupyter SysML kernel is **0.64.0**. The matching SysML v2 release tag resolves to `15e8a465123a86a928d0021febdcaddcd8294679`. The kernel release asset `jupyter-sysml-kernel-0.64.0.zip` is pinned by SHA-256 `f6d1a50d1446396c8a1c060d84a448fbb498f178ceea99d7e232a50354afa7ac`. The official kernel installation guide specifies Java 21 or later; the Eclipse plugin installer specifies Eclipse 2025-12 (4.38) with a JDK. The headless CI flow uses Java 21 and the prebuilt Jupyter kernel rather than a GUI IDE.
 
 Recommended initial validation toolchain:
-- SysML v2 Pilot Implementation release: 2026-10.
-- Eclipse IDE integration: 0.64.0.
-- Eclipse IDE baseline: 2025-12.
-- Java/JDK: exact supported version from the pinned release's installation guide.
-- Standard library: the library shipped with the same pinned release.
+- SysML v2 Pilot Implementation release: 2026-10, commit `82d26f18a72569263f1971e1156c0f5f100e0b05`.
+- SysML v2 Release repository tag commit: `15e8a465123a86a928d0021febdcaddcd8294679`.
+- Jupyter SysML kernel: 0.64.0; release asset SHA-256 is pinned in the validation workflow.
+- Eclipse IDE integration: 0.64.0; Eclipse IDE baseline: 2025-12 (4.38).
+- Java: JDK 21 for the headless Jupyter parser workflow.
+- Standard library: packaged with the matching pilot kernel/release; do not mix libraries from another monthly release.
 
 This is a pilot/reference implementation used for engineering validation. It must not be described as a formal conformance certification of KAFIL or as proof of requirement satisfaction.
 
@@ -97,10 +98,10 @@ Phase 1 (current):
 - YAML syntax and baseline structure checks for OpenAPI/AsyncAPI;
 - package manifest, identifier, traceability and diagram inventory checks.
 
-Phase 2:
-- install a pinned SysML v2 pilot implementation in a dedicated runner or controlled self-hosted runner;
-- validate package loading and parser diagnostics;
-- upload immutable validation reports.
+Phase 2 (current controlled CI implementation):
+- download the pinned Jupyter SysML kernel 0.64.0 from the official 2026-10 pilot release and verify its SHA-256;
+- load every manifest package in topological dependency order through the SysML kernel;
+- capture parser/resolution diagnostics and upload an immutable JSON report tied to the exact commit SHA.
 
 Phase 3:
 - add model-diff checks, qualified-name/type checks, generated diagram comparison and review gates.
@@ -112,8 +113,19 @@ Phase 3:
 - JSON Schema checks: enabled.
 - OpenAPI/AsyncAPI YAML parsing and structural checks: enabled.
 - Dedicated OpenAPI/AsyncAPI conformance validators: not configured.
-- SysML v2 parser: **NOT RUN**.
+- SysML v2 parser: **PASSED** for 39/39 manifest v0.5.10 packages on PR head `206872020980ac1b5b1444e806784e166c165651`; parser report commit `86d0ae074bc90f75728216d5838c4396d2c44fb2`; workflow run `52408939564`; artifact `18098350122`; SHA-256 `4550cf1f817b667c4202524142e6664d53f2df494e7aa7e75e57753e9f9d5792`. This is a pilot parse/load result, not formal OMG conformance certification.
 - SysML semantic engineering review: **IN PROGRESS**.
 - Requirement verification execution: **NOT RUN**.
 
-The model manifest deliberately preserves `parserValidationStatus = NOT_PARSER_VALIDATED` until a real parser run and report are committed.
+The model manifest records `PARSER_PASSED_NOT_ENGINEERING_ACCEPTED` with the exact branch head, validation commit, workflow run, pinned parser/kernel, package counts and immutable report artifact. Engineering acceptance remains pending.
+
+
+## 8. Recorded pilot parser evidence — 2026-12-29
+
+- Result: `PARSER_PASSED_NOT_ENGINEERING_ACCEPTED`.
+- Manifest v0.5.7: 39 packages loaded and resolved; 39 parsed; 0 failed.
+- PR head: `206872020980ac1b5b1444e806784e166c165651`; parser validation commit: `86d0ae074bc90f75728216d5838c4396d2c44fb2`.
+- Workflow: https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52408939564
+- Kernel: Jupyter SysML 0.64.0 from official 2026-10 pilot implementation; JDK 21. Kernel archive SHA-256 remains pinned in `.github/workflows/sysml-v2-parser-validation.yml`.
+- Artifact: `sysml-v2-parser-report-86d0ae074bc90f75728216d5838c4396d2c44fb2.zip`, artifact ID `18098350122`, SHA-256 `4550cf1f817b667c4202524142e6664d53f2df494e7aa7e75e57753e9f9d5792`.
+- This confirms syntax parsing and package/type resolution only. It does not establish formal OMG conformance, semantic design correctness, requirement satisfaction or stakeholder approval.

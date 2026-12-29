@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:simulation-experiment-design:0.1.0",
+  "title": "KAFIL Simulation Experiment Design v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experimentId",
+    "scenarioRef",
+    "modelFamilyId",
+    "experimentMethod",
+    "parameterSetRef",
+    "outputMetricIds",
+    "seedStrategy",
+    "stopConditions",
+    "status"
+  ],
+  "properties": {
+    "experimentId": {
+      "type": "string"
+    },
+    "scenarioRef": {
+      "type": "string"
+    },
+    "modelFamilyId": {
+      "type": "string"
+    },
+    "experimentMethod": {
+      "enum": [
+        "BASELINE",
+        "SCENARIO_COMPARISON",
+        "SENSITIVITY",
+        "MONTE_CARLO",
+        "STRESS_TEST",
+        "COUNTERFACTUAL",
+        "REPRODUCIBILITY"
+      ]
+    },
+    "parameterSetRef": {
+      "type": "string"
+    },
+    "datasetSnapshotRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outputMetricIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "seedStrategy": {
+      "enum": [
+        "FIXED_SEED",
+        "PRE_REGISTERED_SEED_SET",
+        "CONTROLLED_RANDOM_SEED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "replicationPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "replicateCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "precisionTargetRef": {
+          "type": "string"
+        }
+      }
+    },
+    "stopConditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "preRegistrationRef": {
+      "type": "string"
+    },
+    "sensitivityPlanRef": {
+      "type": "string"
+    },
+    "validationPlanRef": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "REVIEW_PENDING",
+        "APPROVED_FOR_RUN",
+        "NOT_RUN",
+        "RUNNING",
+        "COMPLETED",
+        "HOLD",
+        "REJECTED"
+      ]
+    }
+  }
+}

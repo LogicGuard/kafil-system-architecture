@@ -1,0 +1,168 @@
+{
+  "catalogId": "KAFIL-SIM-EXPERIMENT-TEMPLATES-0001",
+  "version": "0.1.0",
+  "status": "DRAFT_NOT_RUN",
+  "experiments": [
+    {
+      "experimentId": "EXP-001",
+      "scenarioRef": "SCN-001",
+      "modelFamilyId": "MF-SD-001",
+      "experimentMethod": "SCENARIO_COMPARISON",
+      "parameterSetRef": "PARSET-SCN-001-TBD",
+      "datasetSnapshotRefs": [],
+      "outputMetricIds": [
+        "MET-001",
+        "MET-005",
+        "MET-006",
+        "MET-007"
+      ],
+      "seedStrategy": "NOT_APPLICABLE",
+      "replicationPlan": {
+        "rationale": "Replication count is not selected; determine only after model family, stochastic structure, precision objective and compute envelope are reviewed."
+      },
+      "stopConditions": [
+        "Stop if purpose, scope, classification or human authorization is missing or expires.",
+        "Stop if source/data quality, model release, calibration or parameter provenance is inadequate.",
+        "Stop if output leaves approved aggregate scope or a validation gate fails."
+      ],
+      "preRegistrationRef": "TBD",
+      "sensitivityPlanRef": "TBD",
+      "validationPlanRef": "simulation-modeling/validation-gate-matrix.csv",
+      "status": "DRAFT"
+    },
+    {
+      "experimentId": "EXP-002",
+      "scenarioRef": "SCN-002",
+      "modelFamilyId": "MF-NET-003",
+      "experimentMethod": "STRESS_TEST",
+      "parameterSetRef": "PARSET-SCN-002-TBD",
+      "datasetSnapshotRefs": [],
+      "outputMetricIds": [
+        "MET-002",
+        "MET-003",
+        "MET-005",
+        "MET-007"
+      ],
+      "seedStrategy": "NOT_APPLICABLE",
+      "replicationPlan": {
+        "rationale": "Replication count is not selected; determine only after model family, stochastic structure, precision objective and compute envelope are reviewed."
+      },
+      "stopConditions": [
+        "Stop if purpose, scope, classification or human authorization is missing or expires.",
+        "Stop if source/data quality, model release, calibration or parameter provenance is inadequate.",
+        "Stop if output leaves approved aggregate scope or a validation gate fails."
+      ],
+      "preRegistrationRef": "TBD",
+      "sensitivityPlanRef": "TBD",
+      "validationPlanRef": "simulation-modeling/validation-gate-matrix.csv",
+      "status": "DRAFT"
+    },
+    {
+      "experimentId": "EXP-003",
+      "scenarioRef": "SCN-003",
+      "modelFamilyId": "MF-SD-001",
+      "experimentMethod": "SCENARIO_COMPARISON",
+      "parameterSetRef": "PARSET-SCN-003-TBD",
+      "datasetSnapshotRefs": [],
+      "outputMetricIds": [
+        "MET-002",
+        "MET-003",
+        "MET-004",
+        "MET-011"
+      ],
+      "seedStrategy": "NOT_APPLICABLE",
+      "replicationPlan": {
+        "rationale": "Replication count is not selected; determine only after model family, stochastic structure, precision objective and compute envelope are reviewed."
+      },
+      "stopConditions": [
+        "Stop if purpose, scope, classification or human authorization is missing or expires.",
+        "Stop if source/data quality, model release, calibration or parameter provenance is inadequate.",
+        "Stop if output leaves approved aggregate scope or a validation gate fails."
+      ],
+      "preRegistrationRef": "TBD",
+      "sensitivityPlanRef": "TBD",
+      "validationPlanRef": "simulation-modeling/validation-gate-matrix.csv",
+      "status": "DRAFT"
+    },
+    {
+      "experimentId": "EXP-004",
+      "scenarioRef": "SCN-004",
+      "modelFamilyId": "MF-SD-001",
+      "experimentMethod": "SENSITIVITY",
+      "parameterSetRef": "PARSET-SCN-004-TBD",
+      "datasetSnapshotRefs": [],
+      "outputMetricIds": [
+        "MET-005",
+        "MET-006",
+        "MET-007",
+        "MET-008"
+      ],
+      "seedStrategy": "NOT_APPLICABLE",
+      "replicationPlan": {
+        "rationale": "Replication count is not selected; determine only after model family, stochastic structure, precision objective and compute envelope are reviewed."
+      },
+      "stopConditions": [
+        "Stop if purpose, scope, classification or human authorization is missing or expires.",
+        "Stop if source/data quality, model release, calibration or parameter provenance is inadequate.",
+        "Stop if output leaves approved aggregate scope or a validation gate fails."
+      ],
+      "preRegistrationRef": "TBD",
+      "sensitivityPlanRef": "TBD",
+      "validationPlanRef": "simulation-modeling/validation-gate-matrix.csv",
+      "status": "DRAFT"
+    },
+    {
+      "experimentId": "EXP-005",
+      "scenarioRef": "SCN-005",
+      "modelFamilyId": "MF-CAUSAL-004",
+      "experimentMethod": "COUNTERFACTUAL",
+      "parameterSetRef": "PARSET-SCN-005-TBD",
+      "datasetSnapshotRefs": [],
+      "outputMetricIds": [
+        "MET-010",
+        "MET-008",
+        "MET-009"
+      ],
+      "seedStrategy": "NOT_APPLICABLE",
+      "replicationPlan": {
+        "rationale": "Replication count is not selected; determine only after model family, stochastic structure, precision objective and compute envelope are reviewed."
+      },
+      "stopConditions": [
+        "Stop if purpose, scope, classification or human authorization is missing or expires.",
+        "Stop if source/data quality, model release, calibration or parameter provenance is inadequate.",
+        "Stop if output leaves approved aggregate scope or a validation gate fails."
+      ],
+      "preRegistrationRef": "TBD",
+      "sensitivityPlanRef": "TBD",
+      "validationPlanRef": "simulation-modeling/validation-gate-matrix.csv",
+      "status": "DRAFT"
+    },
+    {
+      "experimentId": "EXP-006",
+      "scenarioRef": "SCN-006",
+      "modelFamilyId": "MF-EDGE-006",
+      "experimentMethod": "STRESS_TEST",
+      "parameterSetRef": "PARSET-SCN-006-TBD",
+      "datasetSnapshotRefs": [],
+      "outputMetricIds": [
+        "MET-002",
+        "MET-004",
+        "MET-011",
+        "MET-012"
+      ],
+      "seedStrategy": "NOT_APPLICABLE",
+      "replicationPlan": {
+        "rationale": "Replication count is not selected; determine only after model family, stochastic structure, precision objective and compute envelope are reviewed."
+      },
+      "stopConditions": [
+        "Stop if purpose, scope, classification or human authorization is missing or expires.",
+        "Stop if source/data quality, model release, calibration or parameter provenance is inadequate.",
+        "Stop if output leaves approved aggregate scope or a validation gate fails."
+      ],
+      "preRegistrationRef": "TBD",
+      "sensitivityPlanRef": "TBD",
+      "validationPlanRef": "simulation-modeling/validation-gate-matrix.csv",
+      "status": "DRAFT"
+    }
+  ]
+}

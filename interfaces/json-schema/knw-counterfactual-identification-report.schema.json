@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:knw-counterfactual-identification-report:1.0.0",
+  "title": "KNW Counterfactual Identification Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reportId",
+    "counterfactualAssessmentReference",
+    "estimandReference",
+    "identificationStatus",
+    "consistencyStatus",
+    "exchangeabilityStatus",
+    "positivityStatus",
+    "measurementStatus",
+    "temporalLeakageStatus",
+    "confounderSensitivityReference",
+    "numericEstimatePermitted",
+    "decision",
+    "limitations"
+  ],
+  "properties": {
+    "reportId": {
+      "type": "string"
+    },
+    "counterfactualAssessmentReference": {
+      "type": "string"
+    },
+    "estimandReference": {
+      "type": "string"
+    },
+    "identificationStatus": {
+      "enum": [
+        "IDENTIFIED_UNDER_REVIEWED_ASSUMPTIONS",
+        "NOT_IDENTIFIED",
+        "INSUFFICIENT_SUPPORT",
+        "ASSUMPTION_FAILURE"
+      ]
+    },
+    "consistencyStatus": {
+      "enum": [
+        "SUPPORTED",
+        "UNSUPPORTED",
+        "NOT_ASSESSED"
+      ]
+    },
+    "exchangeabilityStatus": {
+      "enum": [
+        "DEFENSIBLE_UNDER_ASSUMPTIONS",
+        "UNRESOLVED_CONFOUNDING",
+        "NOT_ASSESSED"
+      ]
+    },
+    "positivityStatus": {
+      "enum": [
+        "SUPPORTED",
+        "VIOLATION",
+        "NOT_ASSESSED"
+      ]
+    },
+    "measurementStatus": {
+      "enum": [
+        "ADEQUATE",
+        "LIMITED",
+        "INVALID",
+        "NOT_ASSESSED"
+      ]
+    },
+    "temporalLeakageStatus": {
+      "enum": [
+        "NOT_DETECTED",
+        "DETECTED",
+        "NOT_ASSESSED"
+      ]
+    },
+    "confounderSensitivityReference": {
+      "type": "string"
+    },
+    "numericEstimatePermitted": {
+      "type": "boolean"
+    },
+    "decision": {
+      "enum": [
+        "ALLOW_ESTIMATION",
+        "WITHHOLD_ESTIMATE",
+        "REJECT"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "identificationStatus": {
+            "enum": [
+              "NOT_IDENTIFIED",
+              "INSUFFICIENT_SUPPORT",
+              "ASSUMPTION_FAILURE"
+            ]
+          }
+        },
+        "required": [
+          "identificationStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "numericEstimatePermitted": {
+            "const": false
+          },
+          "decision": {
+            "enum": [
+              "WITHHOLD_ESTIMATE",
+              "REJECT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "positivityStatus": {
+            "const": "VIOLATION"
+          }
+        },
+        "required": [
+          "positivityStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "numericEstimatePermitted": {
+            "const": false
+          },
+          "decision": {
+            "enum": [
+              "WITHHOLD_ESTIMATE",
+              "REJECT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "temporalLeakageStatus": {
+            "const": "DETECTED"
+          }
+        },
+        "required": [
+          "temporalLeakageStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "numericEstimatePermitted": {
+            "const": false
+          },
+          "decision": {
+            "enum": [
+              "WITHHOLD_ESTIMATE",
+              "REJECT"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

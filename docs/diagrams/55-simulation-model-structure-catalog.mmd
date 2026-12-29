@@ -1,0 +1,31 @@
+%% DGM-055 — Six simulation model-family structural primitives
+%% Status: SYMBOLIC STRUCTURE ONLY; no numeric parameters or calibration.
+flowchart TB
+  ROOT["KAFIL Simulation Model Structure Catalog"]
+  SD["MF-SD-001 · System Dynamics"]
+  ABM["MF-ABM-002 · Aggregate Economic Agent Classes"]
+  NET["MF-NET-003 · Owned Network / Service Resilience"]
+  CAUSAL["MF-CAUSAL-004 · Aggregate Causal DAG"]
+  COOP["MF-COOP-005 · Cooperative Aggregate Experiment"]
+  EDGE["MF-EDGE-006 · Federated Edge Availability / Queueing"]
+  ROOT --> SD
+  ROOT --> ABM
+  ROOT --> NET
+  ROOT --> CAUSAL
+  ROOT --> COOP
+  ROOT --> EDGE
+  SD --> STOCK["Stocks / inflows / outflows / feedback"]
+  ABM --> CLASS["Synthetic sector, enterprise and public-service classes"]
+  NET --> GRAPH["Authorized aggregate nodes, edges, capacities and recovery"]
+  CAUSAL --> DAG["Exposure / outcome / confounders / estimand / support gates"]
+  COOP --> STATE["Synthetic aggregate states / cooperative interactions"]
+  EDGE --> QUEUE["Queued batches / arrival rate / transfer rate / lease / rejoin"]
+  STOCK --> VALID["Dimensional, calibration, sensitivity and uncertainty gates"]
+  CLASS --> VALID
+  GRAPH --> VALID
+  DAG --> VALID
+  STATE --> VALID
+  QUEUE --> VALID
+  VALID --> HUMAN["Independent human review; exact model/result digest"]
+  NOTE["All values TBD · no calibrated models · no numeric simulations executed"]
+  HUMAN --> NOTE

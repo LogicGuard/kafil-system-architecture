@@ -14,29 +14,36 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 1. `KAFIL_Core` — shared core vocabulary.
 2. `KAFIL_Functional_Architecture` — seven layers, all 69 module parts and horizontal F0.
 3. `KAFIL_Data_Contracts` — canonical data objects, API envelopes and domain events.
-4. `KAFIL_Domain_Model` — entity, temporal relation, hypothesis, causal model, plan, model, workflow and incident concepts.
-5. `KAFIL_Data_Persistence_Architecture` — context-owned write stores and F0/derived data platforms.
-6. `KAFIL_System_Requirements` — 17 derived system requirements.
-7. `KAFIL_System_Context` — actors and external context.
-10. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings, API/event ports.
-11. `KAFIL_Behavior_Architecture` — governed state machines.
-12. `KAFIL_Verification_Architecture` — verification cases using the standard `VerificationCases` library.
-13. `KAFIL_Edge_Verification_Architecture` — eight Edge verification cases covering the 16 Edge-derived requirements.
-13. `KAFIL_Deployment_Architecture` — on-premises zones, environments, control plane and worker pools.
-14. `KAFIL_Edge_Intelligence_Architecture` — central Edge management, node components, signed contracts and Edge lifecycle state machines.
-15. `KAFIL_Edge_Site_Qualification` — hardware trust, compute/storage/network baseline and site acceptance.
+4. `KAFIL_Domain_Model` — domain concepts including hypothesis, causal model, plan and workflow.
+5. `KAFIL_KNW_Analysis_Contracts` — AnalysisCase, HypothesisCandidate, CausalModelAssessment, CounterfactualAssessment and AnalysisPackage contracts.
+6. `KAFIL_KNW_01_Requirements` — sixteen engineering-derived KNW-01 requirements; separate from source requirements.
+7. `KAFIL_Data_Persistence_Architecture` — context-owned write stores and F0/derived data platforms.
+8. `KAFIL_System_Decomposition` — proposed 3-partition / 15-logical-system candidate breakdown.
+9. `KAFIL_System_Requirements`, `KAFIL_Derived_Architecture_Requirements` and `KAFIL_Edge_Requirements`.
+10. `KAFIL_System_Context` — actors and external context.
+11. `KAFIL_Application_Architecture` — candidate services, bounded-context groupings and API/event ports.
+12. `KAFIL_L1_Guarded_Module_Designs`, `KAFIL_L2_Guarded_Module_Designs` and `KAFIL_Knowledge_Analysis_Architecture`.
+13. `KAFIL_L2_Service_Realization` and `KAFIL_KNW_01_Service_Realization`.
+14. `KAFIL_Behavior_Architecture`, `KAFIL_KNW_Analysis_State_Machines`, `KAFIL_KNW_Method_Lifecycle_State_Machines`, `KAFIL_KNW_Outbox_Dispatch_State_Machines` and the identity/governance/model lifecycle state-machine packages.
+15. `KAFIL_Verification_Architecture`, `KAFIL_KNW_01_Verification_Architecture` and `KAFIL_Edge_Verification_Architecture`.
+16. `KAFIL_Deployment_Architecture`, `KAFIL_Edge_Intelligence_Architecture`, `KAFIL_Edge_Site_Qualification` and `KAFIL_Edge_Technology_Architecture`.
+17. `KAFIL_L3_Governed_Module_Designs`, `KAFIL_Decision_Support_Architecture`, `KAFIL_Planning_Resilience_Architecture`, `KAFIL_Simulation_Digital_Twin_Architecture`, `KAFIL_Workflow_Accountable_Coordination_Architecture`, `KAFIL_Integration_API_Mediation_Architecture`, `KAFIL_Runtime_Service_Operations_Architecture`, `KAFIL_Central_Edge_Fleet_Release_Architecture` and `KAFIL_Federated_Edge_Site_Execution_Architecture`.
 
-The exact package/import resolution must be validated with a conformant parser. See `model-manifest.json`. The current recommended parser candidate and version-pinning process are documented in [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
+The pinned 2026-10 SysML v2 pilot kernel (0.64.0), using Java 21, parsed and resolved all 51 packages registered in manifest v0.6.2 with zero package failures. Reproducible evidence is recorded in workflow run `52416166752` and the immutable artifact referenced from `validation/sysml-parser-validation-2026-12-29.md`. This is pilot parser/load evidence, not formal OMG conformance certification, semantic model acceptance, stakeholder validation or requirement verification. See [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
 
 ## Model status
 
 - Functional model: source-aligned structural baseline.
 - Application model: candidate decomposition, not accepted deployment design.
+- L2 service realization: proposed FUS-03..FUS-07 composition; source contracts and service approvals pending.
+- L3 Knowledge architecture: proposed 12-component SYS-DOM-003 model; additional gated structures exist for M3-C/M3-I and authorized defensive-only M3-H.
+- L4–L7 logical system structures: proposed SYS-DOM-004 decision support, SYS-DOM-005 planning, SYS-DOM-006 aggregate simulation and SYS-DOM-007 human-governed workflow compositions.
+- Platform/Edge structures: proposed SYS-PLT-005 integration, SYS-PLT-006 runtime/operations, SYS-EDG-001 central fleet/release and SYS-EDG-002 site execution packages.
 - DDD map: seven candidate contexts, pending source conflict resolution.
 - ESV ownership: proposed; pending ADR-003 acceptance.
 - Behavioral model: safe governed workflow abstraction.
-- Verification model: case definitions exist; none have been executed.
-- Parser status: **NOT_PARSER_VALIDATED**.
+- Verification model: case definitions exist; all requirement verification cases remain NOT_RUN.
+- Parser status: **PARSER_PASSED_NOT_ENGINEERING_ACCEPTED for manifest v0.6.2** (51/51 packages; zero parser failures). Semantic engineering review, system-owner acceptance, requirement verification and stakeholder acceptance remain separate gates.
 
 ## Modeling rules
 
@@ -57,6 +64,6 @@ The exact package/import resolution must be validated with a conformant parser. 
 5. Check cardinality, interface direction and connection conformance.
 6. Check requirement verification references.
 7. Export an immutable validation report tied to the exact Git commit SHA.
-8. Only after successful parse and review may a model baseline be tagged.
+8. The current manifest v0.6.2 passed parse/load for all 51 packages. Parser success is necessary but not sufficient: semantic model review, interface/connection conformance, requirement verification and owner acceptance must still pass before the model baseline can be tagged.
 
 A parser pass does not prove requirement satisfaction. Verification cases need independent execution evidence.

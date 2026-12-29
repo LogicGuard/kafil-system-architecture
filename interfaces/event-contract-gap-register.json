@@ -1,6 +1,6 @@
 {
   "registerId": "KAFIL-IF-EVENT-COVERAGE-GAP-0001",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "status": "PROPOSED_CONTRACT_COVERAGE_BASELINE",
   "baseline": {
     "asyncApiVersion": "3.0.0",
@@ -282,5 +282,19 @@
       "consumptionRule": "Consumers resolve the immutable signed release manifest and verify digest, model card, approvals, runtime/site compatibility, permitted purpose, policy bundle, validity and revocation. No model artifact is trusted from an event payload alone.",
       "note": "Platform system producer. SIM-01 produces only ModelCalibrated and a CalibratedModelCandidate reference; SYS-PLT-004 controls ModelVersion publication."
     }
-  ]
+  ],
+  "recommendationRegister": "validation/event-contract-recommendations.json",
+  "recommendationSummary": {
+    "totalRecommendations": 35,
+    "serviceProducedUnmapped": 22,
+    "asyncApiProfileProducerGaps": 5,
+    "systemLevelProducerCandidates": 2,
+    "additionalProcessCandidates": 6,
+    "ownerAccepted": 0,
+    "pendingOwnerReview": 35,
+    "schemasAssigned": 0,
+    "channelsActivated": 0,
+    "restrictedProducerEventsHeld": 5,
+    "simulationRequested": "COMMAND_VS_EVENT_REVIEW_REQUIRED"
+  }
 }

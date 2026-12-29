@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:knw-method-profile:1.0.0",
+  "title": "KNW Method Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "methodProfileId",
+    "moduleId",
+    "methodType",
+    "family",
+    "name",
+    "version",
+    "status",
+    "inputContracts",
+    "outputContracts",
+    "preconditions",
+    "validationControls",
+    "stopConditions",
+    "outputSemantics",
+    "intendedScopes",
+    "approvalReference"
+  ],
+  "properties": {
+    "methodProfileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "moduleId": {
+      "enum": [
+        "M3-A",
+        "M3-B",
+        "M3-J"
+      ]
+    },
+    "methodType": {
+      "enum": [
+        "ABDUCTIVE_HYPOTHESIS",
+        "CAUSAL_DISCOVERY",
+        "COUNTERFACTUAL_ASSESSMENT"
+      ]
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "TECHNICAL_REVIEW",
+        "VALIDATION_PENDING",
+        "APPROVED_FOR_INTENDED_USE",
+        "SUSPENDED",
+        "REVOKED",
+        "RETIRED",
+        "PROPOSED_NOT_APPROVED"
+      ]
+    },
+    "inputContracts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "outputContracts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "validationControls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "stopConditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "outputSemantics": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intendedScopes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "aggregate_economic",
+          "enterprise_system",
+          "infrastructure_resilience",
+          "public_policy",
+          "service_resilience"
+        ]
+      }
+    },
+    "approvalReference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

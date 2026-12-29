@@ -1,0 +1,91 @@
+{
+  "contractSetId": "KAFIL-L2-EVENT-CONTRACT-SET-0001",
+  "version": "0.1.0",
+  "status": "DRAFT_LOGICAL_CONTRACTS_NOT_PROVISIONED",
+  "governingDocument": "docs/04-logical-architecture/11-l2-service-realization.md",
+  "contracts": [
+    {
+      "eventType": "TradeFlowReconciled",
+      "version": "1.0",
+      "producer": "KAFIL-SVC-FUS-03",
+      "consumers": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "payloadSchema": "TradeFlowReconciledPayload",
+      "meaning": "An immutable aggregate trade-flow reconciliation result has been published.",
+      "authority": "Requires separately approved upstream source contract; no source feed is active."
+    },
+    {
+      "eventType": "FusionResultPublished",
+      "version": "1.0",
+      "producer": "KAFIL-SVC-FUS-04",
+      "consumers": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "payloadSchema": "FusionResultPublishedPayload",
+      "meaning": "A governed non-personal multimodal evidence projection has been published.",
+      "authority": "Requires rights, purpose, modality and parser/model approval."
+    },
+    {
+      "eventType": "GraphProjectionPublished",
+      "version": "1.0",
+      "producer": "KAFIL-SVC-FUS-06",
+      "consumers": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "payloadSchema": "GraphProjectionPublishedPayload",
+      "meaning": "An aggregate institutional/economic graph read product has been published.",
+      "authority": "Requires approved aggregate source contract; not an ESV event."
+    },
+    {
+      "eventType": "EvidencePackagePublished",
+      "version": "1.0",
+      "producer": "KAFIL-SVC-FUS-05",
+      "consumers": [
+        "KAFIL-SVC-KNW-01"
+      ],
+      "payloadSchema": "EvidencePackagePublishedPayload",
+      "meaning": "An immutable evidence package manifest and integrity receipt are available.",
+      "authority": "Consumer purpose, source lineage and evidence policy must be approved."
+    }
+  ],
+  "commonRequiredFields": [
+    "eventId",
+    "eventType",
+    "eventVersion",
+    "producerServiceId",
+    "productId",
+    "productVersion",
+    "schemaRef",
+    "authorizationReceiptRef",
+    "purposeId",
+    "classification",
+    "retentionPolicyRef",
+    "occurredAt",
+    "publishedAt",
+    "correlationId",
+    "causationId",
+    "idempotencyKey",
+    "partitionKey",
+    "lineageRef",
+    "qualityRef"
+  ],
+  "rules": [
+    "These are logical event contracts only; no AsyncAPI channel or broker topic is provisioned.",
+    "All producers use transactional outbox and all consumers use idempotent inbox/deduplication.",
+    "No synchronous producer dependency on FUS-05 is permitted.",
+    "No restricted-source event is accepted as input.",
+    "Event replay is re-authorized and constrained by purpose, classification and retention.",
+    "Breaking schema changes require a new major version and consumer migration."
+  ],
+  "unresolved": [
+    "broker and channel names",
+    "schema registry authority and compatibility automation",
+    "producer owner and workload identity",
+    "consumer owner and purpose approval",
+    "partition key and ordering semantics per event",
+    "retention and replay windows",
+    "dead-letter and poison-message policy",
+    "RPO/RTO and backlog limits"
+  ]
+}

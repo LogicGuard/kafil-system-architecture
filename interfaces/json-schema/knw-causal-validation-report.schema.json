@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:knw-causal-validation-report:1.0.0",
+  "title": "KNW Causal Validation Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "validationReportId",
+    "causalModelAssessmentReference",
+    "methodProfileReference",
+    "methodVersion",
+    "graphRepresentation",
+    "stabilityAssessment",
+    "equivalenceHandling",
+    "confounderAssessment",
+    "temporalLeakageStatus",
+    "negativeControlStatus",
+    "sensitivityAssessmentReference",
+    "validationDecision",
+    "limitations",
+    "validatedAt"
+  ],
+  "properties": {
+    "validationReportId": {
+      "type": "string"
+    },
+    "causalModelAssessmentReference": {
+      "type": "string"
+    },
+    "methodProfileReference": {
+      "type": "string"
+    },
+    "methodVersion": {
+      "type": "string"
+    },
+    "graphRepresentation": {
+      "enum": [
+        "CPDAG",
+        "PAG",
+        "DAG_WITH_REVIEWED_ASSUMPTIONS",
+        "OTHER_METHOD_DEFINED"
+      ]
+    },
+    "stabilityAssessment": {
+      "enum": [
+        "STABLE_UNDER_DECLARED_RESAMPLING",
+        "SENSITIVE_TO_PROFILE",
+        "UNSTABLE",
+        "NOT_RUN"
+      ]
+    },
+    "equivalenceHandling": {
+      "enum": [
+        "EQUIVALENCE_PRESERVED",
+        "UNRESOLVED_ORIENTATION_RECORDED",
+        "UNSAFE_FORCED_ORIENTATION",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "confounderAssessment": {
+      "enum": [
+        "BOUNDED_UNDER_ASSUMPTIONS",
+        "LATENT_CONFOUNDING_REMAINS",
+        "UNRESOLVED",
+        "NOT_ASSESSED"
+      ]
+    },
+    "temporalLeakageStatus": {
+      "enum": [
+        "NOT_DETECTED",
+        "DETECTED",
+        "NOT_ASSESSED"
+      ]
+    },
+    "negativeControlStatus": {
+      "enum": [
+        "PASSED",
+        "FAILED",
+        "NOT_AVAILABLE",
+        "NOT_RUN"
+      ]
+    },
+    "sensitivityAssessmentReference": {
+      "type": "string"
+    },
+    "validationDecision": {
+      "enum": [
+        "ACCEPT_FOR_HUMAN_REVIEW",
+        "HOLD",
+        "REJECT"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

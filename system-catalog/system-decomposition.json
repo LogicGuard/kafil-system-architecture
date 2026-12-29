@@ -1,6 +1,6 @@
 {
   "catalogueId": "KAFIL-SYSTEM-DECOMPOSITION-0001",
-  "version": "0.4.0",
+  "version": "0.6.2",
   "status": "PROPOSED_LOGICAL_SYSTEM_DECOMPOSITION",
   "date": "2026-12-27",
   "systemOfInterest": "KAFIL Platform",
@@ -110,7 +110,10 @@
       "componentRegister": "system-catalog/SYS-DOM-001-component-register.csv",
       "interfaceRegister": "system-catalog/SYS-DOM-001-interface-register.csv",
       "logicalComponentCount": 11,
-      "logicalInterfaceCount": 12
+      "logicalInterfaceCount": 12,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-DOM-002",
@@ -152,7 +155,16 @@
         "KAFIL-SVC-FUS-04",
         "KAFIL-SVC-FUS-05"
       ],
-      "allocationNote": "The DA1/DM1 DDD source mismatch and detailed aggregate ownership prevent final domain/write-model ownership."
+      "allocationNote": "The DA1/DM1 DDD source mismatch and detailed aggregate ownership prevent final domain/write-model ownership.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-002-data-integration-evidence.md",
+      "componentRegister": "system-catalog/SYS-DOM-002-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-DOM-002-interface-register.csv",
+      "logicalComponentCount": 12,
+      "logicalInterfaceCount": 12,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-DOM-003",
@@ -190,9 +202,21 @@
       "candidateServices": [
         "KAFIL-SVC-KNW-01",
         "KAFIL-SVC-KNW-02",
-        "KAFIL-SVC-KNW-03"
+        "KAFIL-SVC-KNW-03",
+        "KAFIL-SVC-KNW-04",
+        "KAFIL-SVC-KNW-05",
+        "KAFIL-SVC-KNW-06"
       ],
-      "allocationNote": "Causal may be a subdomain or separate bounded context; this remains unresolved."
+      "allocationNote": "KNW-01 is the detailed guarded analysis candidate; KNW-02/03 remain restricted trace-only placeholders; KNW-04/05 are guarded theory/trend candidates; KNW-06 is authorized defensive-only. Ownership and service approval remain pending.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "logicalComponentCount": 12,
+      "logicalInterfaceCount": 12,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-003-knowledge-analysis.md",
+      "componentRegister": "system-catalog/SYS-DOM-003-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-DOM-003-interface-register.csv",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-DOM-004",
@@ -233,7 +257,16 @@
         "KAFIL-SVC-DEC-03",
         "KAFIL-SVC-DEC-04"
       ],
-      "allocationNote": "This system is decision-support only. Human authority remains external to automated model scoring."
+      "allocationNote": "This system is decision-support only. Human authority remains external to automated model scoring.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-004-decision-support.md",
+      "componentRegister": "system-catalog/SYS-DOM-004-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-DOM-004-interface-register.csv",
+      "logicalComponentCount": 12,
+      "logicalInterfaceCount": 14,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-DOM-005",
@@ -272,7 +305,16 @@
         "KAFIL-SVC-PLN-01",
         "KAFIL-SVC-PLN-02"
       ],
-      "allocationNote": "Planning is a functional alignment; DA1/DM1 source contexts differ on where Planning resides."
+      "allocationNote": "Planning is a functional alignment; DA1/DM1 source contexts differ on where Planning resides.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-005-planning-resilience-analysis.md",
+      "componentRegister": "system-catalog/SYS-DOM-005-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-DOM-005-interface-register.csv",
+      "logicalComponentCount": 7,
+      "logicalInterfaceCount": 8,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-DOM-006",
@@ -314,7 +356,16 @@
         "KAFIL-SVC-SIM-04",
         "KAFIL-SVC-SIM-05"
       ],
-      "allocationNote": "All service boundaries, model ownership and execution profiles remain candidate designs."
+      "allocationNote": "All service boundaries, model ownership and execution profiles remain candidate designs.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-006-simulation-digital-twin.md",
+      "componentRegister": "system-catalog/SYS-DOM-006-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-DOM-006-interface-register.csv",
+      "logicalComponentCount": 9,
+      "logicalInterfaceCount": 8,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-DOM-007",
@@ -356,7 +407,16 @@
         "KAFIL-SVC-OPS-04",
         "KAFIL-SVC-OPS-05"
       ],
-      "allocationNote": "Policy runtime service KAFIL-SVC-OPS-02 and source module M7-B need cross-cutting ownership reconciliation with platform trust/policy."
+      "allocationNote": "Policy runtime service KAFIL-SVC-OPS-02 and source module M7-B need cross-cutting ownership reconciliation with platform trust/policy.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-007-workflow-accountable-coordination.md",
+      "componentRegister": "system-catalog/SYS-DOM-007-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-DOM-007-interface-register.csv",
+      "logicalComponentCount": 7,
+      "logicalInterfaceCount": 8,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-PLT-001",
@@ -412,7 +472,10 @@
         "F0_CANDIDATE_CAPABILITIES": 8
       },
       "f0ModuleCountAddedToVerticalCatalogue": 0,
-      "designNote": "Six proposed logical components; six unnamed historical engines remain unrecovered; ESV and evidence-integrity ownership boundaries remain open."
+      "designNote": "Six proposed logical components; six unnamed historical engines remain unrecovered; ESV and evidence-integrity ownership boundaries remain open.",
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-PLT-002",
@@ -474,8 +537,10 @@
       "logicalComponentCount": 10,
       "logicalInterfaceCount": 12,
       "technologySelectionStatus": "NOT_SELECTED",
-      "verificationStatus": "NOT_RUN",
-      "designNote": "Logical architecture is defined; enterprise IdP, SPIFFE issuer implementation, PDP engine, PKI/HSM, token service, session store and enforcement adapters remain technology candidates pending threat modelling and on-prem evaluation."
+      "verificationStatus": "NOT_VERIFIED",
+      "designNote": "Logical architecture is defined; enterprise IdP, SPIFFE issuer implementation, PDP engine, PKI/HSM, token service, session store and enforcement adapters remain technology candidates pending threat modelling and on-prem evaluation.",
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED"
     },
     {
       "systemId": "KAFIL-SYS-PLT-003",
@@ -539,8 +604,10 @@
       "logicalComponentCount": 10,
       "logicalInterfaceCount": 12,
       "technologySelectionStatus": "NOT_SELECTED",
-      "verificationStatus": "NOT_RUN",
-      "designNote": "Governance lifecycle, processing purpose, classification, privacy and retention are specified logically; policy catalogue, workflow, signing service, control library and evidence store products remain unselected."
+      "verificationStatus": "NOT_VERIFIED",
+      "designNote": "Governance lifecycle, processing purpose, classification, privacy and retention are specified logically; policy catalogue, workflow, signing service, control library and evidence store products remain unselected.",
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED"
     },
     {
       "systemId": "KAFIL-SYS-PLT-004",
@@ -596,8 +663,10 @@
       "logicalComponentCount": 10,
       "logicalInterfaceCount": 12,
       "technologySelectionStatus": "NOT_SELECTED",
-      "verificationStatus": "NOT_RUN",
-      "designNote": "Logical model lifecycle control plane is proposed. Registry, pipeline orchestrator, model/eval store, OCI artifact registry, policy engine, inference runtimes, signing service and monitoring stack are candidates only; no model artifact is approved or deployed by this definition."
+      "verificationStatus": "NOT_VERIFIED",
+      "designNote": "Logical model lifecycle control plane is proposed. Registry, pipeline orchestrator, model/eval store, OCI artifact registry, policy engine, inference runtimes, signing service and monitoring stack are candidates only; no model artifact is approved or deployed by this definition.",
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED"
     },
     {
       "systemId": "KAFIL-SYS-PLT-005",
@@ -633,7 +702,16 @@
       "candidateServices": [
         "KAFIL-F0-SVC-06"
       ],
-      "allocationNote": "Physical endpoints, protocols, gateway products and network paths have not been selected."
+      "allocationNote": "Physical endpoints, protocols, gateway products and network paths have not been selected.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-005-integration-api-mediation.md",
+      "componentRegister": "system-catalog/SYS-PLT-005-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-PLT-005-interface-register.csv",
+      "logicalComponentCount": 7,
+      "logicalInterfaceCount": 8,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-PLT-006",
@@ -669,7 +747,16 @@
       "candidateServices": [
         "KAFIL-F0-SVC-08"
       ],
-      "allocationNote": "On-prem hardware, orchestration distribution, storage and observability products remain unselected."
+      "allocationNote": "On-prem hardware, orchestration distribution, storage and observability products remain unselected.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-006-platform-runtime-service-operations.md",
+      "componentRegister": "system-catalog/SYS-PLT-006-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-PLT-006-interface-register.csv",
+      "logicalComponentCount": 8,
+      "logicalInterfaceCount": 8,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-EDG-001",
@@ -704,7 +791,16 @@
         "Central receipts, quarantine and fleet status"
       ],
       "candidateServices": [],
-      "allocationNote": "Maps conceptually to EDGE-M01…EDGE-M10; all are candidate central capabilities, not implemented services."
+      "allocationNote": "Maps conceptually to EDGE-M01…EDGE-M10; all are candidate central capabilities, not implemented services.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-EDG-001-central-edge-fleet-release-management.md",
+      "componentRegister": "system-catalog/SYS-EDG-001-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-EDG-001-interface-register.csv",
+      "logicalComponentCount": 8,
+      "logicalInterfaceCount": 9,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     },
     {
       "systemId": "KAFIL-SYS-EDG-002",
@@ -753,13 +849,22 @@
       "siteProfileCount": 5,
       "mappedLogicalEdgeComponentCount": 14,
       "technologySelectionStatus": "NOT_SELECTED",
-      "siteQualificationStatus": "NOT_QUALIFIED"
+      "siteQualificationStatus": "NOT_QUALIFIED",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-EDG-002-federated-edge-site-execution.md",
+      "componentRegister": "system-catalog/SYS-EDG-002-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-EDG-002-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 10,
+      "implementationStatus": "PROPOSED_LOGICAL_ONLY",
+      "technologyStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_VERIFIED"
     }
   ],
   "moduleAllocationSummary": {
     "sourceModules": 69,
     "candidateLogicalSystemGroups": 7,
-    "candidateServiceFamilies": 26,
+    "candidateServiceFamilies": 38,
     "candidateServiceMappedModules": 68,
     "implementationGateCounts": {
       "RESTRICTED_REDESIGN": 20,
@@ -785,11 +890,11 @@
   },
   "designGaps": [
     "System boundaries and names have not been accepted by the System Owner.",
-    "Detailed decomposition below the logical-system level is not yet designed.",
+    "Proposed component/interface decomposition now exists for all 15 logical systems and proposed internal-design drafts exist for all 48 gate-eligible modules; detailed ownership, requirements, interface and behavior review remains open.",
     "DA1/DM1 bounded-context conflict remains open.",
     "F0 source decomposition and ownership remain unresolved.",
     "M7-B / KAFIL-SVC-OPS-02 policy ownership crosses domain and platform trust concerns.",
-    "The 26 service families remain candidate deployable units.",
+    "All 38 service families remain candidate deployable units; service boundaries and dependency semantics require owner acceptance.",
     "27 source modules lack detailed input/output records in the inspected legacy architecture source; 42 matched records contain source discrepancies.",
     "System-to-requirement allocation is not yet complete because source requirement recovery is partial.",
     "Edge hardware, OS, runtime, local data stores, network, cryptographic trust anchor, inference engine and site profile remain not designed."
@@ -807,23 +912,22 @@
     "completedDrafts": [
       "KAFIL-SYS-DOM-001",
       "KAFIL-SYS-DOM-002",
-      "KAFIL-SYS-PLT-001",
-      "KAFIL-SYS-PLT-002",
-      "KAFIL-SYS-PLT-003",
-      "KAFIL-SYS-PLT-004"
-    ],
-    "acceptedSystemDefinitions": [],
-    "remainingSystemDefinitions": [
       "KAFIL-SYS-DOM-003",
       "KAFIL-SYS-DOM-004",
       "KAFIL-SYS-DOM-005",
       "KAFIL-SYS-DOM-006",
       "KAFIL-SYS-DOM-007",
+      "KAFIL-SYS-PLT-001",
+      "KAFIL-SYS-PLT-002",
+      "KAFIL-SYS-PLT-003",
+      "KAFIL-SYS-PLT-004",
       "KAFIL-SYS-PLT-005",
       "KAFIL-SYS-PLT-006",
       "KAFIL-SYS-EDG-001",
       "KAFIL-SYS-EDG-002"
     ],
+    "acceptedSystemDefinitions": [],
+    "remainingSystemDefinitions": [],
     "note": "A detailed logical design draft exists for SYS-DOM-001; it is not owner-accepted, does not complete module-internal design and does not select technology. A proposed Edge technology reference and SYS-EDG-002 system definition are now recorded; no technology selection or site qualification is implied. Four guarded L1 modules have internal design drafts; these are not accepted, implemented, or technology-qualified. F0 now has a proposed six-component internal logical design and 12 logical interfaces; source variants remain preserved, ESV is conditional and no technology is selected. Seven guarded L2 module design sheets are now registered alongside the four L1 drafts; the three restricted L2 modules remain not designed. FUS-02 is still service-gated RESTRICTED_REDESIGN and cannot be treated as approved for deployment. SYS-PLT-002 Identity, Access & Trust and SYS-PLT-003 Governance, Privacy & Assurance now have proposed logical system definitions, component/interface registers and SysML packages; owner acceptance, implementation, technology selection and verification remain open. SYS-PLT-004 AI/ML Enablement & Model Governance now has a proposed 10-component, 12-interface logical design; model registry/release control is separated from domain model semantics and PLT-006/Edge serving runtimes; no technology selection or model promotion authority is implied.",
     "edgeTechnologyDrafts": [
       "KAFIL-SYS-EDG-002"
@@ -839,10 +943,47 @@
       "KAFIL-MOD-L2-005",
       "KAFIL-MOD-L2-007",
       "KAFIL-MOD-L2-009",
-      "KAFIL-MOD-L2-010"
+      "KAFIL-MOD-L2-010",
+      "KAFIL-MOD-L3-001",
+      "KAFIL-MOD-L3-002",
+      "KAFIL-MOD-L3-003",
+      "KAFIL-MOD-L3-008",
+      "KAFIL-MOD-L3-009",
+      "KAFIL-MOD-L3-010",
+      "KAFIL-MOD-L4-002",
+      "KAFIL-MOD-L4-004",
+      "KAFIL-MOD-L4-005",
+      "KAFIL-MOD-L4-006",
+      "KAFIL-MOD-L4-007",
+      "KAFIL-MOD-L4-008",
+      "KAFIL-MOD-L4-009",
+      "KAFIL-MOD-L5-001",
+      "KAFIL-MOD-L5-002",
+      "KAFIL-MOD-L5-003",
+      "KAFIL-MOD-L5-004",
+      "KAFIL-MOD-L5-005",
+      "KAFIL-MOD-L5-006",
+      "KAFIL-MOD-L5-007",
+      "KAFIL-MOD-L5-008",
+      "KAFIL-MOD-L6-001",
+      "KAFIL-MOD-L6-002",
+      "KAFIL-MOD-L6-003",
+      "KAFIL-MOD-L6-004",
+      "KAFIL-MOD-L6-005",
+      "KAFIL-MOD-L6-006",
+      "KAFIL-MOD-L6-007",
+      "KAFIL-MOD-L6-008",
+      "KAFIL-MOD-L6-009",
+      "KAFIL-MOD-L6-010",
+      "KAFIL-MOD-L7-001",
+      "KAFIL-MOD-L7-003",
+      "KAFIL-MOD-L7-006",
+      "KAFIL-MOD-L7-007",
+      "KAFIL-MOD-L7-008",
+      "KAFIL-MOD-L7-010"
     ],
-    "moduleDesignDraftCount": 11,
-    "modulesRemainingNotDesigned": 58,
+    "moduleDesignDraftCount": 48,
+    "modulesRemainingNotDesigned": 21,
     "f0DesignDrafts": [
       "KAFIL-SYS-PLT-001"
     ],
@@ -851,6 +992,66 @@
       "KAFIL-SYS-PLT-002",
       "KAFIL-SYS-PLT-003",
       "KAFIL-SYS-PLT-004"
-    ]
+    ],
+    "proposedDefinitionDrafts": [
+      "KAFIL-SYS-DOM-001",
+      "KAFIL-SYS-DOM-002",
+      "KAFIL-SYS-DOM-003",
+      "KAFIL-SYS-DOM-004",
+      "KAFIL-SYS-DOM-005",
+      "KAFIL-SYS-DOM-006",
+      "KAFIL-SYS-DOM-007",
+      "KAFIL-SYS-PLT-001",
+      "KAFIL-SYS-PLT-002",
+      "KAFIL-SYS-PLT-003",
+      "KAFIL-SYS-PLT-004",
+      "KAFIL-SYS-PLT-005",
+      "KAFIL-SYS-PLT-006",
+      "KAFIL-SYS-EDG-001",
+      "KAFIL-SYS-EDG-002"
+    ],
+    "systemDefinitionDocumentsNotCreated": [],
+    "boundaryOnlyModules": [
+      "KAFIL-MOD-L1-001",
+      "KAFIL-MOD-L1-002",
+      "KAFIL-MOD-L1-003",
+      "KAFIL-MOD-L1-004",
+      "KAFIL-MOD-L1-005",
+      "KAFIL-MOD-L1-009",
+      "KAFIL-MOD-L1-011",
+      "KAFIL-MOD-L1-012",
+      "KAFIL-MOD-L2-003",
+      "KAFIL-MOD-L2-006",
+      "KAFIL-MOD-L2-008",
+      "KAFIL-MOD-L3-004",
+      "KAFIL-MOD-L3-005",
+      "KAFIL-MOD-L3-006",
+      "KAFIL-MOD-L3-007",
+      "KAFIL-MOD-L4-001",
+      "KAFIL-MOD-L4-003",
+      "KAFIL-MOD-L7-002",
+      "KAFIL-MOD-L7-004",
+      "KAFIL-MOD-L7-009"
+    ],
+    "boundaryOnlyModuleCount": 20,
+    "operationalExclusions": [
+      "KAFIL-MOD-L7-005"
+    ],
+    "operationalExclusionCount": 1
+  },
+  "engineeringCompletionStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT_ALL_15_SYSTEMS",
+  "systemDesignCoverage": {
+    "systems": 15,
+    "systemsWithComponentRegisters": 15,
+    "systemsWithInterfaceRegisters": 15,
+    "componentRecords": 139,
+    "interfaceRecords": 157,
+    "technologySelections": 0,
+    "verifiedComponents": 0,
+    "verification": "NOT_RUN",
+    "moduleSourceRecords": 69,
+    "gateEligibleModules": 48,
+    "modulesWithInternalDesignDrafts": 48,
+    "modulesWithoutDesignDrafts": 21
   }
 }

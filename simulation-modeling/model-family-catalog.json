@@ -1,0 +1,202 @@
+{
+  "catalogId": "KAFIL-SIM-MODEL-FAMILY-CATALOG-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED_METHOD_CATALOG_PENDING_DOMAIN_REVIEW",
+  "scope": "Aggregate civilian/economic, enterprise, public-service and owned-infrastructure/service-continuity analysis. Non-actuating and uncertainty-aware.",
+  "families": [
+    {
+      "id": "MF-SD-001",
+      "name": "Aggregate System Dynamics",
+      "componentId": "SIM-C03",
+      "paradigm": "stock_flow_feedback",
+      "intendedUse": "Explore aggregate stocks, flows, delays and feedback in sector or service-continuity systems.",
+      "inputs": [
+        "versioned time-series snapshots",
+        "stock/flow definitions",
+        "aggregate scenario parameters",
+        "assumption and constraint set"
+      ],
+      "outputs": [
+        "aggregate trajectories",
+        "state/flow balances",
+        "sensitivity and stability measures"
+      ],
+      "calibration": "historical aggregate series and dimensional consistency",
+      "validation": [
+        "stock-flow conservation",
+        "time-step convergence",
+        "extreme-condition behavior",
+        "hold-out comparison"
+      ],
+      "limits": [
+        "No person-level dynamics",
+        "No live control loop",
+        "No target or actor action optimization"
+      ]
+    },
+    {
+      "id": "MF-ABM-002",
+      "name": "Aggregate Economic Agent-Class Model",
+      "componentId": "SIM-C04",
+      "paradigm": "aggregate_agent_based",
+      "intendedUse": "Compare aggregate interactions among synthetic sector, enterprise or institutional classes under lawful resilience scenarios.",
+      "inputs": [
+        "synthetic aggregate agent classes",
+        "sector-level interaction rules",
+        "approved aggregate constraints",
+        "scenario parameters"
+      ],
+      "outputs": [
+        "sector/market outcome distributions",
+        "class-level aggregate trajectories",
+        "uncertainty summaries"
+      ],
+      "calibration": "aggregate observations and model-structure review",
+      "validation": [
+        "population/flow conservation where defined",
+        "sensitivity to rule assumptions",
+        "replicate stability",
+        "aggregate hold-out validation"
+      ],
+      "limits": [
+        "No real-person identities",
+        "No entity evasion playbook",
+        "No sanctions circumvention or coercive optimization",
+        "No targeting/disruption sequences"
+      ]
+    },
+    {
+      "id": "MF-NET-003",
+      "name": "Owned Network and Service Resilience",
+      "componentId": "SIM-C05",
+      "paradigm": "aggregate_network_resilience",
+      "intendedUse": "Evaluate aggregate capacity, continuity and recovery of owned or authorized service/infrastructure networks.",
+      "inputs": [
+        "authorized topology aggregate",
+        "capacity envelopes",
+        "service dependency classes",
+        "recovery assumptions"
+      ],
+      "outputs": [
+        "service continuity envelope",
+        "capacity saturation measures",
+        "aggregate recovery-time distribution"
+      ],
+      "calibration": "authorized service telemetry and documented network model",
+      "validation": [
+        "topology consistency",
+        "capacity bounds",
+        "failure/recovery invariants",
+        "sensitivity and extreme cases"
+      ],
+      "limits": [
+        "Owned/authorized systems only",
+        "No target selection",
+        "No bypass or disruption optimization",
+        "No operational network actions"
+      ]
+    },
+    {
+      "id": "MF-CAUSAL-004",
+      "name": "Aggregate Impact and Counterfactual",
+      "componentId": "SIM-C06",
+      "paradigm": "causal_inference",
+      "intendedUse": "Estimate a defined aggregate policy/program/economic/infrastructure estimand only when identification and support assumptions are defensible.",
+      "inputs": [
+        "pre-registered estimand",
+        "causal graph and assumptions",
+        "approved aggregate dataset snapshot",
+        "identification/support report"
+      ],
+      "outputs": [
+        "estimate or NOT_IDENTIFIED",
+        "uncertainty interval",
+        "sensitivity and limitation report"
+      ],
+      "calibration": "causal specification and data-generation assumptions",
+      "validation": [
+        "identification status",
+        "positivity/support",
+        "temporal ordering",
+        "confounding sensitivity",
+        "falsification/placebo where justified"
+      ],
+      "limits": [
+        "No numeric estimate when identification fails",
+        "No individual treatment/risk ranking",
+        "No causal claim from predictive fit alone"
+      ]
+    },
+    {
+      "id": "MF-COOP-005",
+      "name": "Cooperative Aggregate Multi-Agent Experiment",
+      "componentId": "SIM-C09",
+      "paradigm": "synthetic_cooperative_agent_experiment",
+      "intendedUse": "Study stability and coordination of synthetic aggregate classes under cooperative, nonviolent and policy-compliant objectives.",
+      "inputs": [
+        "synthetic aggregate actor classes",
+        "bounded state/action abstractions",
+        "reviewed nonviolent reward specification",
+        "scenario parameters"
+      ],
+      "outputs": [
+        "aggregate stability measures",
+        "coordination and convergence diagnostics",
+        "uncertainty summary"
+      ],
+      "calibration": "synthetic benchmark and aggregate validation fixtures",
+      "validation": [
+        "reward-objective review",
+        "policy constraint tests",
+        "replicate stability",
+        "boundary and sensitivity tests"
+      ],
+      "limits": [
+        "No adversarial operational agents",
+        "No targeting",
+        "No offensive cyber or disruption behavior",
+        "No real-world actuation"
+      ]
+    },
+    {
+      "id": "MF-EDGE-006",
+      "name": "Federated Edge Availability and Rejoin",
+      "componentId": "SIM-C05",
+      "paradigm": "aggregate_availability_queueing",
+      "intendedUse": "Evaluate abstract site-class availability, store-and-forward queue behavior and rejoin convergence for owned, authorized Edge fleets.",
+      "inputs": [
+        "site-class profiles",
+        "approved offline lease parameters",
+        "aggregate queue and transfer rates",
+        "rejoin and retry assumptions"
+      ],
+      "outputs": [
+        "availability distributions",
+        "queue occupancy envelopes",
+        "sync convergence estimates",
+        "rejoin backlog"
+      ],
+      "calibration": "synthetic or authorized aggregate fleet telemetry",
+      "validation": [
+        "queue stability",
+        "lease expiry behavior",
+        "duplicate/replay invariants",
+        "network partition/rejoin tests"
+      ],
+      "limits": [
+        "No site vulnerability ranking",
+        "No attack path or disruption sequencing",
+        "No unauthorized site actions"
+      ]
+    }
+  ],
+  "sharedRequirements": [
+    "Exact model and dataset version binding",
+    "Explicit units and temporal semantics",
+    "Parameter provenance and uncertainty",
+    "Reproducible run manifest and seed",
+    "Resource quota and stop conditions",
+    "Independent result validation",
+    "Human approval for intended-use publication"
+  ]
+}
