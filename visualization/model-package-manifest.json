@@ -269,6 +269,41 @@
         "eventRecommendations": 35
       },
       "joinKey": "id"
+    },
+    {
+      "datasetId": "DS-04",
+      "path": "visualization/04-system-behavior-model.json",
+      "format": "JSON",
+      "entities": [
+        "systemStateMachine",
+        "state",
+        "transition"
+      ],
+      "counts": {
+        "systems": 15,
+        "stateMachines": 15,
+        "transitions": 219
+      },
+      "joinKey": "systemId;stateMachineId"
+    },
+    {
+      "datasetId": "DS-05",
+      "path": "simulation-modeling/model-structure-catalog.json",
+      "format": "JSON",
+      "entities": [
+        "modelFamily",
+        "stock",
+        "flow",
+        "syntheticClass",
+        "nodeClass",
+        "edgeClass",
+        "causalNode",
+        "symbolicRelation"
+      ],
+      "counts": {
+        "modelFamilies": 6
+      },
+      "joinKey": "modelFamilyId"
     }
   ],
   "joins": [
@@ -306,6 +341,21 @@
       "from": "DS-03.nodes[type=eventCandidate].producerServiceId/consumerServiceIds[]",
       "to": "DS-03.nodes[type=candidateService].id",
       "relation": "CANDIDATE_EVENT_ENDPOINT"
+    },
+    {
+      "from": "DS-04.systems[].systemId",
+      "to": "DS-01.systems[].id",
+      "relation": "SYSTEM_BEHAVIOR_OWNER"
+    },
+    {
+      "from": "DS-05.families[].modelComponentId",
+      "to": "DS-01.components[].id",
+      "relation": "PROPOSED_MODEL_COMPONENT_ALLOCATION"
+    },
+    {
+      "from": "DS-05.families[].modelFamilyId",
+      "to": "simulation-modeling/model-family-catalog.json.families[].id",
+      "relation": "MODEL_FAMILY_STRUCTURE"
     }
   ],
   "idRules": {
@@ -324,12 +374,15 @@
     "DS-01",
     "DS-02",
     "DS-03",
+    "DS-04",
+    "DS-05",
     "visualization/viewpoint-catalog.json",
     "simulation-modeling/model-family-catalog.json",
-    "simulation-modeling/scenario-portfolio.csv",
+    "simulation-modeling/scenario-template-catalog.json",
+    "simulation-modeling/parameter-set-template-catalog.json",
+    "simulation-modeling/experiment-design-template-catalog.json",
     "simulation-modeling/parameter-dimension-register.csv",
     "simulation-modeling/metric-catalog.csv",
-    "simulation-modeling/experiment-campaign-register.csv",
     "simulation-modeling/validation-gate-matrix.csv"
   ],
   "visualizationGuidance": {
@@ -371,7 +424,10 @@
       "interfaces/json-schema/simulation-run-manifest-v0.1.schema.json",
       "interfaces/json-schema/simulation-result-v0.1.schema.json",
       "interfaces/json-schema/simulation-validation-report-v0.1.schema.json"
-    ]
+    ],
+    "systemBehaviorModel": "visualization/04-system-behavior-model.json",
+    "modelStructureCatalog": "simulation-modeling/model-structure-catalog.json",
+    "experimentDesignTemplates": "simulation-modeling/experiment-design-template-catalog.json"
   },
   "sourceOfTruthRule": "JSON exports are derived view datasets; source registers and SysML remain authoritative.",
   "baselineNotes": "Derived JSON exports are pinned to exact source-file blob SHAs in baseline.sourceSnapshots. Refresh affected datasets and their source blob references when source files change."
