@@ -16,8 +16,10 @@ The package separates the architecture into three canonical, joinable datasets:
 | DS-01 | `01-system-component-model.json` | 3 partitions, 15 logical systems, 139 logical components |
 | DS-02 | `02-system-interface-model.json` | 157 system interface classes with producer/consumer endpoint text and contract status |
 | DS-03 | `03-cross-domain-trace-model.json` | 69 source modules, 38 candidate services, 8 F0 candidates, 49 relation recommendations, 113 requirements and 35 event recommendations |
+| DS-04 | `04-system-behavior-model.json` | 15 system state machines and 219 proposed transitions |
+| DS-05 | `../simulation-modeling/model-structure-catalog.json` | 6 symbolic model-family structures with stocks/flows/classes/network/DAG/queue primitives |
 
-The 54 curated Mermaid views live under `docs/diagrams/`. The repository's 133-entry source diagram atlas remains a distinct source reference; it is not a set of validated diagrams or an alternative canonical model.
+The 57 curated Mermaid views live under `docs/diagrams/`. The repository's 133-entry source diagram atlas remains a distinct source reference; it is not a set of validated diagrams or an alternative canonical model.
 
 ## 2. Import order
 
@@ -25,9 +27,11 @@ The 54 curated Mermaid views live under `docs/diagrams/`. The repository's 133-e
 2. Import DS-01 and build partitions, systems and component ownership.
 3. Import DS-02 and attach interface nodes to owning systems using `systemId`.
 4. Import DS-03 and build modules, candidate services, F0 capability candidates, relationship recommendations, requirements and event candidates from the single `nodes` array. Use `type` to discriminate entity classes.
-5. Apply the join rules from the manifest. Preserve missing references as unresolved findings; do not invent endpoints from descriptive text.
-6. Load `viewpoint-catalog.json` and map view IDs to the Mermaid files in `docs/diagrams/`.
-7. Load the simulation-modeling records and v0.1 schemas only in the modeling workspace; no run is implied.
+5. Import DS-04 and join each system state machine to DS-01 by `systemId`; use each machine's `stateId` and transition endpoints as the behavior model.
+6. Import DS-05 to populate the simulation workspace with symbolic model structures. Join `modelComponentId` to DS-01 components and `modelFamilyId` to the model-family catalogue.
+7. Apply the join rules from the manifest. Preserve missing references as unresolved findings; do not invent endpoints from descriptive text.
+8. Load `viewpoint-catalog.json` and map view IDs to the Mermaid files in `docs/diagrams/`.
+9. Load the simulation-modeling records and v0.1 schemas only in the modeling workspace; no run is implied.
 
 ## 3. Canonical identifiers and relationship semantics
 
@@ -55,7 +59,7 @@ The platform boundary, L1–L7 functional layers and horizontal F0 must remain s
 
 ## 4. Viewpoint usage
 
-Start from the system responsibility view (DGM-037), then drill into component ownership (DGM-038), interfaces (DGM-039), cross-system flow (DGM-040) and requirements (DGM-041). DGM-042 and DGM-050..053 form the simulation-modeling view family. Use DGM-049 for the detailed Decision Support view and DGM-043..048 for KNW-01.
+Start from the system responsibility view (DGM-037), then drill into component ownership (DGM-038), interfaces (DGM-039), cross-system flow (DGM-040) and requirements (DGM-041). DGM-042 and DGM-050..056 form the simulation-modeling view family. Use DGM-049 for the detailed Decision Support view and DGM-043..048 for KNW-01.
 
 Recommended filters:
 - partition, system ID and functional layer;
@@ -72,7 +76,7 @@ Do not hide maturity labels. Do not style a candidate service as an approved mic
 ## 5. Simulation workspace hand-off
 
 The architecture package is structural and traceability-oriented. The separate `simulation-modeling/` directory contains:
-- six model-family definitions;
+- six symbolic model-family structures and six model-family definitions;
 - six scenario templates;
 - 25 parameter dimensions (not values);
 - 12 metric definitions (thresholds TBD);
