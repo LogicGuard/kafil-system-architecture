@@ -1,0 +1,55 @@
+%% DGM-037 — KAFIL system responsibility and authority map
+%% Status: PROPOSED LOGICAL SYSTEM BASELINE; owner approval pending.
+flowchart TB
+  KAFIL["KAFIL Platform — accepted system boundary"]
+  subgraph DOM["Domain Capability Subsystem — proposed"]
+    direction LR
+    KAFIL_SYS_DOM_001["SYS-DOM-001<br/>Source Acquisition & Registration<br/>L1"]
+    KAFIL_SYS_DOM_002["SYS-DOM-002<br/>Data Integration & Evidence<br/>L2"]
+    KAFIL_SYS_DOM_003["SYS-DOM-003<br/>Knowledge & Analytical Products<br/>L3"]
+    KAFIL_SYS_DOM_004["SYS-DOM-004<br/>Decision Support & Human Review<br/>L4"]
+    KAFIL_SYS_DOM_005["SYS-DOM-005<br/>Planning & Resilience Analysis<br/>L5"]
+    KAFIL_SYS_DOM_006["SYS-DOM-006<br/>Simulation & Digital Twin<br/>L6"]
+    KAFIL_SYS_DOM_007["SYS-DOM-007<br/>Workflow & Accountable Coordination<br/>L7"]
+  end
+  subgraph PLT["Platform Foundation Subsystem — proposed"]
+    direction LR
+    KAFIL_SYS_PLT_001["SYS-PLT-001<br/>Common Data Fabric (F0)<br/>Horizontal platform capability"]
+    KAFIL_SYS_PLT_002["SYS-PLT-002<br/>Identity, Access & Trust Services<br/>Horizontal platform capability"]
+    KAFIL_SYS_PLT_003["SYS-PLT-003<br/>Governance, Privacy & Assurance<br/>Horizontal platform capability"]
+    KAFIL_SYS_PLT_004["SYS-PLT-004<br/>AI/ML Enablement & Model Governance<br/>Horizontal platform capability"]
+    KAFIL_SYS_PLT_005["SYS-PLT-005<br/>Integration & API Mediation<br/>Horizontal platform capability"]
+    KAFIL_SYS_PLT_006["SYS-PLT-006<br/>Platform Runtime & Service Operations<br/>Horizontal platform capability"]
+  end
+  subgraph EDG["Federated Edge Subsystem — proposed"]
+    direction LR
+    KAFIL_SYS_EDG_001["SYS-EDG-001<br/>Central Edge Fleet & Release Management"]
+    KAFIL_SYS_EDG_002["SYS-EDG-002<br/>Federated Edge Site Execution"]
+  end
+  KAFIL --> DOM
+  KAFIL --> PLT
+  KAFIL --> EDG
+  L1["L1"] --> L2["L2"] --> L3["L3"] --> L4["L4"] --> L5["L5"] --> L6["L6"] --> L7["L7"]
+  L1 -. primary alignment .- KAFIL_SYS_DOM_001
+  L2 -. primary alignment .- KAFIL_SYS_DOM_002
+  L3 -. primary alignment .- KAFIL_SYS_DOM_003
+  L4 -. primary alignment .- KAFIL_SYS_DOM_004
+  L5 -. primary alignment .- KAFIL_SYS_DOM_005
+  L6 -. primary alignment .- KAFIL_SYS_DOM_006
+  L7 -. primary alignment .- KAFIL_SYS_DOM_007
+  F0["F0 · horizontal common data fabric — not L8"]
+  F0 -.-> KAFIL_SYS_DOM_001
+  F0 -.-> KAFIL_SYS_DOM_002
+  F0 -.-> KAFIL_SYS_DOM_003
+  F0 -.-> KAFIL_SYS_DOM_004
+  F0 -.-> KAFIL_SYS_DOM_005
+  F0 -.-> KAFIL_SYS_DOM_006
+  F0 -.-> KAFIL_SYS_DOM_007
+  KAFIL_SYS_PLT_002 -. identity and trust .-> DOM
+  KAFIL_SYS_PLT_003 -. policy, purpose and privacy .-> DOM
+  KAFIL_SYS_PLT_004 -. model approval and release .-> DOM
+  KAFIL_SYS_PLT_005 -. governed integration .-> DOM
+  KAFIL_SYS_PLT_006 -. runtime and observability .-> DOM
+  KAFIL_SYS_EDG_001 <-->|signed configuration, model/policy references and bounded synchronization| KAFIL_SYS_EDG_002
+  NOTE["15 logical systems · 139 components · 157 interface classes<br/>All definitions proposed; no deployable boundary is accepted."]
+  KAFIL -.-> NOTE
