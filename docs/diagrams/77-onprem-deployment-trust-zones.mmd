@@ -1,0 +1,56 @@
+flowchart TB
+  subgraph Z0["Z0 · USER ACCESS"]
+    U["Users / Analysts / Operators"]
+  end
+  subgraph Z1["Z1 · APPLICATION INGRESS"]
+    GW["UI/API Ingress + Route Policy"]
+  end
+  subgraph Z2["Z2 · INTEGRATION PERIMETER"]
+    INT["SYS-PLT-005 · Allow-listed Connectors"]
+    Q["Quarantine / File Validation"]
+  end
+  subgraph Z3["Z3 · DOMAIN APPLICATION"]
+    DOM["SYS-DOM-001..007 · Bounded Contexts"]
+  end
+  subgraph Z4["Z4 · PLATFORM CONTROL"]
+    IAM["SYS-PLT-002 Identity"]
+    GOV["SYS-PLT-003 Governance"]
+    F0["SYS-PLT-001 F0"]
+    MLG["SYS-PLT-004 Model Governance"]
+    OPS["SYS-PLT-006 Runtime / Operations"]
+  end
+  subgraph Z5["Z5 · PERSISTENCE"]
+    DB["Owner-separated Domain Stores"]
+    OBJ["Immutable Object / Artifact Store"]
+    EVT["Event / Delivery Infrastructure"]
+  end
+  subgraph Z6["Z6 · MODEL AND SIMULATION"]
+    SIM["Isolated Model / Simulation Workers"]
+  end
+  subgraph Z7["Z7 · MANAGEMENT AND SUPPLY CHAIN"]
+    CI["Build / SBOM / Signing / Promotion"]
+    SEC["Secrets / Keys / Privileged Admin"]
+  end
+  subgraph Z8["Z8 · FEDERATED EDGE"]
+    FLE["Central Fleet Control"]
+    EDGE["Qualified Site Execution"]
+  end
+  U --> GW
+  GW --> DOM
+  INT --> Q --> DOM
+  DOM --> DB
+  DOM --> F0
+  F0 --> EVT
+  DOM --> OBJ
+  SIM --> OBJ
+  MLG --> SIM
+  IAM -. "identity/authorization" .-> GW
+  IAM -.-> DOM
+  GOV -. "purpose/classification" .-> DOM
+  GOV -.-> F0
+  CI -. "signed artifact" .-> OPS
+  OPS -. "runtime admission/telemetry" .-> DOM
+  OPS -.-> SIM
+  FLE -->|"signed site-bound release / lease"| EDGE
+  EDGE -->|"signed sync batch"| FLE
+  EDGE -. "no direct DB path" .-> DB

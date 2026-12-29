@@ -1,0 +1,21 @@
+flowchart LR
+  U["User / Operator"] --> TB1{{"TB-01: UI / API Trust"}}
+  EXT["External Source"] --> TB2{{"TB-02: Integration Perimeter"}}
+  TB1 --> APP["Domain / Platform Services"]
+  TB2 --> TB3{{"TB-03: Ingress Contract + Identity"}}
+  TB3 --> APP
+  APP --> TB4{{"TB-04: Aggregate Owner Boundary"}}
+  TB4 --> DB["Domain-Owned Persistence"]
+  APP --> TB5{{"TB-05: F0 Data Product / Event Boundary"}}
+  TB5 --> F0["F0 Catalogue / Event / Lineage"]
+  IAM["PLT-002 Identity"] -. "PDP decision" .-> APP
+  GOV["PLT-003 Governance"] -. "Purpose / Class / Policy" .-> APP
+  APP --> TB6{{"TB-06: Model Execution Isolation"}}
+  TB6 --> ML["Sandboxed Model / Simulation Runtime"]
+  MLG["PLT-004 Model Release"] -. "Signed approved release" .-> ML
+  EDGE["Edge Site"] --> TB7{{"TB-07: Signed Lease / Sync Boundary"}}
+  TB7 --> FLE["Central Edge Fleet"]
+  OPS["PLT-006 Technical Audit"] -. "Protected telemetry / audit" .-> APP
+  ADM["Privileged Admin / CI-CD"] --> TB8{{"TB-08: Management / Supply Chain"}}
+  TB8 --> OPS
+  TB8 --> MLG
