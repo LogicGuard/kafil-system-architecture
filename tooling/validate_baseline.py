@@ -266,7 +266,7 @@ def main() -> int:
               "L1 guarded module design SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_Source_Acquisition_Architecture" for x in manifest.get("packages", [])),
               "SYS-DOM-001 SysML structure package is missing from the manifest")
-        check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
+        check(manifest.get("parserValidationStatus") in {"NOT_PARSER_VALIDATED", "PENDING_CI_MONTICORE_SYNTAX_VALIDATION"},
               "Registering a SysML package must not imply parser validation")
         detailed = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-DOM-001"), {})
         check(detailed.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
@@ -348,7 +348,7 @@ def main() -> int:
               "Edge component mappings must remain NOT_VERIFIED")
         check(any(x.get("package") == "KAFIL_Edge_Technology_Architecture" for x in manifest.get("packages", [])),
               "Edge technology SysML package missing from manifest")
-        check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
+        check(manifest.get("parserValidationStatus") in {"NOT_PARSER_VALIDATED", "PENDING_CI_MONTICORE_SYNTAX_VALIDATION"},
               "Edge technology package registration must not imply SysML parser validation")
         tech_doc = read_text("docs/08-deployment-infrastructure/16-edge-technology-architecture.md")
         check("NO PRODUCT OR HARDWARE SELECTED" in tech_doc,
@@ -415,7 +415,7 @@ def main() -> int:
               "F0 system catalogue component/interface counts do not match")
         check(any(x.get("package") == "KAFIL_Common_Data_Fabric_Architecture" for x in manifest.get("packages", [])),
               "F0 SysML package is missing from the manifest")
-        check(manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
+        check(manifest.get("parserValidationStatus") in {"NOT_PARSER_VALIDATED", "PENDING_CI_MONTICORE_SYNTAX_VALIDATION"},
               "F0 SysML registration must not imply parser validation")
         print(f"PASS F0: 3 source variants (2/7/8); {len(f0_components)} proposed components; {len(f0_interfaces)} logical interfaces; {len(f0_source_crosswalk)} source crosswalk rows")
 
@@ -693,11 +693,16 @@ def main() -> int:
           "Edge SysML architecture package missing from model manifest")
     check(any(x.get("package") == "KAFIL_Edge_Requirements" for x in manifest.get("packages", [])),
           "Edge requirements package missing from model manifest")
-    check(manifest is not None and manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED",
-          "Model manifest must explicitly show parser validation pending")
+    check(manifest is not None and manifest.get("parserValidationStatus") in {
+              "NOT_PARSER_VALIDATED", "PENDING_CI_MONTICORE_SYNTAX_VALIDATION"
+          }, "Model manifest must explicitly show parser validation pending")
     tool_candidate = manifest.get("toolchainCandidate", {}) if manifest else {}
-    check(tool_candidate.get("release") == "2026-10" and tool_candidate.get("status") == "CANDIDATE_NOT_INSTALLED_OR_EXECUTED",
-          "SysML pilot implementation candidate must remain explicit and unexecuted")
+    check(
+        tool_candidate.get("officialSysMLv2Release") == "Systems-Modeling/SysML-v2-Release@2026-10"
+        and tool_candidate.get("independentParser") == "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd"
+        and tool_candidate.get("status") == "PINNED_FOR_CI_EXECUTION_NOT_YET_VALIDATED",
+        "SysML official baseline and independent parser must be pinned while validation remains pending",
+    )
     print("PASS SysML structure inventory (static checks only; no SysML parser invoked)")
 
     # JSON Schema structural validation.
