@@ -40,7 +40,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - The first detailed logical system definition, SYS-DOM-001 Source Acquisition & Registration, is drafted with 11 logical components, 12 interface records, connector/job state models and failure handling.
 - This definition remains PROPOSED; module-internal designs, technology choices and service deployment boundaries remain open.
 - A proposed 3-partition decomposition has been recorded: Domain Capability, Platform Foundation and Federated Edge.
-- 15 proposed logical system candidates are catalogued; they are not accepted boundaries or deployable units. All 15 now have component and interface register drafts, covering 139 logical components and 157 logical interface classes. SYS-DOM-004 now uses the detailed 12-component / 14-interface Decision Support register; all remain proposed pending owner review, and technology is unselected.
+- 15 proposed logical system candidates are catalogued; they are not accepted boundaries or deployable units. All 15 now have component and interface register drafts, covering 139 logical components and 157 logical interface classes. SYS-DOM-004 now uses the detailed 12-component / 14-interface Decision Support register; all remain proposed pending owner review, and technology is unselected. A machine-checked system realization matrix links each system to its definition document and component/interface registers.
 - All 69 source modules have a provisional primary system traceability link. **48 gate-eligible modules across L1–L7 have proposed internal-design drafts**; 20 restricted modules have boundary-only dispositions and M7-D has an explicit operational exclusion. None of these 21 boundary/exclusion records is an operational design.
 - Module design sheets preserve source provenance; missing source I/O stays UNKNOWN/NOT_RECOVERED, source algorithms/targets remain unverified claims, technology remains NOT_SELECTED and every design dimension is review-required. The L3 additions comprise M3-C/M3-I plus authorized defensive-only M3-H; restricted M3-D/E/F/G remain source-trace only.
 - SYS-DOM-003 has 12 logical components and 12 logical interface classes; KNW-01 has a proposed service realization, 16 derived requirements and 28 NOT_RUN verification cases.
@@ -134,6 +134,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 ## Primary engineering artefacts
 
 | 15 system interface control drafts | [system-interface-control-drafts.md](system-catalog/system-interface-control-drafts.md) |
+| 15-system component/interface realization matrix | [system-design-realization-matrix.csv](system-catalog/system-design-realization-matrix.csv) |
+| 15-system internal design coverage | [13-system-internal-design-coverage.md](docs/04-logical-architecture/13-system-internal-design-coverage.md) |
 | Proposed typing of 49 service dependencies | [service-dependency-recommendations.json](validation/service-dependency-recommendations.json) |
 
 | Purpose | Artifact |
