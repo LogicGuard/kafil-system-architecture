@@ -23,10 +23,10 @@ The work is managed by dependency and acceptance gates, not by an artificial fix
 | Logical systems | 15 proposed system candidates | All 15 now have component/interface register drafts (139 components; 157 logical interfaces); ownership review and interface-control elaboration remain open |
 | System-level interfaces | 15 logical records + 15 ICD drafts | Draft content exists for all 15; schema/protocol/provider-owner approval and contract verification remain open |
 | Candidate services | 38 service families | Candidate status, ownership and deployment approval remain unaccepted |
-| Service dependency graph | 49 edges; 8 reciprocal pairs | All 49 edges are unclassified/review-required; synchronous graph must be proven acyclic |
+| Service dependency graph | 49 source edges + 49 typed recommendations | All 49 recommendations are pending owner/security review; 3 OPS-05 paths held; synchronous graph remains unproven |
 | Produced event names | 31 | 8 mapped; 23 not yet represented in AsyncAPI; producer gaps remain explicit |
 | Data contracts | 58 JSON Schemas; 22 AsyncAPI channels; 49 platform OpenAPI paths; 10 KNW-01 OpenAPI paths | Semantic ownership, producer/consumer, compatibility and event coverage need reconciliation |
-| SysML v2 | Manifest v0.6.1 registers 51/51 source files | Current post-L4-reconciliation parser run is pending; earlier 51/51 pass applies to the prior branch head only |
+| SysML v2 | Manifest v0.6.1; 51/51 packages parsed, 0 failures | Pinned parser proof recorded; semantic engineering and System Owner acceptance remain open |
 | Architecture CI | Static validation defects are being reconciled against the current 12/14 Decision Support baseline; latest current-head workflow result is pending | KNW-01's 28-test pass remains tied to its exact historical commit; current-head rerun and all system/analytical V&V remain open |
 | Requirements | 17 system + 52 general derived + 16 Edge + 16 KNW-01 + 12 Decision Support requirements | 113 known requirements require complete bidirectional allocation and evidence; KNW-01 and Decision Support increments remain in separate traceability matrices |
 | Architecture issues | 64 tracked issues | Open items require owner, disposition and evidence before the applicable gate |
@@ -90,8 +90,8 @@ For the 20 `RESTRICTED_REDESIGN` modules, create boundary-only records with no o
 
 **Current draft increment:** system-catalog/system-interface-control-drafts.md now contains 15 interface control drafts. It preserves protocol/schema TBDs, identity/purpose controls, producer/consumer authority, failure/recovery and verification criteria. The source interface register is intentionally unchanged at LOGICAL_ONLY_NOT_DESIGNED; no owner approval or transport selection is implied.
 
-- Elaborate all 15 system-interface records into interface-control specifications.
-- Classify all 49 service relationship edges into the approved relation types: synchronous runtime, asynchronous event, data-product read, workflow participation or governance control. Every decision needs a named owner and contract reference.
+- Review the 15 draft Interface Control Specifications in system-catalog/system-interface-control-drafts.md, then elaborate each source interface record with approved schema, protocol, owner, security review, error contract and test evidence.
+- Review all 49 proposed relationship typings in validation/service-dependency-recommendations.json. Each edge must be accepted/rejected/revised by its domain owner and security/privacy reviewer; then update the source relationship register and attach an approved API/event/data-product/workflow/policy contract. The five held/unclassified items must remain held until resolved. No synchronous runtime graph is claimed until the owners approve those edges.
 - Prove the synchronous dependency subgraph is acyclic; model asynchronous dependencies separately; preserve restricted paths as held.
 - Reconcile 31 produced event names with producer, consumers, schema, AsyncAPI channel, authorization, retention, partition/order, replay and idempotency. An event with no approved producer stays explicitly unassigned/held.
 
