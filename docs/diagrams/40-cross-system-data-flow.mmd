@@ -1,0 +1,61 @@
+%% DGM-040 — proposed cross-system information and governance flows
+%% Status: AGGREGATED VIEW OF UNACCEPTED SERVICE-RELATIONSHIP RECOMMENDATIONS; NOT A RUNTIME TOPOLOGY.
+flowchart LR
+  KAFIL_SYS_DOM_001["SYS-DOM-001<br/>Source Acquisition & Registration"]
+  KAFIL_SYS_DOM_002["SYS-DOM-002<br/>Data Integration & Evidence"]
+  KAFIL_SYS_DOM_003["SYS-DOM-003<br/>Knowledge & Analytical Products"]
+  KAFIL_SYS_DOM_004["SYS-DOM-004<br/>Decision Support & Human Review"]
+  KAFIL_SYS_DOM_005["SYS-DOM-005<br/>Planning & Resilience Analysis"]
+  KAFIL_SYS_DOM_006["SYS-DOM-006<br/>Simulation & Digital Twin"]
+  KAFIL_SYS_DOM_007["SYS-DOM-007<br/>Workflow & Accountable Coordination"]
+  KAFIL_SYS_PLT_001["SYS-PLT-001<br/>Common Data Fabric (F0)"]
+  KAFIL_SYS_PLT_002["SYS-PLT-002<br/>Identity, Access & Trust Services"]
+  KAFIL_SYS_PLT_003["SYS-PLT-003<br/>Governance, Privacy & Assurance"]
+  KAFIL_SYS_PLT_004["SYS-PLT-004<br/>AI/ML Enablement & Model Governance"]
+  KAFIL_SYS_PLT_005["SYS-PLT-005<br/>Integration & API Mediation"]
+  KAFIL_SYS_PLT_006["SYS-PLT-006<br/>Platform Runtime & Service Operations"]
+  KAFIL_SYS_EDG_001["SYS-EDG-001<br/>Central Edge Fleet & Release Management"]
+  KAFIL_SYS_EDG_002["SYS-EDG-002<br/>Federated Edge Site Execution"]
+  F0["SYS-PLT-001 · F0<br/>Horizontal contracts, data products, lineage"]
+  PEP["SYS-PLT-003 authority<br/>Policy and purpose"]
+  KAFIL_SYS_DOM_002 -. "ASYNCHRONOUS_EVENT<br/>REL-001, REL-002" .-> KAFIL_SYS_DOM_002
+  KAFIL_SYS_DOM_002 -. "DATA_PRODUCT_READ<br/>REL-005" .-> KAFIL_SYS_DOM_002
+  KAFIL_SYS_DOM_002 -. "DATA_PRODUCT_READ<br/>REL-006, REL-040, REL-041, REL-042" .-> KAFIL_SYS_DOM_003
+  KAFIL_SYS_DOM_003 -. "DATA_PRODUCT_READ<br/>REL-007, REL-010, REL-043" .-> KAFIL_SYS_DOM_004
+  KAFIL_SYS_DOM_007 -. "GOVERNANCE_CONTROL<br/>REL-008, REL-013, REL-044" .-> KAFIL_SYS_DOM_004
+  KAFIL_SYS_DOM_002 -. "DATA_PRODUCT_READ<br/>REL-009" .-> KAFIL_SYS_DOM_004
+  KAFIL_SYS_DOM_004 -. "DATA_PRODUCT_READ<br/>REL-011" .-> KAFIL_SYS_DOM_004
+  KAFIL_SYS_DOM_004 -. "WORKFLOW_PARTICIPATION<br/>REL-012" .-> KAFIL_SYS_DOM_004
+  KAFIL_SYS_DOM_004 -. "ASYNCHRONOUS_EVENT<br/>REL-014, REL-037" .-> KAFIL_SYS_DOM_007
+  KAFIL_SYS_DOM_004 -. "DATA_PRODUCT_READ<br/>REL-015" .-> KAFIL_SYS_DOM_005
+  KAFIL_SYS_DOM_005 -. "WORKFLOW_PARTICIPATION<br/>REL-016, REL-017, REL-018, REL-019, REL-021, REL-024, REL-026, REL-028, REL-030" .-> KAFIL_SYS_DOM_006
+  KAFIL_SYS_DOM_005 -. "DATA_PRODUCT_READ<br/>REL-020" .-> KAFIL_SYS_DOM_005
+  KAFIL_SYS_DOM_007 -. "GOVERNANCE_CONTROL<br/>REL-022" .-> KAFIL_SYS_DOM_006
+  KAFIL_SYS_DOM_006 -. "DATA_PRODUCT_READ<br/>REL-023, REL-025, REL-027, REL-029" .-> KAFIL_SYS_DOM_006
+  KAFIL_SYS_DOM_003 -. "DATA_PRODUCT_READ<br/>REL-032" .-> KAFIL_SYS_DOM_007
+  KAFIL_SYS_DOM_004 -. "DATA_PRODUCT_READ<br/>REL-033, REL-034, REL-046" .-> KAFIL_SYS_DOM_007
+  KAFIL_SYS_DOM_007 -. "WORKFLOW_PARTICIPATION<br/>REL-035" .-> KAFIL_SYS_DOM_007
+  KAFIL_SYS_DOM_007 -. "ASYNCHRONOUS_EVENT<br/>REL-038, REL-048" .-> KAFIL_SYS_DOM_007
+  KAFIL_SYS_DOM_007 -. "WORKFLOW_PARTICIPATION<br/>REL-045" .-> KAFIL_SYS_DOM_004
+  KAFIL_SYS_DOM_007 -. "GOVERNANCE_CONTROL<br/>REL-047" .-> KAFIL_SYS_DOM_007
+  KAFIL_SYS_DOM_002 -. "DATA_PRODUCT_READ<br/>REL-049" .-> KAFIL_SYS_DOM_007
+  F0 -. governed data fabric .-> KAFIL_SYS_DOM_001
+  F0 -. governed data fabric .-> KAFIL_SYS_DOM_002
+  F0 -. governed data fabric .-> KAFIL_SYS_DOM_003
+  F0 -. governed data fabric .-> KAFIL_SYS_DOM_004
+  F0 -. governed data fabric .-> KAFIL_SYS_DOM_005
+  F0 -. governed data fabric .-> KAFIL_SYS_DOM_006
+  F0 -. governed data fabric .-> KAFIL_SYS_DOM_007
+  F0 -. governed data fabric .-> KAFIL_SYS_PLT_001
+  F0 -. governed data fabric .-> KAFIL_SYS_PLT_002
+  F0 -. governed data fabric .-> KAFIL_SYS_PLT_003
+  F0 -. governed data fabric .-> KAFIL_SYS_PLT_004
+  F0 -. governed data fabric .-> KAFIL_SYS_PLT_005
+  F0 -. governed data fabric .-> KAFIL_SYS_PLT_006
+  F0 -. governed data fabric .-> KAFIL_SYS_EDG_001
+  F0 -. governed data fabric .-> KAFIL_SYS_EDG_002
+  PEP -. policy authority, not data ownership .-> KAFIL_SYS_DOM_004
+  PEP -. policy authority, not runtime ownership .-> KAFIL_SYS_DOM_006
+  HOLD["5 restricted/held relationship candidates<br/>No runtime path"]
+  NOTE["All arrows aggregate proposed classifications from 49 candidate relations.<br/>Owner acceptance = 0; no synchronous runtime edges are approved."]
+  HOLD -.-> NOTE
