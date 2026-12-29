@@ -1,0 +1,764 @@
+{
+  "catalogId": "KAFIL-VIS-VIEWPOINT-CATALOG-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED_CONTROLLED_VIEW_CATALOG",
+  "modellingRules": [
+    "A view is a projection of authoritative model datasets; it must not become a second independent source of truth.",
+    "Each node uses its canonical stable ID; display labels are not keys.",
+    "A candidate or untyped relationship must render as proposed/review-required, never as an accepted runtime connection.",
+    "F0 is horizontal and must not be rendered as functional layer L8.",
+    "Restricted source modules and held event relationships are hidden by default in operational-style views and remain non-operational even when shown for traceability.",
+    "System, component, interface, module, service candidate, requirement, scenario, model family, experiment and result are distinct entity types.",
+    "No view implies deployment, technology selection, model validity or verification pass."
+  ],
+  "views": [
+    {
+      "viewId": "DGM-000",
+      "name": "Controlled Architecture Baseline",
+      "path": "docs/diagrams/00-controlled-architecture-baseline.mmd",
+      "viewpoint": "architecture-baseline",
+      "primaryNodeTypes": [
+        "system",
+        "layer"
+      ],
+      "edgeTypes": [],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-001",
+      "name": "System Context",
+      "path": "docs/diagrams/01-system-context.mmd",
+      "viewpoint": "stakeholder-context",
+      "primaryNodeTypes": [
+        "system",
+        "actor"
+      ],
+      "edgeTypes": [
+        "CONTEXT"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-002",
+      "name": "Functional Layers",
+      "path": "docs/diagrams/02-functional-layers.mmd",
+      "viewpoint": "functional-decomposition",
+      "primaryNodeTypes": [
+        "layer",
+        "module"
+      ],
+      "edgeTypes": [
+        "FUNCTIONAL_FLOW"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-003",
+      "name": "DDD Context Map",
+      "path": "docs/diagrams/03-ddd-context-map.mmd",
+      "viewpoint": "bounded-context",
+      "primaryNodeTypes": [
+        "contextCandidate",
+        "serviceCandidate"
+      ],
+      "edgeTypes": [
+        "CANDIDATE_CONTEXT_RELATION"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-004",
+      "name": "Event/Data Flow",
+      "path": "docs/diagrams/04-event-data-flow.mmd",
+      "viewpoint": "logical-information-flow",
+      "primaryNodeTypes": [
+        "system",
+        "eventCandidate"
+      ],
+      "edgeTypes": [
+        "CANDIDATE_EVENT_FLOW"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-008",
+      "name": "Candidate Service Dependencies",
+      "path": "docs/diagrams/08-candidate-service-dependencies.mmd",
+      "viewpoint": "service-dependency",
+      "primaryNodeTypes": [
+        "serviceCandidate",
+        "relationshipRecommendation"
+      ],
+      "edgeTypes": [
+        "UNTYPED_CANDIDATE_DEPENDENCY",
+        "DATA_PRODUCT_READ",
+        "ASYNCHRONOUS_EVENT",
+        "WORKFLOW_PARTICIPATION",
+        "GOVERNANCE_CONTROL"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-009",
+      "name": "On-Prem Network Zones",
+      "path": "docs/diagrams/09-onprem-network-zones.mmd",
+      "viewpoint": "logical-trust-zones",
+      "primaryNodeTypes": [
+        "trustZone",
+        "system"
+      ],
+      "edgeTypes": [
+        "TRUST_BOUNDARY"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-012",
+      "name": "Data Lineage",
+      "path": "docs/diagrams/12-data-lineage-flow.mmd",
+      "viewpoint": "data-provenance",
+      "primaryNodeTypes": [
+        "system",
+        "dataProduct",
+        "eventCandidate"
+      ],
+      "edgeTypes": [
+        "DATA_LINEAGE"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-013",
+      "name": "Data Fabric Topology",
+      "path": "docs/diagrams/13-data-fabric-topology.mmd",
+      "viewpoint": "horizontal-fabric",
+      "primaryNodeTypes": [
+        "system",
+        "interface",
+        "dataProduct"
+      ],
+      "edgeTypes": [
+        "GOVERNED_DATA_EXCHANGE"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-020",
+      "name": "System Decomposition",
+      "path": "docs/diagrams/20-system-decomposition.mmd",
+      "viewpoint": "logical-system-structure",
+      "primaryNodeTypes": [
+        "partition",
+        "system"
+      ],
+      "edgeTypes": [
+        "CONTAINS_SYSTEM"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-021",
+      "name": "Module-to-System Allocation",
+      "path": "docs/diagrams/21-module-to-system-allocation.mmd",
+      "viewpoint": "functional-allocation",
+      "primaryNodeTypes": [
+        "module",
+        "system"
+      ],
+      "edgeTypes": [
+        "PROPOSED_PRIMARY_SYSTEM_ALLOCATION"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-037",
+      "name": "System Responsibility and Authority",
+      "path": "docs/diagrams/37-system-responsibility-authority.mmd",
+      "viewpoint": "system-authority",
+      "primaryNodeTypes": [
+        "partition",
+        "system",
+        "layer"
+      ],
+      "edgeTypes": [
+        "CONTAINS_SYSTEM",
+        "PRIMARY_FUNCTIONAL_ALIGNMENT"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-038",
+      "name": "Complete Component Ownership Map",
+      "path": "docs/diagrams/38-component-ownership-map.mmd",
+      "viewpoint": "component-ownership",
+      "primaryNodeTypes": [
+        "system",
+        "component"
+      ],
+      "edgeTypes": [
+        "CONTAINS_COMPONENT"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-039",
+      "name": "Complete System Interface Map",
+      "path": "docs/diagrams/39-system-interface-map.mmd",
+      "viewpoint": "interface-port-inventory",
+      "primaryNodeTypes": [
+        "system",
+        "systemInterface"
+      ],
+      "edgeTypes": [
+        "OWNS_SYSTEM_INTERFACE"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-040",
+      "name": "Cross-System Data and Governance Flow",
+      "path": "docs/diagrams/40-cross-system-data-flow.mmd",
+      "viewpoint": "candidate-cross-system-flow",
+      "primaryNodeTypes": [
+        "system",
+        "relationshipRecommendation"
+      ],
+      "edgeTypes": [
+        "PROPOSED_RELATIONSHIP"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-041",
+      "name": "Requirement Allocation and Verification Trace",
+      "path": "docs/diagrams/41-requirement-traceability.mmd",
+      "viewpoint": "requirement-assurance",
+      "primaryNodeTypes": [
+        "requirement",
+        "system",
+        "component",
+        "systemInterface"
+      ],
+      "edgeTypes": [
+        "CANDIDATE_REQUIREMENT_ALLOCATION"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-042",
+      "name": "Planning and Simulation Architecture",
+      "path": "docs/diagrams/42-planning-simulation-architecture.mmd",
+      "viewpoint": "simulation-system-structure",
+      "primaryNodeTypes": [
+        "system",
+        "component",
+        "modelFamily",
+        "scenario"
+      ],
+      "edgeTypes": [
+        "SIMULATION_MODEL_FLOW"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-043",
+      "name": "KNW-01 Component Architecture",
+      "path": "docs/diagrams/43_knw01-component-architecture.mmd",
+      "viewpoint": "knowledge-analysis-internal",
+      "primaryNodeTypes": [
+        "component",
+        "systemInterface"
+      ],
+      "edgeTypes": [
+        "KNW_ANALYSIS_FLOW"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-044",
+      "name": "KNW Method Lifecycle",
+      "path": "docs/diagrams/44_knw-method-lifecycle.mmd",
+      "viewpoint": "method-lifecycle",
+      "primaryNodeTypes": [
+        "state",
+        "methodProfile"
+      ],
+      "edgeTypes": [
+        "STATE_TRANSITION"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-045",
+      "name": "KNW Data Lineage",
+      "path": "docs/diagrams/45_knw-data-lineage.mmd",
+      "viewpoint": "analysis-provenance",
+      "primaryNodeTypes": [
+        "dataProduct",
+        "requirement",
+        "eventCandidate"
+      ],
+      "edgeTypes": [
+        "PROVENANCE"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-046",
+      "name": "KNW Causal Validity Gates",
+      "path": "docs/diagrams/46_knw-causal-validity-gates.mmd",
+      "viewpoint": "causal-validity",
+      "primaryNodeTypes": [
+        "gate",
+        "modelFamily",
+        "scenario"
+      ],
+      "edgeTypes": [
+        "VALIDATION_GATE"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-047",
+      "name": "KNW Trust Boundaries",
+      "path": "docs/diagrams/47_knw-trust-boundaries.mmd",
+      "viewpoint": "trust-boundary",
+      "primaryNodeTypes": [
+        "system",
+        "trustZone",
+        "authority"
+      ],
+      "edgeTypes": [
+        "TRUST_BOUNDARY"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-048",
+      "name": "KNW Outbox Dispatch Lifecycle",
+      "path": "docs/diagrams/48_knw-outbox-dispatch-lifecycle.mmd",
+      "viewpoint": "event-delivery-lifecycle",
+      "primaryNodeTypes": [
+        "state",
+        "eventCandidate"
+      ],
+      "edgeTypes": [
+        "STATE_TRANSITION",
+        "EVENT_DELIVERY"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-049",
+      "name": "Decision Support Internal Architecture",
+      "path": "docs/diagrams/49_sys-dom-004-decision-support.mmd",
+      "viewpoint": "decision-support",
+      "primaryNodeTypes": [
+        "system",
+        "component",
+        "humanRole",
+        "systemInterface"
+      ],
+      "edgeTypes": [
+        "DECISION_REVIEW_FLOW"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-050",
+      "name": "Scenario Definition and Approval Lifecycle",
+      "path": "docs/diagrams/50-scenario-lifecycle.mmd",
+      "viewpoint": "scenario-lifecycle",
+      "primaryNodeTypes": [
+        "scenario",
+        "state",
+        "authority"
+      ],
+      "edgeTypes": [
+        "STATE_TRANSITION"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-051",
+      "name": "Reproducible Simulation Run Lifecycle",
+      "path": "docs/diagrams/51-simulation-run-lifecycle.mmd",
+      "viewpoint": "simulation-run-lifecycle",
+      "primaryNodeTypes": [
+        "simulationRun",
+        "state",
+        "component"
+      ],
+      "edgeTypes": [
+        "STATE_TRANSITION"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-052",
+      "name": "Model and Result Validation Gates",
+      "path": "docs/diagrams/52-model-validation-gates.mmd",
+      "viewpoint": "model-assurance",
+      "primaryNodeTypes": [
+        "modelFamily",
+        "validationGate",
+        "result"
+      ],
+      "edgeTypes": [
+        "VALIDATION_GATE"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-053",
+      "name": "Simulation Scenario and Experiment Portfolio",
+      "path": "docs/diagrams/53-simulation-experiment-matrix.mmd",
+      "viewpoint": "simulation-portfolio",
+      "primaryNodeTypes": [
+        "scenario",
+        "modelFamily",
+        "experiment"
+      ],
+      "edgeTypes": [
+        "SCENARIO_MODEL_MAPPING"
+      ],
+      "sourceOfTruth": "visualization/model-package-manifest.json and listed source registers",
+      "maturity": "PROPOSED_OR_SOURCE_ALIGNED_PER_VIEW",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    }
+  ]
+}
