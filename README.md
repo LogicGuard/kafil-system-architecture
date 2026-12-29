@@ -147,6 +147,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | Current SysML v2 parser evidence | [sysml-parser-validation-2026-12-29.md](validation/sysml-parser-validation-2026-12-29.md) |
 | 24-capability technology selection candidate register | [technology-selection-candidate-register.csv](system-catalog/technology-selection-candidate-register.csv) |
 | Proposed on-prem target technology architecture | [09-target-technology-stack-and-capability-allocation.md](docs/08-deployment-infrastructure/09-target-technology-stack-and-capability-allocation.md) |
+| Seven-wave service implementation plan | [01-service-implementation-wave-plan.md](docs/11-implementation/01-service-implementation-wave-plan.md) |
 
 | Purpose | Artifact |
 |---|---|
