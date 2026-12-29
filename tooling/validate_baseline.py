@@ -157,7 +157,7 @@ def main() -> int:
         total_components += component_count
         total_ports += port_count
         total_internal_connections += connection_count
-    check((total_components, total_ports, total_internal_connections) == (143, 300, 75),
+    check((total_components, total_ports, total_internal_connections) == (143, 346, 108),
           f"System architecture coverage baseline drift: {(total_components, total_ports, total_internal_connections)}")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
@@ -825,7 +825,7 @@ def main() -> int:
     check(
         tool_candidate.get("officialSysMLv2Release") == "Systems-Modeling/SysML-v2-Release@2026-10"
         and tool_candidate.get("independentParser") == "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd"
-        and tool_candidate.get("status") == "WHOLE_MODEL_PARSE_PASS_SEMANTIC_CONFORMANCE_PENDING",
+        and tool_candidate.get("status") in {"PENDING_CI_GLOBAL_MODEL_VALIDATION", "WHOLE_MODEL_PARSE_PASS_SEMANTIC_CONFORMANCE_PENDING"},
         "SysML official baseline and independent parser must be pinned while validation remains pending",
     )
     print("PASS SysML structure inventory (static checks only; no SysML parser invoked)")

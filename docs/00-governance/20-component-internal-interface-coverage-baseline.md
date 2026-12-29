@@ -22,7 +22,7 @@ A component list or boundary port does not prove the internal collaboration arch
 |---|---:|---:|---:|---|
 | SYS-DOM-001 Source Acquisition | 11 | 6 | 0 | Boundary ports only |
 | SYS-DOM-002 Data Integration & Evidence | 12 | 87 | 54 | Internal-flow model present |
-| SYS-DOM-003 Knowledge & Analytics | 9 | 5 | 0 | Boundary ports only |
+| SYS-DOM-003 Knowledge & Analytics | 9 | 51 | 33 | Internal-flow model present |
 | SYS-DOM-004 Decision & Human Review | 8 | 9 | 0 | Boundary ports only |
 | SYS-DOM-005 Planning & Resilience | 8 | 7 | 0 | Boundary ports only |
 | SYS-DOM-006 Simulation & Digital Twin | 10 | 49 | 11 | Internal-flow model present |
@@ -35,16 +35,17 @@ A component list or boundary port does not prove the internal collaboration arch
 | SYS-PLT-006 Platform Runtime Operations | 10 | 62 | 10 | Internal-flow model present |
 | SYS-EDG-001 Central Edge Fleet | 10 | 13 | 0 | Boundary ports only |
 | SYS-EDG-002 Edge Site Execution | 12 | 17 | 0 | Boundary ports only |
-| **Total** | **143** | **300** | **75** | **3 systems have explicit internal connections** |
+| **Total** | **143** | **346** | **108** | **4 systems have explicit internal connections** |
 
 The counts are source counts for component part usages, typed port declarations and explicit `connect` statements. They do not measure semantic correctness, completeness of allocations, protocol compatibility, operational deployment, or owner acceptance.
 
 ## 3. Architecture implications
 
-Twelve of the fifteen logical system models currently have no explicit internal `connect` statements. They have component decomposition and system-level interfaces, but the source-level evidence needed to claim that all component collaborations, data/event directions, failure paths and recovery interactions are architecturally closed is still missing.
+Eleven of the fifteen logical system models currently have no explicit internal `connect` statements. They have component decomposition and system-level interfaces, but the source-level evidence needed to claim that all component collaborations, data/event directions, failure paths and recovery interactions are architecturally closed is still missing.
 
-The three systems with internal connection models are:
+The four systems with internal connection models are:
 - **SYS-DOM-002:** 54 explicit internal connections.
+- **SYS-DOM-003:** 33 explicit internal connections.
 - **SYS-DOM-006:** 11 explicit internal connections.
 - **SYS-PLT-006:** 10 explicit internal connections.
 

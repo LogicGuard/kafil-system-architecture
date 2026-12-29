@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "PENDING_CI_GLOBAL_MODEL_VALIDATION",
@@ -184,7 +184,8 @@
       "dependsOn": [
         "KAFIL_Functional_Architecture",
         "KAFIL_System_Decomposition",
-        "KAFIL_Source_Acquisition_Architecture"
+        "KAFIL_Source_Acquisition_Architecture",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed internal structure drafts for four L1 modules classified ALLOWED_WITH_GUARDS (M1-E, M1-F, M1-G and M1-I). Eight restricted L1 source modules remain not designed. No technology selected."
     },
@@ -206,7 +207,8 @@
       "dependsOn": [
         "KAFIL_Functional_Architecture",
         "KAFIL_System_Decomposition",
-        "KAFIL_Source_Acquisition_Architecture"
+        "KAFIL_Source_Acquisition_Architecture",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed internal logical structures for seven L2 modules classified ALLOWED_WITH_GUARDS. Three restricted source modules remain source-only; FUS-02 service ownership remains under restricted redesign."
     },
@@ -384,7 +386,8 @@
       "path": "sysml/03-modules/01_L3_Knowledge_Module_Architecture.sysml",
       "dependsOn": [
         "KAFIL_Module_Design_Core",
-        "KAFIL_Knowledge_Analytical_Architecture"
+        "KAFIL_Knowledge_Analytical_Architecture",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "LL3 module/component decomposition; structural model only."
     },
@@ -393,7 +396,8 @@
       "path": "sysml/03-modules/02_L4_Decision_Module_Architecture.sysml",
       "dependsOn": [
         "KAFIL_Module_Design_Core",
-        "KAFIL_Decision_Human_Review_Architecture"
+        "KAFIL_Decision_Human_Review_Architecture",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "LL4 module/component decomposition; structural model only."
     },
@@ -402,7 +406,8 @@
       "path": "sysml/03-modules/03_L5_Planning_Module_Architecture.sysml",
       "dependsOn": [
         "KAFIL_Module_Design_Core",
-        "KAFIL_Planning_Resilience_Architecture"
+        "KAFIL_Planning_Resilience_Architecture",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "LL5 module/component decomposition; structural model only."
     },
@@ -411,7 +416,8 @@
       "path": "sysml/03-modules/04_L6_Simulation_Module_Architecture.sysml",
       "dependsOn": [
         "KAFIL_Module_Design_Core",
-        "KAFIL_Simulation_Digital_Twin_Architecture"
+        "KAFIL_Simulation_Digital_Twin_Architecture",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "LL6 module/component decomposition; structural model only."
     },
@@ -420,7 +426,8 @@
       "path": "sysml/03-modules/05_L7_Workflow_Governance_Module_Architecture.sysml",
       "dependsOn": [
         "KAFIL_Module_Design_Core",
-        "KAFIL_Workflow_Coordination_Architecture"
+        "KAFIL_Workflow_Coordination_Architecture",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "LL7 module/component decomposition; structural model only."
     },
@@ -474,7 +481,8 @@
     "2026-12-29: nine logical-system structure packages added for SYS-DOM-003..007, SYS-PLT-005..006 and SYS-EDG-001..002. They remain proposed and parser pass evidence is recorded; semantic validation remains pending.",
     "2026-12-29: five L3-L7 module architecture packages and common module design core registered. They cover 37 previously added gate-eligible module drafts; SysML parser pass is recorded; semantic validation remains pending.",
     "2026-12-29: pinned independent MontiCore SysML v2 parser and Mermaid CLI CI toolchains; parser/render results remain pending until workflow artifacts are produced.",
-    "2026-12-29: KAFIL_Knowledge_Analytical_Contracts and a nine-component typed SYS-DOM-003 logical composition were added. Parser status reset pending; no owner or semantic acceptance is implied."
+    "2026-12-29: KAFIL_Knowledge_Analytical_Contracts and a nine-component typed SYS-DOM-003 logical composition were added. Parser status reset pending; no owner or semantic acceptance is implied.",
+    "2026-12-29: 48 gate-eligible module architecture definitions now have typed data-product ports and explicit component hand-offs; 21 restricted/excluded modules remain without operational internal designs. Static connector consistency is not parser or semantic validation."
   ],
   "toolchainCandidate": {
     "officialSysMLv2Release": "Systems-Modeling/SysML-v2-Release@2026-10",
