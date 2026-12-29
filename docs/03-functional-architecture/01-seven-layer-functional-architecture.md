@@ -58,7 +58,11 @@ F0 spans the full platform horizontally. It provides shared transport, integrati
 - L6: reproducible models, calibration evidence, sensitivity, uncertainty and validation datasets.
 - L7: bounded workflow state machine, human approval, audit, hold/stop, alert ownership and after-action feedback.
 
-## 7. Traceability
+## 7. Module internal architecture completion
+
+The 48 gate-eligible module drafts now have explicit typed component hand-offs. See [Seven-layer module internal flow design](02-seven-layer-module-internal-flow-design.md) and the [machine-readable module internal component-flow register](../../module-catalog/module-internal-component-flow-register.csv). Restricted/excluded modules remain under their formal redesign disposition. Static connector checks do not constitute SysML parser validation or owner acceptance.
+
+## 8. Traceability
 
 The module membership and source-to-canonical identifier map are maintained in:
 - `module-catalog/69-module-source-catalog.json`

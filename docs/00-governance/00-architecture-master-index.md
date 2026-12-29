@@ -54,6 +54,9 @@
 
 ## 4. Module architecture and traceability
 
+- [Seven-layer module internal flow design](../03-functional-architecture/02-seven-layer-module-internal-flow-design.md)
+- [Module internal component-flow register](../../module-catalog/module-internal-component-flow-register.csv)
+
 - [All module internal design drafts](../../module-catalog/internal-designs/README.md)
 - [Restricted module disposition register](../../module-catalog/restricted-module-disposition.csv)
 - [Module → system → service trace](../../traceability/module-design-service-system-trace.csv)

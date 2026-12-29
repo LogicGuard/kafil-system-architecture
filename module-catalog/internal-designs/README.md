@@ -16,6 +16,10 @@ This index covers all 69 canonical source modules. PROPOSED_INTERNAL_DESIGN_DRAF
 
 Totals: 69 source modules; 48 design-eligible modules with proposed internal design drafts; 20 RESTRICTED_REDESIGN; 1 EXCLUDE_OPERATIONAL_IMPLEMENTATION. The 21 restricted/excluded modules are intentionally not given operational component/interface designs.
 
+## Internal component-flow baseline
+
+All 48 gate-eligible module architecture definitions now declare typed data-product input/output ports and explicit internal connectors. See [the machine-readable component-flow register](../module-internal-component-flow-register.csv) and [the seven-layer internal-flow design](../../docs/03-functional-architecture/02-seven-layer-module-internal-flow-design.md). These remain proposed logical connections, not parser-validated or owner-accepted designs. The 21 restricted/excluded modules remain without operational component/interface designs.
+
 ## Design draft documents
 
 | Layer | Source ID | Canonical module | Preserved source name | Gate | Design document | Status |

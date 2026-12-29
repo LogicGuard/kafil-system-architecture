@@ -273,6 +273,27 @@ def main() -> int:
               "Restricted L2 modules M2-A, M2-D and M2-F must remain without operational internal designs")
         check(all((ROOT / x.get("internal_design_spec_path", "")).is_file() for x in draft_rows),
               "A module design register path does not resolve to an existing design sheet")
+        module_flow_rows = read_csv("module-catalog/module-internal-component-flow-register.csv")
+        check(len(module_flow_rows) == 196, f"Expected 196 module internal-flow records; found {len(module_flow_rows)}")
+        flow_module_ids = {x.get("canonical_module_id") for x in module_flow_rows}
+        check(flow_module_ids == {x.get("canonical_module_id") for x in draft_rows},
+              "Internal-flow register must cover all and only the 48 design-eligible modules")
+        flow_ids = [x.get("flow_id") for x in module_flow_rows]
+        check(len(flow_ids) == len(set(flow_ids)), "Module internal-flow IDs must be unique")
+        flow_sources = {"L1":"sysml/02-structure/04_L1_Guarded_Module_Designs.sysml","L2":"sysml/02-structure/05_L2_Guarded_Module_Designs.sysml","L3":"sysml/03-modules/01_L3_Knowledge_Module_Architecture.sysml","L4":"sysml/03-modules/02_L4_Decision_Module_Architecture.sysml","L5":"sysml/03-modules/03_L5_Planning_Module_Architecture.sysml","L6":"sysml/03-modules/04_L6_Simulation_Module_Architecture.sysml","L7":"sysml/03-modules/05_L7_Workflow_Governance_Module_Architecture.sysml"}
+        module_source_text = {layer: read_text(path) for layer, path in flow_sources.items()}
+        for flow in module_flow_rows:
+            source = module_source_text.get(flow.get("layer"), "")
+            connector = f"connect {flow.get('producer_component_usage')}.moduleOutput to {flow.get('consumer_component_usage')}.moduleInput;"
+            check(connector in source, f"Module flow {flow.get('flow_id')} does not resolve to a SysML connector")
+            check(f"part def {flow.get('producer_component_type')} :" in source and f"part def {flow.get('consumer_component_type')} :" in source,
+                  f"Module flow {flow.get('flow_id')} has an unresolved component type")
+        for row in draft_rows:
+            design_text = read_text(row.get("internal_design_spec_path", ""))
+            check("## 14. Internal component interaction and interface design" in design_text,
+                  f"Missing internal interaction design section for {row.get('canonical_module_id')}")
+        blocked_ids = {x.get("canonical_module_id") for x in not_designed_rows}
+        check(not (blocked_ids & flow_module_ids), "Restricted/excluded module entered operational internal-flow register")
         check(all(x.get("technology_status") == "NOT_SELECTED" for x in module_design_register),
               "Module technology selections must remain NOT_SELECTED until ADR approval")
         check(all(x.get("verification_status") in {"NOT_DEFINED", "NOT_RUN"} for x in module_design_register),
