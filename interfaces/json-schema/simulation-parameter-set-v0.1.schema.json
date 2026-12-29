@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:simulation-parameter-set:0.1.0",
+  "title": "KAFIL Simulation Parameter Set v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "parameterSetId",
+    "version",
+    "scenarioId",
+    "values",
+    "provenanceComplete"
+  ],
+  "properties": {
+    "parameterSetId": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "scenarioId": {
+      "type": "string"
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parameterId",
+          "valueType",
+          "unit",
+          "value",
+          "provenanceRef",
+          "reviewStatus"
+        ],
+        "properties": {
+          "parameterId": {
+            "type": "string"
+          },
+          "valueType": {
+            "enum": [
+              "SCALAR",
+              "INTEGER",
+              "RATIO",
+              "DURATION",
+              "RATE",
+              "CATEGORICAL"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": [
+              "number",
+              "integer",
+              "string",
+              "boolean"
+            ]
+          },
+          "lowerBound": {
+            "type": "number"
+          },
+          "upperBound": {
+            "type": "number"
+          },
+          "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "distribution": {
+                "enum": [
+                  "UNIFORM",
+                  "NORMAL",
+                  "LOGNORMAL",
+                  "EMPIRICAL",
+                  "CATEGORICAL",
+                  "SCENARIO_RANGE"
+                ]
+              },
+              "parameterRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidenceRef": {
+                "type": "string"
+              }
+            }
+          },
+          "provenanceRef": {
+            "type": "string"
+          },
+          "reviewStatus": {
+            "enum": [
+              "PROPOSED",
+              "REVIEWED",
+              "ACCEPTED",
+              "REJECTED"
+            ]
+          }
+        }
+      }
+    },
+    "provenanceComplete": {
+      "type": "boolean"
+    },
+    "reviewerRef": {
+      "type": "string"
+    },
+    "reviewedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
