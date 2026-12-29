@@ -24,7 +24,7 @@ The work is managed by dependency and acceptance gates, not by an artificial fix
 | System-level interfaces | 15 logical records + 15 ICD drafts | Draft content exists for all 15; schema/protocol/provider-owner approval and contract verification remain open |
 | Candidate services | 38 service families | Candidate status, ownership and deployment approval remain unaccepted |
 | Service dependency graph | 49 source edges + 49 typed recommendations | All 49 recommendations are pending owner/security review; 3 OPS-05 paths held; synchronous graph remains unproven |
-| Produced event names | 31 | 8 mapped; 23 not yet represented in AsyncAPI; producer gaps remain explicit |
+| Service-produced event names | 30 | 8 mapped; 22 unmapped; 35 gap dispositions are documented but all remain unapproved |
 | Data contracts | 58 JSON Schemas; 22 AsyncAPI channels; 49 platform OpenAPI paths; 10 KNW-01 OpenAPI paths | Semantic ownership, producer/consumer, compatibility and event coverage need reconciliation |
 | SysML v2 | Manifest v0.6.1; 51/51 packages parsed, 0 failures | Pinned parser proof recorded; semantic engineering and System Owner acceptance remain open |
 | Architecture CI | Static validation defects are being reconciled against the current 12/14 Decision Support baseline; latest current-head workflow result is pending | KNW-01's 28-test pass remains tied to its exact historical commit; current-head rerun and all system/analytical V&V remain open |
@@ -93,7 +93,7 @@ For the 20 `RESTRICTED_REDESIGN` modules, create boundary-only records with no o
 - Review the 15 draft Interface Control Specifications in system-catalog/system-interface-control-drafts.md, then elaborate each source interface record with approved schema, protocol, owner, security review, error contract and test evidence.
 - Review all 49 proposed relationship typings in validation/service-dependency-recommendations.json. Each edge must be accepted/rejected/revised by its domain owner and security/privacy reviewer; then update the source relationship register and attach an approved API/event/data-product/workflow/policy contract. The five held/unclassified items must remain held until resolved. No synchronous runtime graph is claimed until the owners approve those edges.
 - Prove the synchronous dependency subgraph is acyclic; model asynchronous dependencies separately; preserve restricted paths as held.
-- Reconcile 31 produced event names with producer, consumers, schema, AsyncAPI channel, authorization, retention, partition/order, replay and idempotency. An event with no approved producer stays explicitly unassigned/held.
+- Reconcile the 30 service-produced event names (8 mapped / 22 unmapped) and the separate five profile producer gaps plus two system-level producer candidates. Review validation/event-contract-recommendations.json; keep all schema/channel activation blocked until event-vs-command semantics, authoritative producer, consumers, purpose/classification, retention, ordering, replay and contract tests are approved.
 
 **Exit:** 49/49 service relationships typed and owner-reviewed; 15/15 system interfaces detailed; every event mapped to a contract or formally held; no implicit producer or consumer authority.
 
