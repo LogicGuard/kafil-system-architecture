@@ -21,7 +21,7 @@ The work is managed by dependency and acceptance gates, not by an artificial fix
 | Source modules | 69 canonical modules across L1–L7 | Every module needs an explicit design or controlled boundary/exclusion disposition |
 | Module internal design | 48 proposed drafts across all gate-eligible modules | All 48 drafts require source/interface reconciliation, engineering review and owner disposition; 20 restricted boundaries and one operational exclusion remain non-operational |
 | Logical systems | 15 proposed system candidates | All 15 now have component/interface register drafts (139 components; 157 logical interfaces); ownership review and interface-control elaboration remain open |
-| System-level interfaces | 15 logical records | All 15 need interface-control design; transport is not selected |
+| System-level interfaces | 15 logical records + 15 ICD drafts | Draft content exists for all 15; schema/protocol/provider-owner approval and contract verification remain open |
 | Candidate services | 38 service families | Candidate status, ownership and deployment approval remain unaccepted |
 | Service dependency graph | 49 edges; 8 reciprocal pairs | All 49 edges are unclassified/review-required; synchronous graph must be proven acyclic |
 | Produced event names | 31 | 8 mapped; 23 not yet represented in AsyncAPI; producer gaps remain explicit |
@@ -87,6 +87,9 @@ For the 20 `RESTRICTED_REDESIGN` modules, create boundary-only records with no o
 **Exit:** 69/69 modules have one approved-by-review disposition; restricted/excluded modules cannot appear in service composition or deployment manifests.
 
 ### WP-30 — Close system/service/interface integration
+
+**Current draft increment:** system-catalog/system-interface-control-drafts.md now contains 15 interface control drafts. It preserves protocol/schema TBDs, identity/purpose controls, producer/consumer authority, failure/recovery and verification criteria. The source interface register is intentionally unchanged at LOGICAL_ONLY_NOT_DESIGNED; no owner approval or transport selection is implied.
+
 - Elaborate all 15 system-interface records into interface-control specifications.
 - Classify all 49 service relationship edges into the approved relation types: synchronous runtime, asynchronous event, data-product read, workflow participation or governance control. Every decision needs a named owner and contract reference.
 - Prove the synchronous dependency subgraph is acyclic; model asynchronous dependencies separately; preserve restricted paths as held.
