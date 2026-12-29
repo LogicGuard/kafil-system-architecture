@@ -262,8 +262,8 @@ def main() -> int:
               f"Expected 15 logical system-interface records; found {len(system_interface_register)}")
         check(len({x.get("interface_id") for x in system_interface_register}) == 15,
               "System interface register IDs are not unique")
-        check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in system_interface_register),
-              "System interface register must not imply physical/interface design completion")
+        check(all(x.get("status") == "PROPOSED_ICD_DRAFT" for x in system_interface_register),
+              "System interface records must remain proposed ICD drafts, not approved or implemented interfaces")
         check(all(x.get("protocol_or_transport") == "NOT_SELECTED" for x in system_interface_register),
               "System interface transport must remain NOT_SELECTED")
         for system_id, components, interfaces, expected_components, expected_interfaces in [
@@ -1115,8 +1115,8 @@ def main() -> int:
         check("ENGINEERING_DRAFT_PENDING_SYSTEM_OWNER_AND_INTERFACE_OWNER_REVIEW" in icd_draft and
               "NOT_SELECTED" in icd_draft and "ICD-VERIFIED" in icd_draft,
               "Interface-control drafts must preserve pending review, unselected technology and lifecycle gates")
-        check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in source_interfaces),
-              "Draft ICD content must not silently promote source interface approvals")
+        check(all(x.get("status") == "PROPOSED_ICD_DRAFT" for x in source_interfaces),
+              "Draft ICD content must remain proposed and must not imply interface approval or implementation")
         print("PASS system ICD coverage: 15/15 interface drafts; 0 approved; transport and schemas remain unselected/TBD")
     # Typed service relationship and L2 event contract integrity.
     if service_relationships:
