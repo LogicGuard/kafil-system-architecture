@@ -41,10 +41,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - This definition remains PROPOSED; module-internal designs, technology choices and service deployment boundaries remain open.
 - A proposed 3-partition decomposition has been recorded: Domain Capability, Platform Foundation and Federated Edge.
 - 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units. SYS-PLT-001/002/003 have proposed system definitions with 6/10/10 components and 12/12/12 logical interfaces. SYS-DOM-003 now has a proposed 12-component / 12-interface L3 definition; all remain unaccepted and technology-unselected.
-- All 69 source modules have a provisional primary system traceability link. Four guarded L1, seven guarded L2 and three guarded L3 modules (M3-A, M3-B and M3-J) have proposed internal-design drafts; 55 modules remain NOT_DESIGNED.
-- The internal-design register now indexes 14 guarded module drafts. M3-J detailed source I/O was not recovered; its detailed contracts are engineering-derived and review-required. Restricted M3-D/E/F/G remain source-trace only.
+- All 69 source modules have a provisional primary system traceability link. **48 gate-eligible modules across L1–L7 now have proposed internal-design drafts**; 20 restricted modules have boundary-only dispositions and M7-D has an explicit operational exclusion. Those 21 remain NOT_DESIGNED for operational implementation.
+- Module design sheets preserve source provenance; missing source I/O stays UNKNOWN/NOT_RECOVERED, source algorithms/targets remain unverified claims, technology remains NOT_SELECTED and every design dimension is review-required. The L3 additions comprise M3-C/M3-I plus authorized defensive-only M3-H; restricted M3-D/E/F/G remain source-trace only.
 - SYS-DOM-003 has 12 logical components and 12 logical interface classes; KNW-01 has a proposed service realization, 16 derived requirements and 28 NOT_RUN verification cases.
-- The system-level logical interface register contains 15 interface records; all remain LOGICAL_ONLY_NOT_DESIGNED.
+- All 15 systems now have component and interface registers: 134 proposed logical components and 152 logical interface records. System-level interface control design and approval remain open; technology is NOT_SELECTED and verification NOT_VERIFIED.
 
 ### Application, domain and data architecture
 - 38 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
@@ -81,7 +81,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 39 SysML packages registered in `sysml/model-manifest.json`; all 39 parsed and resolved successfully with the pinned official SysML v2 pilot parser on 2026-12-29. Status is PARSER_PASSED_NOT_ENGINEERING_ACCEPTED; the result is not formal conformance or design acceptance.
+- 48 SysML packages registered in manifest v0.6.0, including logical system architectures for L3 additional modules, L4–L7, SYS-PLT-005/006 and SYS-EDG-001/002. The prior 39/39 parser result applies only to manifest v0.5.10; v0.6.0 is NOT_PARSER_VALIDATED pending a fresh pinned-kernel run. Parser success is not engineering acceptance.
 - 43 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **SysML v2 parser validation:** manifest v0.5.10 passed 39/39 packages, 0 failures on current branch head `206872020980ac1b5b1444e806784e166c165651` (run `52408939564`; parser report commit `86d0ae074bc90f75728216d5838c4396d2c44fb2`; artifact `18098350122`, SHA-256 `4550cf1f817b667c4202524142e6664d53f2df494e7aa7e75e57753e9f9d5792`). This is pilot parse/load evidence, not semantic engineering acceptance, requirement verification or stakeholder validation.
@@ -226,9 +226,9 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 ## Current engineering increment — 2026-12-29
 
 - **Knowledge subsystem:** SYS-DOM-003 with 12 proposed logical components and 12 logical interfaces; KNW-01 guarded service design and executable vertical-slice prototype.
-- **L3 design coverage:** 14 guarded module drafts across L1/L2/L3; M3-A, M3-B and M3-J are the three L3 drafts. Restricted and defensive-only module gates remain intact.
+- **Module architecture coverage:** 48 proposed module internal-design drafts across L1–L7 plus 21 restricted/excluded boundary dispositions. These are drafts, not owner-approved designs or implementation authorization.
 - **KNW analytical governance:** 16 engineering-derived requirements and 28 verification cases, all proposed / NOT_RUN; six versioned method profiles remain PROPOSED_NOT_APPROVED.
-- **Data and models:** 58 JSON Schemas; 22 platform AsyncAPI channels; 10 logical KNW-01 OpenAPI paths; 39 SysML v2 packages in the current branch manifest.
+- **Data and models:** 58 JSON Schemas; 22 platform AsyncAPI channels; 10 logical KNW-01 OpenAPI paths; 48 SysML v2 packages in manifest v0.6.0 (parser pending).
 - **Traceability:** the pre-existing requirement digital thread contains 85 rows (17 system + 52 general derived + 16 Edge). The 16 KNW-01 requirements are separately tracked and do not silently alter that thread.
 - **Architecture issues:** 64 open issues, including OPEN-060–OPEN-064.
 - **Execution status:** KNW-01 supports immutable evidence binding, analyst-authored hypotheses, independent exact-version human review and immutable AnalysisPackage publication intent. Authorization and external governance adapters default to DENY; local header identity is explicit development-only. Six method profiles are version checked; no analytical worker executes. The provider-neutral outbox relay supports leases, bounded retries and dead-letter handling with at-least-once delivery semantics; no concrete broker publisher is connected.
