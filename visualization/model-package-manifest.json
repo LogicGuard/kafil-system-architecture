@@ -11,7 +11,213 @@
     "softwareStyle": "MICROSERVICES",
     "functionalLayers": 7,
     "horizontalFabric": "F0_NOT_L8",
-    "commit": "db5f86a156312c9b30619abeca62576236f6bf2e"
+    "sourceSnapshots": [
+      {
+        "path": "system-catalog/system-decomposition.json",
+        "blobSha": "224c896e522997963591f90499eb2bbd975fed11"
+      },
+      {
+        "path": "system-catalog/system-design-realization-matrix.csv",
+        "blobSha": "65fdec1e7aca56faa3ccaf2a0b79c114a9a5c931"
+      },
+      {
+        "path": "module-catalog/69-module-source-catalog.json",
+        "blobSha": "53ef2710bbdd1e36b84c3d27a93d6949bde49661"
+      },
+      {
+        "path": "traceability/module-to-system-allocation.csv",
+        "blobSha": "bca49462ee64a43ecb9b859931facf327584a683"
+      },
+      {
+        "path": "module-catalog/module-internal-design-register.csv",
+        "blobSha": "b744a33ba68bafdd8eb89c19a5f679e1d38d6157"
+      },
+      {
+        "path": "module-catalog/module-design-realization-matrix.csv",
+        "blobSha": "c1caf69601752496df8b057716486705d822c4dc"
+      },
+      {
+        "path": "module-catalog/candidate-service-operating-profiles.json",
+        "blobSha": "3934a9cd52c9fda57cca4af693f72e29b949ba42"
+      },
+      {
+        "path": "module-catalog/service-relationship-register.json",
+        "blobSha": "1b0d2c949bfcc5b34a516a3deefa93c02aebfb08"
+      },
+      {
+        "path": "validation/service-dependency-recommendations.json",
+        "blobSha": "2efc765d5495b6bdd96f1d8b2f958dcd4ebd0351"
+      },
+      {
+        "path": "traceability/requirement-system-allocation-review.csv",
+        "blobSha": "87a5171295aae952094cb3ef1d72b2f580bfa33d"
+      },
+      {
+        "path": "validation/event-contract-recommendations.json",
+        "blobSha": "3d24dac2aeefe41210bdafdf2f43c180973c2e4c"
+      },
+      {
+        "path": "simulation-modeling/model-family-catalog.json",
+        "blobSha": "6068ef03ec7d28b1e3528cfac21adf7584f66579"
+      },
+      {
+        "path": "simulation-modeling/scenario-portfolio.csv",
+        "blobSha": "b66bd342571969c840bf3f4a874ba99ef29fb505"
+      },
+      {
+        "path": "simulation-modeling/parameter-dimension-register.csv",
+        "blobSha": "7e2359416c666e48a85b0499192f0c5c2fa762ec"
+      },
+      {
+        "path": "simulation-modeling/metric-catalog.csv",
+        "blobSha": "313d43269c50e27bba58e215ea80bb9f69b4cd16"
+      },
+      {
+        "path": "simulation-modeling/experiment-campaign-register.csv",
+        "blobSha": "0f1811e9cc291f886f1d960c1dd2007d967891c0"
+      },
+      {
+        "path": "simulation-modeling/validation-gate-matrix.csv",
+        "blobSha": "569c4048e1710135113a5af71650d2544e0fd9fe"
+      },
+      {
+        "path": "simulation-modeling/simulation-dependency-model.json",
+        "blobSha": "44a975ce81810e8282645967a11ccf49a60427c0"
+      },
+      {
+        "path": "simulation-modeling/scenario-template-catalog.json",
+        "blobSha": "b3dfd7608af8ecc75547dd8a825360945dce427c"
+      },
+      {
+        "path": "simulation-modeling/parameter-set-template-catalog.json",
+        "blobSha": "b7f86feca6ef868e5a3620ca84536cc7181db845"
+      },
+      {
+        "path": "simulation-modeling/experiment-design-template-catalog.json",
+        "blobSha": "f2352647f9075f2999af3b210d22fa64bf5946d7"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-001-component-register.csv",
+        "blobSha": "fa591b3ad3df6ca6e788e92dd04cbfd21178f58c"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-001-interface-register.csv",
+        "blobSha": "d34aa1d1637e8a2c7cc0f9f25ad75eb90c82a9b3"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-002-component-register.csv",
+        "blobSha": "42f51ad8cf8160e12900f46d5107f863f45c9e13"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-002-interface-register.csv",
+        "blobSha": "28273b14a9358d3849dec8c6612e7f912f3a4df2"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-003-component-register.csv",
+        "blobSha": "4b156a5d5356b71f37efebc02a798238ae2a940d"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-003-interface-register.csv",
+        "blobSha": "d2047d07eada73050de85fe18a5e5f7534c90a62"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-004-component-register.csv",
+        "blobSha": "be8f921b907edc7ea173eccd3b54c6c8cadf3745"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-004-interface-register.csv",
+        "blobSha": "0887a40c5661afec390f072681928318571ca0af"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-005-component-register.csv",
+        "blobSha": "7eac8c3cc7273ef60c38532a0691ad2903ba4d4a"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-005-interface-register.csv",
+        "blobSha": "34bcab9e02db8d5c8cd65a46dc113580b742ff8e"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-006-component-register.csv",
+        "blobSha": "f4e9af637b4364b1adb2675f52ec6a439a30a087"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-006-interface-register.csv",
+        "blobSha": "5d913f42496a7515a7c8c9276b0a673ac1558d44"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-007-component-register.csv",
+        "blobSha": "3de4f2892863a42f674631cab608e85c977d121c"
+      },
+      {
+        "path": "system-catalog/SYS-DOM-007-interface-register.csv",
+        "blobSha": "e25b001b7fa49c0e6469d7a65f332a7a732f0a92"
+      },
+      {
+        "path": "system-catalog/F0-component-register.csv",
+        "blobSha": "5adbf1f1d5d37e7ba0db83e92b74e3a6052baffd"
+      },
+      {
+        "path": "system-catalog/F0-interface-register.csv",
+        "blobSha": "0c416d117c4e98f1715d9814f2d231897456de47"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-002-component-register.csv",
+        "blobSha": "908632a7fcefa5a9611927a5dee8e878ed390eb6"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-002-interface-register.csv",
+        "blobSha": "3701848cca8de032d173852adafd1090bffd52b4"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-003-component-register.csv",
+        "blobSha": "4b9c2dbf7d56850bd6782dceede00fd9461d7b0b"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-003-interface-register.csv",
+        "blobSha": "c70569a62f50976f260aef5aa4b023d5a4adaf07"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-004-component-register.csv",
+        "blobSha": "205eee13a6504166bfb16b959ee98db1a3f71f16"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-004-interface-register.csv",
+        "blobSha": "d9a3fe3660f50e6ab213239b782dc4f9c7e4c354"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-005-component-register.csv",
+        "blobSha": "f64cc254912a0acbabf8fae6486445246232a833"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-005-interface-register.csv",
+        "blobSha": "e949ab4db98904db322c3f8a55e6254b8fe4ae80"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-006-component-register.csv",
+        "blobSha": "57794c3e1a4f7164dea43abf36aec01c7582128f"
+      },
+      {
+        "path": "system-catalog/SYS-PLT-006-interface-register.csv",
+        "blobSha": "6059a581cd9d9ced0c51e733cf7b638d01b149c0"
+      },
+      {
+        "path": "system-catalog/SYS-EDG-001-component-register.csv",
+        "blobSha": "5b50ef5080185ea0006a4b6535e65a40b15cf506"
+      },
+      {
+        "path": "system-catalog/SYS-EDG-001-interface-register.csv",
+        "blobSha": "307711a758dcb44c8b64302e19868624a0de4bd5"
+      },
+      {
+        "path": "system-catalog/SYS-EDG-002-component-register.csv",
+        "blobSha": "e0ead617e49d035508b2d64b9de1ecc27c623a5d"
+      },
+      {
+        "path": "system-catalog/SYS-EDG-002-interface-register.csv",
+        "blobSha": "bdee023e1e238daaf36d7c69c9afdb1d4ffc405e"
+      }
+    ],
+    "sourceSnapshotPolicy": "Exact Git blob SHAs per source file; no synthetic global commit is asserted because derived exports were generated from several sequential source snapshots."
   },
   "datasets": [
     {
@@ -168,5 +374,5 @@
     ]
   },
   "sourceOfTruthRule": "JSON exports are derived view datasets; source registers and SysML remain authoritative.",
-  "baselineNotes": "The baseline commit field identifies the source snapshot from which the three derived JSON datasets were generated. Refresh it and regenerate the exports when source registers change."
+  "baselineNotes": "Derived JSON exports are pinned to exact source-file blob SHAs in baseline.sourceSnapshots. Refresh affected datasets and their source blob references when source files change."
 }
