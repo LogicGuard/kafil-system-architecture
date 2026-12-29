@@ -1,34 +1,45 @@
 {
   "catalogId": "KAFIL-DDD-AGGREGATE-CATALOG-0001",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "PROPOSED",
   "contextCandidates": [
     {
       "contextId": "BC-COL",
       "aggregateRoots": [
+        "InfrastructureResilienceIndicatorSet",
+        "IngestionJob",
+        "RegulatoryChangeRecord",
+        "SalesChannelObservationSet",
         "SourceRecord",
-        "IngestionJob"
+        "TechnologyMarketObservationSet"
       ],
-      "ownerStatus": "PROPOSED"
+      "ownerStatus": "PROPOSED",
+      "aggregateDecisionStatus": "ROOT_CANDIDATES_RECONCILED_OWNER_APPROVAL_PENDING"
     },
     {
       "contextId": "BC-FUS",
       "aggregateRoots": [
         "EntityRecord",
-        "EvidencePackage"
+        "EvidencePackage",
+        "PaymentRailResilienceAssessment"
       ],
       "dataProducts": [
         "EntityStateSnapshot"
       ],
-      "ownerStatus": "PROPOSED"
+      "ownerStatus": "PROPOSED",
+      "aggregateDecisionStatus": "ROOT_CANDIDATES_RECONCILED_OWNER_APPROVAL_PENDING"
     },
     {
       "contextId": "BC-KNW",
       "aggregateRoots": [
         "AnalysisCase",
-        "CausalModel"
+        "CausalModel",
+        "DefensiveAssessmentCase",
+        "ForecastRun",
+        "TheoryExtractionCase"
       ],
-      "ownerStatus": "PROPOSED"
+      "ownerStatus": "PROPOSED",
+      "aggregateDecisionStatus": "ROOT_CANDIDATES_RECONCILED_OWNER_APPROVAL_PENDING"
     },
     {
       "contextId": "BC-DEC",
@@ -36,15 +47,17 @@
         "DecisionCase",
         "DecisionRecord"
       ],
-      "ownerStatus": "PROPOSED"
+      "ownerStatus": "PROPOSED",
+      "aggregateDecisionStatus": "ROOT_CANDIDATES_RECONCILED_OWNER_APPROVAL_PENDING"
     },
     {
       "contextId": "BC-PLN",
       "aggregateRoots": [
-        "ScenarioSet",
-        "PlanAlternative"
+        "PlanAlternative",
+        "ScenarioSet"
       ],
-      "ownerStatus": "PROPOSED"
+      "ownerStatus": "PROPOSED",
+      "aggregateDecisionStatus": "ROOT_CANDIDATES_RECONCILED_OWNER_APPROVAL_PENDING"
     },
     {
       "contextId": "BC-SIM",
@@ -52,16 +65,18 @@
         "ModelVersion",
         "SimulationRun"
       ],
-      "ownerStatus": "PROPOSED"
+      "ownerStatus": "PROPOSED",
+      "aggregateDecisionStatus": "ROOT_CANDIDATES_RECONCILED_OWNER_APPROVAL_PENDING"
     },
     {
       "contextId": "BC-OPS",
       "aggregateRoots": [
-        "WorkflowInstance",
         "Alert",
-        "Incident"
+        "Incident",
+        "WorkflowInstance"
       ],
-      "ownerStatus": "PROPOSED"
+      "ownerStatus": "PROPOSED",
+      "aggregateDecisionStatus": "ROOT_CANDIDATES_RECONCILED_OWNER_APPROVAL_PENDING"
     }
   ],
   "crossCuttingGovernance": {
@@ -79,5 +94,9 @@
     "ESV owner Fusion remains pending ADR-003.",
     "Natural-person entity records are excluded from baseline operational scope.",
     "Consequential decisions require human approval and audit."
+  ],
+  "updatedAt": "2026-12-29",
+  "notes": [
+    "2026-12-29: rootless candidates classified into eight restricted source-trace-only, six no-local-write services and eight new proposed aggregate roots. All ownership remains proposed/unapproved."
   ]
 }
