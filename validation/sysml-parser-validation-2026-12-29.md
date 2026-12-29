@@ -1,8 +1,8 @@
 # SysML v2 Parser Validation Record — 2026-12-29
 
-**Current status:** `PARSER_PASSED_NOT_ENGINEERING_ACCEPTED`
+**Current status:** `NOT_PARSER_VALIDATED` (manifest v0.6.2; 51 packages; parser run pending after requirement-ID reconciliation). The 51/51 result below remains historical for v0.6.1.
 
-## Current manifest validation — v0.6.1
+## Historical validation — manifest v0.6.1
 
 - Manifest version: `0.6.1`
 - Registered packages: **51**
@@ -33,7 +33,7 @@ An earlier validation loaded 39 packages successfully. That historical result is
 
 The current result proves that the 51 registered SysML package files load and resolve under the pinned pilot implementation for the recorded source/dependency set. It does **not** establish formal OMG certification, semantic correctness of every system interaction, architecture acceptance, satisfaction of stakeholder requirements, execution of verification cases, physical deployment, security accreditation, production readiness or operational acceptance.
 
-The model remains **parser-passed, not engineering-accepted**. System Owner and domain owners must still review system boundaries, package semantics, component ownership, ports/connections, interface allocations, requirement derivations, behavior, deployment assumptions, safety/privacy controls and verification evidence.
+The model currently remains **parser validation pending, not engineering-accepted**. The archived 51/51 result does not validate manifest v0.6.2. System Owner and domain owners must still review system boundaries, package semantics, component ownership, ports/connections, interface allocations, requirement derivations, behavior, deployment assumptions, safety/privacy controls and verification evidence.
 
 ## Next acceptance gates
 
