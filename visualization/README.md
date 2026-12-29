@@ -9,7 +9,7 @@
 
 ## 1. What is included
 
-The package separates the architecture into three canonical, joinable datasets:
+The package separates the architecture into five canonical, joinable datasets:
 
 | Dataset | File | Entities |
 |---|---|---|
@@ -18,8 +18,10 @@ The package separates the architecture into three canonical, joinable datasets:
 | DS-03 | `03-cross-domain-trace-model.json` | 69 source modules, 38 candidate services, 8 F0 candidates, 49 relation recommendations, 113 requirements and 35 event recommendations |
 | DS-04 | `04-system-behavior-model.json` | 15 system state machines and 219 proposed transitions |
 | DS-05 | `../simulation-modeling/model-structure-catalog.json` | 6 symbolic model-family structures with stocks/flows/classes/network/DAG/queue primitives |
+| DS-04 | `04-system-behavior-model.json` | 15 system state machines and 219 proposed transitions |
+| DS-05 | `../simulation-modeling/model-structure-catalog.json` | 6 symbolic model-family structures with stocks/flows/classes/network/DAG/queue primitives |
 
-The 57 curated Mermaid views live under `docs/diagrams/`. The repository's 133-entry source diagram atlas remains a distinct source reference; it is not a set of validated diagrams or an alternative canonical model.
+The 57 curated Mermaid views live under `docs/diagrams/`. Import/export behavior is governed by `visualization/adapter-contract.json` and `visualization/adapter-contract.md`. The repository's 133-entry source diagram atlas remains a distinct source reference; it is not a set of validated diagrams or an alternative canonical model.
 
 ## 2. Import order
 
@@ -88,14 +90,14 @@ Recommended first simulation-tool activity is **structural modeling and scenario
 
 ## 6. Data maturity and refresh
 
-The three JSON datasets are derived from the repository source registers and SysML. The source registers remain authoritative. When a source register changes:
+The five JSON datasets are derived from the repository source registers and SysML. The source registers remain authoritative. When a source register changes:
 1. regenerate the affected JSON export;
 2. re-run ID, count and reference-integrity validation;
 3. update the source blob references in the package manifest;
 4. review all impacted views;
 5. record whether the change is source-aligned, proposed or owner-accepted.
 
-A model export is a view dataset, not a replacement for SysML, requirement registers, interface contracts or decision records.
+A model export is a view dataset, not a replacement for SysML, requirement registers, interface contracts or decision records. The phase-2 readiness assessment is `docs/12-simulation-modeling/03-phase-2-visualization-and-simulation-readiness.md`; it permits visual/conceptual modeling only and keeps numeric simulation blocked.
 
 ## 7. Current limitations
 
