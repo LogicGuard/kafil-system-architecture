@@ -179,3 +179,8 @@ The architecture is not declared complete until the backlog is closed or every r
 ### Technology architecture and selection control
 
 A candidate target technology profile is now recorded in `docs/08-deployment-infrastructure/09-target-technology-stack-and-capability-allocation.md`, with a 24-row machine-readable candidate register at `system-catalog/technology-selection-candidate-register.csv`. This defines the on-prem control, data, AI/ML, trust, operations and Edge capability map plus PoC gates. All 24 records remain `CANDIDATE_NOT_SELECTED`; no technology, production endpoint or runtime is approved by this increment. The first implementation PoCs must qualify cluster/network, identity/policy/key custody and PostgreSQL/event/outbox before domain services are expanded.
+
+
+### Core domain/platform system internal design increment
+
+`docs/04-logical-architecture/15-core-system-internal-design-expansion.md` adds proposed internal responsibility groups, data-flow sequences, state models, invariants and verification focus for SYS-DOM-001, SYS-DOM-003, SYS-PLT-001/F0, SYS-PLT-002, SYS-PLT-003 and SYS-PLT-004. It does not rename or reallocate source component IDs; component-by-component owner reconciliation remains open.
