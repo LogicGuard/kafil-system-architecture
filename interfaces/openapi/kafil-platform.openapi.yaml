@@ -18,14 +18,23 @@ security:
   - bearerAuth: []
 tags:
   - name: Collection
+    description: Authorized source registration and ingestion job metadata. Source rights and purpose are checked before acquisition.
   - name: Fusion
+    description: Evidence validation, provenance and governed fusion products. Restricted entity-resolution capabilities remain blocked.
   - name: Knowledge
+    description: Evidence-grounded aggregate analytics, hypotheses, forecasts and model explanations.
   - name: DecisionGovernance
+    description: Human-governed decision cases, review dispositions and immutable decision records.
   - name: Planning
+    description: Aggregate resilience scenarios, planning alternatives and review packages.
   - name: Simulation
+    description: Sandboxed simulation requests, run state and validated result references; no real-world actuation.
   - name: Operations
+    description: Governed workflow, coordination, incident and after-action review records.
   - name: IdentityTrust
+    description: Identity, workload trust and authorization decision interfaces.
   - name: Governance
+    description: Purpose, classification, retention and signed policy lifecycle references.
 paths:
   /v1/source-records:
     post:
@@ -1384,3 +1393,4 @@ components:
       description: Version, state or idempotency conflict.
     ValidationFailure:
       description: Schema, business invariant or policy validation failed.
+
