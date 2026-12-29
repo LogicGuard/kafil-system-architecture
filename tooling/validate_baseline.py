@@ -7,6 +7,7 @@ It does NOT parse SysML v2 and must never be treated as SysML parser evidence.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -110,6 +111,9 @@ def main() -> int:
     visualization_cross_domain_model = read_json("visualization/03-cross-domain-trace-model.json")
     visualization_behavior_model = read_json("visualization/04-system-behavior-model.json")
     visualization_readme_text = read_text("visualization/README.md")
+    visualization_adapter_contract = read_json("visualization/adapter-contract.json")
+    visualization_adapter_contract_text = read_text("visualization/adapter-contract.md")
+    phase2_readiness_text = read_text("docs/12-simulation-modeling/03-phase-2-visualization-and-simulation-readiness.md")
     diagram_index_text = read_text("docs/diagrams/README.md")
     simulation_model_families = read_json("simulation-modeling/model-family-catalog.json")
     simulation_model_structure_catalog = read_json("simulation-modeling/model-structure-catalog.json")
@@ -331,6 +335,14 @@ def main() -> int:
         check(len(snapshots) >= 45 and len(set(snapshot_paths)) == len(snapshot_paths) and
               all(len(x.get("blobSha", "")) == 40 and (ROOT / x.get("path", "")).is_file() for x in snapshots),
               "Visualization package source snapshots must uniquely pin existing source files by Git blob SHA")
+        for snapshot in snapshots:
+            source_path = ROOT / snapshot.get("path", "")
+            if source_path.is_file():
+                source_bytes = source_path.read_bytes()
+                git_header = f"blob {len(source_bytes)}\\0".encode("utf-8")
+                actual_blob_sha = hashlib.sha1(git_header + source_bytes).hexdigest()
+                check(actual_blob_sha == snapshot.get("blobSha"),
+                      f"Visualization source snapshot is stale: {snapshot.get('path')}")
         dataset_paths = [x.get("path") for x in package_datasets.values()]
         check(all((ROOT / p).is_file() for p in dataset_paths),
               "Visualization package references a missing dataset export")
@@ -341,6 +353,31 @@ def main() -> int:
               visualization_package.get("simulationGuidance", {}).get("noRunsExecuted") is True,
               "Visualization package must remain modeling-only and must not imply executed simulations")
         print("PASS visualization model package: 15 systems; 139 components; 157 interfaces; 69 modules; 38 service candidates; 113 requirements")
+        adapter_datasets = visualization_adapter_contract.get("importDatasets", [])
+        adapter_ids = {x.get("datasetId") for x in adapter_datasets}
+        check(visualization_adapter_contract.get("status") == "PROPOSED_IMPORT_EXPORT_CONTRACT_NOT_IMPLEMENTED" and
+              len(adapter_datasets) == 5 and adapter_ids == {"DS-01", "DS-02", "DS-03", "DS-04", "DS-05"},
+              "Adapter contract must define the five canonical datasets and remain unimplemented")
+        check(visualization_adapter_contract.get("changeExchange", {}).get("toolWritebackToSource") == "PROHIBITED" and
+              visualization_adapter_contract.get("changeExchange", {}).get("exportMode") == "PROPOSED_CHANGESET_ONLY" and
+              visualization_adapter_contract.get("simulationWorkspace", {}).get("executionAllowed") is False,
+              "Adapter must forbid direct source writeback and numerical simulation execution")
+        check("source of truth" in visualization_adapter_contract_text.lower() and
+              "NOT_IDENTIFIED" in visualization_adapter_contract_text and
+              "numeric simulation gate" in visualization_adapter_contract_text.lower(),
+              "Adapter documentation must preserve source authority and numeric simulation gates")
+        check("READY_FOR_VISUALIZATION_AND_CONCEPTUAL_MODELING_NOT_READY_FOR_NUMERIC_SIMULATION" in phase2_readiness_text and
+              "Numerical simulation entry criteria" in phase2_readiness_text and
+              "BLOCKED" in phase2_readiness_text,
+              "Phase-2 readiness assessment must separate visual modeling from numeric simulation readiness")
+        check(visualization_package.get("visualizationGuidance", {}).get("adapterContract") == "visualization/adapter-contract.json" and
+              visualization_package.get("simulationGuidance", {}).get("readinessAssessment") == "docs/12-simulation-modeling/03-phase-2-visualization-and-simulation-readiness.md",
+              "Model package manifest must link the adapter contract and phase-2 readiness assessment")
+        required_adapter_snapshots = {"visualization/adapter-contract.json", "visualization/adapter-contract.md",
+                                      "docs/12-simulation-modeling/03-phase-2-visualization-and-simulation-readiness.md"}
+        check(required_adapter_snapshots.issubset(set(snapshot_paths)),
+              "Adapter and readiness artifacts must be represented in the source snapshot register")
+        print("PASS adapter and phase-2 readiness: five datasets; changeset-only writeback; numeric execution blocked")
 
     # Controlled viewpoints and curated Mermaid diagrams.
     if visualization_view_catalog and diagram_index_text:
