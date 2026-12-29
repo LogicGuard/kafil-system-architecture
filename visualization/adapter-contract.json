@@ -1,0 +1,211 @@
+{
+  "contractId": "KAFIL-VISUALIZATION-ADAPTER-CONTRACT-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED_IMPORT_EXPORT_CONTRACT_NOT_IMPLEMENTED",
+  "intendedUse": "Controlled exchange between the KAFIL architecture repository and an external architecture visualizer / conceptual simulation workspace.",
+  "sourceOfTruth": "Git repository source registers, SysML model and owner-approved decision records remain authoritative. Visualization and simulation tools consume derived models and return proposed changesets only.",
+  "packageManifest": "visualization/model-package-manifest.json",
+  "packageSchema": "visualization/model-package-manifest.schema.json",
+  "importDatasets": [
+    {
+      "datasetId": "DS-01",
+      "path": "visualization/01-system-component-model.json",
+      "rootCollections": [
+        "partitions",
+        "systems",
+        "components"
+      ],
+      "primaryIds": [
+        "partitions[].partitionId",
+        "systems[].id",
+        "components[].id"
+      ],
+      "joinFields": [
+        "components[].systemId"
+      ],
+      "expectedCounts": {
+        "partitions": 3,
+        "systems": 15,
+        "components": 139
+      }
+    },
+    {
+      "datasetId": "DS-02",
+      "path": "visualization/02-system-interface-model.json",
+      "rootCollections": [
+        "interfaces",
+        "relationships"
+      ],
+      "primaryIds": [
+        "interfaces[].interface_id"
+      ],
+      "joinFields": [
+        "interfaces[].system_id"
+      ],
+      "expectedCounts": {
+        "interfaces": 157
+      }
+    },
+    {
+      "datasetId": "DS-03",
+      "path": "visualization/03-cross-domain-trace-model.json",
+      "rootCollections": [
+        "nodes",
+        "edges",
+        "aggregateSystemEdges"
+      ],
+      "primaryIds": [
+        "nodes[].id"
+      ],
+      "discriminator": "nodes[].type",
+      "expectedTypedCounts": {
+        "sourceModule": 69,
+        "candidateService": 38,
+        "f0CapabilityCandidate": 8,
+        "relationshipRecommendation": 49,
+        "requirement": 113,
+        "eventCandidate": 35
+      }
+    },
+    {
+      "datasetId": "DS-04",
+      "path": "visualization/04-system-behavior-model.json",
+      "rootCollections": [
+        "systems",
+        "globalRules"
+      ],
+      "primaryIds": [
+        "systems[].stateMachineId"
+      ],
+      "joinFields": [
+        "systems[].systemId"
+      ],
+      "expectedCounts": {
+        "systems": 15,
+        "stateMachines": 15,
+        "transitions": 219
+      }
+    },
+    {
+      "datasetId": "DS-05",
+      "path": "simulation-modeling/model-structure-catalog.json",
+      "rootCollections": [
+        "families",
+        "globalModelRules"
+      ],
+      "primaryIds": [
+        "families[].modelFamilyId"
+      ],
+      "joinFields": [
+        "families[].modelComponentId"
+      ],
+      "expectedCounts": {
+        "modelFamilies": 6
+      }
+    }
+  ],
+  "importSequence": [
+    "Validate package manifest schema",
+    "Validate Git source snapshot hashes",
+    "Import DS-01",
+    "Import DS-02",
+    "Import DS-03",
+    "Import DS-04",
+    "Import DS-05",
+    "Import viewpoint catalog",
+    "Import scenario/model/parameter/experiment catalogs"
+  ],
+  "identityRules": {
+    "canonicalId": "Use source id fields unchanged. Do not derive IDs from labels, titles, display names, array offsets or paths.",
+    "entityTypes": "Use each dataset's explicit type discriminator or collection as the entity type. Same label does not imply same entity.",
+    "collisions": "Duplicate canonical IDs within the same entity collection are a hard error. A cross-dataset join to an existing entity is a reference, not a duplicate node.",
+    "missingReference": "Unresolved references must remain visible as validation findings. The importer must not synthesize an endpoint from free-text descriptions."
+  },
+  "relationSemantics": {
+    "sourceAlignedContainment": "System/component/interface containment can be drawn from source registers, with proposed maturity visible.",
+    "candidateAllocation": "Candidate module, requirement and service mappings are proposed traceability references, not accepted ownership.",
+    "proposedTypedServiceRelation": "The 49 service relationship recommendations are pending domain-owner and security/privacy decisions; they are not runtime calls.",
+    "candidateEvent": "The 35 event contract recommendations are pending owner review; no additional channels are activated.",
+    "heldRestricted": "Restricted, held, HELD and NOT_AUTHORIZED records must never render as active operational links.",
+    "unknown": "UNCLASSIFIED and REVIEW_REQUIRED edges must not be inferred as synchronous API calls."
+  },
+  "visualPresentation": {
+    "defaultStartView": "DGM-037",
+    "drilldownSequence": [
+      "partition",
+      "system",
+      "component",
+      "interface",
+      "module",
+      "candidateService",
+      "requirement",
+      "eventCandidate"
+    ],
+    "maturityFilters": [
+      "PROPOSED",
+      "DRAFT",
+      "PENDING_OWNER_REVIEW",
+      "PENDING_SECURITY_REVIEW",
+      "HELD",
+      "RESTRICTED",
+      "NOT_AUTHORIZED",
+      "NOT_RUN"
+    ],
+    "acceptedEdgeRule": "A relationship can be styled accepted only when an explicit owner decision, approved contract reference and accepted status are present in the source repository.",
+    "proposedEdgeRule": "Dashed line plus maturity label; separate from confirmed ownership/containment.",
+    "heldEdgeRule": "Hidden in normal operational views; show only in a separate governance/traceability layer with reason.",
+    "horizontalFabric": "F0 is horizontal and is not functional layer L8.",
+    "implementationBoundary": "A logical system, module, component, service candidate and deployable workload are different entity types."
+  },
+  "simulationWorkspace": {
+    "modelStructureCatalog": "simulation-modeling/model-structure-catalog.json",
+    "modelFamilyCatalog": "simulation-modeling/model-family-catalog.json",
+    "scenarioTemplates": "simulation-modeling/scenario-template-catalog.json",
+    "parameterSets": "simulation-modeling/parameter-set-template-catalog.json",
+    "experimentDesigns": "simulation-modeling/experiment-design-template-catalog.json",
+    "metrics": "simulation-modeling/metric-catalog.csv",
+    "validationGates": "simulation-modeling/validation-gate-matrix.csv",
+    "executionAllowed": false,
+    "executionGate": "No numeric run until structure, units, equations, data snapshots, parameter provenance/ranges, calibration, validation thresholds, policy and human approval are accepted.",
+    "allowedScope": "Aggregate civilian/economic, public-service, business continuity and owned/authorized infrastructure/service resilience.",
+    "prohibitedObjectives": [
+      "person-level targeting or profiling",
+      "coercive optimization",
+      "sanctions evasion",
+      "disruption sequencing",
+      "offensive cyber activity",
+      "external actuation"
+    ]
+  },
+  "changeExchange": {
+    "toolWritebackToSource": "PROHIBITED",
+    "exportMode": "PROPOSED_CHANGESET_ONLY",
+    "requiredFields": [
+      "sourceEntityId",
+      "sourceDataset",
+      "sourceBlobSha",
+      "proposedFieldOrRelation",
+      "oldValue",
+      "proposedValue",
+      "rationale",
+      "impactAnalysis",
+      "reviewer",
+      "disposition"
+    ],
+    "requiredDisposition": [
+      "PENDING_REVIEW",
+      "ACCEPTED",
+      "REJECTED",
+      "DEFERRED"
+    ],
+    "applyRule": "Only an accepted changeset approved by the System Architect and affected owner may be applied to source registers or SysML. Rebuild derived datasets after applying source changes."
+  },
+  "failurePolicy": {
+    "schemaInvalid": "Reject dataset and stop import.",
+    "sourceHashMismatch": "Reject affected dataset; request regeneration.",
+    "duplicateCanonicalId": "Reject affected dataset.",
+    "missingJoin": "Create unresolved-link finding; never infer an endpoint.",
+    "unknownMaturity": "Style as unknown/proposed; never promote to accepted.",
+    "unsupportedEntityType": "Preserve as raw record and report unsupported type; do not silently discard."
+  }
+}
