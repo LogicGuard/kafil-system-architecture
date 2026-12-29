@@ -23,9 +23,9 @@ The phase must preserve source gates, human authority boundaries, data rights, t
 | Functional architecture | 7 functional layers, 69 source module records | 48 gate-eligible design drafts; 20 restricted + 1 excluded remain gated |
 | Application/service decomposition | 38 service candidates | Proposed DDD/operating profiles; owner appointments pending |
 | DDD model | 7 bounded-context candidates; 24 aggregate-root candidates; 14 explicit no-local-root dispositions | Domain approval and aggregate invariants pending |
-| SysML v2 model | 46 packages registered (after SYS-DOM-002 internal architecture and shared interface contracts) | MontiCore validation is being remediated; semantic conformance remains separate |
+| SysML v2 model | 47 packages registered in the current manifest | Current-HEAD parser validation is pending; semantic conformance and owner acceptance remain separate |
 | API/event contracts | OpenAPI 3.1.0 and AsyncAPI 3.0.0 | Redocly lint successful; one license-metadata warning remains, provider/consumer tests pending |
-| JSON Schemas | 46 Draft 2020-12 files | Strict compilation job not yet connected to CI |
+| JSON Schemas | 57 Draft 2020-12 files, including the KASW baseline snapshot contract | CI compilation job passes on the workbench integration branch; contract semantics and consumer/provider tests remain open |
 | Visual source views | 72 Mermaid diagrams | 72/72 previously rendered; visual and model-trace review pending |
 | Legacy architecture issues | 59 OPEN records reassessed | None closed by inference; owner/source/evidence decisions remain |
 | Acceptance records | 60 system/context/service sign-off records | NOT_APPOINTED / NOT_REVIEWED |
@@ -36,7 +36,7 @@ The phase must preserve source gates, human authority boundaries, data rights, t
 
 1. Complete parser validation over the full SysML source tree, with all packages compiled into a single global model context.
 2. Resolve cross-package imports and verify unique IDs, names, type references, part definitions, interface typing and requirement allocation.
-3. Compile all 56 JSON Schemas against Draft 2020-12 and resolve every reference.
+3. Compile all 57 JSON Schemas against Draft 2020-12 and resolve every reference.
 4. Keep syntax/parser status, semantic validation status, owner acceptance and architecture baseline status as separate values.
 5. Produce a machine-readable trace matrix: stakeholder/source requirements → systems → modules → components/interfaces → contracts → verification cases.
 
@@ -115,8 +115,8 @@ A gate is ready only when evidence exists. Document counts or green CI alone do 
 | Gate | Mandatory condition | Current disposition |
 |---|---|---|
 | G-01 Architecture scope | System boundary, deployment posture, system hierarchy and exclusions accepted by System Owner | BLOCKED — owner acceptance pending |
-| G-02 SysML integrity | 44 packages parse in one global context; all imports and type references resolve; semantic checks reported separately | BLOCKED — parser remediation in progress |
-| G-03 Contract integrity | OpenAPI and AsyncAPI lint; all 56 JSON Schemas compile; interface/provider/consumer semantics reviewed | PARTIAL — lint passed; schema compilation and contract tests pending |
+| G-02 SysML integrity | 47 registered packages parse in one global context; all imports and type references resolve; semantic checks reported separately | BLOCKED — current-HEAD parser result pending |
+| G-03 Contract integrity | OpenAPI and AsyncAPI lint; all 57 JSON Schemas compile; interface/provider/consumer semantics reviewed | PARTIAL — lint and schema compilation passed in integration CI; provider/consumer contract tests pending |
 | G-04 View inventory | All 72 source views classified and mapped to model elements | BLOCKED — rendering passed previously; source-to-model mapping/review pending |
 | G-05 Behavioral coverage | All critical workflows and Edge lifecycle states mapped to transitions, guards, failures and verification cases | PARTIAL — state-machine drafts exist; model validation pending |
 | G-06 Simulation readiness | Model families, experiment questions, assumptions, calibration data and validation plans approved | BLOCKED — experiment charters and model validation not complete |
