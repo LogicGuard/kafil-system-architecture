@@ -68,7 +68,10 @@ For all 15 systems, ensure component authority, authoritative data, inputs/outpu
 
 **Exit:** 15/15 component and interface register pairs exist; all logical components have unique IDs and one proposed authoritative owner; all interfaces have producer/consumer, payload semantics, schema reference or explicit gap, authorization/purpose, failure behavior and V&V method; all technology remains NOT_SELECTED unless an ADR explicitly approves it.
 
-### WP-20A — Design the 48 gate-eligible modules
+### WP-20A
+
+**Module design control increment:** `module-catalog/module-design-realization-matrix.csv` links all 48 gate-eligible modules to their internal design sheets. `docs/04-logical-architecture/14-module-internal-design-standard.md` defines required content and maturity gates. CI verifies 69 source records, 48 design paths and file existence; all 48 remain pending technical review and owner acceptance.
+ — Design the 48 gate-eligible modules
 **Immediate execution priority.**
 
 All 48 gate-eligible module design sheets now exist: the original 14 drafts plus 34 newly created L3–L7 drafts. The backlog records the latter as DRAFT_EXISTS; file presence does not constitute design review or acceptance. The gate-eligible set is:
