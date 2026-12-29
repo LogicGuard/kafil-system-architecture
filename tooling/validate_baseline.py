@@ -365,7 +365,7 @@ def main() -> int:
         ]
         check(all((ROOT / "docs/diagrams" / p).is_file() for p in required_new_views),
               "System, interface, traceability, behavior and simulation diagrams DGM-037..042 / DGM-050..056 must exist")
-        check("F0 is horizontal" in diagram_index_text and "F0 is not L8" in visualization_readme_text,
+        check("F0 is horizontal" in diagram_index_text and "F0 is horizontal" in visualization_readme_text and "not L8" in visualization_readme_text,
               "Viewpoint and import guidance must preserve F0 as horizontal, not L8")
         print("PASS architecture views: 57 Mermaid diagrams; 31 indexed viewpoints; 133 source atlas entries preserved")
 
