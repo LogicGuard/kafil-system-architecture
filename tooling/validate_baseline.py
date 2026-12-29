@@ -99,6 +99,7 @@ def main() -> int:
     system_design_realization = read_csv("system-catalog/system-design-realization-matrix.csv")
     module_internal_design_register = read_csv("module-catalog/module-internal-design-register.csv")
     module_design_realization = read_csv("module-catalog/module-design-realization-matrix.csv")
+    technology_selection_candidate_register = read_csv("system-catalog/technology-selection-candidate-register.csv")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
     sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
@@ -186,6 +187,19 @@ def main() -> int:
                   for row in module_design_realization),
               "Module design realization matrix must not imply owner acceptance, implementation or verification")
         print("PASS module design realization: 48/48 eligible design paths; 69 source modules preserved; all 48 remain pending review")
+
+    # Proposed on-prem technology candidate register remains unselected.
+    if technology_selection_candidate_register:
+        tech_ids = [row.get("decision_id") for row in technology_selection_candidate_register]
+        check(len(technology_selection_candidate_register) == 24 and
+              len(set(tech_ids)) == 24,
+              "Technology selection candidate register must contain 24 unique capability decisions")
+        check(all(row.get("decision_status") == "CANDIDATE_NOT_SELECTED" and
+                  row.get("reference_candidate") and row.get("alternatives") and
+                  row.get("selection_criteria") and row.get("proof_of_concept_gate")
+                  for row in technology_selection_candidate_register),
+              "Technology candidates must retain alternatives, selection criteria, PoC gates and NOT_SELECTED status")
+        print("PASS technology selection register: 24/24 candidates; 0 selected or production-authorized by this register")
 
     # Canonical module catalogue.
     if module_catalog:
