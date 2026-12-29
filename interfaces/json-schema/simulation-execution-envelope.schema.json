@@ -135,7 +135,12 @@
         ],
         "properties": {
           "approvedEgressTargets": {
-            "minItems": 1
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
           },
           "egressApprovalReference": {
             "type": "string",
@@ -155,6 +160,7 @@
       "then": {
         "properties": {
           "approvedEgressTargets": {
+            "type": "array",
             "maxItems": 0
           }
         }

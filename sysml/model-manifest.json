@@ -335,36 +335,40 @@
       "path": "sysml/02-structure/15_Integration_API_Mediation_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Core"
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
       ],
-      "purpose": "Proposed internal logical structure of SYS-PLT-005; semantic architecture review pending."
+      "purpose": "Proposed internal logical structure of SYS-PLT-005; semantic architecture review pending. Typed system-boundary contracts are modeled; protocol and deployment remain unselected."
     },
     {
       "package": "KAFIL_Platform_Runtime_Operations_Architecture",
       "path": "sysml/02-structure/16_Platform_Runtime_Operations_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Core"
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
       ],
-      "purpose": "Proposed internal logical structure of SYS-PLT-006; semantic architecture review pending."
+      "purpose": "Proposed internal logical structure of SYS-PLT-006; semantic architecture review pending. Typed system-boundary contracts are modeled; protocol and deployment remain unselected."
     },
     {
       "package": "KAFIL_Central_Edge_Fleet_Architecture",
       "path": "sysml/09-edge/04_Central_Edge_Fleet_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Core"
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
       ],
-      "purpose": "Proposed internal logical structure of SYS-EDG-001; semantic architecture review pending."
+      "purpose": "Proposed internal logical structure of SYS-EDG-001; semantic architecture review pending. Typed system-boundary contracts are modeled; protocol and deployment remain unselected."
     },
     {
       "package": "KAFIL_Edge_Site_Execution_Architecture",
       "path": "sysml/09-edge/05_Edge_Site_Execution_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Core"
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
       ],
-      "purpose": "Proposed internal logical structure of SYS-EDG-002; semantic architecture review pending."
+      "purpose": "Proposed internal logical structure of SYS-EDG-002; semantic architecture review pending. Typed system-boundary contracts are modeled; protocol and deployment remain unselected."
     },
     {
       "package": "KAFIL_Module_Design_Core",

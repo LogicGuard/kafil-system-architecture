@@ -1,4 +1,5 @@
 package KAFIL_Integration_API_Mediation_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Core::*;
 
@@ -18,6 +19,17 @@ package KAFIL_Integration_API_Mediation_Architecture {
     part def INT_C09 :> KAFIL_Integration_Component; // Version and Compatibility Router
 
     part def KAFIL_SYS_PLT_005_Internal_Architecture :> KAFIL_SYS_PLT_005 {
+        // Typed system-boundary ports; no protocol, physical route or deployment selected.
+        port registrationApi : KAFIL_SynchronousApiPort;
+        port connectorExecutionIn : KAFIL_DataProductInputPort;
+        port contractVersionIn : KAFIL_DataProductInputPort;
+        port sourceAuthorizationIn : KAFIL_SourceAuthorizationEvidenceConsumerPort;
+        port identityApiRequired : ~KAFIL_SynchronousApiPort;
+        port policyApiRequired : ~KAFIL_SynchronousApiPort;
+        port approvedTransferOut : KAFIL_DataProductOutputPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         part int_c01 : INT_C01;
         part int_c02 : INT_C02;
         part int_c03 : INT_C03;

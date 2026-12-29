@@ -1,4 +1,5 @@
 package KAFIL_Central_Edge_Fleet_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Core::*;
 
@@ -19,6 +20,20 @@ package KAFIL_Central_Edge_Fleet_Architecture {
     part def FLE_C10 :> KAFIL_Fleet_Component; // Fleet Lifecycle Audit and Evidence
 
     part def KAFIL_SYS_EDG_001_Internal_Architecture :> KAFIL_SYS_EDG_001 {
+        // Typed system-boundary ports; no protocol, physical route or deployment selected.
+        port siteEnrollmentApi : KAFIL_SynchronousApiPort;
+        port attestationEvidenceIn : KAFIL_EvidenceInputPort;
+        port siteQualificationIn : KAFIL_DataProductInputPort;
+        port policyScopeIn : KAFIL_DataProductInputPort;
+        port workloadReleaseIn : KAFIL_DataProductInputPort;
+        port modelReleaseIn : KAFIL_ModelReleaseConsumerPort;
+        port syncBatchIn : KAFIL_DataProductInputPort;
+        port fleetHealthOut : KAFIL_OperationalTelemetryPublisherPort;
+        port nodeControlOut : KAFIL_DataProductOutputPort;
+        port authorizationApiRequired : ~KAFIL_SynchronousApiPort;
+        port eventIn : KAFIL_EventSubscriberPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
         part fle_c01 : FLE_C01;
         part fle_c02 : FLE_C02;
         part fle_c03 : FLE_C03;

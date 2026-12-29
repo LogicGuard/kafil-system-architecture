@@ -1,4 +1,5 @@
 package KAFIL_Edge_Site_Execution_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Core::*;
 
@@ -21,6 +22,24 @@ package KAFIL_Edge_Site_Execution_Architecture {
     part def SITE_C12 :> KAFIL_Edge_Site_Component; // Update Recovery and Safe-Degraded Controller
 
     part def KAFIL_SYS_EDG_002_Internal_Architecture :> KAFIL_SYS_EDG_002 {
+        // Typed system-boundary ports; no protocol, physical route or deployment selected.
+        port bootAttestationIn : KAFIL_EvidenceInputPort;
+        port signedHostBaselineIn : KAFIL_DataProductInputPort;
+        port approvedLocalSourceIn : KAFIL_DataProductInputPort;
+        port sourceAuthorizationIn : KAFIL_SourceAuthorizationEvidenceConsumerPort;
+        port policyObligationsIn : KAFIL_DataProductInputPort;
+        port modelReleaseIn : KAFIL_ModelReleaseConsumerPort;
+        port signedSiteControlIn : KAFIL_DataProductInputPort;
+        port syncReceiptIn : KAFIL_DataProductInputPort;
+        port syncBatchOut : KAFIL_DataProductOutputPort;
+        port minimizedLocalProductOut : KAFIL_DataProductOutputPort;
+        port inferenceResultOut : KAFIL_DataProductOutputPort;
+        port nodeStatusOut : KAFIL_OperationalTelemetryPublisherPort;
+        port safeStateReceiptOut : KAFIL_EvidenceOutputPort;
+        port identityApiRequired : ~KAFIL_SynchronousApiPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         part site_c01 : SITE_C01;
         part site_c02 : SITE_C02;
         part site_c03 : SITE_C03;

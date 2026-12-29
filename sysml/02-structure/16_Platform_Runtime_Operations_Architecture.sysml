@@ -1,4 +1,5 @@
 package KAFIL_Platform_Runtime_Operations_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Core::*;
 
@@ -19,6 +20,22 @@ package KAFIL_Platform_Runtime_Operations_Architecture {
     part def RUN_C10 :> KAFIL_Runtime_Component; // SLO Reliability and Service Catalogue
 
     part def KAFIL_SYS_PLT_006_Internal_Architecture :> KAFIL_SYS_PLT_006 {
+        // Typed system-boundary ports; no protocol, physical route or deployment selected.
+        port workloadDeploymentIn : KAFIL_DataProductInputPort;
+        port secretBindingApiRequired : ~KAFIL_SynchronousApiPort;
+        port verifiedArtifactIn : KAFIL_EvidenceInputPort;
+        port runtimeTelemetryIn : KAFIL_OperationalTelemetryCollectorPort;
+        port auditFactIn : KAFIL_AuditSubscriberPort;
+        port backupRestoreApi : KAFIL_SynchronousApiPort;
+        port capacityMeasurementIn : KAFIL_DataProductInputPort;
+        port incidentChangeIn : KAFIL_DataProductInputPort;
+        port buildAttestationIn : KAFIL_EvidenceInputPort;
+        port serviceTelemetryWindowIn : KAFIL_DataProductInputPort;
+        port sloReviewOut : KAFIL_DataProductOutputPort;
+        port runtimePolicyApiRequired : ~KAFIL_SynchronousApiPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         part run_c01 : RUN_C01;
         part run_c02 : RUN_C02;
         part run_c03 : RUN_C03;
