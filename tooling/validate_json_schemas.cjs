@@ -56,7 +56,7 @@ function main() {
     allErrors: true,
     strict: true,
     validateSchema: true,
-    allowUnionTypes: true, // JSON Schema 2020-12 permits valid type unions; Ajv strict validation remains enabled.
+    allowUnionTypes: true, // JSON Schema 2020-12 permits valid type unions; strict mode remains enabled.
     messages: true,
   });
   addFormats(ajv);
