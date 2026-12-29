@@ -542,6 +542,7 @@
     "previousWorkflowRunId": "52414054843",
     "currentManifestVersion": "0.6.2",
     "currentManifestPackageCount": 51,
-    "note": "The previous 51/51 parser pass validated the pre-reconciliation source set. Two duplicate Governance requirement identifiers have been separated into GOV-013/014 and their SysML verification allocation updated. A new parser run is required."
+    "note": "The previous 51/51 parser pass validated the pre-reconciliation source set. Two duplicate Governance requirement identifiers have been separated into GOV-013/014 and their SysML verification allocation updated. A new parser run is required.",
+    "currentSysMLSourceFileCount": 51
   }
 }
