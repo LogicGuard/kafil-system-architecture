@@ -1,6 +1,6 @@
 {
   "catalogueId": "KAFIL-SYSTEM-DECOMPOSITION-0001",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "status": "PROPOSED_LOGICAL_SYSTEM_DECOMPOSITION",
   "date": "2026-12-27",
   "systemOfInterest": "KAFIL Platform",
@@ -262,8 +262,8 @@
       "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-004-decision-support.md",
       "componentRegister": "system-catalog/SYS-DOM-004-component-register.csv",
       "interfaceRegister": "system-catalog/SYS-DOM-004-interface-register.csv",
-      "logicalComponentCount": 7,
-      "logicalInterfaceCount": 9,
+      "logicalComponentCount": 12,
+      "logicalInterfaceCount": 14,
       "implementationStatus": "PROPOSED_LOGICAL_ONLY",
       "technologyStatus": "NOT_SELECTED",
       "verificationStatus": "NOT_VERIFIED"
