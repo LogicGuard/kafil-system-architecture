@@ -3,9 +3,9 @@
 
 The pinned CLI accepts one input file per invocation (-i <file>); it does not
 support the former directory-wide --log_parser_results invocation. This
-validator therefore parses each registered source independently and records
-per-file output and parser reports. A clean parse is not full OMG semantic
-conformance or proof of all cross-package/context conditions.
+validator parses each registered source independently and records per-file
+output and parser reports. A clean parse is not full OMG semantic conformance
+or proof of all cross-package/context conditions.
 """
 from __future__ import annotations
 
@@ -34,8 +34,7 @@ def main() -> int:
     report = args.report_dir.resolve()
     report.mkdir(parents=True, exist_ok=True)
 
-    manifest_path = SYSML_ROOT / "model-manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest = json.loads((SYSML_ROOT / "model-manifest.json").read_text(encoding="utf-8"))
     packages = manifest.get("packages", [])
     errors: list[str] = []
 
@@ -62,7 +61,7 @@ def main() -> int:
         sources.append((relative, source))
         source_text = source.read_text(encoding="utf-8")
         declarations = re.findall(
-            r"^\\s*package\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\{",
+            r"^\s*package\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{",
             source_text,
             flags=re.MULTILINE,
         )
@@ -73,14 +72,14 @@ def main() -> int:
                 errors.append(f"{name}: unresolved manifest dependency {dependency!r}")
 
     actual_files = {
-        path.relative_to(ROOT).as_posix()
-        for path in SYSML_ROOT.rglob("*.sysml")
-        if path.is_file()
+        p.relative_to(ROOT).as_posix()
+        for p in SYSML_ROOT.rglob("*.sysml")
+        if p.is_file()
     }
-    for path in sorted(actual_files - declared_files):
-        errors.append(f"Unregistered SysML source: {path}")
-    for path in sorted(declared_files - actual_files):
-        errors.append(f"Manifest path absent from SysML source tree: {path}")
+    for missing in sorted(actual_files - declared_files):
+        errors.append(f"Unregistered SysML source: {missing}")
+    for missing in sorted(declared_files - actual_files):
+        errors.append(f"Manifest path absent from SysML source tree: {missing}")
     if not jar.is_file():
         errors.append(f"Parser JAR not found: {jar}")
     if not library.is_dir():
@@ -89,8 +88,8 @@ def main() -> int:
         errors.append("Manifest contains no SysML packages")
 
     if errors:
-        (report / "preflight-errors.txt").write_text("\\n".join(errors) + "\\n", encoding="utf-8")
-        print("\\n".join(errors), file=sys.stderr)
+        (report / "preflight-errors.txt").write_text("\n".join(errors) + "\n", encoding="utf-8")
+        print("\n".join(errors), file=sys.stderr)
         return 2
 
     results: list[dict[str, object]] = []
@@ -120,7 +119,7 @@ def main() -> int:
         except subprocess.TimeoutExpired as exc:
             raw = exc.stdout or ""
             output = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw
-            output += "\\nPARSER_TIMEOUT\\n"
+            output += "\nPARSER_TIMEOUT\n"
             return_code = 124
 
         (report / (safe_name + ".log")).write_text(output, encoding="utf-8")
@@ -148,7 +147,7 @@ def main() -> int:
         "results": results,
         "errors": errors,
     }
-    (report / "summary.json").write_text(json.dumps(summary, indent=2) + "\\n", encoding="utf-8")
+    (report / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
     if errors:
         print("FAIL registered SysML source validation")
