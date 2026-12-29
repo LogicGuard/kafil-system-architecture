@@ -140,7 +140,7 @@ Maintain separate evidence layers:
 - Stakeholder validation
 - Operational readiness
 
-**Exit:** all 113 known requirements have complete bidirectional traceability; each has a fit criterion, verification method, owner, allocated design element and test/evidence state. No NOT_RUN test is silently marked PASS. The separate KNW-01 28-case analytical/system verification matrix is executed only against approved representative fixtures and methods.
+**Exit:** the 113-row consolidated allocation matrix is source-consistent and unique; every requirement has a planned verification reference; system owners have adjudicated all 17 cross-system baseline allocations, 16 general-derived gaps, 37 component-derived candidates, 15 explicit system allocations and 28 explicit system/service allocations. Verification execution is a separate gate; no NOT_RUN test is silently marked PASS.
 
 ### WP-90 — Architecture Review Board and next-phase release
 Run a cross-layer architecture review with System Owner, domain owners, security/privacy/legal, AI/ML governance, Edge owner, data/interface owners and V&V lead. Record accepted/rejected/conditional decisions and residual risks.
