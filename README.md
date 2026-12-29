@@ -208,6 +208,7 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 
 - [Typed source relationship register](module-catalog/service-relationship-register.json): preserves the original 49 unclassified/review-required edges; [proposed typing register](validation/service-dependency-recommendations.json) records 49 recommendations with zero owner acceptances.
 - [Event contract recommendations](validation/event-contract-recommendations.json): all 35 producer/consumer/command-semantic gaps are recorded; no channel/schema is approved or activated.
+- [Event contract coverage and ownership](docs/04-logical-architecture/12-event-contract-coverage-and-ownership.md): fact-vs-command semantics, 35 dispositions, held restricted paths and event acceptance gates.
 - [15 system interface control drafts](system-catalog/system-interface-control-drafts.md): draft ICDs for all system interfaces; schema/protocol/owner acceptance remains open.
 - [Service relationship JSON Schema](interfaces/json-schema/service-relationship.schema.json): controlled vocabulary for synchronous runtime, asynchronous event, data-product read, workflow participation and governance-control relationships.
 
