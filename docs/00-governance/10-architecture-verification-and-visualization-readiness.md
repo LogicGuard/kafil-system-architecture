@@ -22,8 +22,8 @@ This register separates authored design coverage from architecture acceptance, m
 | Aggregate ownership | 24 proposed roots; 14 explicit no-local-root dispositions (8 restricted + 6 read/projection/stateless/subordinate) | All 38 service candidates have a DDD write-model disposition | Accepted write owner, invariants, transaction scope and owner decision remain pending |
 | SLO / operations | 38 rows unmeasured/unapproved | SLI/SLO placeholder register exists | Workload profile, measurement, target owner, RTO/RPO and runbooks |
 | SysML v2 | 44 packages registered | Textual package manifest exists | Parser, import, type, semantic and trace validation |
-| OpenAPI / AsyncAPI | OpenAPI 3.1.0 + AsyncAPI 3.0.0 contracts | Logical interface files exist | Redocly lint and producer/consumer tests |
-| Mermaid source views | 72 source files | Diagram source inventory is present | Rendering, visual review and model-conformance | Diagram source inventory is present | Rendering, visual review and model-conformance | Diagram source inventory can be audited | Rendering, visual review and model-conformance |
+| OpenAPI / AsyncAPI | OpenAPI 3.1.0 + AsyncAPI 3.0.0; Redocly lint passed on 2026-12-29 | Latest CI run 52436141247 reports both lint jobs successful after schema fixes | Resolve legal-license metadata owner decision; provider/consumer, security and activation tests remain pending |
+| Mermaid source views | 72 source files; 72/72 render PASS on run 52435433335 | Mermaid CLI 12.2.0 SVG render atlas retained | Visual review and model-to-view conformance remain pending | Diagram source inventory can be audited | Rendering, visual review and model-conformance |
 | Derived architecture requirements | 38 requirements | Candidate architecture constraints and tests are enumerated | System Owner approval and link to stakeholder/source requirements |
 | V&V execution | NOT_RUN | Verification is planned | Approved criteria, datasets, workloads, test runs and evidence |
 
@@ -37,7 +37,7 @@ This register separates authored design coverage from architecture acceptance, m
 6. Generate a coverage report linking requirements → systems → modules/components/interfaces → verification cases.
 7. Only then mark parser/semantic validation PASS. A manual text review is not parser validation.
 
-Current parser and semantic status remain NOT_PARSER_VALIDATED / NOT_SEMANTICALLY_VALIDATED. 44 SysML packages are registered. The package dependency inventory is in `sysml/package-dependency-and-validation-register.csv`.
+Current parser and semantic status remain NOT_PARSER_VALIDATED / NOT_SEMANTICALLY_VALIDATED pending CI run `52436141247`. 44 SysML packages are registered. The package dependency inventory is in `sysml/package-dependency-and-validation-register.csv`.
 
 ## 4. Diagram render and conformance protocol
 
@@ -49,7 +49,7 @@ Current parser and semantic status remain NOT_PARSER_VALIDATED / NOT_SEMANTICALL
 6. Review readability, directionality, trust boundaries, state guards, exception branches and traceability.
 7. Mark individual diagrams RENDERED only when artifact and review evidence exist.
 
-The row-level diagram inventory is in `docs/diagrams/diagram-coverage-register.csv`. The current repository contains 72 Mermaid source views, all still NOT_RENDERED_OR_VISUALLY_REVIEWED unless a separate retained render artifact is linked.
+The row-level diagram inventory is in `docs/diagrams/diagram-coverage-register.csv`. CI run `52435433335` rendered all 72 Mermaid source views to SVG using Mermaid CLI 12.2.0; artifact `kafil-mermaid-render-atlas` is retained. The 72 views are marked CI_RENDER_PASS_72_OF_72, but remain NOT_VISUALLY_REVIEWED and not yet model-conformance approved.
 
 ## 5. Verification and validation levels
 
