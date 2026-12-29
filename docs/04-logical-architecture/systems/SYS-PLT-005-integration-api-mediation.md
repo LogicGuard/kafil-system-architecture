@@ -83,3 +83,45 @@ Trace every included responsibility and component to system/derived requirements
 8. Execute independent verification and record objective evidence.
 
 This document closes the initial logical decomposition artifact only, not semantic acceptance, service approval, production implementation or operational readiness.
+
+
+## Internal mediation orchestration — proposed realization
+
+### Request and callback path
+
+1. **INT-C02** registers a provider connector only after accountable endpoint ownership, purpose, source/destination rights, contract version, allowed operations and credential reference are approved.
+2. **INT-C01** authenticates service/workload context and mediates the versioned API request; it records correlation and idempotency metadata without becoming a domain data owner.
+3. **INT-C03** resolves the schema reference against F0, validates compatibility, units and required security/data markings, and rejects unknown or incompatible payloads.
+4. **INT-C04** applies scoped quotas, concurrency limits and backpressure. Throttle/reject outcomes are explicit and cannot be bypassed by privileged caller identity.
+5. **INT-C05** obtains/validates current egress authorization for the exact destination, purpose, classification and data obligations. Default is deny.
+6. **INT-C06** delivers callbacks only for registered authorized subscribers using a stable event/delivery ID, signed envelope, bounded retry and receiver acknowledgement.
+7. **INT-C07** publishes minimized route, contract, health and compatibility metadata to SYS-PLT-006/F0; secrets and raw payload are not captured by default.
+
+### Proposed connector lifecycle
+
+`PROPOSED → OWNER_VERIFIED → PURPOSE_APPROVED → CONTRACT_REGISTERED → CREDENTIAL_BOUND → CONNECTOR_ENABLED → HEALTH_MONITORED`
+
+Exception states: `SUSPENDED`, `CREDENTIAL_EXPIRED`, `SCHEMA_INCOMPATIBLE`, `EGRESS_HELD`, `QUARANTINED`, `RETIRED`. Enablement requires all authority references current; connector health alone does not grant authorization.
+
+### Integration invariants
+
+- No arbitrary destination, unmanaged connector, generic tunneling or egress bypass.
+- Every request binds client identity, route, resource, action, purpose, schema version, classification, correlation and idempotency.
+- Credentials remain referenced through a secret authority and are never stored in connector metadata or logs.
+- Retry is bounded; non-idempotent external operations require provider idempotency or reconciliation.
+- Callback delivery is at-least-once only with stable event IDs and idempotent receivers.
+- Schema mismatch fails closed; no silent lossy conversion or implicit privilege inheritance.
+
+### Interface realization map
+
+- `INT-IF-001..002`: connector registration and mediated API request.
+- `INT-IF-003..004`: schema resolution and validated downstream payload.
+- `INT-IF-005`: destination/egress authorization.
+- `INT-IF-006..007`: inbound callback event and signed callback delivery.
+- `INT-IF-008`: integration health, compatibility and audit telemetry.
+
+All eight interface records remain logical drafts; API gateway, adapter runtime, secrets integration, callback transport and quota implementation are not selected.
+
+### Verification focus
+
+Test destination allow-list, SSRF/egress rejection, secret redaction, expired credential, policy expiry, idempotency, retry storm protection, quota/backpressure, schema incompatibility, signed callback verification, subscriber revocation and callback replay.
