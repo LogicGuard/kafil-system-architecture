@@ -90,7 +90,7 @@
     },
     "datasets": {
       "type": "array",
-      "minItems": 3,
+      "minItems": 5,
       "items": {
         "type": "object",
         "required": [
@@ -118,7 +118,30 @@
           "entities": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "partition",
+                "system",
+                "component",
+                "systemInterface",
+                "sourceModule",
+                "candidateService",
+                "f0CapabilityCandidate",
+                "relationshipRecommendation",
+                "requirement",
+                "eventCandidate",
+                "systemStateMachine",
+                "state",
+                "transition",
+                "modelFamily",
+                "stock",
+                "flow",
+                "syntheticClass",
+                "nodeClass",
+                "edgeClass",
+                "causalNode",
+                "symbolicRelation"
+              ]
             }
           },
           "counts": {
