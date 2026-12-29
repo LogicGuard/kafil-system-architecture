@@ -145,3 +145,11 @@ All notable architecture-baseline changes are recorded here. Entries describe re
 - OPS-01 now retains M7-A/M7-C as restricted source trace only; OPS-06 maps M7-F to human-governed team exercise coordination and OPS-07 maps M9 to authorized defensive tabletop/validation reporting.
 - Held generic WorkflowStateChanged from restricted OPS-01; ExerciseCompleted is a candidate OPS-06 event with no live contract. DEC-03 now depends on DEC-05 for the candidate OptionsEvaluated result.
 - Updated module/system/service crosswalks, DDD ownership, dependencies, Edge, SLO, SysML, CI and documentation. Candidate service count is 38; no new candidate is approved or deployed.
+
+## 2026-12-29 — SysML v0.6.2, requirement identity and allocation reconciliation
+
+- Resolved duplicate legacy Governance requirement identifiers by retaining the newer GOV-001/002 policy requirements and renumbering the two distinct workflow requirements as GOV-013/014.
+- Updated source requirement CSV/Markdown, verification trace, digital thread, SysML requirement package and verification allocations; added CI uniqueness checks across all 113 known requirements.
+- Registered the consolidated 113-row requirement-to-system allocation review matrix across SYSTEM (17), DERIVED_GENERAL (52), EDGE (16), KNW-01 (16) and DECISION_SUPPORT (12). Candidate allocations remain pending owner review; planned verification references are present, but all 113 execution statuses are NOT_RUN.
+- SysML manifest v0.6.2 passed 51/51 packages with zero parser failures using the pinned 2026-10 pilot implementation, Jupyter kernel 0.64.0 and Java 21 (workflow run 52416166752; artifact 18100142372). This is parser/load evidence, not semantic engineering acceptance.
+- The architecture baseline workflow on commit 5bedcfc3 failed one static check because the validator queried a missing verification_id column instead of verification_case; the validator was corrected. A fresh current-head baseline run is required before claiming that checkset is green.
