@@ -68,6 +68,7 @@ def main() -> int:
     service_profiles = read_json("module-catalog/candidate-service-operating-profiles.json")
     service_relationships = read_json("module-catalog/service-relationship-register.json")
     service_dependency_recommendations = read_json("validation/service-dependency-recommendations.json")
+    system_decomposition = read_json("system-catalog/system-decomposition.json")
     l2_event_contracts = read_json("interfaces/l2-event-contract-candidates.json")
     knw_event_contracts = read_json("interfaces/knw-01-event-contracts.json")
     knw_requirements = read_csv("requirements/knw-01-derived-requirements.csv")
@@ -1062,6 +1063,21 @@ def main() -> int:
     except Exception as exc:
         ERRORS.append(f"Interface YAML validation failed: {exc}")
 
+    # System-level Interface Control Draft coverage.
+    if system_decomposition:
+        source_interfaces = read_csv("system-catalog/system-interface-register.csv")
+        icd_draft = read_text("system-catalog/system-interface-control-drafts.md")
+        interface_ids = {x.get("interface_id") for x in source_interfaces}
+        check(len(source_interfaces) == 15 and len(interface_ids) == 15,
+              "System interface register must contain 15 unique source interface IDs")
+        check(all(interface_id in icd_draft for interface_id in interface_ids),
+              "System Interface Control Draft must cover all 15 source interface IDs")
+        check("ENGINEERING_DRAFT_PENDING_SYSTEM_OWNER_AND_INTERFACE_OWNER_REVIEW" in icd_draft and
+              "NOT_SELECTED" in icd_draft and "ICD-VERIFIED" in icd_draft,
+              "Interface-control drafts must preserve pending review, unselected technology and lifecycle gates")
+        check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in source_interfaces),
+              "Draft ICD content must not silently promote source interface approvals")
+        print("PASS system ICD coverage: 15/15 interface drafts; 0 approved; transport and schemas remain unselected/TBD")
     # Typed service relationship and L2 event contract integrity.
     if service_relationships:
         relationships = service_relationships.get("relationships", [])
