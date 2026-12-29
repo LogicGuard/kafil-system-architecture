@@ -15,6 +15,7 @@ package KAFIL_AI_Model_Lifecycle_State_Machines {
     item def DeploymentStageApproved;
     item def CanaryHealthPassed;
     item def HumanPromotionApproved;
+    item def HumanPromotionRejected;
     item def HealthGateFailed;
     item def DriftCritical;
     item def ReleaseSuspended;
@@ -35,6 +36,8 @@ package KAFIL_AI_Model_Lifecycle_State_Machines {
         state edgeEligible;
         state staged;
         state canary;
+        state promotionPending;
+        state promotionRejected;
         state active;
         state onHold;
         state quarantined;
@@ -110,10 +113,60 @@ package KAFIL_AI_Model_Lifecycle_State_Machines {
         transition passCanary
             first canary
             accept CanaryHealthPassed
+            then promotionPending;
+
+        transition rejectPromotion
+            first promotionPending
+            accept HumanPromotionRejected
+            then promotionRejected;
+
+        transition retireRejectedPromotion
+            first promotionRejected
+            accept ModelRetired
+            then retired;
+
+        transition canaryHealthFailure
+            first canary
+            accept HealthGateFailed
             then onHold;
 
+        transition canaryDriftHold
+            first canary
+            accept DriftCritical
+            then onHold;
+
+        transition revokeCanary
+            first canary
+            accept ReleaseRevoked
+            then revoked;
+
+        transition revokePromotionPending
+            first promotionPending
+            accept ReleaseRevoked
+            then revoked;
+
+        transition revokePromotionRejected
+            first promotionRejected
+            accept ReleaseRevoked
+            then revoked;
+
+        transition revokeStaged
+            first staged
+            accept ReleaseRevoked
+            then revoked;
+
+        transition revokeCentralReady
+            first centralReady
+            accept ReleaseRevoked
+            then revoked;
+
+        transition revokeEdgeEligible
+            first edgeEligible
+            accept ReleaseRevoked
+            then revoked;
+
         transition humanActivate
-            first onHold
+            first promotionPending
             accept HumanPromotionApproved
             then active;
 
