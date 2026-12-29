@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:scenario-model:0.1.0",
+  "title": "KAFIL Scenario Model v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenarioId",
+    "scenarioVersion",
+    "name",
+    "ownerContext",
+    "scope",
+    "horizon",
+    "assumptions",
+    "parameterSetRefs",
+    "candidateModelFamilyIds",
+    "outputMetricIds",
+    "prohibitedScope",
+    "lifecycleStatus"
+  ],
+  "properties": {
+    "scenarioId": {
+      "type": "string",
+      "pattern": "^SCN-[0-9]{3}$"
+    },
+    "scenarioVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "ownerContext": {
+      "type": "string",
+      "const": "BC-PLN"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analysisClass",
+        "aggregationLevel",
+        "intendedUse"
+      ],
+      "properties": {
+        "analysisClass": {
+          "enum": [
+            "CIVILIAN_ECONOMIC_RESILIENCE",
+            "BUSINESS_CONTINUITY",
+            "PUBLIC_SERVICE_CONTINUITY",
+            "OWNED_SERVICE_NETWORK_RESILIENCE",
+            "LAWFUL_AGGREGATE_POLICY_EVALUATION",
+            "AUTHORIZED_FEDERATED_EDGE_RESILIENCE"
+          ]
+        },
+        "aggregationLevel": {
+          "enum": [
+            "SECTOR",
+            "SERVICE_CLASS",
+            "ORGANIZATION_CLASS",
+            "INFRASTRUCTURE_CLASS",
+            "SITE_CLASS",
+            "PROGRAM_AGGREGATE"
+          ]
+        },
+        "intendedUse": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jurisdictionScopeRef": {
+          "type": "string"
+        },
+        "dataClassification": {
+          "type": "string"
+        }
+      }
+    },
+    "horizon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startPeriodRef",
+        "endPeriodRef",
+        "timeStep"
+      ],
+      "properties": {
+        "startPeriodRef": {
+          "type": "string"
+        },
+        "endPeriodRef": {
+          "type": "string"
+        },
+        "timeStep": {
+          "type": "string"
+        },
+        "calendarBasis": {
+          "type": "string"
+        }
+      }
+    },
+    "baselineSnapshotRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "assumptionId",
+          "statement",
+          "confidence",
+          "status"
+        ],
+        "properties": {
+          "assumptionId": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW",
+              "UNASSESSED"
+            ]
+          },
+          "status": {
+            "enum": [
+              "PROPOSED",
+              "REVIEWED",
+              "ACCEPTED",
+              "REJECTED"
+            ]
+          },
+          "sensitivityRequired": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "parameterSetRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "candidateModelFamilyIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "constraintRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "outputMetricIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "prohibitedScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personLevelData",
+        "targetSpecificOptimization",
+        "externalActuation",
+        "coerciveOptimization",
+        "sanctionsEvasionObjective"
+      ],
+      "properties": {
+        "personLevelData": {
+          "const": false
+        },
+        "targetSpecificOptimization": {
+          "const": false
+        },
+        "externalActuation": {
+          "const": false
+        },
+        "coerciveOptimization": {
+          "const": false
+        },
+        "sanctionsEvasionObjective": {
+          "const": false
+        }
+      }
+    },
+    "policyDecisionRef": {
+      "type": "string"
+    },
+    "humanApprovalRef": {
+      "type": "string"
+    },
+    "lifecycleStatus": {
+      "enum": [
+        "DRAFT",
+        "SCOPE_REVIEW",
+        "DATA_READINESS",
+        "ASSUMPTION_REVIEW",
+        "MODEL_MATCH",
+        "HUMAN_APPROVAL",
+        "BASELINED",
+        "HOLD",
+        "INSUFFICIENT_DATA",
+        "NOT_IDENTIFIED",
+        "REJECTED",
+        "SUPERSEDED"
+      ]
+    }
+  }
+}
