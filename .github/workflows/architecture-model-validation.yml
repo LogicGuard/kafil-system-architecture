@@ -80,30 +80,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22.13.1"
-          cache: npm
 
       - name: Install pinned Mermaid CLI and Puppeteer
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
         run: |
           npm install --no-save --package-lock=false @mermaid-js/mermaid-cli@12.2.0 puppeteer@25.12.0
           npx puppeteer browsers install chrome
-
-      - name: Write headless browser configuration
-        run: |
-          cat > "$RUNNER_TEMP/puppeteer.json" <<'JSON'
-                    {
-            "args": [
-              "--no-sandbox",
-              "--disable-setuid-sandbox"
-            ]
-          }
-          JSON
 
       - name: Render all Mermaid files
         run: |
           python tooling/render_diagrams.py \
             --mmdc "$GITHUB_WORKSPACE/node_modules/.bin/mmdc" \
             --output-dir "$RUNNER_TEMP/mermaid-render" \
-            --puppeteer-config "$RUNNER_TEMP/puppeteer.json"
+            --puppeteer-config tooling/puppeteer-ci.json
 
       - name: Upload SVG render atlas
         if: always()
