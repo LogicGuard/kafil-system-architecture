@@ -541,7 +541,7 @@
     "previousFailedPackages": 0,
     "currentManifestVersion": "0.6.1",
     "currentManifestPackageCount": 51,
-    "currentSysMLSourceFileCount": 48,
+    "currentSysMLSourceFileCount": 51,
     "note": "The successful 39-package v0.5.10 parser result does not apply to v0.6.1. The current manifest registers all 51 SysML source files; a fresh parser run is required before claiming parser success."
   }
 }
