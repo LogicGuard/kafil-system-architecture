@@ -1,4 +1,5 @@
 name: KAFIL SysML and Diagram Validation
+# Parser validation is deliberately independent from static architecture baseline checks.
 
 on:
   push:
