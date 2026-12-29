@@ -122,7 +122,7 @@ def main() -> int:
         port_name = boundary.get("sysml_port", "")
         port_type = boundary.get("port_type", "")
         source = read_text(source_path)
-        declaration = rf"\\bport\\s+{re.escape(port_name)}\\s*:\\s*{re.escape(port_type)}\\s*;"
+        declaration = f"port {port_name} : {port_type};"
         check(bool(re.search(declaration, source)),
               f"System boundary trace does not match SysML port declaration: {boundary.get('system_id')} {boundary.get('interface_id')} {port_name}:{port_type}")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
