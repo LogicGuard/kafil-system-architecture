@@ -93,6 +93,7 @@ def main() -> int:
     module_system_allocation = read_csv("traceability/module-to-system-allocation.csv")
     module_design_register = read_csv("module-catalog/module-internal-design-register.csv")
     system_interface_register = read_csv("system-catalog/system-interface-register.csv")
+    system_design_realization = read_csv("system-catalog/system-design-realization-matrix.csv")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
     sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
@@ -110,6 +111,44 @@ def main() -> int:
     f0_components = read_csv("system-catalog/F0-component-register.csv")
     f0_interfaces = read_csv("system-catalog/F0-interface-register.csv")
     f0_source_crosswalk = read_csv("traceability/f0-source-to-canonical-crosswalk.csv")
+
+    # Complete system/component/interface/document realization crosswalk.
+    if system_decomposition:
+        system_rows = system_decomposition.get("systems", [])
+        matrix_ids = [x.get("system_id") for x in system_design_realization]
+        system_map = {x.get("systemId"): x for x in system_rows}
+        check(len(system_design_realization) == 15 and len(set(matrix_ids)) == 15 and
+              set(matrix_ids) == set(system_map),
+              "System realization matrix must cover each of the 15 proposed systems exactly once")
+        component_total = 0
+        interface_total = 0
+        for row in system_design_realization:
+            system_id = row.get("system_id")
+            definition = system_map.get(system_id, {})
+            component_rows = read_csv(row.get("component_register_path", ""))
+            interface_rows = read_csv(row.get("interface_register_path", ""))
+            component_count = int(row.get("component_count", "0"))
+            interface_count = int(row.get("interface_count", "0"))
+            component_total += component_count
+            interface_total += interface_count
+            check(component_count == definition.get("logicalComponentCount") and
+                  interface_count == definition.get("logicalInterfaceCount"),
+                  f"{system_id} register counts do not match system decomposition")
+            check(len(component_rows) == component_count and len(interface_rows) == interface_count,
+                  f"{system_id} component/interface CSV rows do not match realization matrix")
+            check((ROOT / row.get("system_definition_path", "")).is_file(),
+                  f"{system_id} system definition document is missing")
+            check(row.get("design_status") == "PROPOSED_SYSTEM_DEFINITION_DRAFT" and
+                  row.get("technology_status") == "NOT_SELECTED" and
+                  row.get("verification_status") == "NOT_VERIFIED",
+                  f"{system_id} must remain an unaccepted draft with technology and verification open")
+            check(row.get("internal_flow_detail_status") in {
+                "ADDED_COMPONENT_ORCHESTRATION_AND_LIFECYCLE",
+                "EXISTING_LOGICAL_DECOMPOSITION_REVIEW_REQUIRED"
+            }, f"{system_id} has an invalid internal-flow detail status")
+        check(component_total == 139 and interface_total == 157,
+              f"System realization totals must be 139 components and 157 interfaces; found {component_total}/{interface_total}")
+        print(f"PASS system realization matrix: 15/15 systems; {component_total} components; {interface_total} interfaces; all remain proposed")
 
     # Canonical module catalogue.
     if module_catalog:
