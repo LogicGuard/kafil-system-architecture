@@ -98,7 +98,7 @@
       "dependsOn": [
         "KAFIL_Application_Architecture"
       ],
-      "purpose": "Governed workflow, lawful option and operational alert state machines."
+      "purpose": "Governed workflow, lawful option, operational alert, simulation run, integration contract, Edge node trust/offline, and platform incident/recovery state machines."
     },
     {
       "package": "KAFIL_Verification_Architecture",

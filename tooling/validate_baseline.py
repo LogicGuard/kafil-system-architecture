@@ -113,6 +113,18 @@ def main() -> int:
     module_system_allocation = read_csv("traceability/module-to-system-allocation.csv")
     module_design_register = read_csv("module-catalog/module-internal-design-register.csv")
     system_interface_register = read_csv("system-catalog/system-interface-register.csv")
+    system_boundary_ports = read_csv("traceability/system-boundary-port-coverage.csv")
+    check(len(system_boundary_ports) >= 41, "System boundary port coverage must retain at least 41 trace rows")
+    boundary_keys = [(x.get("system_id"), x.get("interface_id")) for x in system_boundary_ports]
+    check(len(boundary_keys) == len(set(boundary_keys)), "System boundary port coverage contains duplicate system/interface keys")
+    for boundary in system_boundary_ports:
+        source_path = boundary.get("sysml_package", "")
+        port_name = boundary.get("sysml_port", "")
+        port_type = boundary.get("port_type", "")
+        source = read_text(source_path)
+        declaration = rf"\\bport\\s+{re.escape(port_name)}\\s*:\\s*{re.escape(port_type)}\\s*;"
+        check(bool(re.search(declaration, source)),
+              f"System boundary trace does not match SysML port declaration: {boundary.get('system_id')} {boundary.get('interface_id')} {port_name}:{port_type}")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
     sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
