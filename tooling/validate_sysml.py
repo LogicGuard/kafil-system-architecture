@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Validate the complete KAFIL SysML v2 model in one global parser context.
+"""Validate every registered KAFIL SysML v2 source with the pinned MontiCore CLI.
 
-The parser run checks syntax, package symbol tables, cross-package references
-and the parser implementation's default context conditions. It is not a full
-normative OMG semantic-conformance certification.
+The pinned CLI accepts one input file per invocation (-i <file>); it does not
+support the former directory-wide --log_parser_results invocation. This
+validator therefore parses each registered source independently and records
+per-file output and parser reports. A clean parse is not full OMG semantic
+conformance or proof of all cross-package/context conditions.
 """
 from __future__ import annotations
 
@@ -17,7 +19,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SYSML_ROOT = ROOT / "sysml"
 ALLOWED_EXTERNAL_DEPENDENCIES = {"VerificationCases library"}
-PARSER_LOG_PATTERN = re.compile(r"\[PARSER_LOG\](.+)::(true|false)\s*$")
 
 
 def main() -> int:
@@ -25,7 +26,7 @@ def main() -> int:
     ap.add_argument("--jar", required=True, type=Path)
     ap.add_argument("--report-dir", required=True, type=Path)
     ap.add_argument("--library-dir", required=True, type=Path)
-    ap.add_argument("--timeout-seconds", type=int, default=900)
+    ap.add_argument("--timeout-seconds", type=int, default=180)
     args = ap.parse_args()
 
     jar = args.jar.resolve()
@@ -45,8 +46,9 @@ def main() -> int:
     if len(paths) != len(set(paths)):
         errors.append("Duplicate package paths in model manifest")
 
-    declared_files: set[str] = set()
     package_names = set(names)
+    declared_files: set[str] = set()
+    sources: list[tuple[str, Path]] = []
     for package in packages:
         name, relative = package.get("package"), package.get("path")
         if not relative:
@@ -57,9 +59,10 @@ def main() -> int:
             errors.append(f"{name}: missing source file {relative}")
             continue
         declared_files.add(relative)
+        sources.append((relative, source))
         source_text = source.read_text(encoding="utf-8")
         declarations = re.findall(
-            r"^\s*package\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{",
+            r"^\\s*package\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\{",
             source_text,
             flags=re.MULTILINE,
         )
@@ -86,95 +89,75 @@ def main() -> int:
         errors.append("Manifest contains no SysML packages")
 
     if errors:
-        (report / "preflight-errors.txt").write_text("\n".join(errors) + "\n", encoding="utf-8")
-        print("\n".join(errors), file=sys.stderr)
+        (report / "preflight-errors.txt").write_text("\\n".join(errors) + "\\n", encoding="utf-8")
+        print("\\n".join(errors), file=sys.stderr)
         return 2
 
-    # Parse the complete directory in one invocation. MontiCore builds all
-    # package symbol tables before completing imports and cross-package types.
-    library_path = str(SYSML_ROOT) + " " + str(library)
-    command = [
-        "java", "-jar", str(jar),
-        "-i", str(SYSML_ROOT),
-        "-path", library_path,
-        "--log_parser_results",
-    ]
-    try:
-        completed = subprocess.run(
-            command,
-            cwd=ROOT,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            check=False,
-            timeout=args.timeout_seconds,
-        )
-        parser_output = completed.stdout
-        return_code = completed.returncode
-    except subprocess.TimeoutExpired as exc:
-        parser_output = (exc.stdout or "") + "\nPARSER_TIMEOUT\n"
-        return_code = 124
-
-    combined_log = report / "combined-model.log"
-    combined_log.write_text(parser_output, encoding="utf-8")
-
-    parsed: dict[str, str] = {}
-    for line in parser_output.splitlines():
-        match = PARSER_LOG_PATTERN.search(line.strip())
-        if not match:
-            continue
-        raw_path, status = match.group(1).strip(), match.group(2)
-        candidate = Path(raw_path)
-        if not candidate.is_absolute():
-            candidate = ROOT / candidate
+    results: list[dict[str, object]] = []
+    search_path = str(SYSML_ROOT) + " " + str(library)
+    for relative, source in sorted(sources):
+        safe_name = re.sub(r"[^A-Za-z0-9_.-]+", "_", relative)
+        per_file_report = report / "parser-reports" / safe_name
+        per_file_report.mkdir(parents=True, exist_ok=True)
+        command = [
+            "java", "-jar", str(jar),
+            "-i", str(source),
+            "-path", search_path,
+            "-r", str(per_file_report),
+        ]
         try:
-            relative = candidate.resolve().relative_to(ROOT).as_posix()
-        except ValueError:
-            errors.append(f"Parser reported a file outside repository root: {raw_path}")
-            continue
-        parsed[relative] = status.upper()
+            completed = subprocess.run(
+                command,
+                cwd=ROOT,
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                check=False,
+                timeout=args.timeout_seconds,
+            )
+            output = completed.stdout
+            return_code = completed.returncode
+        except subprocess.TimeoutExpired as exc:
+            raw = exc.stdout or ""
+            output = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw
+            output += "\\nPARSER_TIMEOUT\\n"
+            return_code = 124
 
-    missing_parser_records = sorted(actual_files - set(parsed))
-    unexpected_parser_records = sorted(set(parsed) - actual_files)
-    if missing_parser_records:
-        errors.append("Parser did not report these SysML files: " + ", ".join(missing_parser_records))
-    if unexpected_parser_records:
-        errors.append("Parser reported unexpected files: " + ", ".join(unexpected_parser_records))
-    syntax_failed = sorted(path for path, status in parsed.items() if status != "TRUE")
-    if syntax_failed:
-        errors.append("Parser syntax failures: " + ", ".join(syntax_failed))
-    if return_code != 0:
-        errors.append(f"Whole-model parser returned exit code {return_code}")
+        (report / (safe_name + ".log")).write_text(output, encoding="utf-8")
+        status = "PASS" if return_code == 0 else "FAIL"
+        results.append({
+            "path": relative,
+            "parserStatus": status,
+            "exitCode": return_code,
+            "reportDirectory": str(per_file_report.relative_to(report)),
+        })
+        if return_code != 0:
+            errors.append(f"{relative}: parser exited with code {return_code}")
 
-    results = [
-        {"path": path, "syntaxStatus": parsed.get(path, "NOT_REPORTED")}
-        for path in sorted(actual_files)
-    ]
     summary = {
         "tool": "MontiCore SysML v2 textual parser",
         "parserCommit": "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd",
         "manifestVersion": manifest.get("version"),
         "packageCount": len(packages),
         "sysmlFileCount": len(actual_files),
-        "parserReportedFileCount": len(parsed),
-        "syntaxPassed": sum(x["syntaxStatus"] == "TRUE" for x in results),
-        "syntaxFailed": sum(x["syntaxStatus"] == "FALSE" for x in results),
-        "wholeModelExitCode": return_code,
+        "parserInvocations": len(results),
+        "syntaxPassed": sum(x["parserStatus"] == "PASS" for x in results),
+        "syntaxFailed": sum(x["parserStatus"] == "FAIL" for x in results),
         "wholeModelStatus": "PASS" if not errors else "FAIL",
-        "scope": "One global parser invocation; syntax, symbol-table completion, cross-package references and parser-supported default context conditions. Not full normative OMG semantic conformance.",
+        "scope": "Each registered SysML source parsed independently using the documented MontiCore CLI (-i file, -path, -r). This validates parser acceptance per file; it is not a global symbol-resolution run, full normative OMG semantic conformance, or model verification.",
         "results": results,
         "errors": errors,
     }
-    (report / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (report / "summary.json").write_text(json.dumps(summary, indent=2) + "\\n", encoding="utf-8")
 
     if errors:
-        print("FAIL whole-model SysML validation")
+        print("FAIL registered SysML source validation")
         for error in errors:
             print("- " + error, file=sys.stderr)
         return 1
 
-    print(f"PASS whole-model SysML validation: {summary['syntaxPassed']}/{summary['sysmlFileCount']} source files")
-    print("All package symbol tables, imports and parser-supported default context checks completed in one model context.")
+    print(f"PASS registered SysML source validation: {summary['syntaxPassed']}/{summary['sysmlFileCount']} files")
+    print("Each registered source was accepted by the pinned MontiCore parser; global semantic validation remains a separate gate.")
     return 0
 
 
