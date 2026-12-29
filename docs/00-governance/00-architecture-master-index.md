@@ -83,6 +83,8 @@
 ## 7. Decision records
 
 - [Architecture decision register](../../architecture-decisions/README.md)
+- [Owner appointment and architecture acceptance pack](13-owner-appointment-and-architecture-acceptance-pack.md)
+- [Machine-readable owner acceptance register](../../governance/architecture-owner-appointment-and-acceptance-register.csv)
 - [Static consistency audit](12-architecture-static-consistency-audit.md)
 - [Legacy issue reassessment](../../validation/architecture-issue-reassessment-register.csv)
 - [Static audit checks](../../validation/architecture-static-audit.csv)
