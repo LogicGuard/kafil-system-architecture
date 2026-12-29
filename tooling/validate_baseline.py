@@ -104,6 +104,7 @@ def main() -> int:
     edge_verification = read_csv("traceability/edge-requirements-verification.csv")
     edge_service_allocation = read_json("module-catalog/edge-service-allocation.json")
     edge_tests = read_csv("validation/edge-verification-test-campaign.csv")
+    cross_system_behavior_cases = read_csv("validation/cross-system-behavior-verification-campaign.csv")
     edge_fmea = read_csv("validation/edge-fmea-register.csv")
     digital_thread = read_csv("traceability/requirement-digital-thread.csv")
     ontology = read_json("source-register/legacy-ontology-import.json")
@@ -737,12 +738,25 @@ def main() -> int:
           "HOLD and STOP states are required")
     check("HumanResumeAuthorized" in behavior and "HumanStopAuthorized" in behavior,
           "Human-only resume and stop triggers are required")
-    check(len(re.findall(r"verification\s+def\s+", verify)) == 8,
-          "Expected 7 SysML verification case definitions")
-    check(len(re.findall(r"objective\s+[A-Za-z_][A-Za-z0-9_]*\s*\{", verify)) == 8,
+    check(len(re.findall(r"verification\s+def\s+", verify)) == 12,
+          "Expected 12 SysML verification case definitions")
+    check(len(re.findall(r"objective\s+[A-Za-z_][A-Za-z0-9_]*\s*\{", verify)) == 12,
           "Each SysML verification case must have one named objective")
-    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 53,
-          "Expected 53 requirement verification links")
+    check(len(re.findall(r"verify\s+[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 63,
+          "Expected 63 requirement and behavioral verification links")
+    expected_behavior_cases = {"SIM_001", "SIM_002", "SIM_003", "INT_001", "INT_002", "EDGE_001", "EDGE_002", "EDGE_003", "OPS_001", "OPS_002"}
+    observed_behavior_cases = {x.get("case_id") for x in cross_system_behavior_cases}
+    check(observed_behavior_cases == expected_behavior_cases,
+          f"Cross-system behavior campaign inventory mismatch: {sorted(observed_behavior_cases)}")
+    check(all(x.get("execution_status") == "NOT_RUN" for x in cross_system_behavior_cases),
+          "Architecture verification campaign must not imply execution results")
+    check(len(observed_behavior_cases) == len(cross_system_behavior_cases),
+          "Cross-system behavior campaign has duplicate case IDs")
+    for case in cross_system_behavior_cases:
+        check(f"verify {case.get('case_id')};" in verify,
+              f"Cross-system behavior case is not allocated in SysML verification: {case.get('case_id')}")
+        check(all(case.get(field) for field in ["machine_name", "precondition", "stimulus", "expected_state", "forbidden_transition", "evidence_required", "stop_condition"]),
+              f"Cross-system behavior case has incomplete verification procedure: {case.get('case_id')}")
     check("KAFIL_OnPremisesSite" in deployment and "KAFIL_WorkerPool" in deployment,
           "On-premises deployment SysML model is missing site or worker pool definitions")
     check(all(name in deployment for name in ["ExternalIntegrationZone", "EdgeDmzZone", "ManagementZone", "ApplicationZone", "DataZone", "AiMlComputeZone", "ObservabilityZone", "BackupRecoveryZone"]),

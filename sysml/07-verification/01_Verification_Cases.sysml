@@ -123,4 +123,42 @@ package KAFIL_Verification_Architecture {
         }
         doc /* Candidate verification allocation only. All tests remain NOT_RUN until model registry, build pipeline, signing, central runtime and approved Edge profile are implemented and qualified. */
     }
+
+    verification def SimulationRunGovernanceVerification {
+        subject platform : KAFIL_Platform;
+        objective simulationRunGovernanceObjective {
+            verify SIM_001;
+            verify SIM_002;
+            verify SIM_003;
+        }
+        doc /* NOT_RUN: execution completion, cancellation and worker reconciliation must be tested independently of scientific validation and publication. */
+    }
+
+    verification def IntegrationContractLifecycleVerification {
+        subject platform : KAFIL_Platform;
+        objective integrationContractLifecycleObjective {
+            verify INT_001;
+            verify INT_002;
+        }
+        doc /* NOT_RUN: activation requires owner, contract, security and provider/consumer compatibility evidence. */
+    }
+
+    verification def EdgeNodeTrustAndOfflineVerification {
+        subject platform : KAFIL_Platform;
+        objective edgeNodeTrustAndOfflineObjective {
+            verify EDGE_001;
+            verify EDGE_002;
+            verify EDGE_003;
+        }
+        doc /* NOT_RUN: offline lease expiry, clock uncertainty and revocation during partition must be validated in an isolated test environment. */
+    }
+
+    verification def PlatformIncidentRecoveryVerification {
+        subject platform : KAFIL_Platform;
+        objective platformIncidentRecoveryObjective {
+            verify OPS_001;
+            verify OPS_002;
+        }
+        doc /* NOT_RUN: recovery is not closure; HOLD requires explicit human resume or stop authorization. */
+    }
 }

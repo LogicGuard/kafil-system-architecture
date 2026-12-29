@@ -85,7 +85,7 @@ An authorized hold can be applied during any active stage and exits only through
 | BEH-OPS-001 | Runtime health recovers but incident evidence is incomplete | Incident remains in validation/held; not closed |
 | BEH-OPS-002 | Authorized hold during mitigation | Work stops at held until human resume/stop authorization |
 
-These are proposed verification cases. They must be allocated to requirements, reviewed by owners, and implemented as model-level or test-level evidence before a phase gate can pass.
+These are proposed verification cases. Their test charters, preconditions, stimuli, forbidden transitions, evidence requirements and stop conditions are registered in `validation/cross-system-behavior-verification-campaign.csv`. They must be allocated to requirements, reviewed by owners, and implemented as model-level or test-level evidence before a phase gate can pass. All ten cases remain `NOT_RUN`.
 
 ## 8. Current assurance boundary
 
