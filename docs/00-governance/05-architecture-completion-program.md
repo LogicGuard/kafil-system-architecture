@@ -20,7 +20,7 @@ The work is managed by dependency and acceptance gates, not by an artificial fix
 |---|---:|---|
 | Source modules | 69 canonical modules across L1–L7 | Every module needs an explicit design or controlled boundary/exclusion disposition |
 | Module internal design | 48 proposed drafts across all gate-eligible modules | All 48 drafts require source/interface reconciliation, engineering review and owner disposition; 20 restricted boundaries and one operational exclusion remain non-operational |
-| Logical systems | 15 proposed system candidates | All 15 now have component/interface register drafts (139 components; 157 logical interfaces); ownership review and interface-control elaboration remain open |
+| Logical systems | 15 proposed system candidates | 139 components / 157 interfaces linked across 15 system documents and registers by a machine-checkable realization matrix; all remain unaccepted drafts |
 | System-level interfaces | 15 logical records + 15 ICD drafts | Draft content exists for all 15; schema/protocol/provider-owner approval and contract verification remain open |
 | Candidate services | 38 service families | Candidate status, ownership and deployment approval remain unaccepted |
 | Service dependency graph | 49 source edges + 49 typed recommendations | All 49 recommendations are pending owner/security review; 3 OPS-05 paths held; synchronous graph remains unproven |
@@ -87,6 +87,9 @@ For the 20 `RESTRICTED_REDESIGN` modules, create boundary-only records with no o
 **Exit:** 69/69 modules have one approved-by-review disposition; restricted/excluded modules cannot appear in service composition or deployment manifests.
 
 ### WP-30 — Close system/service/interface integration
+
+**15-system realization increment:** `system-catalog/system-design-realization-matrix.csv` links all 15 system IDs to their component register, interface register and system definition document. `docs/04-logical-architecture/13-system-internal-design-coverage.md` records 139 components, 157 interface classes and current review state. All systems remain proposed, technology-unselected and unverified.
+
 
 **Current draft increment:** system-catalog/system-interface-control-drafts.md now contains 15 interface control drafts. It preserves protocol/schema TBDs, identity/purpose controls, producer/consumer authority, failure/recovery and verification criteria. The source interface register is intentionally unchanged at LOGICAL_ONLY_NOT_DESIGNED; no owner approval or transport selection is implied.
 
