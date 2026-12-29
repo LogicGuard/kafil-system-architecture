@@ -270,7 +270,7 @@ def main() -> int:
             cross_node_types[node_type] = cross_node_types.get(node_type, 0) + 1
         check(visualization_package.get("status") == "WORKING_VISUALIZATION_PACKAGE_NOT_ACCEPTED",
               "Visualization package must remain a working derived view, not an accepted architecture baseline")
-        check(len(package_datasets) == 3 and
+        check(len(package_datasets) == 5 and
               package_datasets.get("DS-01", {}).get("counts", {}).get("systems") == 15 and
               package_datasets.get("DS-01", {}).get("counts", {}).get("components") == 139 and
               package_datasets.get("DS-02", {}).get("counts", {}).get("interfaces") == 157 and
