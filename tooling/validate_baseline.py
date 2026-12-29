@@ -102,6 +102,25 @@ def main() -> int:
     technology_selection_candidate_register = read_csv("system-catalog/technology-selection-candidate-register.csv")
     core_system_design_expansion_text = read_text("docs/04-logical-architecture/15-core-system-internal-design-expansion.md")
     service_implementation_wave_plan_text = read_text("docs/11-implementation/01-service-implementation-wave-plan.md")
+    visualization_package = read_json("visualization/model-package-manifest.json")
+    visualization_package_schema = read_json("visualization/model-package-manifest.schema.json")
+    visualization_view_catalog = read_json("visualization/viewpoint-catalog.json")
+    visualization_system_component_model = read_json("visualization/01-system-component-model.json")
+    visualization_system_interface_model = read_json("visualization/02-system-interface-model.json")
+    visualization_cross_domain_model = read_json("visualization/03-cross-domain-trace-model.json")
+    visualization_readme_text = read_text("visualization/README.md")
+    diagram_index_text = read_text("docs/diagrams/README.md")
+    simulation_model_families = read_json("simulation-modeling/model-family-catalog.json")
+    simulation_scenario_templates = read_json("simulation-modeling/scenario-template-catalog.json")
+    simulation_parameter_templates = read_json("simulation-modeling/parameter-set-template-catalog.json")
+    simulation_experiment_templates = read_json("simulation-modeling/experiment-design-template-catalog.json")
+    simulation_dependency_model = read_json("simulation-modeling/simulation-dependency-model.json")
+    simulation_scenario_portfolio = read_csv("simulation-modeling/scenario-portfolio.csv")
+    simulation_parameter_register = read_csv("simulation-modeling/parameter-dimension-register.csv")
+    simulation_metric_catalog = read_csv("simulation-modeling/metric-catalog.csv")
+    simulation_experiment_campaigns = read_csv("simulation-modeling/experiment-campaign-register.csv")
+    simulation_validation_gates = read_csv("simulation-modeling/validation-gate-matrix.csv")
+    simulation_architecture_text = read_text("docs/12-simulation-modeling/01-simulation-architecture-and-readiness.md")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
     sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
@@ -235,6 +254,144 @@ def main() -> int:
               "all are NOT_RUN" in service_implementation_wave_plan_text,
               "Service plan must not claim unapproved relationships or unexecuted PoCs as accepted")
         print("PASS implementation wave plan: seven dependency waves and release gates documented")
+
+    # Architecture visualization exchange package and canonical view projections.
+    if visualization_package and visualization_system_component_model and visualization_system_interface_model and visualization_cross_domain_model:
+        package_datasets = {row.get("datasetId"): row for row in visualization_package.get("datasets", [])}
+        component_counts = visualization_system_component_model.get("counts", {})
+        interface_counts = visualization_system_interface_model.get("counts", {})
+        cross_counts = visualization_cross_domain_model.get("counts", {})
+        cross_nodes = visualization_cross_domain_model.get("nodes", [])
+        cross_node_types = {}
+        for item in cross_nodes:
+            node_type = item.get("type")
+            cross_node_types[node_type] = cross_node_types.get(node_type, 0) + 1
+        check(visualization_package.get("status") == "WORKING_VISUALIZATION_PACKAGE_NOT_ACCEPTED",
+              "Visualization package must remain a working derived view, not an accepted architecture baseline")
+        check(len(package_datasets) == 3 and
+              package_datasets.get("DS-01", {}).get("counts", {}).get("systems") == 15 and
+              package_datasets.get("DS-01", {}).get("counts", {}).get("components") == 139 and
+              package_datasets.get("DS-02", {}).get("counts", {}).get("interfaces") == 157 and
+              package_datasets.get("DS-03", {}).get("counts", {}).get("modules") == 69 and
+              package_datasets.get("DS-03", {}).get("counts", {}).get("services") == 38 and
+              package_datasets.get("DS-03", {}).get("counts", {}).get("requirements") == 113,
+              "Visualization manifest dataset counts do not match the canonical architecture inventory")
+        check(component_counts == {"partitions": 3, "systems": 15, "components": 139} and
+              len(visualization_system_component_model.get("systems", [])) == 15 and
+              len(visualization_system_component_model.get("components", [])) == 139,
+              "DS-01 must contain 3 partitions, 15 systems and 139 components")
+        check(interface_counts.get("systems") == 15 and interface_counts.get("interfaces") == 157 and
+              len(visualization_system_interface_model.get("interfaces", [])) == 157,
+              "DS-02 must contain all 157 system interface classes")
+        check(cross_counts.get("modules") == 69 and cross_counts.get("services") == 38 and
+              cross_counts.get("f0Capabilities") == 8 and
+              cross_counts.get("serviceRelationshipRecommendations") == 49 and
+              cross_counts.get("requirements") == 113 and
+              cross_counts.get("eventContractRecommendations") == 35 and
+              cross_counts.get("verificationLinks") == 131,
+              "DS-03 cross-domain counts do not match source traceability and recommendation registers")
+        expected_types = {
+            "sourceModule": 69, "candidateService": 38, "f0CapabilityCandidate": 8,
+            "relationshipRecommendation": 49, "requirement": 113, "eventCandidate": 35
+        }
+        check(all(cross_node_types.get(key) == count for key, count in expected_types.items()),
+              "DS-03 entity type counts do not match the canonical module/service/relationship/requirement/event inventory")
+        check(len({x.get("id") for x in visualization_system_component_model.get("systems", [])}) == 15 and
+              len({x.get("id") for x in visualization_system_component_model.get("components", [])}) == 139 and
+              len({x.get("id") for x in visualization_system_interface_model.get("interfaces", [])}) == 157 and
+              len({x.get("id") for x in cross_nodes}) == len(cross_nodes),
+              "Visualization datasets contain duplicate canonical entity IDs")
+        check(all(item.get("status") == "PROPOSED_LOGICAL" for item in visualization_system_component_model.get("relationships", [])) and
+              visualization_system_interface_model.get("semantics", {}).get("ownerApproval") == "PENDING" and
+              visualization_system_interface_model.get("semantics", {}).get("protocolTransport") == "NOT_SELECTED",
+              "Visualization package must preserve proposed system/component maturity and unapproved interface status")
+        snapshots = visualization_package.get("baseline", {}).get("sourceSnapshots", [])
+        snapshot_paths = [x.get("path") for x in snapshots]
+        check(len(snapshots) >= 45 and len(set(snapshot_paths)) == len(snapshot_paths) and
+              all(len(x.get("blobSha", "")) == 40 and (ROOT / x.get("path", "")).is_file() for x in snapshots),
+              "Visualization package source snapshots must uniquely pin existing source files by Git blob SHA")
+        dataset_paths = [x.get("path") for x in package_datasets.values()]
+        check(all((ROOT / p).is_file() for p in dataset_paths),
+              "Visualization package references a missing dataset export")
+        check(all(x.get("relation") and x.get("from") and x.get("to")
+                  for x in visualization_package.get("joins", [])),
+              "Visualization package must define explicit stable-ID joins")
+        check(visualization_package.get("simulationGuidance", {}).get("modelingOnly") is True and
+              visualization_package.get("simulationGuidance", {}).get("noRunsExecuted") is True,
+              "Visualization package must remain modeling-only and must not imply executed simulations")
+        print("PASS visualization model package: 15 systems; 139 components; 157 interfaces; 69 modules; 38 service candidates; 113 requirements")
+
+    # Controlled viewpoints and curated Mermaid diagrams.
+    if visualization_view_catalog and diagram_index_text:
+        views = visualization_view_catalog.get("views", [])
+        view_paths = [x.get("path") for x in views]
+        diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
+        check(len(views) == 28 and len(set(view_paths)) == 28 and
+              all((ROOT / p).is_file() for p in view_paths),
+              "The viewpoint catalogue must contain 28 unique views with existing Mermaid source files")
+        check(len(diagram_files) == 54 and
+              "54 curated Mermaid views" in diagram_index_text and
+              "133 source diagram specifications" in diagram_index_text,
+              "Controlled diagram index must reconcile 54 curated views separately from the 133-entry source atlas")
+        required_new_views = [
+            "37-system-responsibility-authority.mmd", "38-component-ownership-map.mmd",
+            "39-system-interface-map.mmd", "40-cross-system-data-flow.mmd",
+            "41-requirement-traceability.mmd", "42-planning-simulation-architecture.mmd",
+            "50-scenario-lifecycle.mmd", "51-simulation-run-lifecycle.mmd",
+            "52-model-validation-gates.mmd", "53-simulation-experiment-matrix.mmd"
+        ]
+        check(all((ROOT / "docs/diagrams" / p).is_file() for p in required_new_views),
+              "System, interface, traceability and simulation diagrams DGM-037..042 / DGM-050..053 must exist")
+        check("F0 is horizontal" in diagram_index_text and "F0 is horizontal" in visualization_readme_text,
+              "Viewpoint and import guidance must preserve F0 as horizontal, not L8")
+        print("PASS architecture views: 54 Mermaid diagrams; 28 indexed viewpoints; 133 source atlas entries preserved")
+
+    # Scenario, model-family, parameter, metric, experiment and validation model readiness.
+    if simulation_model_families and simulation_scenario_templates and simulation_parameter_templates and simulation_experiment_templates:
+        families = simulation_model_families.get("families", [])
+        scenarios = simulation_scenario_templates.get("scenarios", [])
+        parameter_sets = simulation_parameter_templates.get("parameterSets", [])
+        experiments = simulation_experiment_templates.get("experiments", [])
+        check(len(families) == 6 and len({x.get("id") for x in families}) == 6,
+              "Simulation model-family catalogue must define six unique aggregate model families")
+        check(len(scenarios) == 6 and len({x.get("scenarioId") for x in scenarios}) == 6 and
+              all(x.get("lifecycleStatus") == "DRAFT" and
+                  x.get("ownerContext") == "BC-PLN" and
+                  all(v is False for v in x.get("prohibitedScope", {}).values()) and
+                  any(a.get("confidence") == "UNASSESSED" for a in x.get("assumptions", []))
+                  for x in scenarios),
+              "Six scenario templates must remain DRAFT, aggregate-scope and explicitly unassessed")
+        check(len(parameter_sets) == 6 and
+              all(x.get("values") == [] and x.get("provenanceComplete") is False for x in parameter_sets),
+              "Scenario parameter-set templates must remain unpopulated until evidence-backed values and units are approved")
+        check(len(experiments) == 6 and
+              all(x.get("status") == "DRAFT" and x.get("parameterSetRef", "").endswith("-TBD")
+                  for x in experiments),
+              "Six experiment designs must remain DRAFT and must not imply accepted parameter sets")
+        check(len(simulation_scenario_portfolio) == 6 and
+              all(x.get("maturity_status") == "TEMPLATE_ONLY_NO_PARAMETER_VALUES" for x in simulation_scenario_portfolio),
+              "Scenario portfolio must retain six unparameterized templates")
+        check(len(simulation_parameter_register) == 25 and
+              all(x.get("status") == "NOT_PARAMETERIZED" and x.get("baseline_value") == "TBD"
+                  for x in simulation_parameter_register),
+              "Parameter register must preserve 25 dimensions with no invented values")
+        check(len(simulation_metric_catalog) == 12 and
+              all("TBD" in x.get("threshold_or_baseline_status", "") or "No numeric" in x.get("threshold_or_baseline_status", "")
+                  for x in simulation_metric_catalog),
+              "Metric catalogue must contain 12 aggregate metrics with thresholds/baselines still explicit TBD")
+        check(len(simulation_experiment_campaigns) == 6 and
+              all(x.get("execution_status") == "NOT_RUN" for x in simulation_experiment_campaigns),
+              "All six simulation experiment campaigns must remain NOT_RUN")
+        check(len(simulation_validation_gates) == 13 and
+              all(x.get("execution_status", "").lower() == "not run" for x in simulation_validation_gates),
+              "All thirteen simulation validation gates must remain NOT_RUN")
+        check(simulation_dependency_model.get("status") == "PROPOSED_LOGICAL_BEHAVIOR_MODEL" and
+              all(x.get("maturity") == "PROPOSED_NOT_RUNTIME" for x in simulation_dependency_model.get("edges", [])),
+              "Planning/simulation component dependencies must remain proposed logical behavior, not runtime calls")
+        check(visualization_package.get("simulationGuidance", {}).get("noRunsExecuted") is True and
+              "zero simulation runs have been executed" in simulation_architecture_text,
+              "Simulation architecture must explicitly state that no runs have been executed")
+        print("PASS simulation modeling baseline: 6 model families; 6 scenarios; 25 parameter dimensions; 12 metrics; 6 campaigns; 13 validation gates; 0 runs")
 
     # Canonical module catalogue.
     if module_catalog:
