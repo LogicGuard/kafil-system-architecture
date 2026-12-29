@@ -1,8 +1,37 @@
 package KAFIL_Behavior_Architecture {
-    private import ScalarValues::Boolean;
+    private import ScalarValues::String;
     public import KAFIL_Application_Architecture::*;
 
-    // Trigger items are typed workflow signals; they do not represent unrestricted external commands.
+    // Authorization/evidence envelopes make transition preconditions explicit.
+    // State machines consume validated decisions, not untrusted Boolean flags.
+    item def KAFIL_AuthorizedWorkflowDecision {
+        attribute principalReference : String;
+        attribute authorityReference : String;
+        attribute authorizationDecisionReference : String;
+        attribute policyBundleDigest : String;
+        attribute purposeReference : String;
+        attribute validUntil : String;
+        attribute auditCorrelationId : String;
+    }
+
+    item def KAFIL_HumanApprovalEvidence :> KAFIL_AuthorizedWorkflowDecision {
+        attribute approvalEvidenceReference : String;
+        attribute subjectReference : String;
+        attribute subjectVersion : String;
+        attribute subjectDigest : String;
+        attribute separationOfDutiesEvidenceReference : String;
+    }
+
+    item def KAFIL_ValidatedEvidenceDisposition {
+        attribute evidencePackageReference : String;
+        attribute qualityAssessmentReference : String;
+        attribute policyDecisionReference : String;
+        attribute producerReference : String;
+        attribute auditCorrelationId : String;
+        attribute validatedAt : String;
+    }
+
+    // Incoming commands / observed facts.
     item def BeginAssessment;
     item def AssessmentCompleted;
     item def HumanApprovalRecorded;
@@ -10,10 +39,34 @@ package KAFIL_Behavior_Architecture {
     item def BeginApprovedWork;
     item def ApprovedWorkCompleted;
     item def ReviewAccepted;
-    item def SafetyHoldRequested;
-    item def SystemFaultDetected;
+    item def SafetyHoldRequested {
+        attribute requesterPrincipalReference : String;
+        attribute authorityReference : String;
+        attribute holdReasonReference : String;
+        attribute safetyEvidenceReference : String;
+        attribute auditCorrelationId : String;
+        attribute requestedAt : String;
+    }
+    item def SystemFaultDetected {
+        attribute componentReference : String;
+        attribute faultRecordReference : String;
+        attribute impactReference : String;
+        attribute detectedAt : String;
+        attribute auditCorrelationId : String;
+    }
     item def HumanResumeAuthorized;
     item def HumanStopAuthorized;
+
+    // Validated outcomes consumed by the governed state machines.
+    item def AssessmentAuthorizationGranted :> KAFIL_AuthorizedWorkflowDecision;
+    item def AssessmentEvidenceAccepted :> KAFIL_ValidatedEvidenceDisposition;
+    item def DecisionApprovalAuthorized :> KAFIL_HumanApprovalEvidence;
+    item def DecisionRejectionAuthorized :> KAFIL_AuthorizedWorkflowDecision;
+    item def ApprovedWorkAuthorizationGranted :> KAFIL_HumanApprovalEvidence;
+    item def ApprovedWorkCompletionValidated :> KAFIL_ValidatedEvidenceDisposition;
+    item def PostImplementationReviewAccepted :> KAFIL_ValidatedEvidenceDisposition;
+    item def WorkflowResumeAuthorized :> KAFIL_HumanApprovalEvidence;
+    item def WorkflowStopAuthorized :> KAFIL_AuthorizedWorkflowDecision;
 
     item def OptionSubmitted;
     item def OptionEvaluationCompleted;
@@ -24,6 +77,16 @@ package KAFIL_Behavior_Architecture {
     item def OptionImplementationCompleted;
     item def OptionArchived;
 
+    item def OptionSubmissionAuthorized :> KAFIL_AuthorizedWorkflowDecision;
+    item def OptionEvaluationAccepted :> KAFIL_ValidatedEvidenceDisposition;
+    item def OptionApprovalAuthorized :> KAFIL_HumanApprovalEvidence;
+    item def OptionRejectionAuthorized :> KAFIL_AuthorizedWorkflowDecision;
+    item def OptionImplementationAuthorized :> KAFIL_HumanApprovalEvidence;
+    item def OptionImplementationValidated :> KAFIL_ValidatedEvidenceDisposition;
+    item def OptionArchivalAuthorized :> KAFIL_AuthorizedWorkflowDecision;
+    item def OptionReviewResumptionAuthorized :> KAFIL_HumanApprovalEvidence;
+    item def OptionTerminationAuthorized :> KAFIL_AuthorizedWorkflowDecision;
+
     item def AlertReceived;
     item def AlertTriaged;
     item def AlertAcknowledged;
@@ -31,16 +94,31 @@ package KAFIL_Behavior_Architecture {
     item def AlertResolved;
     item def AlertClosed;
 
+    item def AlertTriageAndAssignmentAccepted :> KAFIL_ValidatedEvidenceDisposition {
+        attribute alertReference : String;
+        attribute assignedOwnerReference : String;
+        attribute triageRecordReference : String;
+    }
+    item def AlertResponseAuthorized :> KAFIL_AuthorizedWorkflowDecision {
+        attribute alertReference : String;
+        attribute responderAssignmentReference : String;
+    }
+    item def AlertDismissalAuthorized :> KAFIL_AuthorizedWorkflowDecision {
+        attribute alertReference : String;
+        attribute dismissalRationaleReference : String;
+    }
+    item def AlertResolutionAuthorized :> KAFIL_ValidatedEvidenceDisposition {
+        attribute alertReference : String;
+        attribute remediationEvidenceReference : String;
+    }
+    item def AlertClosureAuthorized :> KAFIL_AuthorizedWorkflowDecision {
+        attribute alertReference : String;
+        attribute closureReviewReference : String;
+    }
+
     port def KAFIL_OperatorWorkflowPort;
 
     state def GovernedPlatformWorkflow {
-        in attribute identityAndAuthorityValid : Boolean;
-        in attribute policyChecksPassed : Boolean;
-        in attribute evidenceQualityAccepted : Boolean;
-        in attribute humanApprovalPresent : Boolean;
-        in attribute humanResumePresent : Boolean;
-        in attribute holdConditionPresent : Boolean;
-
         port operatorPort;
 
         entry;
@@ -57,14 +135,12 @@ package KAFIL_Behavior_Architecture {
 
         transition beginAssessment
             first idle
-            accept BeginAssessment via operatorPort
-            if identityAndAuthorityValid and policyChecksPassed
+            accept AssessmentAuthorizationGranted via operatorPort
             then assessing;
 
         transition assessmentComplete
             first assessing
-            accept AssessmentCompleted via operatorPort
-            if evidenceQualityAccepted and policyChecksPassed
+            accept AssessmentEvidenceAccepted via operatorPort
             then deciding;
 
         transition assessmentToHold
@@ -79,14 +155,12 @@ package KAFIL_Behavior_Architecture {
 
         transition approveDecision
             first deciding
-            accept HumanApprovalRecorded via operatorPort
-            if identityAndAuthorityValid and policyChecksPassed and humanApprovalPresent
+            accept DecisionApprovalAuthorized via operatorPort
             then approved;
 
         transition rejectDecision
             first deciding
-            accept HumanRejectionRecorded via operatorPort
-            if identityAndAuthorityValid
+            accept DecisionRejectionAuthorized via operatorPort
             then idle;
 
         transition decisionToHold
@@ -101,8 +175,7 @@ package KAFIL_Behavior_Architecture {
 
         transition beginApprovedWork
             first approved
-            accept BeginApprovedWork via operatorPort
-            if identityAndAuthorityValid and policyChecksPassed and humanApprovalPresent
+            accept ApprovedWorkAuthorizationGranted via operatorPort
             then implementing;
 
         transition implementationToHold
@@ -117,13 +190,12 @@ package KAFIL_Behavior_Architecture {
 
         transition implementationComplete
             first implementing
-            accept ApprovedWorkCompleted via operatorPort
+            accept ApprovedWorkCompletionValidated via operatorPort
             then postImplementationReview;
 
         transition reviewToIdle
             first postImplementationReview
-            accept ReviewAccepted via operatorPort
-            if identityAndAuthorityValid
+            accept PostImplementationReviewAccepted via operatorPort
             then idle;
 
         transition reviewToHold
@@ -135,14 +207,12 @@ package KAFIL_Behavior_Architecture {
         // Only a separately authenticated human authorization may resume the workflow.
         transition humanResumeFromHold
             first hold
-            accept HumanResumeAuthorized via operatorPort
-            if identityAndAuthorityValid and policyChecksPassed and humanResumePresent and holdConditionPresent == not true
+            accept WorkflowResumeAuthorized via operatorPort
             then assessing;
 
         transition humanStopFromHold
             first hold
-            accept HumanStopAuthorized via operatorPort
-            if identityAndAuthorityValid
+            accept WorkflowStopAuthorized via operatorPort
             then stopped;
 
         transition idleToHold
@@ -152,38 +222,32 @@ package KAFIL_Behavior_Architecture {
 
         transition idleToStopped
             first idle
-            accept HumanStopAuthorized via operatorPort
-            if identityAndAuthorityValid
+            accept WorkflowStopAuthorized via operatorPort
             then stopped;
 
         transition decidingToStopped
             first deciding
-            accept HumanStopAuthorized via operatorPort
-            if identityAndAuthorityValid
+            accept WorkflowStopAuthorized via operatorPort
             then stopped;
 
         transition approvedToStopped
             first approved
-            accept HumanStopAuthorized via operatorPort
-            if identityAndAuthorityValid
+            accept WorkflowStopAuthorized via operatorPort
             then stopped;
 
         transition assessingToStopped
             first assessing
-            accept HumanStopAuthorized via operatorPort
-            if identityAndAuthorityValid
+            accept WorkflowStopAuthorized via operatorPort
             then stopped;
 
         transition implementingToStopped
             first implementing
-            accept HumanStopAuthorized via operatorPort
-            if identityAndAuthorityValid
+            accept WorkflowStopAuthorized via operatorPort
             then stopped;
 
         transition reviewToStopped
             first postImplementationReview
-            accept HumanStopAuthorized via operatorPort
-            if identityAndAuthorityValid
+            accept WorkflowStopAuthorized via operatorPort
             then stopped;
 
         transition decidingFaultToHold
@@ -208,10 +272,6 @@ package KAFIL_Behavior_Architecture {
     }
 
     state def LawfulOptionLifecycle {
-        in attribute policyChecksPassed : Boolean;
-        in attribute reviewerAuthorityValid : Boolean;
-        in attribute humanApprovalPresent : Boolean;
-
         port reviewPort;
 
         entry;
@@ -229,14 +289,12 @@ package KAFIL_Behavior_Architecture {
 
         transition submitOption
             first draft
-            accept OptionSubmitted via reviewPort
-            if reviewerAuthorityValid
+            accept OptionSubmissionAuthorized via reviewPort
             then evaluated;
 
         transition evaluateOption
             first evaluated
-            accept OptionEvaluationCompleted via reviewPort
-            if policyChecksPassed
+            accept OptionEvaluationAccepted via reviewPort
             then recommended;
 
         transition recommendToHold
@@ -246,25 +304,22 @@ package KAFIL_Behavior_Architecture {
 
         transition approveOption
             first recommended
-            accept OptionApproved via reviewPort
-            if reviewerAuthorityValid and policyChecksPassed and humanApprovalPresent
+            accept OptionApprovalAuthorized via reviewPort
             then approved;
 
         transition rejectOption
             first recommended
-            accept OptionRejected via reviewPort
-            if reviewerAuthorityValid
+            accept OptionRejectionAuthorized via reviewPort
             then rejected;
 
         transition approvedToImplementation
             first approved
-            accept OptionImplementationStarted via reviewPort
-            if reviewerAuthorityValid and policyChecksPassed and humanApprovalPresent
+            accept OptionImplementationAuthorized via reviewPort
             then implementationInProgress;
 
         transition completeImplementation
             first implementationInProgress
-            accept OptionImplementationCompleted via reviewPort
+            accept OptionImplementationValidated via reviewPort
             then implemented;
 
         transition optionToHold
@@ -279,35 +334,27 @@ package KAFIL_Behavior_Architecture {
 
         transition archiveImplemented
             first implemented
-            accept OptionArchived via reviewPort
-            if reviewerAuthorityValid
+            accept OptionArchivalAuthorized via reviewPort
             then archived;
 
         transition archiveRejected
             first rejected
-            accept OptionArchived via reviewPort
-            if reviewerAuthorityValid
+            accept OptionArchivalAuthorized via reviewPort
             then archived;
 
-        // Any return from HOLD requires human authority and cleared hold condition.
+        // Any return from HOLD requires explicit reviewer, policy and human authority evidence.
         transition resumeOptionReview
             first hold
-            accept HumanResumeAuthorized via reviewPort
-            if reviewerAuthorityValid and policyChecksPassed
+            accept OptionReviewResumptionAuthorized via reviewPort
             then evaluated;
 
         transition rejectFromHold
             first hold
-            accept HumanStopAuthorized via reviewPort
-            if reviewerAuthorityValid
+            accept OptionTerminationAuthorized via reviewPort
             then rejected;
     }
 
     state def OperationalAlertLifecycle {
-        in attribute alertOwnerAssigned : Boolean;
-        in attribute triageCompleted : Boolean;
-        in attribute authorizedResponder : Boolean;
-
         port alertPort;
 
         entry;
@@ -322,46 +369,37 @@ package KAFIL_Behavior_Architecture {
 
         transition startTriage
             first raised
-            accept AlertTriaged via alertPort
-            if triageCompleted and alertOwnerAssigned
+            accept AlertTriageAndAssignmentAccepted via alertPort
             then triaged;
 
         transition activateAlert
             first triaged
-            accept AlertAcknowledged via alertPort
-            if authorizedResponder
+            accept AlertResponseAuthorized via alertPort
             then active;
 
         transition dismissAlert
             first triaged
-            accept AlertDismissed via alertPort
-            if authorizedResponder
+            accept AlertDismissalAuthorized via alertPort
             then dismissed;
 
         transition resolveActiveAlert
             first active
-            accept AlertResolved via alertPort
-            if authorizedResponder
+            accept AlertResolutionAuthorized via alertPort
             then resolved;
 
         transition resolveRaisedAlert
             first raised
-            accept AlertResolved via alertPort
-            if authorizedResponder
+            accept AlertResolutionAuthorized via alertPort
             then resolved;
 
         transition closeResolvedAlert
             first resolved
-            accept AlertClosed via alertPort
-            if authorizedResponder
+            accept AlertClosureAuthorized via alertPort
             then closed;
 
         transition closeDismissedAlert
             first dismissed
-            accept AlertClosed via alertPort
-            if authorizedResponder
+            accept AlertClosureAuthorized via alertPort
             then closed;
     }
 }
-
-

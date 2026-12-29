@@ -1,20 +1,39 @@
 stateDiagram-v2
   [*] --> REGISTERED
-  REGISTERED --> PROVISIONING: authorized enrollment
-  PROVISIONING --> ENROLLED: unique node identity issued
-  ENROLLED --> ATTESTED: posture evidence accepted
-  ENROLLED --> QUARANTINED: attestation rejected
-  ATTESTED --> ACTIVE: signed policy and workload validated
-  ACTIVE --> DEGRADED: network / resource / dependency degradation
-  ACTIVE --> QUARANTINED: identity / integrity / security failure
-  DEGRADED --> DISCONNECTED: central channel lost
-  DEGRADED --> REJOINING: authenticated connectivity restored
-  DISCONNECTED --> REJOINING: authenticated connectivity restored
-  DISCONNECTED --> QUARANTINED: policy lease / clock / trust invalid
-  REJOINING --> ACTIVE: re-attestation + policy + queue checks pass
-  REJOINING --> QUARANTINED: revalidation fails
-  ACTIVE --> MAINTENANCE: authorized maintenance
-  QUARANTINED --> MAINTENANCE: security review / recovery approval
-  MAINTENANCE --> PROVISIONING: re-image / re-enroll
-  MAINTENANCE --> RETIRED: authorized decommission
+  REGISTERED --> PROVISIONING: EnrollmentRequested [authority evidence]
+  PROVISIONING --> ENROLLED: IdentityValidated [decision and identity proof]
+  ENROLLED --> ATTESTED: AttestationAccepted [fresh evidence + integrity digest]
+  ENROLLED --> QUARANTINED: AttestationRejected [reason evidence]
+  ATTESTED --> QUALIFIED: PolicyBundleValidated [signed policy decision]
+  ATTESTED --> QUARANTINED: PolicyBundleRejected
+  QUALIFIED --> RELEASE_STAGED: ModelReleaseValidated [manifest + artifact digest]
+  RELEASE_STAGED --> ACTIVE: ModelActivated [activation receipt]
+  RELEASE_STAGED --> ROLLBACK: ModelReleaseRejected
+  ROLLBACK --> QUALIFIED: RollbackCompleted [restored release receipt]
+  ACTIVE --> DEGRADED: ConnectivityDegraded
+  ACTIVE --> DISCONNECTED: ConnectivityLost
+  DEGRADED --> DISCONNECTED: ConnectivityLost
+  DEGRADED --> OFFLINE_SAFE_MODE: OfflineLeaseClockValidated
+  DISCONNECTED --> OFFLINE_SAFE_MODE: OfflineLeaseClockValidated
+  DISCONNECTED --> QUARANTINED: OfflineTrustInvalidated
+  OFFLINE_SAFE_MODE --> QUARANTINED: LeaseExpired or trusted-time invalidated
+  DEGRADED --> REJOINING: RejoinTrustValidated
+  DISCONNECTED --> REJOINING: RejoinTrustValidated
+  OFFLINE_SAFE_MODE --> REJOINING: RejoinTrustValidated
+  REJOINING --> ACTIVE: SyncAndLeaseRenewalAccepted [receipt + renewed lease]
+  ACTIVE --> REVOKED: RevocationAuthorized
+  ACTIVE --> QUARANTINED: SecurityIncidentDetected
+  DEGRADED --> QUARANTINED: SecurityIncidentDetected
+  DISCONNECTED --> QUARANTINED: SecurityIncidentDetected
+  OFFLINE_SAFE_MODE --> QUARANTINED: SecurityIncidentDetected
+  REJOINING --> QUARANTINED: SecurityIncidentDetected
+  ACTIVE --> MAINTENANCE: MaintenanceStarted [change authorization]
+  DEGRADED --> MAINTENANCE: MaintenanceStarted [change authorization]
+  DISCONNECTED --> MAINTENANCE: MaintenanceStarted [change authorization]
+  OFFLINE_SAFE_MODE --> MAINTENANCE: MaintenanceStarted [change authorization]
+  QUARANTINED --> MAINTENANCE: Recovery approval + remediation plan
+  ROLLBACK --> MAINTENANCE: Recovery approval
+  MAINTENANCE --> PROVISIONING: RecoveryAccepted [verified recovery plan]
+  MAINTENANCE --> RETIRED: RetirementAuthorized
+  REVOKED --> RETIRED: RetirementAuthorized
   RETIRED --> [*]

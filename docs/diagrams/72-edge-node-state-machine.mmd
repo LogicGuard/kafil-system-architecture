@@ -1,33 +1,45 @@
 stateDiagram-v2
-  [*] --> UNENROLLED
-  UNENROLLED --> ENROLLMENT_PENDING
-  ENROLLMENT_PENDING --> ATTESTED
-  ENROLLMENT_PENDING --> REJECTED
-  ENROLLMENT_PENDING --> QUARANTINED
-  ATTESTED --> QUALIFIED
-  ATTESTED --> QUARANTINED
-  QUALIFIED --> RELEASE_STAGED
-  RELEASE_STAGED --> ACTIVE
-  RELEASE_STAGED --> ROLLBACK
-  RELEASE_STAGED --> QUARANTINED
-  ACTIVE --> DISCONNECTED_WITHIN_LEASE
-  ACTIVE --> MAINTENANCE
-  ACTIVE --> QUARANTINED
-  ACTIVE --> REVOKED
-  DISCONNECTED_WITHIN_LEASE --> ACTIVE
-  DISCONNECTED_WITHIN_LEASE --> LEASE_EXPIRED
-  DISCONNECTED_WITHIN_LEASE --> QUARANTINED
-  LEASE_EXPIRED --> REJOIN_PENDING
-  LEASE_EXPIRED --> MAINTENANCE
-  QUARANTINED --> REJOIN_PENDING
-  REVOKED --> REJOIN_PENDING
-  REJOIN_PENDING --> ACTIVE
-  REJOIN_PENDING --> QUARANTINED
-  REJOIN_PENDING --> DECOMMISSIONED
-  MAINTENANCE --> RELEASE_STAGED
-  REJECTED --> [*]
-  DECOMMISSIONED --> [*]
-  note right of LEASE_EXPIRED
-    Protected work stopped.
-    Local lease extension forbidden.
+  [*] --> REGISTERED
+  REGISTERED --> PROVISIONING: EdgeEnrollmentRequested
+  PROVISIONING --> ENROLLED: EdgeIdentityValidated
+  ENROLLED --> ATTESTED: EdgeAttestationAccepted
+  ENROLLED --> QUARANTINED: EdgeAttestationRejected
+  ATTESTED --> QUALIFIED: EdgePolicyBundleValidated
+  ATTESTED --> QUARANTINED: EdgePolicyBundleRejected
+  QUALIFIED --> RELEASE_STAGED: EdgeModelReleaseValidated
+  RELEASE_STAGED --> ACTIVE: EdgeModelActivated
+  RELEASE_STAGED --> ROLLBACK: EdgeModelReleaseRejected
+  ROLLBACK --> QUALIFIED: EdgeModelRollbackCompleted
+  ACTIVE --> DEGRADED: EdgeConnectivityDegraded
+  ACTIVE --> DISCONNECTED: EdgeConnectivityLost
+  DEGRADED --> DISCONNECTED: EdgeConnectivityLost
+  DEGRADED --> OFFLINE_SAFE_MODE: EdgeOfflineLeaseClockValidated
+  DISCONNECTED --> OFFLINE_SAFE_MODE: EdgeOfflineLeaseClockValidated
+  DISCONNECTED --> QUARANTINED: EdgeOfflineTrustInvalidated
+  OFFLINE_SAFE_MODE --> QUARANTINED: EdgeOfflineTrustInvalidated
+  DISCONNECTED --> REJOINING: EdgeRejoinTrustValidated
+  DEGRADED --> REJOINING: EdgeRejoinTrustValidated
+  OFFLINE_SAFE_MODE --> REJOINING: EdgeRejoinTrustValidated
+  REJOINING --> ACTIVE: EdgeSyncLeaseRenewalAccepted
+  ACTIVE --> REVOKED: EdgeNodeRevocationAuthorized
+  RELEASE_STAGED --> REVOKED: EdgeNodeRevocationAuthorized
+  ACTIVE --> QUARANTINED: EdgeSecurityIncidentDetected
+  DEGRADED --> QUARANTINED: EdgeSecurityIncidentDetected
+  DISCONNECTED --> QUARANTINED: EdgeSecurityIncidentDetected
+  OFFLINE_SAFE_MODE --> QUARANTINED: EdgeSecurityIncidentDetected
+  REJOINING --> QUARANTINED: EdgeSecurityIncidentDetected
+  ACTIVE --> MAINTENANCE: EdgeMaintenanceStarted
+  DEGRADED --> MAINTENANCE: EdgeMaintenanceStarted
+  DISCONNECTED --> MAINTENANCE: EdgeMaintenanceStarted
+  OFFLINE_SAFE_MODE --> MAINTENANCE: EdgeMaintenanceStarted
+  QUARANTINED --> MAINTENANCE: EdgeMaintenanceStarted
+  ROLLBACK --> MAINTENANCE: EdgeMaintenanceStarted
+  MAINTENANCE --> PROVISIONING: EdgeRecoveryAccepted
+  MAINTENANCE --> RETIRED: EdgeRetirementAuthorized
+  REVOKED --> RETIRED: EdgeRetirementAuthorized
+  RETIRED --> [*]
+  note right of OFFLINE_SAFE_MODE
+    Only cached, previously authorized processing is allowed.
+    No policy expansion, no local lease extension.
+    Expiry or untrusted time moves the node to QUARANTINED.
   end note

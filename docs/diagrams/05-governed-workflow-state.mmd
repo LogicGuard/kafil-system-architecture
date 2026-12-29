@@ -1,23 +1,30 @@
 stateDiagram-v2
   [*] --> IDLE
-  IDLE --> ASSESSING: authorized BeginAssessment
-  ASSESSING --> DECIDING: assessment complete + quality/policy pass
-  ASSESSING --> HOLD: safety hold / system fault
-  DECIDING --> APPROVED: explicit human approval
-  DECIDING --> IDLE: human rejection
-  DECIDING --> HOLD: safety hold
-  APPROVED --> IMPLEMENTING: approved and authorized workflow
-  APPROVED --> HOLD: safety hold
-  IMPLEMENTING --> POST_REVIEW: work completed
-  IMPLEMENTING --> HOLD: safety hold / fault
-  POST_REVIEW --> IDLE: review accepted
-  POST_REVIEW --> HOLD: safety hold
-  IDLE --> HOLD: safety hold
-  HOLD --> ASSESSING: separately authenticated human resume + revalidation
-  HOLD --> STOPPED: authenticated human stop
+  IDLE --> ASSESSING: AssessmentAuthorizationGranted [signed authority + policy decision]
+  ASSESSING --> DECIDING: AssessmentEvidenceAccepted [quality and policy outcome]
+  ASSESSING --> HOLD: SafetyHoldRequested / SystemFaultDetected
+  DECIDING --> APPROVED: DecisionApprovalAuthorized [human approval evidence]
+  DECIDING --> IDLE: DecisionRejectionAuthorized
+  DECIDING --> HOLD: SafetyHoldRequested
+  APPROVED --> IMPLEMENTING: ApprovedWorkAuthorizationGranted [separate approval evidence]
+  APPROVED --> HOLD: SafetyHoldRequested
+  IMPLEMENTING --> POST_REVIEW: ApprovedWorkCompletionValidated
+  IMPLEMENTING --> HOLD: SafetyHoldRequested / SystemFaultDetected
+  POST_REVIEW --> IDLE: PostImplementationReviewAccepted
+  POST_REVIEW --> HOLD: SafetyHoldRequested
+  IDLE --> HOLD: SafetyHoldRequested
+  HOLD --> ASSESSING: WorkflowResumeAuthorized [fresh human authority + hold clearance]
+  HOLD --> STOPPED: WorkflowStopAuthorized
+  IDLE --> STOPPED: WorkflowStopAuthorized
+  DECIDING --> STOPPED: WorkflowStopAuthorized
+  APPROVED --> STOPPED: WorkflowStopAuthorized
+  ASSESSING --> STOPPED: WorkflowStopAuthorized
+  IMPLEMENTING --> STOPPED: WorkflowStopAuthorized
+  POST_REVIEW --> STOPPED: WorkflowStopAuthorized
   STOPPED --> [*]
   note right of HOLD
-    No automatic resume.
-    Model output, retry, or timeout
-    cannot exit HOLD.
+    State transitions consume validated decision/evidence events.
+    No Boolean flag or automatic retry can authorize resume.
+    Human authority, policy, evidence and hold clearance are
+    carried as references in the event envelope.
   end note

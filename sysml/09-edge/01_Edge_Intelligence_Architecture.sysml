@@ -1,4 +1,5 @@
 package KAFIL_Edge_Intelligence_Architecture {
+    public import KAFIL_Core::*;
     private import ScalarValues::String;
     private import ScalarValues::Boolean;
     public import KAFIL_Application_Architecture::*;
@@ -10,12 +11,17 @@ package KAFIL_Edge_Intelligence_Architecture {
         enum Provisioning;
         enum Enrolled;
         enum Attested;
+        enum Qualified;
+        enum ReleaseStaged;
+        enum Rollback;
         enum Active;
         enum Degraded;
         enum Disconnected;
+        enum OfflineSafeMode;
         enum Rejoining;
         enum Quarantined;
         enum Maintenance;
+        enum Revoked;
         enum Retired;
     }
 
@@ -23,6 +29,7 @@ package KAFIL_Edge_Intelligence_Architecture {
         enum Connected;
         enum Degraded;
         enum Disconnected;
+        enum OfflineSafeMode;
         enum Rejoining;
         enum Quarantined;
     }
@@ -106,22 +113,115 @@ package KAFIL_Edge_Intelligence_Architecture {
         attribute observedAt : String;
     }
 
-    item def EdgeEnrollmentRequested;
-    item def EdgeIdentityValidated;
-    item def EdgeAttestationAccepted;
-    item def EdgeAttestationRejected;
+    // State-machine events carry evidence and authority references.
+    // Raw requests are never treated as proof that a trust or policy check passed.
+    item def KAFIL_EdgeTrustDecisionEvidence {
+        attribute nodeId : String;
+        attribute siteId : String;
+        attribute decisionReference : String;
+        attribute policyBundleDigest : String;
+        attribute evidenceReference : String;
+        attribute trustAnchorReference : String;
+        attribute validUntil : String;
+        attribute auditCorrelationId : String;
+    }
+
+    item def EdgeEnrollmentRequested {
+        attribute enrollmentRequestReference : String;
+        attribute nodeId : String;
+        attribute siteId : String;
+        attribute requesterPrincipalReference : String;
+        attribute enrollmentAuthorityReference : String;
+        attribute auditCorrelationId : String;
+        attribute requestedAt : String;
+    }
+    item def EdgeIdentityValidated :> KAFIL_EdgeTrustDecisionEvidence;
+    item def EdgeAttestationAccepted :> KAFIL_EdgeTrustDecisionEvidence;
+    item def EdgeAttestationRejected :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute rejectionReasonReference : String;
+    }
     item def EdgePolicyBundleReceived;
+    item def EdgePolicyBundleValidated :> KAFIL_EdgeTrustDecisionEvidence;
+    item def EdgePolicyBundleRejected :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute rejectionReasonReference : String;
+    }
+    item def EdgeNodeQualified :> KAFIL_EdgeTrustDecisionEvidence;
     item def EdgeModelReleaseReceived;
-    item def EdgeModelActivated;
-    item def EdgeConnectivityDegraded;
-    item def EdgeConnectivityLost;
+    item def EdgeModelReleaseValidated :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute releaseManifestReference : String;
+        attribute modelArtifactDigest : String;
+        attribute runtimeCompatibilityReportReference : String;
+    }
+    item def EdgeModelReleaseRejected :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute rejectionReasonReference : String;
+        attribute rollbackPlanReference : String;
+    }
+    item def EdgeModelActivated :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute activeReleaseReference : String;
+        attribute activationReceiptReference : String;
+    }
+    item def EdgeModelRollbackCompleted :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute rollbackReceiptReference : String;
+        attribute restoredReleaseReference : String;
+    }
+    item def EdgeNodeRevocationAuthorized :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute revocationReasonReference : String;
+        attribute revocationEffectiveAt : String;
+    }
+    item def EdgeConnectivityDegraded {
+        attribute nodeId : String;
+        attribute degradationEvidenceReference : String;
+        attribute observedAt : String;
+    }
+    item def EdgeConnectivityLost {
+        attribute nodeId : String;
+        attribute connectivityIncidentReference : String;
+        attribute observedAt : String;
+    }
     item def EdgeConnectivityRestored;
+    item def EdgeRejoinTrustValidated :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute authenticatedCentralChannelReference : String;
+        attribute freshAttestationReference : String;
+        attribute integrityVerificationReference : String;
+    }
+    item def EdgeSyncLeaseRenewalAccepted :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute syncReceiptReference : String;
+        attribute renewedLeaseReference : String;
+        attribute leaseExpiresAt : String;
+    }
+    item def EdgeOfflineLeaseClockValidated :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute offlineLeaseReference : String;
+        attribute trustedTimeEvidenceReference : String;
+        attribute permittedOfflineWorkloadSetReference : String;
+    }
+    item def EdgeOfflineTrustInvalidated :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute invalidationReasonReference : String;
+        attribute detectedAt : String;
+    }
     item def EdgeSyncBatchCreated;
     item def EdgeSyncBatchAcknowledged;
-    item def EdgeSecurityIncidentDetected;
-    item def EdgeQuarantineReleased;
-    item def EdgeMaintenanceStarted;
-    item def EdgeRetirementAuthorized;
+    item def EdgeSecurityIncidentDetected {
+        attribute nodeId : String;
+        attribute incidentReference : String;
+        attribute severityReference : String;
+        attribute evidenceReference : String;
+        attribute detectedAt : String;
+    }
+    item def EdgeQuarantineReleased :> KAFIL_EdgeTrustDecisionEvidence;
+    item def EdgeMaintenanceStarted {
+        attribute nodeId : String;
+        attribute maintenanceAuthorizationReference : String;
+        attribute changeRecordReference : String;
+        attribute startedAt : String;
+    }
+    item def EdgeRecoveryAccepted :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute recoveryPlanReference : String;
+        attribute recoveryVerificationReference : String;
+    }
+    item def EdgeRetirementAuthorized :> KAFIL_EdgeTrustDecisionEvidence {
+        attribute retirementApprovalReference : String;
+        attribute retirementEffectiveAt : String;
+    }
 
     port def KAFIL_EdgeManagementPort {
         in item policyBundle : KAFIL_EdgePolicyBundle;
@@ -201,12 +301,6 @@ package KAFIL_Edge_Intelligence_Architecture {
     }
 
     state def KAFIL_EdgeNodeLifecycle {
-        in attribute identityValid : Boolean;
-        in attribute attestationValid : Boolean;
-        in attribute policyValid : Boolean;
-        in attribute integrityValid : Boolean;
-        in attribute securityIncidentPresent : Boolean;
-        in attribute recoveryAccepted : Boolean;
         port lifecyclePort;
 
         entry;
@@ -216,12 +310,17 @@ package KAFIL_Edge_Intelligence_Architecture {
         state provisioning;
         state enrolled;
         state attested;
+        state qualified;
+        state releaseStaged;
+        state rollback;
         state active;
         state degraded;
         state disconnected;
+        state offlineSafeMode;
         state rejoining;
         state quarantined;
         state maintenance;
+        state revoked;
         state retired;
 
         transition beginProvisioning
@@ -232,13 +331,11 @@ package KAFIL_Edge_Intelligence_Architecture {
         transition enrollmentComplete
             first provisioning
             accept EdgeIdentityValidated via lifecyclePort
-            if identityValid
             then enrolled;
 
         transition attestationPass
             first enrolled
             accept EdgeAttestationAccepted via lifecyclePort
-            if identityValid and attestationValid and integrityValid
             then attested;
 
         transition attestationFail
@@ -246,10 +343,34 @@ package KAFIL_Edge_Intelligence_Architecture {
             accept EdgeAttestationRejected via lifecyclePort
             then quarantined;
 
-        transition activate
+        transition qualifyNode
             first attested
-            accept EdgePolicyBundleReceived via lifecyclePort
-            if identityValid and attestationValid and policyValid and integrityValid
+            accept EdgePolicyBundleValidated via lifecyclePort
+            then qualified;
+
+        transition invalidPolicyQuarantine
+            first attested
+            accept EdgePolicyBundleRejected via lifecyclePort
+            then quarantined;
+
+        transition stageModelRelease
+            first qualified
+            accept EdgeModelReleaseValidated via lifecyclePort
+            then releaseStaged;
+
+        transition rejectModelRelease
+            first releaseStaged
+            accept EdgeModelReleaseRejected via lifecyclePort
+            then rollback;
+
+        transition completeRollback
+            first rollback
+            accept EdgeModelRollbackCompleted via lifecyclePort
+            then qualified;
+
+        transition activateModel
+            first releaseStaged
+            accept EdgeModelActivated via lifecyclePort
             then active;
 
         transition activeDegraded
@@ -267,22 +388,44 @@ package KAFIL_Edge_Intelligence_Architecture {
             accept EdgeConnectivityLost via lifecyclePort
             then disconnected;
 
+        transition disconnectedOfflineSafe
+            first disconnected
+            accept EdgeOfflineLeaseClockValidated via lifecyclePort
+            then offlineSafeMode;
+
+        transition degradedOfflineSafe
+            first degraded
+            accept EdgeOfflineLeaseClockValidated via lifecyclePort
+            then offlineSafeMode;
+
+        transition offlineTrustInvalidated
+            first offlineSafeMode
+            accept EdgeOfflineTrustInvalidated via lifecyclePort
+            then quarantined;
+
+        transition disconnectedTrustInvalidated
+            first disconnected
+            accept EdgeOfflineTrustInvalidated via lifecyclePort
+            then quarantined;
+
         transition restoreFromDisconnected
             first disconnected
-            accept EdgeConnectivityRestored via lifecyclePort
-            if identityValid and integrityValid
+            accept EdgeRejoinTrustValidated via lifecyclePort
             then rejoining;
 
         transition restoreFromDegraded
             first degraded
-            accept EdgeConnectivityRestored via lifecyclePort
-            if identityValid and integrityValid
+            accept EdgeRejoinTrustValidated via lifecyclePort
             then rejoining;
 
-        transition reattest
+        transition restoreFromOfflineSafeMode
+            first offlineSafeMode
+            accept EdgeRejoinTrustValidated via lifecyclePort
+            then rejoining;
+
+        transition reattestAndSync
             first rejoining
-            accept EdgeAttestationAccepted via lifecyclePort
-            if identityValid and attestationValid and integrityValid and policyValid
+            accept EdgeSyncLeaseRenewalAccepted via lifecyclePort
             then active;
 
         transition securityQuarantine
@@ -300,8 +443,43 @@ package KAFIL_Edge_Intelligence_Architecture {
             accept EdgeSecurityIncidentDetected via lifecyclePort
             then quarantined;
 
+        transition offlineQuarantine
+            first offlineSafeMode
+            accept EdgeSecurityIncidentDetected via lifecyclePort
+            then quarantined;
+
+        transition rejoinQuarantine
+            first rejoining
+            accept EdgeSecurityIncidentDetected via lifecyclePort
+            then quarantined;
+
+        transition activeRevoked
+            first active
+            accept EdgeNodeRevocationAuthorized via lifecyclePort
+            then revoked;
+
+        transition releaseRevoked
+            first releaseStaged
+            accept EdgeNodeRevocationAuthorized via lifecyclePort
+            then revoked;
+
         transition maintenanceFromActive
             first active
+            accept EdgeMaintenanceStarted via lifecyclePort
+            then maintenance;
+
+        transition maintenanceFromDegraded
+            first degraded
+            accept EdgeMaintenanceStarted via lifecyclePort
+            then maintenance;
+
+        transition maintenanceFromDisconnected
+            first disconnected
+            accept EdgeMaintenanceStarted via lifecyclePort
+            then maintenance;
+
+        transition maintenanceFromOfflineSafeMode
+            first offlineSafeMode
             accept EdgeMaintenanceStarted via lifecyclePort
             then maintenance;
 
@@ -310,10 +488,14 @@ package KAFIL_Edge_Intelligence_Architecture {
             accept EdgeMaintenanceStarted via lifecyclePort
             then maintenance;
 
+        transition rollbackMaintenance
+            first rollback
+            accept EdgeMaintenanceStarted via lifecyclePort
+            then maintenance;
+
         transition maintenanceReprovision
             first maintenance
-            accept EdgeEnrollmentRequested via lifecyclePort
-            if recoveryAccepted
+            accept EdgeRecoveryAccepted via lifecyclePort
             then provisioning;
 
         transition retirement
@@ -321,18 +503,13 @@ package KAFIL_Edge_Intelligence_Architecture {
             accept EdgeRetirementAuthorized via lifecyclePort
             then retired;
 
-        transition invalidPolicyQuarantine
-            first active
-            accept EdgeAttestationRejected via lifecyclePort
-            if policyValid == not true
-            then quarantined;
+        transition revokedRetirement
+            first revoked
+            accept EdgeRetirementAuthorized via lifecyclePort
+            then retired;
     }
 
     state def KAFIL_EdgeConnectivityLifecycle {
-        in attribute authenticatedCentralChannel : Boolean;
-        in attribute centralChannelHealthy : Boolean;
-        in attribute localPolicyLeaseValid : Boolean;
-        in attribute clockTrusted : Boolean;
         port connectivityPort;
 
         entry;
@@ -341,6 +518,7 @@ package KAFIL_Edge_Intelligence_Architecture {
         state connected;
         state degraded;
         state disconnected;
+        state offlineSafeMode;
         state rejoining;
         state quarantined;
 
@@ -359,29 +537,40 @@ package KAFIL_Edge_Intelligence_Architecture {
             accept EdgeConnectivityLost via connectivityPort
             then disconnected;
 
-        transition safeLocalDegraded
+        transition enterOfflineSafeMode
             first disconnected
-            accept EdgeConnectivityDegraded via connectivityPort
-            if localPolicyLeaseValid and clockTrusted
-            then disconnected;
+            accept EdgeOfflineLeaseClockValidated via connectivityPort
+            then offlineSafeMode;
 
-        transition reconnectStart
+        transition invalidateOfflineTrust
             first disconnected
-            accept EdgeConnectivityRestored via connectivityPort
-            if authenticatedCentralChannel
+            accept EdgeOfflineTrustInvalidated via connectivityPort
+            then quarantined;
+
+        transition expireOfflineTrust
+            first offlineSafeMode
+            accept EdgeOfflineTrustInvalidated via connectivityPort
+            then quarantined;
+
+        transition reconnectFromDisconnected
+            first disconnected
+            accept EdgeRejoinTrustValidated via connectivityPort
+            then rejoining;
+
+        transition reconnectFromOffline
+            first offlineSafeMode
+            accept EdgeRejoinTrustValidated via connectivityPort
+            then rejoining;
+
+        transition reconnectFromDegraded
+            first degraded
+            accept EdgeRejoinTrustValidated via connectivityPort
             then rejoining;
 
         transition reconnectComplete
             first rejoining
-            accept EdgeConnectivityRestored via connectivityPort
-            if authenticatedCentralChannel and centralChannelHealthy and localPolicyLeaseValid
+            accept EdgeSyncLeaseRenewalAccepted via connectivityPort
             then connected;
-
-        transition invalidOfflineTrust
-            first disconnected
-            accept EdgeAttestationRejected via connectivityPort
-            if localPolicyLeaseValid == not true or clockTrusted == not true
-            then quarantined;
 
         transition quarantineOnFault
             first rejoining
