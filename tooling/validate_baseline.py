@@ -846,7 +846,7 @@ def main() -> int:
           "Expected 16 typed Edge requirement verification links")
     l3_additional = sysml_sources["sysml/02-structure/11_L3_Governed_Module_Designs.sysml"]
     l4_model = sysml_sources["sysml/02-structure/12_L4_Decision_Support_Architecture.sysml"]
-    l4_contracts = sysml_sources["sysml/02-structure/11_Decision_Support_Architecture.sysml"]
+    l4_contracts = read_text("sysml/02-structure/11_Decision_Support_Architecture.sysml")
     l5_model = sysml_sources["sysml/02-structure/13_L5_Planning_Resilience_Architecture.sysml"]
     l6_model = sysml_sources["sysml/02-structure/14_L6_Simulation_Digital_Twin_Architecture.sysml"]
     l7_model = sysml_sources["sysml/02-structure/15_L7_Workflow_Accountable_Coordination_Architecture.sysml"]
