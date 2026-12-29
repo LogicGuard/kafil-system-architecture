@@ -1,4 +1,5 @@
 package KAFIL_AI_ML_Model_Governance_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Identity_Governance_Contracts::*;
 
@@ -19,6 +20,14 @@ package KAFIL_AI_ML_Model_Governance_Architecture {
     part def KAFIL_MLG_C10 :> KAFIL_MLG_Component; // Model Observability, Drift, Rollback & Retirement
 
     part def KAFIL_SYS_PLT_004_Internal_Architecture :> KAFIL_SYS_PLT_004 {
+        // Typed system-boundary ports; protocol, physical route and deployment remain unselected.
+        port modelRegistrationApiProvided : KAFIL_SynchronousApiPort;
+        port evaluationApiProvided : KAFIL_SynchronousApiPort;
+        port modelReleaseOut : KAFIL_DataProductOutputPort;
+        port policyApiRequired : ~KAFIL_SynchronousApiPort;
+        port eventIn : KAFIL_EventSubscriberPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
         part modelCatalogue : KAFIL_MLG_C01;
         part modelCardGovernance : KAFIL_MLG_C02;
         part datasetFeatureLineage : KAFIL_MLG_C03;
@@ -38,3 +47,4 @@ package KAFIL_AI_ML_Model_Governance_Architecture {
     // ModelVersionPublished is a system-level candidate event from MLG-C09, not a SIM service event.
     // Restricted module/service gates cannot be overridden by registry entries or model-release approval.
 }
+

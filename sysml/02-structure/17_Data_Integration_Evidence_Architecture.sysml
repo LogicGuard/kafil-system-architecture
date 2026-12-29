@@ -77,6 +77,13 @@ package KAFIL_Data_Integration_Evidence_Architecture {
     }
 
     part def KAFIL_SYS_DOM_002_Internal_Architecture :> KAFIL_SYS_DOM_002 {
+        // Typed system-boundary ports; protocol, physical route and deployment remain unselected.
+        port evidenceIn : KAFIL_EvidenceInputPort;
+        port policyApiRequired : ~KAFIL_SynchronousApiPort;
+        port dataProductOut : KAFIL_DataProductOutputPort;
+        port evidenceOut : KAFIL_EvidenceOutputPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
         part evidenceIntake : KAFIL_DIE_C01_Evidence_Intake_Adapter;
         part schemaNormalizer : KAFIL_DIE_C02_Schema_Reference_Normalizer;
         part temporalSemantics : KAFIL_DIE_C03_Temporal_Semantics_Manager;
@@ -140,3 +147,4 @@ package KAFIL_Data_Integration_Evidence_Architecture {
     // M2-A, M2-D and M2-F are restricted source-only and remain absent.
     // The 12 components are logical roles, not deployable service promises.
 }
+

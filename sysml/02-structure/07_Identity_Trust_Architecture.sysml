@@ -1,4 +1,5 @@
 package KAFIL_Identity_Trust_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Identity_Governance_Contracts::*;
 
@@ -19,6 +20,13 @@ package KAFIL_Identity_Trust_Architecture {
     part def KAFIL_IDT_C10 :> KAFIL_IDT_Component; // Trust State, Revocation & Audit Adapter
 
     part def KAFIL_SYS_PLT_002_Internal_Architecture :> KAFIL_SYS_PLT_002 {
+        // Typed system-boundary ports; protocol, physical route and deployment remain unselected.
+        port identityFederationApiRequired : ~KAFIL_SynchronousApiPort;
+        port identityApiProvided : KAFIL_SynchronousApiPort;
+        port authorizationApiProvided : KAFIL_SynchronousApiPort;
+        port credentialLifecycleApiRequired : ~KAFIL_SynchronousApiPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
         part humanFederation : KAFIL_IDT_C01;
         part lifecycleProvisioning : KAFIL_IDT_C02;
         part humanSessionAssurance : KAFIL_IDT_C03;
@@ -38,3 +46,4 @@ package KAFIL_Identity_Trust_Architecture {
     // Missing/stale identity, purpose, classification, policy or obligation => DENY/HOLD.
     // The logical decision does not imply a deployed PDP, IdP or service mesh.
 }
+

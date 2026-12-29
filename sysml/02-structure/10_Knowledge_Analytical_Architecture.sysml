@@ -1,4 +1,5 @@
 package KAFIL_Knowledge_Analytical_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Core::*;
 
@@ -18,6 +19,12 @@ package KAFIL_Knowledge_Analytical_Architecture {
     part def KNW_C09 :> KAFIL_Knowledge_Component; // Research Reproducibility Workspace
 
     part def KAFIL_SYS_DOM_003_Internal_Architecture :> KAFIL_SYS_DOM_003 {
+        // Typed system-boundary ports; protocol, physical route and deployment remain unselected.
+        port evidenceIn : KAFIL_EvidenceInputPort;
+        port modelApiRequired : ~KAFIL_SynchronousApiPort;
+        port dataProductOut : KAFIL_DataProductOutputPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
         part knw_c01 : KNW_C01;
         part knw_c02 : KNW_C02;
         part knw_c03 : KNW_C03;
@@ -33,3 +40,4 @@ package KAFIL_Knowledge_Analytical_Architecture {
     // companion system definition and component/interface registers.
     // No API endpoint, broker topic, protocol, hardware or runtime product is selected.
 }
+

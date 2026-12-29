@@ -1,4 +1,5 @@
 package KAFIL_Governance_Privacy_Assurance_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Identity_Governance_Contracts::*;
 
@@ -18,6 +19,14 @@ package KAFIL_Governance_Privacy_Assurance_Architecture {
     part def KAFIL_GOV_C10 :> KAFIL_GOV_Component; // Signed Policy Release & Distribution
 
     part def KAFIL_SYS_PLT_003_Internal_Architecture :> KAFIL_SYS_PLT_003 {
+        // Typed system-boundary ports; protocol, physical route and deployment remain unselected.
+        port authorityRegistryApiProvided : KAFIL_SynchronousApiPort;
+        port policyDecisionApiProvided : KAFIL_SynchronousApiPort;
+        port purposeClassificationApiProvided : KAFIL_SynchronousApiPort;
+        port retentionDecisionApiProvided : KAFIL_SynchronousApiPort;
+        port policyBundleOut : KAFIL_DataProductOutputPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
         part authorityDelegation : KAFIL_GOV_C01;
         part policyCatalogue : KAFIL_GOV_C02;
         part purposeRegistry : KAFIL_GOV_C03;
@@ -37,3 +46,4 @@ package KAFIL_Governance_Privacy_Assurance_Architecture {
     // Legal hold blocks destructive disposition; it does not grant read or export permission.
     // SYS-PLT-006 operates the audit/telemetry pipeline; SYS-PLT-003 defines audit policy and evidence requirements.
 }
+

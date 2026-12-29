@@ -1,4 +1,5 @@
 package KAFIL_Common_Data_Fabric_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_Core::*;
     public import KAFIL_Data_Contracts::*;
     public import KAFIL_Data_Persistence_Architecture::*;
@@ -14,6 +15,14 @@ package KAFIL_Common_Data_Fabric_Architecture {
     part def KAFIL_F0_Trust_Policy_Adapter;
 
     part def KAFIL_F0_Internal_Architecture :> KAFIL_SYS_PLT_001 {
+        // Typed system-boundary ports; protocol, physical route and deployment remain unselected.
+        port eventIn : KAFIL_EventSubscriberPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port dataProductIn : KAFIL_DataProductInputPort;
+        port dataProductOut : KAFIL_DataProductOutputPort;
+        port trustPolicyApiRequired : ~KAFIL_SynchronousApiPort;
+        port auditIn : KAFIL_AuditSubscriberPort;
+        port auditOut : KAFIL_AuditPublisherPort;
         part eventBackbone : KAFIL_EventBackbone;
         part schemaRegistry : KAFIL_F0_Schema_Registry;
         part dataProductCatalogue : KAFIL_DataCatalogAndLineage;
@@ -31,3 +40,4 @@ package KAFIL_Common_Data_Fabric_Architecture {
     // Six historical F0 engines remain unrecovered; this package does not assign invented names.
     // Manifest validation status remains NOT_PARSER_VALIDATED.
 }
+

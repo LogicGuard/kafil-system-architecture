@@ -160,7 +160,8 @@
       "path": "sysml/02-structure/03_Source_Acquisition_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Functional_Architecture"
+        "KAFIL_Functional_Architecture",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed 11-component logical internal design for SYS-DOM-001; no technology selection and no module-level design acceptance."
     },
@@ -191,7 +192,8 @@
         "KAFIL_Core",
         "KAFIL_Data_Contracts",
         "KAFIL_Data_Persistence_Architecture",
-        "KAFIL_System_Decomposition"
+        "KAFIL_System_Decomposition",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed six-component logical F0 architecture; horizontal fabric only, with domain-owned writes and adjacent identity, policy, API, audit and runtime authorities."
     },
@@ -211,7 +213,8 @@
       "dependsOn": [
         "KAFIL_Core",
         "KAFIL_System_Decomposition",
-        "KAFIL_Application_Architecture"
+        "KAFIL_Application_Architecture",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed SYS-PLT-002 human/workload/device identity, trust, assurance, ABAC context, PDP integration, credential lifecycle and revocation architecture; no technology selection."
     },
@@ -221,7 +224,8 @@
       "dependsOn": [
         "KAFIL_Core",
         "KAFIL_System_Decomposition",
-        "KAFIL_Data_Contracts"
+        "KAFIL_Data_Contracts",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed SYS-PLT-003 policy/control lifecycle, purpose, data classification, privacy, retention/legal hold, human authority, exception and assurance architecture; no policy owner or technology selection."
     },
@@ -248,7 +252,8 @@
       "path": "sysml/02-structure/09_AI_ML_Model_Governance_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Identity_Governance_Contracts"
+        "KAFIL_Identity_Governance_Contracts",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed 10-component SYS-PLT-004 model registration, lineage, reproducible build, evaluation, human risk approval, artifact signing, release, rollout and monitoring architecture."
     },
@@ -274,7 +279,8 @@
       "path": "sysml/02-structure/10_Knowledge_Analytical_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Core"
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed internal logical structure of SYS-DOM-003; semantic architecture review pending."
     },

@@ -1,4 +1,5 @@
 package KAFIL_Source_Acquisition_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
 
     // PROPOSED logical internal decomposition of KAFIL-SYS-DOM-001.
@@ -20,6 +21,13 @@ package KAFIL_Source_Acquisition_Architecture {
     part def KAFIL_SAA_C11 :> KAFIL_SAA_Component; // Connector Observability & Audit Adapter
 
     part def KAFIL_Source_Acquisition_Logical_Design :> KAFIL_SYS_DOM_001 {
+        // Typed system-boundary ports; protocol, physical route and deployment remain unselected.
+        port sourceRegistryApiRequired : ~KAFIL_SynchronousApiPort;
+        port sourceAuthorizationApiRequired : ~KAFIL_SynchronousApiPort;
+        port evidenceOut : KAFIL_EvidenceOutputPort;
+        port dataProductOut : KAFIL_DataProductOutputPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
         part sourceRegistry : KAFIL_SAA_C01;
         part authorizationReference : KAFIL_SAA_C02;
         part connectorConfiguration : KAFIL_SAA_C03;
@@ -40,3 +48,4 @@ package KAFIL_Source_Acquisition_Architecture {
     // All connector execution is allow-listed and bounded; no unapproved collection.
     // The package remains NOT_PARSER_VALIDATED in the repository manifest.
 }
+
