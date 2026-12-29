@@ -61,6 +61,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a service producer mapping; PolicyBundlePublished has a separate system-level GOV-C10 publisher candidate; four domain messages remain without any producer assignment.
 - Central–Edge interface control and seven Edge event families are included.
 - All API paths and event addresses are logical drafts; no endpoint or broker topic is provisioned.
+- A dedicated `system-catalog/system-interface-control-drafts.md` defines draft ICDs for all 15 system interfaces, including trust/purpose, payload semantics, error/recovery, verification and explicit TBDs. Source interface-register status remains LOGICAL_ONLY_NOT_DESIGNED; no schema, protocol, transport or endpoint is approved.
 - Dedicated OpenAPI/AsyncAPI conformance validators and provider/consumer contract test fixtures remain pending.
 
 ### AI/ML and federated Edge
@@ -131,6 +132,9 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - `validation/` — architecture issue register, FMEA and test evidence registers
 
 ## Primary engineering artefacts
+
+| 15 system interface control drafts | [system-interface-control-drafts.md](system-catalog/system-interface-control-drafts.md) |
+| Proposed typing of 49 service dependencies | [service-dependency-recommendations.json](validation/service-dependency-recommendations.json) |
 
 | Purpose | Artifact |
 |---|---|
