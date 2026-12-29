@@ -4,10 +4,10 @@ F0-IF-002,KAFIL-SYS-PLT-001,schemaRegistry,schemaOut,dataProductCatalogue,schema
 F0-IF-003,KAFIL-SYS-PLT-001,dataProductCatalogue,catalogueOut,productDistribution,catalogueIn,data product,ownership and lineage metadata,NOT_RUN
 F0-IF-004,KAFIL-SYS-PLT-001,integrityInfrastructure,evidenceOut,productDistribution,evidenceIn,evidence exchange,integrity-checked evidence reference,NOT_RUN
 F0-IF-005,KAFIL-SYS-PLT-001,trustPolicyAdapter,policyDecisionOut,productDistribution,policyDecisionIn,policy decision reference,purpose-bound distribution gate,NOT_RUN
-F0-IF-006,KAFIL-SYS-PLT-001,boundary.eventIn,eventIn,eventBackbone,eventIn,event subscriber,external event ingress mapping,NOT_RUN
-F0-IF-007,KAFIL-SYS-PLT-001,eventBackbone,eventOut,boundary.eventOut,eventOut,event publisher,event egress mapping,NOT_RUN
-F0-IF-008,KAFIL-SYS-PLT-001,boundary.dataProductIn,dataProductIn,productDistribution,productIn,data product input,product publication ingress,NOT_RUN
-F0-IF-009,KAFIL-SYS-PLT-001,productDistribution,productOut,boundary.dataProductOut,dataProductOut,data product output,immutable product egress,NOT_RUN
-F0-IF-010,KAFIL-SYS-PLT-001,boundary.trustPolicyApiRequired,trustPolicyApiRequired,trustPolicyAdapter,policyApiRequired,synchronous API,external policy authority consumption,NOT_RUN
-F0-IF-011,KAFIL-SYS-PLT-001,boundary.auditIn,auditIn,integrityInfrastructure,auditIn,audit subscriber,protected audit ingress mapping,NOT_RUN
-F0-IF-012,KAFIL-SYS-PLT-001,integrityInfrastructure,auditOut,boundary.auditOut,auditOut,audit publisher,protected audit egress mapping,NOT_RUN
+F0-IF-006,KAFIL-SYS-PLT-001,eventIn,eventIn,eventBackbone,eventIn,event subscriber,external event ingress mapping,NOT_RUN
+F0-IF-007,KAFIL-SYS-PLT-001,eventBackbone,eventOut,eventOut,eventOut,event publisher,event egress mapping,NOT_RUN
+F0-IF-008,KAFIL-SYS-PLT-001,dataProductIn,dataProductIn,productDistribution,productIn,data product input,product publication ingress,NOT_RUN
+F0-IF-009,KAFIL-SYS-PLT-001,productDistribution,productOut,dataProductOut,dataProductOut,data product output,immutable product egress,NOT_RUN
+F0-IF-010,KAFIL-SYS-PLT-001,trustPolicyApiRequired,trustPolicyApiRequired,trustPolicyAdapter,policyApiRequired,synchronous API,external policy authority consumption,NOT_RUN
+F0-IF-011,KAFIL-SYS-PLT-001,auditIn,auditIn,integrityInfrastructure,auditIn,audit subscriber,protected audit ingress mapping,NOT_RUN
+F0-IF-012,KAFIL-SYS-PLT-001,integrityInfrastructure,auditOut,auditOut,auditOut,audit publisher,protected audit egress mapping,NOT_RUN
