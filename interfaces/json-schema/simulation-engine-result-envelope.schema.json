@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:simulation-engine-result-envelope:1.0.0",
+  "title": "KAFIL Simulation Engine Result Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resultDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "outputArtifactReferences": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "metricId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "measurementWindowReference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "metricId",
+          "value",
+          "unit"
+        ]
+      }
+    },
+    "engineVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engineImageDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "diagnosticsReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "executionStatus": {
+      "type": "string",
+      "enum": [
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED",
+        "INCOMPLETE",
+        "UNKNOWN"
+      ]
+    },
+    "outputsComplete": {
+      "type": "boolean"
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scientificValidationStatus": {
+      "const": "NOT_VALIDATED"
+    },
+    "publicationStatus": {
+      "const": "NOT_PUBLISHED"
+    }
+  },
+  "required": [
+    "runId",
+    "resultDigest",
+    "outputArtifactReferences",
+    "metrics",
+    "engineVersion",
+    "engineImageDigest",
+    "executionStatus",
+    "outputsComplete",
+    "startedAt",
+    "scientificValidationStatus",
+    "publicationStatus"
+  ]
+}

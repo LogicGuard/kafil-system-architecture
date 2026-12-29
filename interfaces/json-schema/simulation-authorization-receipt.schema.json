@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:simulation-authorization-receipt:1.0.0",
+  "title": "KAFIL Simulation Authorization Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decisionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "const": "PERMIT"
+    },
+    "principalReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorityReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "READ_DATASET",
+        "LOAD_MODEL",
+        "CREATE_RUN",
+        "EXECUTE_RUN",
+        "PUBLISH_RESULT"
+      ]
+    },
+    "purposeReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datasetSnapshotReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelReleaseReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resourceBudgetReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policyBundleDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "policyDecisionReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "obligations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validUntil": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "auditCorrelationId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "decisionId",
+    "decision",
+    "principalReference",
+    "authorityReference",
+    "operation",
+    "purposeReference",
+    "datasetSnapshotReference",
+    "modelReleaseReference",
+    "resourceBudgetReference",
+    "policyBundleDigest",
+    "policyDecisionReference",
+    "obligations",
+    "issuedAt",
+    "validFrom",
+    "validUntil",
+    "auditCorrelationId"
+  ]
+}

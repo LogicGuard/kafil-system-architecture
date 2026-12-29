@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:approved-model-release-reference:1.0.0",
+  "title": "KAFIL Approved Model Release Reference",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "modelCardReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intendedUse": {
+      "type": "string",
+      "enum": [
+        "ECONOMIC_RESILIENCE_ANALYSIS",
+        "INFRASTRUCTURE_CONTINUITY_ANALYSIS",
+        "ENTERPRISE_RESILIENCE_ANALYSIS",
+        "SERVICE_CONTINUITY_ANALYSIS",
+        "AGGREGATE_RESEARCH"
+      ]
+    },
+    "allowedPurposeReferences": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "runtimeCompatibilityReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "releaseApprovalReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signatureReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signerKeyReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "releaseStatus": {
+      "type": "string",
+      "enum": [
+        "APPROVED",
+        "SUSPENDED",
+        "REVOKED",
+        "EXPIRED"
+      ]
+    },
+    "revocationCheckReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "antiRollbackSequence": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "modelId",
+    "modelVersion",
+    "artifactDigest",
+    "modelCardReference",
+    "intendedUse",
+    "allowedPurposeReferences",
+    "runtimeCompatibilityReference",
+    "releaseApprovalReference",
+    "signatureReference",
+    "signerKeyReference",
+    "validFrom",
+    "expiresAt",
+    "releaseStatus",
+    "revocationCheckReference",
+    "antiRollbackSequence"
+  ]
+}

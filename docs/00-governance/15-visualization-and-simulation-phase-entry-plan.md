@@ -36,7 +36,7 @@ The phase must preserve source gates, human authority boundaries, data rights, t
 
 1. Complete parser validation over the full SysML source tree, with all packages compiled into a single global model context.
 2. Resolve cross-package imports and verify unique IDs, names, type references, part definitions, interface typing and requirement allocation.
-3. Compile all 46 JSON Schemas against Draft 2020-12 and resolve every reference.
+3. Compile all 56 JSON Schemas against Draft 2020-12 and resolve every reference.
 4. Keep syntax/parser status, semantic validation status, owner acceptance and architecture baseline status as separate values.
 5. Produce a machine-readable trace matrix: stakeholder/source requirements → systems → modules → components/interfaces → contracts → verification cases.
 
@@ -116,7 +116,7 @@ A gate is ready only when evidence exists. Document counts or green CI alone do 
 |---|---|---|
 | G-01 Architecture scope | System boundary, deployment posture, system hierarchy and exclusions accepted by System Owner | BLOCKED — owner acceptance pending |
 | G-02 SysML integrity | 44 packages parse in one global context; all imports and type references resolve; semantic checks reported separately | BLOCKED — parser remediation in progress |
-| G-03 Contract integrity | OpenAPI and AsyncAPI lint; all 46 JSON Schemas compile; interface/provider/consumer semantics reviewed | PARTIAL — lint passed; schema compilation and contract tests pending |
+| G-03 Contract integrity | OpenAPI and AsyncAPI lint; all 56 JSON Schemas compile; interface/provider/consumer semantics reviewed | PARTIAL — lint passed; schema compilation and contract tests pending |
 | G-04 View inventory | All 72 source views classified and mapped to model elements | BLOCKED — rendering passed previously; source-to-model mapping/review pending |
 | G-05 Behavioral coverage | All critical workflows and Edge lifecycle states mapped to transitions, guards, failures and verification cases | PARTIAL — state-machine drafts exist; model validation pending |
 | G-06 Simulation readiness | Model families, experiment questions, assumptions, calibration data and validation plans approved | BLOCKED — experiment charters and model validation not complete |

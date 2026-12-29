@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:simulation-run-request:1.0.0",
+  "title": "KAFIL Simulation Run Request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenarioSetReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelReleaseReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameterSetReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "ECONOMIC_RESILIENCE",
+        "INFRASTRUCTURE_CONTINUITY",
+        "ENTERPRISE_RESILIENCE",
+        "SERVICE_CONTINUITY",
+        "SUPPLY_CHAIN_RESILIENCE"
+      ]
+    },
+    "horizon": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "startAt",
+        "endAt"
+      ]
+    },
+    "resourceBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "budgetReference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxWallTimeSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxCpuSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxMemoryMiB": {
+          "type": "integer",
+          "minimum": 128
+        },
+        "maxOutputBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxAttempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "budgetReference",
+        "maxWallTimeSeconds",
+        "maxCpuSeconds",
+        "maxMemoryMiB",
+        "maxOutputBytes",
+        "maxAttempts"
+      ]
+    },
+    "approvalReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128
+    },
+    "requesterPrincipalReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aggregateOrSyntheticDataOnly": {
+          "const": true
+        },
+        "noOperationalNetworkAccess": {
+          "const": true
+        },
+        "noExternalActuation": {
+          "const": true
+        },
+        "humanReviewRequiredForConsequentialUse": {
+          "const": true
+        }
+      },
+      "required": [
+        "aggregateOrSyntheticDataOnly",
+        "noOperationalNetworkAccess",
+        "noExternalActuation",
+        "humanReviewRequiredForConsequentialUse"
+      ]
+    }
+  },
+  "required": [
+    "requestId",
+    "scenarioSetReference",
+    "modelReleaseReference",
+    "parameterSetReference",
+    "purpose",
+    "horizon",
+    "resourceBudget",
+    "approvalReference",
+    "idempotencyKey",
+    "requesterPrincipalReference",
+    "requestedAt",
+    "constraints"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:calibrated-model-candidate-reference:1.0.0",
+  "title": "KAFIL Calibrated Model Candidate Reference",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "candidateId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelFamily": {
+      "type": "string",
+      "enum": [
+        "DISCRETE_EVENT",
+        "SYSTEM_DYNAMICS",
+        "AGENT_BASED_AGGREGATE",
+        "NETWORK_GRAPH",
+        "MONTE_CARLO",
+        "AGGREGATE_DIGITAL_TWIN"
+      ]
+    },
+    "calibrationRunReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calibrationEvidenceDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "parameterSetReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datasetWindowReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calibrationMethodReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fitDiagnosticsReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertaintyAssessmentReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "knownLimitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "intendedUse": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prohibitedUses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "submissionStatus": {
+      "const": "CANDIDATE_ONLY"
+    },
+    "modelRegistrationCreated": {
+      "const": false
+    },
+    "releaseAuthorized": {
+      "const": false
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "submittedBy": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "candidateId",
+    "modelFamily",
+    "calibrationRunReference",
+    "calibrationEvidenceDigest",
+    "parameterSetReference",
+    "datasetWindowReference",
+    "calibrationMethodReference",
+    "fitDiagnosticsReference",
+    "uncertaintyAssessmentReference",
+    "knownLimitations",
+    "intendedUse",
+    "prohibitedUses",
+    "submissionStatus",
+    "modelRegistrationCreated",
+    "releaseAuthorized",
+    "createdAt",
+    "submittedBy"
+  ]
+}

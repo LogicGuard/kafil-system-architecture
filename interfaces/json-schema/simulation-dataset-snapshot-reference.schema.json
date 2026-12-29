@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:simulation-dataset-snapshot-reference:1.0.0",
+  "title": "KAFIL Simulation Dataset Snapshot Reference",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "datasetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datasetVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contentDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "schemaReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "temporalCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "startAt",
+        "endAt"
+      ]
+    },
+    "unitsReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lineageReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRightsEvidenceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accountableCustodianReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvedPurposeReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "RESTRICTED"
+      ]
+    },
+    "aggregationLevel": {
+      "type": "string",
+      "enum": [
+        "PUBLIC_AGGREGATE",
+        "AUTHORIZED_AGGREGATE",
+        "SYNTHETIC"
+      ]
+    },
+    "personLevelData": {
+      "const": false
+    },
+    "personalIdentifiersPresent": {
+      "const": false
+    },
+    "retentionPolicyReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qualityAssessmentReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshotCreatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validUntil": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "datasetId",
+    "datasetVersion",
+    "contentDigest",
+    "schemaReference",
+    "temporalCoverage",
+    "unitsReference",
+    "lineageReference",
+    "sourceRightsEvidenceReference",
+    "accountableCustodianReference",
+    "approvedPurposeReference",
+    "classification",
+    "aggregationLevel",
+    "personLevelData",
+    "personalIdentifiersPresent",
+    "retentionPolicyReference",
+    "qualityAssessmentReference",
+    "snapshotCreatedAt",
+    "validUntil"
+  ]
+}

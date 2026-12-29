@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:simulation-result-reference:1.0.0",
+  "title": "KAFIL Simulation Result Reference",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "resultId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resultDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "modelArtifactDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "scenarioDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "metricsReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertaintyAssessmentReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sensitivityReportReferences": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "calibrationStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_CALIBRATED",
+        "CALIBRATION_IN_PROGRESS",
+        "CALIBRATED_FOR_INTENDED_USE",
+        "REJECTED"
+      ]
+    },
+    "validationStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_VALIDATED",
+        "IN_REVIEW",
+        "VALIDATED_FOR_INTENDED_USE",
+        "REJECTED"
+      ]
+    },
+    "publicationDisposition": {
+      "type": "string",
+      "enum": [
+        "ADVISORY_ONLY",
+        "HELD",
+        "REJECTED"
+      ]
+    },
+    "provenanceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "resultId",
+    "runId",
+    "resultDigest",
+    "modelArtifactDigest",
+    "scenarioDigest",
+    "metricsReference",
+    "uncertaintyAssessmentReference",
+    "calibrationStatus",
+    "validationStatus",
+    "publicationDisposition",
+    "provenanceReference",
+    "limitations",
+    "createdAt"
+  ]
+}

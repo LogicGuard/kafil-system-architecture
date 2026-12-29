@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:schema:simulation-runtime-telemetry:1.0.0",
+  "title": "KAFIL Simulation Runtime Telemetry",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "telemetryRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producerComponentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "traceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "executionState": {
+      "type": "string",
+      "enum": [
+        "QUEUED",
+        "STARTING",
+        "RUNNING",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED",
+        "HELD",
+        "UNKNOWN"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "INFO",
+        "WARN",
+        "ERROR",
+        "CRITICAL"
+      ]
+    },
+    "queueAgeSeconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cpuSeconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "memoryPeakMiB": {
+      "type": "number",
+      "minimum": 0
+    },
+    "outputBytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failureCode": {
+      "type": "string"
+    },
+    "resourceQuotaReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "containsRawInputData": {
+      "const": false
+    },
+    "containsSecrets": {
+      "const": false
+    },
+    "containsPersonLevelData": {
+      "const": false
+    }
+  },
+  "required": [
+    "telemetryRecordId",
+    "runId",
+    "producerComponentId",
+    "observedAt",
+    "correlationId",
+    "traceId",
+    "executionState",
+    "severity",
+    "containsRawInputData",
+    "containsSecrets",
+    "containsPersonLevelData"
+  ]
+}
