@@ -95,7 +95,7 @@ First activity is structural modeling: inspect model boundaries, variables, symb
 
 ## 8. Numerical simulation gate
 
-Numeric execution is disabled until a scenario/model pair has an accepted intended use and aggregation boundary; reviewed equations/transition rules; explicit variable units and time basis; authorized immutable data snapshots; parameter values/ranges with source provenance and uncertainty; calibration/hold-out evidence; sensitivity and uncertainty plans; pre-registered experiment and stop conditions; passed validation gates; current policy/purpose authorization; and human approval bound to the exact run manifest.
+If a counterfactual model fails its identification/support gate, its disposition is `NOT_IDENTIFIED` and the numeric result is withheld. Numeric execution is disabled until a scenario/model pair has an accepted intended use and aggregation boundary; reviewed equations/transition rules; explicit variable units and time basis; authorized immutable data snapshots; parameter values/ranges with source provenance and uncertainty; calibration/hold-out evidence; sensitivity and uncertainty plans; pre-registered experiment and stop conditions; passed validation gates; current policy/purpose authorization; and human approval bound to the exact run manifest.
 
 Until those criteria are satisfied, the workspace remains in structural/qualitative modeling mode. It may show symbolic relationships, assumptions, ranges marked TBD and unresolved decisions, but it must not display invented predictions or calibrated-result styling.
 
