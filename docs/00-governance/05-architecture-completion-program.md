@@ -184,3 +184,8 @@ A candidate target technology profile is now recorded in `docs/08-deployment-inf
 ### Core domain/platform system internal design increment
 
 `docs/04-logical-architecture/15-core-system-internal-design-expansion.md` adds proposed internal responsibility groups, data-flow sequences, state models, invariants and verification focus for SYS-DOM-001, SYS-DOM-003, SYS-PLT-001/F0, SYS-PLT-002, SYS-PLT-003 and SYS-PLT-004. It does not rename or reallocate source component IDs; component-by-component owner reconciliation remains open.
+
+
+### Implementation sequencing baseline
+
+`docs/11-implementation/01-service-implementation-wave-plan.md` defines seven dependency-ordered service implementation waves (W0–W6), the per-service implementation gate, service package skeleton and release criteria. The initial gate is foundational identity/policy/runtime, followed by F0/integration, source/evidence, knowledge, decision/workflow, planning/simulation and Edge. Source Intake and KNW-01 remain prototypes until their external trust, policy, evidence, broker and operational gates are satisfied.
