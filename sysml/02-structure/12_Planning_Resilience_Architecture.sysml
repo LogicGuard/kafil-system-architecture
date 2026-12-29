@@ -1,4 +1,5 @@
 package KAFIL_Planning_Resilience_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Core::*;
 
@@ -17,6 +18,14 @@ package KAFIL_Planning_Resilience_Architecture {
     part def PLN_C08 :> KAFIL_Planning_Component; // Human Review and Handoff Adapter
 
     part def KAFIL_SYS_DOM_005_Internal_Architecture :> KAFIL_SYS_DOM_005 {
+        // Typed system-boundary ports; no protocol, physical route or deployment selected.
+        port decisionProductIn : KAFIL_DataProductInputPort;
+        port evidenceIn : KAFIL_EvidenceInputPort;
+        port simulationApiRequired : ~KAFIL_SynchronousApiPort;
+        port planningProductOut : KAFIL_DataProductOutputPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         part pln_c01 : PLN_C01;
         part pln_c02 : PLN_C02;
         part pln_c03 : PLN_C03;
@@ -31,3 +40,4 @@ package KAFIL_Planning_Resilience_Architecture {
     // companion system definition and component/interface registers.
     // No API endpoint, broker topic, protocol, hardware or runtime product is selected.
 }
+

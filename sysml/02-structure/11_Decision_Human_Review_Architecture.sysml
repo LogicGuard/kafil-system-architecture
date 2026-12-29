@@ -1,4 +1,5 @@
 package KAFIL_Decision_Human_Review_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Core::*;
 
@@ -17,6 +18,16 @@ package KAFIL_Decision_Human_Review_Architecture {
     part def DEC_C08 :> KAFIL_Decision_Component; // Decision Record and Audit Publisher
 
     part def KAFIL_SYS_DOM_004_Internal_Architecture :> KAFIL_SYS_DOM_004 {
+        // Typed system-boundary ports; no protocol, physical route or deployment selected.
+        port evidenceIn : KAFIL_EvidenceInputPort;
+        port analyticalProductIn : KAFIL_DataProductInputPort;
+        port identityApiRequired : ~KAFIL_SynchronousApiPort;
+        port policyApiRequired : ~KAFIL_SynchronousApiPort;
+        port workflowApiRequired : ~KAFIL_SynchronousApiPort;
+        port decisionProductOut : KAFIL_DataProductOutputPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         part dec_c01 : DEC_C01;
         part dec_c02 : DEC_C02;
         part dec_c03 : DEC_C03;
@@ -31,3 +42,4 @@ package KAFIL_Decision_Human_Review_Architecture {
     // companion system definition and component/interface registers.
     // No API endpoint, broker topic, protocol, hardware or runtime product is selected.
 }
+

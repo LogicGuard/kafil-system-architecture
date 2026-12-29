@@ -289,7 +289,8 @@
       "path": "sysml/02-structure/11_Decision_Human_Review_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Core"
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed internal logical structure of SYS-DOM-004; semantic architecture review pending."
     },
@@ -298,7 +299,8 @@
       "path": "sysml/02-structure/12_Planning_Resilience_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Core"
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed internal logical structure of SYS-DOM-005; semantic architecture review pending."
     },
@@ -318,7 +320,8 @@
       "path": "sysml/02-structure/14_Workflow_Coordination_Architecture.sysml",
       "dependsOn": [
         "KAFIL_System_Decomposition",
-        "KAFIL_Core"
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Proposed internal logical structure of SYS-DOM-007; semantic architecture review pending."
     },

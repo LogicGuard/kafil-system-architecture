@@ -1,4 +1,5 @@
 package KAFIL_Workflow_Coordination_Architecture {
+    public import KAFIL_System_Interface_Contracts::*;
     public import KAFIL_System_Decomposition::*;
     public import KAFIL_Core::*;
 
@@ -17,6 +18,15 @@ package KAFIL_Workflow_Coordination_Architecture {
     part def OPS_C08 :> KAFIL_Workflow_Component; // Workflow State and Audit Publisher
 
     part def KAFIL_SYS_DOM_007_Internal_Architecture :> KAFIL_SYS_DOM_007 {
+        // Typed system-boundary ports; no protocol, physical route or deployment selected.
+        port workflowContextIn : KAFIL_DataProductInputPort;
+        port identityApiRequired : ~KAFIL_SynchronousApiPort;
+        port policyApiRequired : ~KAFIL_SynchronousApiPort;
+        port workflowApiProvided : KAFIL_SynchronousApiPort;
+        port eventIn : KAFIL_EventSubscriberPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         part ops_c01 : OPS_C01;
         part ops_c02 : OPS_C02;
         part ops_c03 : OPS_C03;
@@ -31,3 +41,4 @@ package KAFIL_Workflow_Coordination_Architecture {
     // companion system definition and component/interface registers.
     // No API endpoint, broker topic, protocol, hardware or runtime product is selected.
 }
+

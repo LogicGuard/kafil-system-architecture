@@ -258,6 +258,15 @@ package KAFIL_Simulation_Digital_Twin_Architecture {
     } // Execution Safety and Resource Guard
 
     part def KAFIL_SYS_DOM_006_Internal_Architecture :> KAFIL_SYS_DOM_006 {
+        // Typed system-boundary ports; no protocol, physical route or deployment selected.
+        port scenarioProductIn : KAFIL_DataProductInputPort;
+        port modelReleaseIn : KAFIL_ModelReleaseConsumerPort;
+        port evidenceIn : KAFIL_EvidenceInputPort;
+        port simulationResultOut : KAFIL_DataProductOutputPort;
+        port eventIn : KAFIL_EventSubscriberPort;
+        port eventOut : KAFIL_EventPublisherPort;
+        port auditOut : KAFIL_AuditPublisherPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         part modelContractAdapter : SIM_C01;
         part experimentManager : SIM_C02;
         part scenarioParameterManager : SIM_C03;
