@@ -215,6 +215,18 @@
       {
         "path": "system-catalog/SYS-EDG-002-interface-register.csv",
         "blobSha": "bdee023e1e238daaf36d7c69c9afdb1d4ffc405e"
+      },
+      {
+        "path": "visualization/04-system-behavior-model.json",
+        "blobSha": "771b23e9e16b7c3ab046f6ac4ef6669523e9b2c4"
+      },
+      {
+        "path": "simulation-modeling/model-structure-catalog.json",
+        "blobSha": "a44d95f7b2c80ec484c478b12f353582d28afd15"
+      },
+      {
+        "path": "docs/12-simulation-modeling/02-model-structure-and-variable-semantics.md",
+        "blobSha": "45cf280d59abbbd6a752f88c46d6d2d03cf907f5"
       }
     ],
     "sourceSnapshotPolicy": "Exact Git blob SHAs per source file; no synthetic global commit is asserted because derived exports were generated from several sequential source snapshots."
@@ -430,5 +442,5 @@
     "experimentDesignTemplates": "simulation-modeling/experiment-design-template-catalog.json"
   },
   "sourceOfTruthRule": "JSON exports are derived view datasets; source registers and SysML remain authoritative.",
-  "baselineNotes": "Derived JSON exports are pinned to exact source-file blob SHAs in baseline.sourceSnapshots. Refresh affected datasets and their source blob references when source files change."
+  "baselineNotes": "Derived JSON exports are pinned to exact source-file blob SHAs in baseline.sourceSnapshots. Behavior and model-structure datasets are included as DS-04 and DS-05. Refresh affected datasets and blob references when source files change."
 }
