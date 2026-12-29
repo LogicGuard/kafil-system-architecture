@@ -82,7 +82,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 51 SysML packages registered in manifest v0.6.1, covering all 51 source files. A prior 51/51 parser run succeeded on branch head `8541a6dc751433fefc48ab5e3e060f21c1d2d9c8`; the L4 structure and manifest dependency graph have since changed, so the current branch head requires a fresh parser run. Parser success is not engineering acceptance.
+- 51 SysML packages registered in manifest v0.6.1; the pinned 2026-10 SysML v2 pilot parser passed 51/51 packages with zero failures on branch head `cffafc61fd5dc3fd25d270bd3654fc29113b8fae` (run `52414054843`, artifact `18100052372`, SHA-256 `2698f767677b2e3403fab43d25aa48880bf5f39fd7c1dbf6c086eef6224a461d`). The parser result is not semantic engineering acceptance or requirement verification.
 - 43 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **Current parser state:** v0.6.1 registers all 51 SysML source files. The preceding 51/51 result is retained as historical evidence for branch head `8541a6dc`; it does not validate the current post-L4-reconciliation branch head. The older v0.5.10 39-package run is also retained in the parser record.
