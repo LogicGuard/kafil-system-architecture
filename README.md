@@ -83,7 +83,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 ### Model-based systems engineering
 - 51 SysML packages are registered in manifest v0.6.2; the pinned 2026-10 pilot parser passed 51/51 packages with zero failures on branch head `5bedcfc3b06c8a75236369dc923c2fd044e67e4d` (run `52416166752`, artifact `18100142372`, SHA-256 `d7877e1c74de56878b7284018b8be8f5d5a7f0e8c738bf06ecc85403fae532cb`). This is parser/load evidence, not engineering acceptance.
-- 43 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
+- 54 curated Mermaid architecture views are indexed in `docs/diagrams/README.md`, separate from 133 imported source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **Current parser state:** manifest v0.6.2 is parser-passed (51/51, 0 failures); semantic engineering review and model-baseline acceptance remain open.
 
@@ -148,6 +148,15 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | 24-capability technology selection candidate register | [technology-selection-candidate-register.csv](system-catalog/technology-selection-candidate-register.csv) |
 | Proposed on-prem target technology architecture | [09-target-technology-stack-and-capability-allocation.md](docs/08-deployment-infrastructure/09-target-technology-stack-and-capability-allocation.md) |
 | Seven-wave service implementation plan | [01-service-implementation-wave-plan.md](docs/11-implementation/01-service-implementation-wave-plan.md) |
+| Visualization model package manifest | [model-package-manifest.json](visualization/model-package-manifest.json) |
+| Visualization viewpoint catalogue | [viewpoint-catalog.json](visualization/viewpoint-catalog.json) |
+| Canonical 15-system / 139-component model | [01-system-component-model.json](visualization/01-system-component-model.json) |
+| Canonical 157-interface model | [02-system-interface-model.json](visualization/02-system-interface-model.json) |
+| Cross-domain trace model | [03-cross-domain-trace-model.json](visualization/03-cross-domain-trace-model.json) |
+| Simulation architecture and modeling readiness | [01-simulation-architecture-and-readiness.md](docs/12-simulation-modeling/01-simulation-architecture-and-readiness.md) |
+| Simulation model-family catalogue | [model-family-catalog.json](simulation-modeling/model-family-catalog.json) |
+| Scenario portfolio templates | [scenario-portfolio.csv](simulation-modeling/scenario-portfolio.csv) |
+| Simulation experiment campaigns | [experiment-campaign-register.csv](simulation-modeling/experiment-campaign-register.csv) |
 
 | Purpose | Artifact |
 |---|---|
