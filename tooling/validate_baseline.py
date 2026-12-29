@@ -1032,7 +1032,7 @@ def main() -> int:
               bool(re.fullmatch(r"[0-9a-f]{64}", parser_evidence.get("validationArtifactSha256") or "")),
               "SysML parser run, commit, branch head, artifact ID or SHA-256 has an invalid format")
         check(parser_evidence.get("passedPackages") == len(manifest.get("packages", [])) and parser_evidence.get("failedPackages") == 0,
-              "SysML parser evidence must record all 48 packages parsed and zero failures")
+              "SysML parser evidence must record all registered manifest packages parsed and zero failures")
         check(parser_report.get("status") == manifest.get("parserValidationStatus") and
               parser_report.get("manifestVersion") == manifest.get("version") and
               parser_report.get("parsedPackages") == len(manifest.get("packages", [])) and parser_report.get("failedPackages") == 0 and
