@@ -86,3 +86,45 @@ Trace every included responsibility and component to system/derived requirements
 8. Execute independent verification and record objective evidence.
 
 This document closes the initial logical decomposition artifact only, not semantic acceptance, service approval, production implementation or operational readiness.
+
+
+## Internal control-plane orchestration — proposed realization
+
+### Enrollment, release and recovery flow
+
+1. **ECF-C01** records the site and node inventory plus owner and qualification references; inventory presence alone never implies node trust.
+2. **ECF-C02** initiates enrollment/renewal/suspension/retirement by validating site-owner authority and delegating identity issuance to SYS-PLT-002.
+3. **ECF-C03** receives fresh hardware attestation evidence from SYS-EDG-002 and evaluates it against centrally approved site profiles. Unknown posture becomes HOLD/quarantine.
+4. **ECF-C04** distributes signed policy/configuration bundles already issued by SYS-PLT-003; it cannot author, edit or broaden a policy.
+5. **ECF-C05** stages only signed model/workload releases approved by SYS-PLT-004. Compatibility and target-site scope are checked before staged rollout; rollout cannot autonomously promote itself.
+6. **ECF-C06** accepts signed sequence-bound synchronization batches from the site and returns durable receipts. Duplicate batches are idempotent; gaps/conflicts are held for reconciliation.
+7. **ECF-C07** collects minimized attested fleet health, policy age, model age, connectivity, queue and resource state. Missing telemetry means UNKNOWN.
+8. **ECF-C08** coordinates quarantine, repair evidence, re-attestation and independent human-approved reinstatement/retirement.
+
+### Proposed node lifecycle
+
+`REGISTERED → ENROLLMENT_PENDING → ATTESTATION_PENDING → QUALIFIED → POLICY_BOUND → RELEASE_STAGED → ACTIVE`
+
+Exception states: `SUSPENDED`, `LEASE_EXPIRED`, `QUARANTINED`, `RECOVERY_PENDING`, `REVOKED`, `RETIRED`. Rejoin requires fresh attestation, current policy, sequence reconciliation and independent release authorization. No local node may self-enroll, self-release or extend its own lease.
+
+### Invariants and control boundaries
+
+- SYS-PLT-002 owns identity and trust; SYS-PLT-003 owns policy; SYS-PLT-004 owns model release approval; SYS-PLT-006 owns runtime operations.
+- ECF distributes and records authority; it does not create any of those authorities.
+- Every bundle is site/node-bound, signed, versioned, expiry-bound and anti-rollback.
+- Edge sync is at-least-once with durable receipt and deduplication; no receipt is not acceptance.
+- A missing or expired policy/attestation state becomes HOLD or the previously approved safe degraded mode, never a new permission.
+- Quarantine release requires an independent human and fresh evidence.
+
+### Interface realization map
+
+- `ECF-IF-001..003`: site/node registration, attestation and signed policy/model release input.
+- `ECF-IF-004`: site-bound policy/configuration/release bundle.
+- `ECF-IF-005..006`: signed Edge batch and durable synchronization receipt.
+- `ECF-IF-007..009`: fleet telemetry, quarantine/health and immutable fleet audit.
+
+All interfaces remain logical drafts; attestation technology, trust anchor, release transport, lease duration and site hardware remain NOT_SELECTED.
+
+### Verification focus
+
+Test unauthorized enrollment, replayed attestation, wrong site/node, tampered signed bundle, expired lease, anti-rollback, partial rollout, policy revocation while offline, duplicate sync batch, sequence gap, quarantine bypass and unauthorized recovery.
