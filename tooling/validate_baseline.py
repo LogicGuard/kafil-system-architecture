@@ -100,6 +100,7 @@ def main() -> int:
     module_internal_design_register = read_csv("module-catalog/module-internal-design-register.csv")
     module_design_realization = read_csv("module-catalog/module-design-realization-matrix.csv")
     technology_selection_candidate_register = read_csv("system-catalog/technology-selection-candidate-register.csv")
+    core_system_design_expansion_text = read_text("docs/04-logical-architecture/15-core-system-internal-design-expansion.md")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
     sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
@@ -200,6 +201,23 @@ def main() -> int:
                   for row in technology_selection_candidate_register),
               "Technology candidates must retain alternatives, selection criteria, PoC gates and NOT_SELECTED status")
         print("PASS technology selection register: 24/24 candidates; 0 selected or production-authorized by this register")
+
+    # Proposed internal design expansion for the six core domain/platform systems.
+    if core_system_design_expansion_text:
+        required_core_system_ids = {
+            "SYS-DOM-001", "SYS-DOM-003", "SYS-PLT-001",
+            "SYS-PLT-002", "SYS-PLT-003", "SYS-PLT-004"
+        }
+        check(all(system_id in core_system_design_expansion_text for system_id in required_core_system_ids),
+              "Core internal-design expansion must cover all six designated systems")
+        check(all(token in core_system_design_expansion_text for token in (
+            "State model", "Verification focus", "Invariants",
+            "Required source-register reconciliation", "Acceptance state"
+        )), "Core system internal design must include behavior, invariants, verification and owner acceptance gates")
+        check("No component is renamed or reallocated" in core_system_design_expansion_text and
+              "No technology is selected" in core_system_design_expansion_text,
+              "Proposed core system design must preserve source component IDs and unselected technology status")
+        print("PASS core system internal design expansion: 6/6 systems; source IDs and acceptance gates preserved")
 
     # Canonical module catalogue.
     if module_catalog:
