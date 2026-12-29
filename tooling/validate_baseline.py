@@ -269,8 +269,8 @@ def main() -> int:
         check(plt004.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT" and
               plt004.get("logicalComponentCount") == 10 and plt004.get("logicalInterfaceCount") == 12,
               "SYS-PLT-004 must remain a proposed 10-component/12-interface logical design draft")
-        check(plt004.get("technologySelectionStatus") == "NOT_SELECTED" and
-              plt004.get("verificationStatus") == "NOT_RUN",
+        check(plt004.get("technologyStatus") == "NOT_SELECTED" and
+              plt004.get("verificationStatus") == "NOT_VERIFIED",
               "SYS-PLT-004 technology and verification status must remain unselected/unrun")
         check(plt002.get("candidateServices") == ["KAFIL-F0-SVC-07"],
               "SYS-PLT-002 must not claim OPS-02 as an identity/policy authority owner")
@@ -314,7 +314,7 @@ def main() -> int:
         check(any(x.get("package") == "KAFIL_Source_Acquisition_Architecture" for x in manifest.get("packages", [])),
               "SYS-DOM-001 SysML structure package is missing from the manifest")
         check(manifest.get("parserValidationStatus") in {"NOT_PARSER_VALIDATED", "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED"},
-              "All 39 manifest packages must pass the pinned parser before engineering review")
+              "Current SysML manifest must be parser-pending or carry evidence for every registered package")
         package_names = {x.get("package") for x in manifest.get("packages", [])}
         external_sysml_dependencies = {"VerificationCases library"}
         unresolved_manifest_dependencies = sorted({
@@ -362,7 +362,7 @@ def main() -> int:
             check(all((x.get("protocol_transport") or x.get("protocol_or_transport")) == "NOT_SELECTED"
                       for x in interfaces),
                   f"{system.get('systemId')} interface transport must remain NOT_SELECTED")
-        check(len(systems) == 15 and total_component_records == 134 and total_interface_records == 152,
+        check(len(systems) == 15 and total_component_records == 139 and total_interface_records == 157,
               "All 15 systems must have 134 logical component and 152 logical interface records in total")
         detailed = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-DOM-001"), {})
         check(detailed.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
@@ -846,6 +846,7 @@ def main() -> int:
           "Expected 16 typed Edge requirement verification links")
     l3_additional = sysml_sources["sysml/02-structure/11_L3_Governed_Module_Designs.sysml"]
     l4_model = sysml_sources["sysml/02-structure/12_L4_Decision_Support_Architecture.sysml"]
+    l4_contracts = sysml_sources["sysml/02-structure/11_Decision_Support_Architecture.sysml"]
     l5_model = sysml_sources["sysml/02-structure/13_L5_Planning_Resilience_Architecture.sysml"]
     l6_model = sysml_sources["sysml/02-structure/14_L6_Simulation_Digital_Twin_Architecture.sysml"]
     l7_model = sysml_sources["sysml/02-structure/15_L7_Workflow_Accountable_Coordination_Architecture.sysml"]
@@ -858,8 +859,16 @@ def main() -> int:
     ]), "L3 supplemental SysML must compose M3-C, M3-I and authorized defensive-only M3-H")
     check("KAFIL_M3H_DefensiveResilienceAnalyzer" in l3_additional,
           "M3-H must remain a bounded defensive-only logical design")
+    check("KAFIL_SYS_DOM_004_Logical_Design" in l4_model and
+          "KAFIL_Decision_Support_Contracts::*" in l4_model,
+          "SYS-DOM-004 L4 realization must reuse its registered Decision Support contract structure")
+    check(len(re.findall(r"part\s+def\s+KAFIL_DEC_C[0-9]{2}\s*;", l4_contracts)) == 12 and
+          len(re.findall(r"part\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*KAFIL_DEC_C[0-9]{2}\s*;", l4_contracts)) == 12,
+          "SYS-DOM-004 contract package must define and compose all 12 registered logical components")
+    check("KAFIL_SYS_DOM_004_Decision_Support" in l4_contracts,
+          "SYS-DOM-004 contract package must define the system's authoritative part structure")
+
     expected_system_model_parts = [
-        (l4_model, "KAFIL_SYS_DOM_004_Logical_Design", 7, "KAFIL_DEC_"),
         (l5_model, "KAFIL_SYS_DOM_005_Logical_Design", 7, "KAFIL_PLN_"),
         (l6_model, "KAFIL_SYS_DOM_006_Logical_Design", 9, "KAFIL_SIM_"),
         (l7_model, "KAFIL_SYS_DOM_007_Logical_Design", 7, "KAFIL_OPS_"),
@@ -871,7 +880,7 @@ def main() -> int:
     for model_text, design_name, component_count, component_prefix in expected_system_model_parts:
         check(design_name in model_text,
               f"Missing SysML logical realization {design_name}")
-        check(len(re.findall(r"part\s+def\s+" + re.escape(component_prefix) + r"[A-Za-z0-9_]+", model_text)) == component_count,
+        check(len(re.findall(r"part\s+def\s+" + re.escape(component_prefix) + r"(?!Component)[A-Za-z0-9_]+, model_text)) == component_count,
               f"{design_name} component definition count mismatch")
     check("KAFIL_ESE_AdvisoryLocalModelRuntime" in edge002_model and
           "KAFIL_ESE_LocalPolicyEnforcementPoint" in edge002_model,
@@ -890,8 +899,8 @@ def main() -> int:
           "Edge SysML architecture package missing from model manifest")
     check(any(x.get("package") == "KAFIL_Edge_Requirements" for x in manifest.get("packages", [])),
           "Edge requirements package missing from model manifest")
-    check(manifest is not None and len(manifest.get("packages", [])) == 48,
-          "Expanded SysML manifest must contain exactly 48 registered packages")
+    check(manifest is not None and len(manifest.get("packages", [])) == 51,
+          "Expanded SysML manifest must register all 51 source packages")
     check(manifest is not None and manifest.get("parserValidationStatus") in {
               "NOT_PARSER_VALIDATED", "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED"},
           "SysML manifest status must be parser-pending or parsed without engineering acceptance")
