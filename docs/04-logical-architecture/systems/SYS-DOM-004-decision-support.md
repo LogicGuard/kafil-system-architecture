@@ -90,3 +90,49 @@ Trace every included responsibility and component to system/derived requirements
 8. Execute independent verification and record objective evidence.
 
 This document closes the initial logical decomposition artifact only, not semantic acceptance, service approval, production implementation or operational readiness.
+
+
+## Internal component orchestration — proposed realization
+
+### Governed decision lifecycle
+
+1. **DEC-C01** creates the versioned DecisionCase and review package after authenticated sponsor/reviewer scope checks.
+2. **DEC-C02** binds immutable evidence/analysis package IDs, versions, digests, lineage and uncertainty. Evidence remains read-only.
+3. **DEC-C03** stores human-authored options, criteria, weights, units and constraints as independently versioned objects.
+4. **DEC-C08** obtains a fresh purpose/action/classification/destination/retention decision from SYS-PLT-003 through the authorized identity context. Unknown, stale or expired policy results in HOLD.
+5. **DEC-C09** resolves the exact method/model profile against SYS-PLT-004 approval and intended-use constraints. A local profile reference is not approval.
+6. **DEC-C04 and DEC-C05** compute transparent comparative indicators, sensitivity and aggregate risk. They expose score decomposition, assumptions and uncertainty; they do not choose or execute an option.
+7. **DEC-C06** constructs evidence-linked rationale, separating sourced fact, derived measure, inference and unresolved hypothesis.
+8. **DEC-C12** binds the evaluation to exact evidence, option, criteria, weight, method, model, software, normalization, rounding and output versions. A non-reproducible run blocks approval pending an authorized disposition.
+9. **DEC-C07** records the human decision against the exact case/evidence digest and enforces author/reviewer separation.
+10. **DEC-C10** publishes only a valid approved decision record to the authorized destination after fresh policy revalidation and creates an immutable receipt.
+11. **DEC-C11** binds minimized audit, retention and legal-hold references. Workflow state and reviewer assignment remain owned by SYS-DOM-007.
+
+### Proposed state model
+
+`DRAFT → EVIDENCE_BOUND → OPTIONS_VERSIONED → POLICY_ELIGIBLE → METHOD_QUALIFIED → EVALUATED → REPRODUCIBILITY_CHECKED → REVIEW_READY → HUMAN_DECIDED → PUBLICATION_ELIGIBLE → PUBLISHED`
+
+Alternative states: `HOLD`, `REJECTED`, `DEFERRED`, `NOT_REPRODUCIBLE`, `EXPIRED`. Resume after HOLD requires fresh policy, identity, evidence-version and method/model revalidation. A decision approval for an older case version is invalid for a revised case.
+
+### System invariants
+
+- Human authority is the only approval authority. Model ranking, weights, scores or an LLM explanation never become approval.
+- Criteria, normalization, weights, constraints and sensitivity are visible, versioned and reviewable.
+- No hidden objective or coercive allocation; no person-level risk score or individual targeting.
+- Every consequential assertion is tied to evidence or explicitly labeled inference/uncertainty.
+- A publication is an immutable decision record, not an execution command or authorization to perform a downstream operation.
+- SYS-PLT-003 owns policy; SYS-PLT-004 owns model/method release; SYS-DOM-007 owns workflow; SYS-DOM-004 owns decision case and decision record.
+
+### Interface realization map
+
+- `DEC-IF-001..003`: identity/authority, evidence references, sponsor-authored case and options.
+- `DEC-IF-004..006`: criteria/options to evaluation, evaluation/risk to explanation, review-package assembly.
+- `DEC-IF-007..008`: human decision command and immutable decision publication.
+- `DEC-IF-009..011`: audit, fresh policy revalidation and approved method/model qualification.
+- `DEC-IF-012..014`: reproducibility manifest, workflow-state exchange and consumer receipt.
+
+All 14 interfaces remain logical drafts; no endpoint or transport is selected.
+
+### Verification focus
+
+Test author/approver separation, stale case version, altered evidence digest, missing provenance, invalid purpose, expired model approval, weight/criteria version drift, reproducibility mismatch, duplicate decision command, HOLD/resume, legal-hold and consumer-specific publication authorization. Approval must fail closed under every missing/ambiguous authority condition.
