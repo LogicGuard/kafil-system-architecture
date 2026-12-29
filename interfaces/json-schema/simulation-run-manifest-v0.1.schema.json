@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:simulation-run-manifest:0.1.0",
+  "title": "KAFIL Reproducible Simulation Run Manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "runId",
+    "scenarioRef",
+    "experimentRef",
+    "modelFamilyId",
+    "modelVersion",
+    "modelDigest",
+    "datasetSnapshotRefs",
+    "parameterSetRef",
+    "seed",
+    "sourceModelCommit",
+    "purposeRef",
+    "policyDecisionRef",
+    "humanApprovalRef",
+    "resourceQuotaRef",
+    "stopConditions",
+    "runStatus"
+  ],
+  "properties": {
+    "runId": {
+      "type": "string"
+    },
+    "scenarioRef": {
+      "type": "string"
+    },
+    "experimentRef": {
+      "type": "string"
+    },
+    "modelFamilyId": {
+      "type": "string"
+    },
+    "modelVersion": {
+      "type": "string"
+    },
+    "modelDigest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "datasetSnapshotRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "parameterSetRef": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sourceModelCommit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "runtimeProfileRef": {
+      "type": "string"
+    },
+    "executionEnvironmentRef": {
+      "type": "string"
+    },
+    "purposeRef": {
+      "type": "string"
+    },
+    "classification": {
+      "type": "string"
+    },
+    "policyDecisionRef": {
+      "type": "string"
+    },
+    "humanApprovalRef": {
+      "type": "string"
+    },
+    "resourceQuotaRef": {
+      "type": "string"
+    },
+    "stopConditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "requestedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runStatus": {
+      "enum": [
+        "REQUESTED",
+        "AUTHORITY_CHECK",
+        "MODEL_CHECK",
+        "DATA_CHECK",
+        "PARAMETER_CHECK",
+        "RESOURCE_CHECK",
+        "QUEUED",
+        "RUNNING",
+        "VALIDATING",
+        "REVIEW_PENDING",
+        "ACCEPTED_FOR_INTENDED_USE",
+        "PUBLISHED",
+        "HOLD",
+        "INSUFFICIENT_DATA",
+        "NOT_IDENTIFIED",
+        "FAILED",
+        "CANCELLED",
+        "REJECTED"
+      ]
+    },
+    "reproducibilityManifestRef": {
+      "type": "string"
+    }
+  }
+}
