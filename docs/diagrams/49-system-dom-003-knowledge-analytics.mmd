@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph SYS["KAFIL-SYS-DOM-003 · Knowledge & Analytical Products"]
+    KNW01["Evidence Intake & Scope"]
+    KNW02["Hypothesis & Claim Registry"]
+    KNW03["Method & Assumption Catalogue"]
+    KNW04["Causal Analysis"]
+    KNW05["Temporal Aggregate Analytics"]
+    KNW06["Resilience Analytics"]
+    KNW07["Explanation & Uncertainty"]
+    KNW08["Product Publisher & Lineage"]
+    KNW09["Research Reproducibility"]
+  end
+  KNW01 -->|evidence refs| KNW02
+  KNW03 -->|method + assumptions| KNW04
+  KNW01 -->|approved aggregates| KNW05
+  KNW05 -->|aggregate indicators| KNW06
+  KNW04 -->|causal diagnostics| KNW07
+  KNW06 -->|resilience findings| KNW07
+  KNW02 -->|claim/evidence status| KNW07
+  KNW07 -->|reviewable package| KNW08
+  KNW08 -->|reproduction manifest| KNW09
+  IDT["SYS-PLT-002 · Identity / Authorization"] -.-> KNW01
+  GOV["SYS-PLT-003 · Purpose / Classification / Governance"] -.-> KNW01
+  F0["SYS-PLT-001 · Contracts / Data Products / Lineage"] -.-> KNW09

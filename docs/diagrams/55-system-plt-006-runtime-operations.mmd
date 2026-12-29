@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph SYS["KAFIL-SYS-PLT-006 · Platform Runtime & Service Operations"]
+    RUN01["Runtime Orchestration"]
+    RUN02["Config / Secret References"]
+    RUN03["Artifact Release Adapter"]
+    RUN04["Logs / Metrics / Traces"]
+    RUN05["Protected Audit Pipeline"]
+    RUN06["Backup / Restore / DR"]
+    RUN07["Capacity / Performance"]
+    RUN08["Incident / Change Ops"]
+    RUN09["DevSecOps / Supply Chain"]
+    RUN10["SLO / Reliability Catalogue"]
+  end
+  RUN09 -->|signed artifact + provenance| RUN03
+  RUN03 -->|verified deployment manifest| RUN01
+  RUN02 -->|scoped configuration| RUN01
+  RUN01 -->|runtime telemetry| RUN04
+  RUN01 -->|audit facts| RUN05
+  RUN04 -->|resource measurements| RUN07
+  RUN05 -->|incident evidence| RUN08
+  RUN06 -->|recovery evidence| RUN08
+  RUN07 -->|measured workload profile| RUN10
+  RUN10 -->|reliability review| RUN08
+  IDT["SYS-PLT-002 · Identity / Authorization"] -.-> RUN01
+  GOV["SYS-PLT-003 · Purpose / Classification / Governance"] -.-> RUN01
+  F0["SYS-PLT-001 · Contracts / Data Products / Lineage"] -.-> RUN10

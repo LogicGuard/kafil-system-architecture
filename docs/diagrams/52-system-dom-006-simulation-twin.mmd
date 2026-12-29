@@ -1,0 +1,27 @@
+flowchart TB
+  subgraph SYS["KAFIL-SYS-DOM-006 · Simulation & Digital Twin"]
+    SIM01["Model Contract Adapter"]
+    SIM02["Experiment / Run Definition"]
+    SIM03["Scenario / Parameter Space"]
+    SIM04["Simulation Orchestrator"]
+    SIM05["Engine Adapter Layer"]
+    SIM06["Calibration & Estimation"]
+    SIM07["Outcome / Uncertainty"]
+    SIM08["Validation Harness"]
+    SIM09["Result / Provenance Publisher"]
+    SIM10["Safety / Resource Guard"]
+  end
+  SIM01 -->|model binding| SIM02
+  SIM02 -->|run definition| SIM03
+  SIM03 -->|bounded parameter envelope| SIM10
+  SIM10 -->|authorized execution| SIM04
+  SIM04 -->|engine job| SIM05
+  SIM05 -->|engine outputs| SIM07
+  SIM05 -->|calibration observations| SIM06
+  SIM07 -->|outcome distributions| SIM08
+  SIM08 -->|validation evidence| SIM09
+  SIM06 -->|calibration provenance| SIM09
+  SIM09 -->|candidate reference only| SIM01
+  IDT["SYS-PLT-002 · Identity / Authorization"] -.-> SIM01
+  GOV["SYS-PLT-003 · Purpose / Classification / Governance"] -.-> SIM01
+  F0["SYS-PLT-001 · Contracts / Data Products / Lineage"] -.-> SIM10

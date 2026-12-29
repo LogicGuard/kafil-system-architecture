@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph SYS["KAFIL-SYS-DOM-007 · Workflow & Accountable Coordination"]
+    OPS01["Workflow Definition Registry"]
+    OPS02["Work Item / Review Router"]
+    OPS03["Authority Handoff"]
+    OPS04["Alert Lifecycle"]
+    OPS05["Incident Coordination"]
+    OPS06["Authorized Defensive Exercise"]
+    OPS07["After-Action / Remediation"]
+    OPS08["State / Audit Publisher"]
+  end
+  OPS01 -->|versioned transitions| OPS08
+  OPS02 -->|approval assignment| OPS03
+  OPS03 -->|verified disposition| OPS08
+  OPS04 -->|incident declaration| OPS05
+  OPS05 -->|incident evidence| OPS07
+  OPS06 -->|authorized exercise findings| OPS07
+  OPS07 -->|process improvement proposal| OPS01
+  OPS08 -->|review state / tasks| OPS02
+  IDT["SYS-PLT-002 · Identity / Authorization"] -.-> OPS01
+  GOV["SYS-PLT-003 · Purpose / Classification / Governance"] -.-> OPS01
+  F0["SYS-PLT-001 · Contracts / Data Products / Lineage"] -.-> OPS08

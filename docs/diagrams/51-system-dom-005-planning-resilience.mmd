@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph SYS["KAFIL-SYS-DOM-005 · Planning & Resilience Analysis"]
+    PLN01["Request & Authority"]
+    PLN02["Objectives / Resource Envelope"]
+    PLN03["Scenario & Assumptions"]
+    PLN04["Horizon / Backcasting"]
+    PLN05["Resilience Portfolio"]
+    PLN06["Robustness & Sensitivity"]
+    PLN07["Plan Alternative Packager"]
+    PLN08["Human Review / Handoff"]
+  end
+  PLN01 -->|approved objectives| PLN02
+  PLN02 -->|constraints| PLN03
+  PLN03 -->|scenario horizon| PLN04
+  PLN03 -->|scenario baseline| PLN05
+  PLN04 -->|timeline sensitivity| PLN06
+  PLN05 -->|portfolio outputs| PLN06
+  PLN06 -->|robustness findings| PLN07
+  PLN07 -->|review package| PLN08
+  PLN08 -->|authorized iteration| PLN01
+  IDT["SYS-PLT-002 · Identity / Authorization"] -.-> PLN01
+  GOV["SYS-PLT-003 · Purpose / Classification / Governance"] -.-> PLN01
+  F0["SYS-PLT-001 · Contracts / Data Products / Lineage"] -.-> PLN08

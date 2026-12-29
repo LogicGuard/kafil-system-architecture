@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph SYS["KAFIL-SYS-EDG-001 · Central Edge Fleet & Release Management"]
+    FLE01["Fleet / Site Inventory"]
+    FLE02["Node Attestation"]
+    FLE03["Site Qualification"]
+    FLE04["Signed Site Profile"]
+    FLE05["Workload Release"]
+    FLE06["Model Compatibility"]
+    FLE07["Central Sync Gateway"]
+    FLE08["Fleet Health"]
+    FLE09["Quarantine / Rejoin"]
+    FLE10["Lifecycle Audit"]
+  end
+  FLE01 -->|node enrollment| FLE02
+  FLE02 -->|attestation evidence| FLE03
+  FLE03 -->|qualified site scope| FLE04
+  FLE04 -->|signed policy scope| FLE05
+  FLE04 -->|site profile| FLE06
+  FLE05 -->|workload release refs| FLE07
+  FLE06 -->|model release refs| FLE07
+  FLE07 -->|sync receipts| FLE08
+  FLE08 -->|health / posture| FLE09
+  FLE09 -->|control evidence| FLE10
+  IDT["SYS-PLT-002 · Identity / Authorization"] -.-> FLE01
+  GOV["SYS-PLT-003 · Purpose / Classification / Governance"] -.-> FLE01
+  F0["SYS-PLT-001 · Contracts / Data Products / Lineage"] -.-> FLE10

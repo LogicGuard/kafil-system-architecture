@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph SYS["KAFIL-SYS-PLT-005 · Integration & API Mediation"]
+    INT01["Integration / Contract Catalogue"]
+    INT02["API Routing Gateway"]
+    INT03["Approved Connector Runtime"]
+    INT04["Schema / Contract Validation"]
+    INT05["Ingress Trust Filter"]
+    INT06["Egress Release Gate"]
+    INT07["Rate / Backpressure"]
+    INT08["Integration Observability"]
+    INT09["Version Compatibility Router"]
+  end
+  INT01 -->|approved route| INT02
+  INT01 -->|contract version| INT09
+  INT05 -->|trusted request context| INT02
+  INT02 -->|payload contract| INT04
+  INT03 -->|connector envelope| INT04
+  INT04 -->|validated output| INT06
+  INT06 -->|authorized transfer| INT07
+  INT02 -->|gateway telemetry| INT08
+  INT03 -->|connector telemetry| INT08
+  IDT["SYS-PLT-002 · Identity / Authorization"] -.-> INT01
+  GOV["SYS-PLT-003 · Purpose / Classification / Governance"] -.-> INT01
+  F0["SYS-PLT-001 · Contracts / Data Products / Lineage"] -.-> INT09

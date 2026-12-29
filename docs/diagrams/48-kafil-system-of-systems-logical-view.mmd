@@ -1,0 +1,42 @@
+flowchart TB
+  subgraph DOMAIN["DOMAIN CAPABILITY SUBSYSTEM"]
+    D1["SYS-DOM-001 · Source Acquisition"]
+    D2["SYS-DOM-002 · Data Integration & Evidence"]
+    D3["SYS-DOM-003 · Knowledge & Analytics"]
+    D4["SYS-DOM-004 · Decision Support & Human Review"]
+    D5["SYS-DOM-005 · Planning & Resilience"]
+    D6["SYS-DOM-006 · Simulation & Digital Twin"]
+    D7["SYS-DOM-007 · Workflow & Coordination"]
+    D1 --> D2 --> D3 --> D4 --> D5 --> D6
+    D4 --> D7
+    D7 -. "human review / approval state" .-> D4
+    D6 -. "validated simulation evidence" .-> D5
+  end
+  subgraph PLATFORM["PLATFORM FOUNDATION SUBSYSTEM · F0 IS HORIZONTAL"]
+    P1["SYS-PLT-001 · F0 Common Data Fabric"]
+    P2["SYS-PLT-002 · Identity / Access / Trust"]
+    P3["SYS-PLT-003 · Governance / Privacy / Assurance"]
+    P4["SYS-PLT-004 · AI/ML Model Governance"]
+    P5["SYS-PLT-005 · Integration / API Mediation"]
+    P6["SYS-PLT-006 · Runtime / Service Operations"]
+  end
+  subgraph EDGE["FEDERATED EDGE SUBSYSTEM"]
+    E1["SYS-EDG-001 · Central Fleet / Release Control"]
+    E2["SYS-EDG-002 · Edge Site Execution"]
+    E1 -->|"signed site-bound releases"| E2
+    E2 -->|"signed bounded sync + health"| E1
+  end
+  P3 -. "purpose / class / retention / policy" .-> DOMAIN
+  P2 -. "identity / authorization / trust" .-> DOMAIN
+  P1 -. "contracts / events / lineage / integrity" .-> DOMAIN
+  P4 -. "approved model release" .-> D3
+  P4 -. "approved model release" .-> D6
+  P6 -. "runtime / telemetry / backup / recovery" .-> DOMAIN
+  P5 -. "allow-listed API and source mediation" .-> D1
+  P1 -.-> E1
+  P2 -.-> E1
+  P3 -.-> E1
+  P4 -.-> E1
+  P6 -.-> E1
+  style PLATFORM stroke-dasharray: 5 5
+  style EDGE stroke-dasharray: 5 5

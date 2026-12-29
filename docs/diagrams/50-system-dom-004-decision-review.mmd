@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph SYS["KAFIL-SYS-DOM-004 · Decision Support & Human Review"]
+    DEC01["Case Intake & Scope"]
+    DEC02["Objectives / Criteria / Constraints"]
+    DEC03["Option Set"]
+    DEC04["Multi-Criteria Evaluation"]
+    DEC05["Sensitivity & Uncertainty"]
+    DEC06["Evidence & Explanation"]
+    DEC07["Human Review & Approval"]
+    DEC08["Decision Record / Audit"]
+  end
+  DEC01 -->|scoped case| DEC02
+  DEC01 -->|authorized options| DEC03
+  DEC02 -->|criteria version| DEC04
+  DEC03 -->|option set| DEC04
+  DEC04 -->|scorecard| DEC05
+  DEC05 -->|sensitivity| DEC06
+  DEC06 -->|review bundle| DEC07
+  DEC07 -->|human disposition| DEC08
+  DEC08 -->|new case / review cycle| DEC01
+  IDT["SYS-PLT-002 · Identity / Authorization"] -.-> DEC01
+  GOV["SYS-PLT-003 · Purpose / Classification / Governance"] -.-> DEC01
+  F0["SYS-PLT-001 · Contracts / Data Products / Lineage"] -.-> DEC08

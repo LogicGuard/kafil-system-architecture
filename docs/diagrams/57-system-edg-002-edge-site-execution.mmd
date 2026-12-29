@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph SYS["KAFIL-SYS-EDG-002 · Federated Edge Site Execution"]
+    SITE01["Hardware Root of Trust"]
+    SITE02["Hardened Host / Workload"]
+    SITE03["Approved Source Gateway"]
+    SITE04["Schema / Provenance"]
+    SITE05["Minimization / Aggregation"]
+    SITE06["Encrypted Local Store"]
+    SITE07["Store-and-Forward Queue"]
+    SITE08["Approved Inference Runtime"]
+    SITE09["Policy / Release Verifier"]
+    SITE10["Secure Sync Client"]
+    SITE11["Local Observability / Audit"]
+    SITE12["Update / Recovery / Safe Mode"]
+  end
+  SITE01 -->|device evidence| SITE09
+  SITE09 -->|workload allow decision| SITE02
+  SITE02 -->|approved source runtime| SITE03
+  SITE03 -->|untrusted source envelope| SITE04
+  SITE04 -->|validated record| SITE05
+  SITE05 -->|minimized product| SITE06
+  SITE05 -->|approved features| SITE08
+  SITE08 -->|advisory inference telemetry| SITE11
+  SITE06 -->|export-approved product| SITE07
+  SITE07 -->|signed sync batch| SITE10
+  SITE10 -->|sync receipt / health| SITE11
+  SITE09 -->|lease / revocation state| SITE12
+  IDT["SYS-PLT-002 · Identity / Authorization"] -.-> SITE01
+  GOV["SYS-PLT-003 · Purpose / Classification / Governance"] -.-> SITE01
+  F0["SYS-PLT-001 · Contracts / Data Products / Lineage"] -.-> SITE12
