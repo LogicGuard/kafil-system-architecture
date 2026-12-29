@@ -194,15 +194,15 @@ package KAFIL_Knowledge_Analytical_Contracts {
     }
 
     port def KAFIL_HypothesisEvidenceBindingInputPort {
-        in item binding : KAFIL_HypothesisEvidenceBinding;
+        in item evidenceBinding : KAFIL_HypothesisEvidenceBinding;
     }
     port def KAFIL_HypothesisEvidenceBindingOutputPort {
-        out item binding : KAFIL_HypothesisEvidenceBinding;
+        out item evidenceBinding : KAFIL_HypothesisEvidenceBinding;
     }
     interface def KAFIL_HypothesisEvidenceBindingExchange {
         end producer : KAFIL_HypothesisEvidenceBindingOutputPort;
         end consumer : KAFIL_HypothesisEvidenceBindingInputPort;
-        flow producer.binding to consumer.binding;
+        flow producer.evidenceBinding to consumer.evidenceBinding;
     }
 
     port def KAFIL_ClaimEvidenceStatusInputPort {
