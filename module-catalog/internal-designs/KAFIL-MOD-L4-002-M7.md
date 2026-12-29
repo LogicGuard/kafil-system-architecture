@@ -117,3 +117,55 @@ On-premises logical service intent; CPU/RAM/storage/latency are TBD until repres
 - SysML trace: `KAFIL_KAFIL_MOD_L4_002` to be added to L4 behaviour/structure package.
 - Open: criterion owner, weight policy, accepted source conflict, data classes, schema, RACI, UI accessibility, retention, performance workload, reviewer acceptance.
 - Approval: none recorded; design is a draft only.
+
+## 14. Internal component interaction and interface design
+
+- SysML architecture definition: `KAFIL_MOD_L4_002_Internal_Architecture`
+- Component type references: `C2_C01`, `C2_C02`, `C2_C03`, `C2_C04`, `C2_C05`
+- Explicit typed internal connectors: 4
+- Status: **PROPOSED LOGICAL DESIGN — PARSER / OWNER REVIEW PENDING**
+
+### 14.1 Internal interaction sequence
+
+| Order | Producer port / component | Consumer port / component | Logical payload | Validation and failure rule |
+|---:|---|---|---|---|
+| 1 | `c01` / `C2_C01` | `c02` / `C2_C02` | `KAFILDataEnvelope` | Validate schema, purpose, classification, provenance and correlation; fail closed on mismatch. |
+| 2 | `c02` / `C2_C02` | `c03` / `C2_C03` | `KAFILDataEnvelope` | Validate schema, purpose, classification, provenance and correlation; fail closed on mismatch. |
+| 3 | `c03` / `C2_C03` | `c04` / `C2_C04` | `KAFILDataEnvelope` | Validate schema, purpose, classification, provenance and correlation; fail closed on mismatch. |
+| 4 | `c04` / `C2_C04` | `c05` / `C2_C05` | `KAFILDataEnvelope` | Validate schema, purpose, classification, provenance and correlation; fail closed on mismatch. |
+
+Each connector binds the component responsibilities described in this module's functional decomposition to explicit SysML producer and consumer ports.
+
+### 14.2 Canonical artifact contract
+
+- Producer: `KAFIL_DataProductOutputPort`; consumer: `KAFIL_DataProductInputPort`.
+- Envelope: `KAFILDataEnvelope` with `envelopeId`, `schemaVersion`, `payloadReference`, `classification`, `purpose`, `correlationId` and `provenanceReference`.
+- Domain payload schema is owned by the parent system and must be bound to the canonical schema catalogue before implementation.
+- The envelope is not an authorization token; identity, operation authorization and purpose checks remain governed dependencies.
+
+### 14.3 Transaction, state and recovery semantics
+
+Each hand-off is a versioned artifact boundary, not shared mutable state. The producer commits its owned artifact and publication intent atomically where an outbox is used; consumers deduplicate by stable envelope/correlation identity and record the consumed version. Failed validation is quarantined or rejected with a reason reference. Transient failure permits bounded retry; replay must be idempotent. Unknown authority, stale policy, integrity mismatch or missing provenance transitions to `HOLD`, never `PUBLISHED`.
+
+### 14.4 Security and quality controls
+
+- Least-privilege identity and purpose-bound authorization at ingress and privileged operations.
+- Classification and minimization before downstream propagation.
+- Immutable provenance references and reproducible component/method versions.
+- Correlated audit/telemetry with payload redaction and bounded retention.
+- Schema compatibility, temporal validity, data quality and uncertainty checks.
+- Human approval where required by the parent system or module gate.
+
+### 14.5 Verification obligations
+
+| Test family | Expected evidence | Status |
+|---|---|---|
+| Connector integrity | All 4 connectors resolve to typed producer/consumer ports | NOT_RUN |
+| Contract compatibility | Envelope/schema version and payload semantics validated | NOT_RUN |
+| Authorization and purpose | Deny, expiry and cross-scope tests block processing | NOT_RUN |
+| Data quality and lineage | Missing, stale, conflicting or unprovenanced input held/quarantined | NOT_RUN |
+| Recovery | Duplicate delivery, retry, restart and replay produce no duplicate effect | NOT_RUN |
+| Audit and human control | Correlated evidence, reviewer and approval reference retained | NOT_RUN |
+
+Technology remains `NOT_SELECTED`; no runtime, broker, database, framework, API route or deployment unit is approved by this logical design.
+
