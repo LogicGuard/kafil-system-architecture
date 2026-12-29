@@ -101,3 +101,8 @@ The architecture stage is ready only when:
 This increment establishes definition-document coverage across the 15 logical systems, registers nine new SysML structural packages and adds ten logical diagram sources. It does not complete the 37 remaining eligible module designs, service/DDD reconciliation, F0 and event contract closure, full behavioural models, SysML parser validation, all 133 diagram renders, V&V execution, System Owner acceptance or deployment qualification.
 
 The next engineering increment is WP-02/WP-03: continue module-level internal designs for eligible modules and reconcile each against source inputs/outputs, ownership, service gates and requirements. Restricted and excluded modules remain blocked rather than treated as candidates for operational implementation.
+
+
+## 10. Module coverage update — 2026-12-29
+
+See docs/00-governance/08-module-design-coverage-and-restricted-disposition.md and module-catalog/internal-designs/README.md. Module design-document coverage is 48/48 gate-eligible modules (all proposed drafts), with 21 restricted/excluded modules intentionally not operationalized. Interface/data/requirements/verification completion remains pending.
