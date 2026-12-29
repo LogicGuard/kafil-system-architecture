@@ -138,6 +138,27 @@ def main() -> int:
         connection_statement = f"connect {flow.get('producer_instance', '')}.{flow.get('producer_port', '')} to {flow.get('consumer_instance', '')}.{flow.get('consumer_port', '')};"
         check(producer_declaration in source and consumer_declaration in source and exchange_declaration in source and connection_statement in source,
               f"Component internal-flow trace does not match typed SysML ports/connection: {flow.get('system_id')} {flow.get('flow_id')}")
+    system_architecture_coverage = read_csv("traceability/system-internal-architecture-coverage.csv")
+    check(len(system_architecture_coverage) == 15, f"Expected 15 logical system architecture coverage records; found {len(system_architecture_coverage)}")
+    system_coverage_ids = [x.get("system_id") for x in system_architecture_coverage]
+    check(len(system_coverage_ids) == len(set(system_coverage_ids)), "System architecture coverage contains duplicate system IDs")
+    total_components = total_ports = total_internal_connections = 0
+    for coverage in system_architecture_coverage:
+        source = read_text(coverage.get("sysml_model", ""))
+        component_count = len(re.findall(r"^\s{8}part\s+(?!def)[a-z][A-Za-z0-9_]*\s*:\s*[A-Z][A-Za-z0-9_]*\s*;", source, flags=re.MULTILINE))
+        port_count = len(re.findall(r"^\s*port\s+[A-Za-z0-9_]+\s*:\s*[~A-Za-z0-9_]+\s*;", source, flags=re.MULTILINE))
+        connection_count = len(re.findall(r"^\s*connect\s+[A-Za-z0-9_.]+\s+to\s+[A-Za-z0-9_.]+\s*;", source, flags=re.MULTILINE))
+        check(component_count == int(coverage.get("component_parts", -1)),
+              f"Component count drift in {coverage.get('system_id')}: register={coverage.get('component_parts')} source={component_count}")
+        check(port_count == int(coverage.get("typed_port_declarations", -1)),
+              f"Typed port count drift in {coverage.get('system_id')}: register={coverage.get('typed_port_declarations')} source={port_count}")
+        check(connection_count == int(coverage.get("internal_connect_statements", -1)),
+              f"Internal connection count drift in {coverage.get('system_id')}: register={coverage.get('internal_connect_statements')} source={connection_count}")
+        total_components += component_count
+        total_ports += port_count
+        total_internal_connections += connection_count
+    check((total_components, total_ports, total_internal_connections) == (143, 300, 75),
+          f"System architecture coverage baseline drift: {(total_components, total_ports, total_internal_connections)}")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
     sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
