@@ -101,6 +101,7 @@ def main() -> int:
     module_design_realization = read_csv("module-catalog/module-design-realization-matrix.csv")
     technology_selection_candidate_register = read_csv("system-catalog/technology-selection-candidate-register.csv")
     core_system_design_expansion_text = read_text("docs/04-logical-architecture/15-core-system-internal-design-expansion.md")
+    service_implementation_wave_plan_text = read_text("docs/11-implementation/01-service-implementation-wave-plan.md")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
     sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
@@ -218,6 +219,22 @@ def main() -> int:
               "No technology is selected" in core_system_design_expansion_text,
               "Proposed core system design must preserve source component IDs and unselected technology status")
         print("PASS core system internal design expansion: 6/6 systems; source IDs and acceptance gates preserved")
+
+    # Dependency-ordered service implementation wave plan.
+    if service_implementation_wave_plan_text:
+        wave_ids = [f"W{i}" for i in range(7)]
+        check(all(f"{wave} —" in service_implementation_wave_plan_text or
+                  f"{wave} -" in service_implementation_wave_plan_text
+                  for wave in wave_ids),
+              "Service implementation plan must define all seven dependency-ordered waves W0-W6")
+        check(all(term in service_implementation_wave_plan_text for term in (
+            "Global service implementation gate", "Contract-first", "HOLD/STOP",
+            "Source Intake", "KNW-01", "Current readiness"
+        )), "Service implementation plan must preserve service gates, vertical-slice status and readiness evidence")
+        check("0 are owner-accepted" in service_implementation_wave_plan_text and
+              "all are NOT_RUN" in service_implementation_wave_plan_text,
+              "Service plan must not claim unapproved relationships or unexecuted PoCs as accepted")
+        print("PASS implementation wave plan: seven dependency waves and release gates documented")
 
     # Canonical module catalogue.
     if module_catalog:
