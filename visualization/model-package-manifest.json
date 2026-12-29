@@ -226,7 +226,7 @@
       },
       {
         "path": "simulation-modeling/model-structure-catalog.json",
-        "blobSha": "a44d95f7b2c80ec484c478b12f353582d28afd15"
+        "blobSha": "d40b5a9750af045891e183d6d2a9488174045342"
       }
     ],
     "sourceSnapshotPolicy": "Exact Git blob SHAs per source file; no synthetic global commit is asserted because derived exports were generated from several sequential source snapshots."
