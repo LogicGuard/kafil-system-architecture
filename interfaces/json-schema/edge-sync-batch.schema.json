@@ -136,7 +136,12 @@
       "then": {
         "required": [
           "centralReceiptReference"
-        ]
+        ],
+        "properties": {
+          "centralReceiptReference": {
+            "type": "string"
+          }
+        }
       }
     }
   ]

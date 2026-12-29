@@ -101,6 +101,9 @@
         "properties": {
           "dispositionAction": {
             "const": "HOLD"
+          },
+          "legalHoldReference": {
+            "type": "string"
           }
         },
         "required": [

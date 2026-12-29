@@ -124,7 +124,25 @@
           "approvalDate",
           "artifactDigest",
           "evaluationEvidenceReferences"
-        ]
+        ],
+        "properties": {
+          "humanApprovalReference": {
+            "type": "string"
+          },
+          "approvalDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "artifactDigest": {
+            "type": "string"
+          },
+          "evaluationEvidenceReferences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       }
     }
   ]
