@@ -27,7 +27,7 @@ These diagrams are controlled engineering views. Each view is explicitly classif
 | DGM-018 | Edge Synchronization | `18-edge-synchronization-sequence.mmd` | Proposed logical sequence; protocol, transport, queue and timing TBD |
 | DGM-019 | Edge Model Deployment | `19-edge-model-deployment.mmd` | Proposed deployment-control view; Edge technology architecture remains undesigned |
 | DGM-020 | System Decomposition | `20-system-decomposition.mmd` | Proposed 3-partition / 15-logical-system candidate architecture; not accepted boundaries |
-| DGM-021 | Module-to-System Allocation | `21-module-to-system-allocation.mmd` | Provisional source-layer traceability allocation; 65 module records remain NOT_DESIGNED; four guarded L1 modules have proposed internal-design drafts |
+| DGM-021 | Module-to-System Allocation | `21-module-to-system-allocation.mmd` | Provisional source-layer traceability allocation; 48 gate-eligible modules have internal-design drafts; 20 restricted modules remain boundary-only and one module is excluded |
 | DGM-022 | SYS-DOM-001 Internal Architecture | `22-source-acquisition-internal-architecture.mmd` | Proposed 11-component logical structure; physical technology and service boundaries not selected |
 | DGM-023 | Edge Technology Stack | `23-edge-technology-stack.mmd` | Proposed technology reference and profile allocation; no hardware, OS, runtime or product selected |
 | DGM-024 | M1-E Sales Channel Aggregate Monitor | `24-module-m1-e-sales-channel-aggregate.mmd` | Guarded internal-design draft; aggregate sales-channel metrics only |
@@ -43,10 +43,27 @@ These diagrams are controlled engineering views. Each view is explicitly classif
 | DGM-034 | M2-E Temporal Graph | `34-module-m2-e-temporal-knowledge-graph.mmd` | Guarded module design draft; institutional/economic/system facts only |
 | DGM-035 | M2-G Multimodal Evidence Features | `35-module-m2-g-multimodal-evidence-features.mmd` | Guarded module design draft; no biometric or person identification |
 | DGM-036 | M2-H Evidence Integrity | `36-module-m2-h-evidence-integrity-ledger.mmd` | Guarded module design draft; integrity primitives and domain receipt ownership separated |
+| DGM-037 | System Responsibility & Authority | `37-system-responsibility-authority.mmd` | 15-system partition, functional alignment and authority view; all logical boundaries remain proposed |
+| DGM-038 | Complete Component Ownership | `38-component-ownership-map.mmd` | All 139 component records grouped by owning logical system; does not infer runtime dependencies |
+| DGM-039 | Complete System Interface Map | `39-system-interface-map.mmd` | All 157 interface classes with producer/consumer/direction; contracts and transports remain unapproved |
+| DGM-040 | Cross-System Data & Governance Flow | `40-cross-system-data-flow.mmd` | Aggregated view of 49 proposed relation recommendations; not a runtime topology |
+| DGM-041 | Requirement Allocation & Verification Trace | `41-requirement-traceability.mmd` | 113 requirement rows, 131 planned verification links; all execution states remain NOT_RUN |
+| DGM-042 | Planning & Simulation Architecture | `42-planning-simulation-architecture.mmd` | PLN/SIM component collaborations, model governance and human validation |
+| DGM-043 | KNW-01 Component Architecture | `43_knw01-component-architecture.mmd` | KNW-01 services and shared platform authority relationships |
+| DGM-044 | KNW Method Lifecycle | `44_knw-method-lifecycle.mmd` | Method-profile lifecycle and governance gates |
+| DGM-045 | KNW Data Lineage | `45_knw-data-lineage.mmd` | Evidence-to-analysis provenance |
+| DGM-046 | KNW Causal Validity Gates | `46_knw-causal-validity-gates.mmd` | Dataset readiness and causal identification gates |
+| DGM-047 | KNW Trust Boundaries | `47_knw-trust-boundaries.mmd` | Untrusted content, identity, policy, evidence and reviewer boundaries |
+| DGM-048 | KNW Outbox Dispatch Lifecycle | `48_knw-outbox-dispatch-lifecycle.mmd` | Durable dispatch, retry and acknowledgement behavior |
+| DGM-049 | Decision Support Internal Architecture | `49_sys-dom-004-decision-support.mmd` | 12-component decision support structure and human approval boundary |
+| DGM-050 | Scenario Definition Lifecycle | `50-scenario-lifecycle.mmd` | Scenario scope, data readiness, assumptions, model match and human baseline approval |
+| DGM-051 | Simulation Run Lifecycle | `51-simulation-run-lifecycle.mmd` | Authority, data, parameter, quota, execution and validation states |
+| DGM-052 | Model & Result Validation Gates | `52-model-validation-gates.mmd` | Structural, calibration, uncertainty, identification and human acceptance gates |
+| DGM-053 | Simulation Experiment Portfolio | `53-simulation-experiment-matrix.mmd` | Six scenario templates mapped to candidate model families and common validation |
 
 ## Source atlas versus controlled architecture views
 
-The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 37 Mermaid views above (DGM-000 through DGM-036) are curated views for the current working baseline and design reviews. The counts describe different artefacts and must not be conflated.
+The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 54 curated Mermaid views (DGM-000 through DGM-053) are controlled working views for architecture, internal structure, behavior, requirements and simulation-modeling reviews. DGM-037 through DGM-042 add the complete system/component/interface and traceability layers; DGM-050 through DGM-053 add scenario and simulation lifecycle/validation views. The counts describe different artefacts and must not be conflated.
 
 ## Mandatory interpretation rules
 
@@ -76,3 +93,14 @@ See `docs/00-governance/06-controlled-architecture-baseline.md` for the frozen d
 | 48 | [KNW outbox dispatch lifecycle](48_knw-outbox-dispatch-lifecycle.mmd) | At-least-once delivery, leases, retry/backoff, broker acknowledgement and dead-letter states |
 
 These views describe proposed logical architecture. They are not proof of deployed services, approved methods or verified model performance.
+
+## Planning and simulation views
+
+| ID | View | Purpose |
+|---|---|---|
+| 42 | [Planning and Simulation Architecture](42-planning-simulation-architecture.mmd) | Planning/simulation component collaboration and governance |
+| 49 | [Decision Support Internal Architecture](49_sys-dom-004-decision-support.mmd) | Decision case, evidence, evaluation, human approval and publication boundaries |
+| 50 | [Scenario Definition Lifecycle](50-scenario-lifecycle.mmd) | Scenario scope, assumptions, data readiness and human baseline |
+| 51 | [Simulation Run Lifecycle](51-simulation-run-lifecycle.mmd) | Reproducible run orchestration and safe dispositions |
+| 52 | [Model and Result Validation Gates](52-model-validation-gates.mmd) | Calibration, uncertainty, identification and acceptance gates |
+| 53 | [Simulation Experiment Portfolio](53-simulation-experiment-matrix.mmd) | Scenario/model-family coverage and shared validation path |
