@@ -108,9 +108,11 @@ def main() -> int:
     visualization_system_component_model = read_json("visualization/01-system-component-model.json")
     visualization_system_interface_model = read_json("visualization/02-system-interface-model.json")
     visualization_cross_domain_model = read_json("visualization/03-cross-domain-trace-model.json")
+    visualization_behavior_model = read_json("visualization/04-system-behavior-model.json")
     visualization_readme_text = read_text("visualization/README.md")
     diagram_index_text = read_text("docs/diagrams/README.md")
     simulation_model_families = read_json("simulation-modeling/model-family-catalog.json")
+    simulation_model_structure_catalog = read_json("simulation-modeling/model-structure-catalog.json")
     simulation_scenario_templates = read_json("simulation-modeling/scenario-template-catalog.json")
     simulation_parameter_templates = read_json("simulation-modeling/parameter-set-template-catalog.json")
     simulation_experiment_templates = read_json("simulation-modeling/experiment-design-template-catalog.json")
@@ -276,6 +278,25 @@ def main() -> int:
               package_datasets.get("DS-03", {}).get("counts", {}).get("services") == 38 and
               package_datasets.get("DS-03", {}).get("counts", {}).get("requirements") == 113,
               "Visualization manifest dataset counts do not match the canonical architecture inventory")
+        behavior_systems = visualization_behavior_model.get("systems", [])
+        behavior_ids = [x.get("systemId") for x in behavior_systems]
+        behavior_transition_count = sum(len(x.get("transitions", [])) for x in behavior_systems)
+        check(len(behavior_systems) == 15 and len(set(behavior_ids)) == 15 and
+              set(behavior_ids) == {x.get("id") for x in visualization_system_component_model.get("systems", [])},
+              "DS-04 must provide one state machine for each of the 15 logical systems")
+        check(behavior_transition_count == 219 and
+              all(x.get("status") == "PROPOSED_BEHAVIORAL_MODEL_PENDING_OWNER_REVIEW" and
+                  x.get("ownerDecision") == "PENDING" for x in behavior_systems),
+              "DS-04 must preserve 219 proposed transitions pending system-owner review")
+        for machine in behavior_systems:
+            state_ids = {x.get("stateId") for x in machine.get("states", [])}
+            check(machine.get("initialState") in state_ids and
+                  all(t.get("from") in state_ids and t.get("to") in state_ids
+                      for t in machine.get("transitions", [])),
+                  f"{machine.get('systemId')} behavioral model has an invalid state/transition reference")
+        check(package_datasets.get("DS-04", {}).get("counts", {}).get("stateMachines") == 15 and
+              package_datasets.get("DS-04", {}).get("counts", {}).get("transitions") == 219,
+              "DS-04 package manifest counts must declare 15 state machines and 219 transitions")
         check(component_counts == {"partitions": 3, "systems": 15, "components": 139} and
               len(visualization_system_component_model.get("systems", [])) == 15 and
               len(visualization_system_component_model.get("components", [])) == 139,
@@ -326,11 +347,11 @@ def main() -> int:
         views = visualization_view_catalog.get("views", [])
         view_paths = [x.get("path") for x in views]
         diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
-        check(len(views) == 28 and len(set(view_paths)) == 28 and
+        check(len(views) == 31 and len(set(view_paths)) == 31 and
               all((ROOT / p).is_file() for p in view_paths),
-              "The viewpoint catalogue must contain 28 unique views with existing Mermaid source files")
-        check(len(diagram_files) == 54 and
-              "54 curated Mermaid views" in diagram_index_text and
+              "The viewpoint catalogue must contain 31 unique views with existing Mermaid source files")
+        check(len(diagram_files) == 57 and
+              "57 curated Mermaid views" in diagram_index_text and
               "133 source diagram specifications" in diagram_index_text,
               "Controlled diagram index must reconcile 54 curated views separately from the 133-entry source atlas")
         required_new_views = [
@@ -338,13 +359,15 @@ def main() -> int:
             "39-system-interface-map.mmd", "40-cross-system-data-flow.mmd",
             "41-requirement-traceability.mmd", "42-planning-simulation-architecture.mmd",
             "50-scenario-lifecycle.mmd", "51-simulation-run-lifecycle.mmd",
-            "52-model-validation-gates.mmd", "53-simulation-experiment-matrix.mmd"
+            "52-model-validation-gates.mmd", "53-simulation-experiment-matrix.mmd",
+            "54-system-lifecycle-overview.mmd", "55-simulation-model-structure-catalog.mmd",
+            "56-simulation-experiment-and-evidence-flow.mmd"
         ]
         check(all((ROOT / "docs/diagrams" / p).is_file() for p in required_new_views),
               "System, interface, traceability and simulation diagrams DGM-037..042 / DGM-050..053 must exist")
         check("F0 is horizontal" in diagram_index_text and "F0 is not L8" in visualization_readme_text,
               "Viewpoint and import guidance must preserve F0 as horizontal, not L8")
-        print("PASS architecture views: 54 Mermaid diagrams; 28 indexed viewpoints; 133 source atlas entries preserved")
+        print("PASS architecture views: 57 Mermaid diagrams; 31 indexed viewpoints; 133 source atlas entries preserved")
 
     # Scenario, model-family, parameter, metric, experiment and validation model readiness.
     if simulation_model_families and simulation_scenario_templates and simulation_parameter_templates and simulation_experiment_templates:
@@ -352,6 +375,21 @@ def main() -> int:
         scenarios = simulation_scenario_templates.get("scenarios", [])
         parameter_sets = simulation_parameter_templates.get("parameterSets", [])
         experiments = simulation_experiment_templates.get("experiments", [])
+        structural_families = simulation_model_structure_catalog.get("families", [])
+        check(len(structural_families) == 6 and
+              {x.get("modelFamilyId") for x in structural_families} == {x.get("id") for x in families},
+              "Symbolic model structure catalog must define one structural record per model family")
+        check(all(x.get("status") == "SYMBOLIC_MODEL_STRUCTURE_DRAFT_NOT_CALIBRATED" for x in structural_families) and
+              package_datasets.get("DS-05", {}).get("counts", {}).get("modelFamilies") == 6,
+              "DS-05 structures must remain symbolic and uncalibrated")
+        check(all(eq.get("status") == "SYMBOLIC_ONLY"
+                  for family in structural_families
+                  for eq in family.get("symbolicRelations", [])),
+              "Symbolic equations must not be represented as executable/calibrated model results")
+        check(all(stock.get("valueStatus") == "NOT_PARAMETERIZED"
+                  for family in structural_families
+                  for stock in family.get("stocks", [])),
+              "Stock values must remain unparameterized until source/owner evidence exists")
         check(len(families) == 6 and len({x.get("id") for x in families}) == 6,
               "Simulation model-family catalogue must define six unique aggregate model families")
         check(len(scenarios) == 6 and len({x.get("scenarioId") for x in scenarios}) == 6 and
@@ -391,6 +429,29 @@ def main() -> int:
         check(visualization_package.get("simulationGuidance", {}).get("noRunsExecuted") is True and
               "0 simulation runs executed" in simulation_architecture_text,
               "Simulation architecture must explicitly state that no runs have been executed")
+        # Validate representative instances against the v0.1 contracts, not only schema syntax.
+        try:
+            from jsonschema import Draft202012Validator
+            instance_checks = [
+                ("visualization package manifest", visualization_package, "visualization/model-package-manifest.schema.json"),
+            ]
+            for item in scenarios:
+                instance_checks.append((f"scenario template {item.get('scenarioId')}", item, "interfaces/json-schema/scenario-model-v0.1.schema.json"))
+            for item in parameter_sets:
+                instance_checks.append((f"parameter set {item.get('parameterSetId')}", item, "interfaces/json-schema/simulation-parameter-set-v0.1.schema.json"))
+            for item in experiments:
+                instance_checks.append((f"experiment design {item.get('experimentId')}", item, "interfaces/json-schema/simulation-experiment-design-v0.1.schema.json"))
+            contract_cache = {}
+            for label, instance, schema_path in instance_checks:
+                if schema_path not in contract_cache:
+                    contract_cache[schema_path] = read_json(schema_path)
+                contract = contract_cache[schema_path]
+                if contract:
+                    errors = list(Draft202012Validator(contract).iter_errors(instance))
+                    check(not errors, f"{label} does not validate against {schema_path}: " + "; ".join(e.message for e in errors[:3]))
+            print("PASS model contract instances: package + 6 scenarios + 6 parameter sets + 6 experiment designs")
+        except ImportError:
+            ERRORS.append("Missing jsonschema dependency for visualization/simulation contract instance validation")
         print("PASS simulation modeling baseline: 6 model families; 6 scenarios; 25 parameter dimensions; 12 metrics; 6 campaigns; 13 validation gates; 0 runs")
 
     # Canonical module catalogue.
