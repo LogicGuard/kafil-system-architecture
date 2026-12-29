@@ -31,7 +31,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 17 top-level system requirements modelled and allocated to six SysML verification cases.
 - 52 general engineering-derived architecture requirements modelled separately from source requirements.
 - 16 engineering-derived Edge requirements modelled and allocated to eight SysML verification cases.
-- A separate KNW-01 increment adds 16 proposed engineering-derived requirements and 28 verification cases (all NOT_RUN); it does not inflate the existing 85-row digital thread.
+- A separate KNW-01 increment adds 16 proposed engineering-derived requirements and 28 verification cases (all NOT_RUN). The Decision Support increment adds 12 proposed requirements and 18 verification cases (all NOT_RUN). Neither increment inflates the existing 85-row digital thread.
 - The existing unified requirement digital thread contains 85 rows: 17 system + 52 general derived + 16 Edge derived.
 - The legacy source code claims 90 requirements (50 IR + 40 OR), but all 90 fully expanded source statements have not been recovered. Eight explicit legacy requirement examples are recorded separately.
 - Source requirement totals are not inflated by engineering-derived requirements.
@@ -40,11 +40,11 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - The first detailed logical system definition, SYS-DOM-001 Source Acquisition & Registration, is drafted with 11 logical components, 12 interface records, connector/job state models and failure handling.
 - This definition remains PROPOSED; module-internal designs, technology choices and service deployment boundaries remain open.
 - A proposed 3-partition decomposition has been recorded: Domain Capability, Platform Foundation and Federated Edge.
-- 15 logical system candidates are catalogued; these are not accepted boundaries or deployable units. SYS-PLT-001/002/003 have proposed system definitions with 6/10/10 components and 12/12/12 logical interfaces. SYS-DOM-003 now has a proposed 12-component / 12-interface L3 definition; all remain unaccepted and technology-unselected.
-- All 69 source modules have a provisional primary system traceability link. **48 gate-eligible modules across L1–L7 now have proposed internal-design drafts**; 20 restricted modules have boundary-only dispositions and M7-D has an explicit operational exclusion. Those 21 remain NOT_DESIGNED for operational implementation.
+- 15 proposed logical system candidates are catalogued; they are not accepted boundaries or deployable units. All 15 now have component and interface register drafts, covering 139 logical components and 157 logical interface classes. SYS-DOM-004 now uses the detailed 12-component / 14-interface Decision Support register; all remain proposed pending owner review, and technology is unselected.
+- All 69 source modules have a provisional primary system traceability link. **48 gate-eligible modules across L1–L7 have proposed internal-design drafts**; 20 restricted modules have boundary-only dispositions and M7-D has an explicit operational exclusion. None of these 21 boundary/exclusion records is an operational design.
 - Module design sheets preserve source provenance; missing source I/O stays UNKNOWN/NOT_RECOVERED, source algorithms/targets remain unverified claims, technology remains NOT_SELECTED and every design dimension is review-required. The L3 additions comprise M3-C/M3-I plus authorized defensive-only M3-H; restricted M3-D/E/F/G remain source-trace only.
 - SYS-DOM-003 has 12 logical components and 12 logical interface classes; KNW-01 has a proposed service realization, 16 derived requirements and 28 NOT_RUN verification cases.
-- All 15 systems now have component and interface registers: 134 proposed logical components and 152 logical interface records. System-level interface control design and approval remain open; technology is NOT_SELECTED and verification NOT_VERIFIED.
+- All 15 systems now have component and interface register drafts: 139 proposed logical components and 157 logical interface records. System-level interface control design and approval remain open; technology is NOT_SELECTED and verification NOT_VERIFIED.
 
 ### Application, domain and data architecture
 - 38 candidate service families map 68 source modules; L7/M7-D remains in the source register and is excluded from operational service decomposition.
@@ -81,10 +81,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 48 SysML packages registered in manifest v0.6.0, including logical system architectures for L3 additional modules, L4–L7, SYS-PLT-005/006 and SYS-EDG-001/002. The prior 39/39 parser result applies only to manifest v0.5.10; v0.6.0 is NOT_PARSER_VALIDATED pending a fresh pinned-kernel run. Parser success is not engineering acceptance.
+- 51 SysML packages registered in manifest v0.6.1, covering all 51 source files. A prior 51/51 parser run succeeded on branch head `8541a6dc751433fefc48ab5e3e060f21c1d2d9c8`; the L4 structure and manifest dependency graph have since changed, so the current branch head requires a fresh parser run. Parser success is not engineering acceptance.
 - 43 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
-- **SysML v2 parser validation:** manifest v0.5.10 passed 39/39 packages, 0 failures on current branch head `206872020980ac1b5b1444e806784e166c165651` (run `52408939564`; parser report commit `86d0ae074bc90f75728216d5838c4396d2c44fb2`; artifact `18098350122`, SHA-256 `4550cf1f817b667c4202524142e6664d53f2df494e7aa7e75e57753e9f9d5792`). This is pilot parse/load evidence, not semantic engineering acceptance, requirement verification or stakeholder validation.
+- **Current parser state:** v0.6.1 registers all 51 SysML source files. The preceding 51/51 result is retained as historical evidence for branch head `8541a6dc`; it does not validate the current post-L4-reconciliation branch head. The older v0.5.10 39-package run is also retained in the parser record.
 
 ### Architecture governance
 - Architecture issue register currently tracks 64 open issues, including OPEN-060 through OPEN-064 for dependency typing, L2 contract readiness, KNW-01 analytical validity, method governance and broker delivery guarantees.
