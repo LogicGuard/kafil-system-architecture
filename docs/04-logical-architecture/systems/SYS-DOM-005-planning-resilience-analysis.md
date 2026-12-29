@@ -79,3 +79,46 @@ Trace every included responsibility and component to system/derived requirements
 8. Execute independent verification and record objective evidence.
 
 This document closes the initial logical decomposition artifact only, not semantic acceptance, service approval, production implementation or operational readiness.
+
+
+## Internal component orchestration — proposed realization
+
+### Resilience-planning flow
+
+1. **PLN-C01** opens a versioned ScenarioSet from an authorized planning request and binds intended outcome, horizon, aggregate scope and approved recipients.
+2. **PLN-C02** records evidence-backed assumptions, constraints, uncertainty ranges and source quality. Every assumption is labeled as an assumption, not a fact.
+3. **PLN-C03** compares high-level future states and derives non-operational milestones/backcasting alternatives under explicit constraints.
+4. **PLN-C04** evaluates sensitivity and robustness over declared parameter ranges and tail-risk assumptions; it reports boundaries and uncertainty, not deterministic promises.
+5. **PLN-C05** compares aggregate resource envelopes and capacity constraints across lawful continuity scenarios. Missing telemetry is unknown, not available capacity.
+6. **PLN-C06** represents milestone precedence and readiness dependencies at an institutional/program level; it does not create live operational tasking.
+7. **PLN-C01..C06** may submit a bounded simulation request to SYS-DOM-006. The simulation process is correlated and asynchronous; planning does not control the simulator runtime.
+8. **PLN-C07** packages scenario alternatives, assumptions, resource envelopes, resilience results, limitations, provenance and human-review status. Publication is read-only and requires human authority plus policy clearance.
+
+### Proposed state model
+
+`REQUESTED → SCOPE_AUTHORIZED → SCENARIO_VERSIONED → ASSUMPTIONS_REVIEWED → ANALYSIS_READY → SIMULATION_PENDING → RESULTS_VALIDATED → PLAN_ASSEMBLED → HUMAN_REVIEW → PUBLISHED`
+
+Alternative states: `HOLD`, `NOT_FEASIBLE`, `INSUFFICIENT_EVIDENCE`, `CANCELLED`, `EXPIRED`. A changed assumption or constraint creates a new ScenarioVersion and invalidates dependent outputs pending recalculation.
+
+### Invariants and boundaries
+
+- Scope is high-level economic resilience, civilian service continuity, business continuity and lawful public-policy analysis.
+- No operational sequencing against people, targets or live adversary infrastructure.
+- Resource allocation remains aggregate and advisory; no coercive allocation or individual targeting.
+- Model outputs do not become factual claims until evidence/validation gates pass.
+- Each scenario is reproducible from its scenario, assumption, model, dataset and software version references.
+- The system produces planning evidence and plan packages; it exposes no actuation or command endpoint.
+
+### Interface realization map
+
+- `PLN-IF-001..002`: authorized planning request and evidence/model/assumption references.
+- `PLN-IF-003..004`: internal scenario/constraint, resource-envelope and milestone hand-offs.
+- `PLN-IF-005..006`: bounded asynchronous simulation request and validated result.
+- `PLN-IF-007`: immutable resilience plan publication to authorized consumers.
+- `PLN-IF-008`: minimized audit and planning telemetry.
+
+All eight interface contracts remain logical drafts with schema and transport TBD.
+
+### Verification focus
+
+Test purpose and aggregate-scope restrictions, assumption provenance, unit/temporal consistency, missing-capacity behavior, sensitivity reproducibility, simulation correlation, scenario-version invalidation, infeasibility reporting, publication approval and absence of live actuation interfaces.
