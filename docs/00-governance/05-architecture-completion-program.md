@@ -19,16 +19,16 @@ The work is managed by dependency and acceptance gates, not by an artificial fix
 | Dimension | Verified baseline | Remaining architectural gap |
 |---|---:|---|
 | Source modules | 69 canonical modules across L1–L7 | Every module needs an explicit design or controlled boundary/exclusion disposition |
-| Module internal design | 14 proposed drafts | 34 additional gate-eligible module designs; 20 restricted boundaries and one operational exclusion remain non-operational |
-| Logical systems | 15 system candidates | Detailed component/interface registers exist for 7 systems including F0; 8 systems need detailed registers |
+| Module internal design | 48 proposed drafts across all gate-eligible modules | All 48 drafts require source/interface reconciliation, engineering review and owner disposition; 20 restricted boundaries and one operational exclusion remain non-operational |
+| Logical systems | 15 proposed system candidates | All 15 now have component/interface register drafts (139 components; 157 logical interfaces); ownership review and interface-control elaboration remain open |
 | System-level interfaces | 15 logical records | All 15 need interface-control design; transport is not selected |
 | Candidate services | 38 service families | Candidate status, ownership and deployment approval remain unaccepted |
 | Service dependency graph | 49 edges; 8 reciprocal pairs | All 49 edges are unclassified/review-required; synchronous graph must be proven acyclic |
 | Produced event names | 31 | 8 mapped; 23 not yet represented in AsyncAPI; producer gaps remain explicit |
 | Data contracts | 58 JSON Schemas; 22 AsyncAPI channels; 49 platform OpenAPI paths; 10 KNW-01 OpenAPI paths | Semantic ownership, producer/consumer, compatibility and event coverage need reconciliation |
-| SysML v2 | 39/39 manifest packages parsed and resolved by the pinned 2026-10 pilot kernel (0.64.0) | Parse success is not semantic model acceptance or requirement verification |
-| Architecture CI | Baseline passed; KNW-01 CI passed 28 tests including PostgreSQL 17 concurrency | System/analytical V&V, domain-owner review and operational evidence remain open |
-| Requirements | 17 system + 52 derived architecture + 16 Edge + 16 KNW-01 requirements | 101 requirements require complete bidirectional allocation and evidence; the older 85-row digital thread is separate from KNW-01 |
+| SysML v2 | Manifest v0.6.1 registers 51/51 source files | Current post-L4-reconciliation parser run is pending; earlier 51/51 pass applies to the prior branch head only |
+| Architecture CI | Static validation defects are being reconciled against the current 12/14 Decision Support baseline; latest current-head workflow result is pending | KNW-01's 28-test pass remains tied to its exact historical commit; current-head rerun and all system/analytical V&V remain open |
+| Requirements | 17 system + 52 general derived + 16 Edge + 16 KNW-01 + 12 Decision Support requirements | 113 known requirements require complete bidirectional allocation and evidence; KNW-01 and Decision Support increments remain in separate traceability matrices |
 | Architecture issues | 64 tracked issues | Open items require owner, disposition and evidence before the applicable gate |
 
 ## 3. Completion semantics
@@ -54,7 +54,7 @@ Freeze the accepted architecture constraints, source catalogue hashes, module ID
 ### WP-10 — Complete the 15-system logical architecture
 **Immediate execution priority.**
 
-Complete detailed component and interface registers for:
+Reconcile and review the existing detailed component and interface register drafts for:
 - SYS-DOM-004 Decision Support & Human Review (L4)
 - SYS-DOM-005 Planning & Resilience Analysis (L5)
 - SYS-DOM-006 Simulation & Digital Twin (L6)
@@ -71,13 +71,13 @@ For all 15 systems, ensure component authority, authoritative data, inputs/outpu
 ### WP-20A — Design the 48 gate-eligible modules
 **Immediate execution priority.**
 
-Maintain the 14 existing L1/L2/L3 drafts and create the remaining 34 design drafts. The gate-eligible set is:
+All 48 gate-eligible module design sheets now exist: the original 14 drafts plus 34 newly created L3–L7 drafts. The backlog records the latter as DRAFT_EXISTS; file presence does not constitute design review or acceptance. The gate-eligible set is:
 - 23 `ALLOWED_WITH_GUARDS`
 - 18 `GUARDED_HIGH_LEVEL`
 - 5 `GUARDED_HUMAN_GOVERNED`
 - 2 `AUTHORIZED_DEFENSIVE_ONLY`
 
-The 34 new drafts are allocated across L3–L7. High-level planning/simulation remains within civilian/economic resilience, business continuity, aggregate infrastructure and lawful public-policy analysis. Human-governed modules cannot autonomously issue consequential decisions or actions. Defensive-only work remains limited to authorized assets and controlled tabletop/defensive validation.
+The 34 added drafts cover the remaining eligible L3–L7 modules. High-level planning/simulation remains within civilian/economic resilience, business continuity, aggregate infrastructure and lawful public-policy analysis. High-level planning/simulation remains within civilian/economic resilience, business continuity, aggregate infrastructure and lawful public-policy analysis. Human-governed modules cannot autonomously issue consequential decisions or actions. Defensive-only work remains limited to authorized assets and controlled tabletop/defensive validation.
 
 **Exit:** 48/48 in-gate modules have a versioned design sheet; source I/O and conflicts are explicitly distinguished from derived proposals; missing source interfaces stay UNKNOWN/TBD; no technology, algorithm or performance figure is presented as selected/measured without evidence.
 
@@ -132,7 +132,7 @@ Maintain separate evidence layers:
 - Stakeholder validation
 - Operational readiness
 
-**Exit:** 101 requirements have complete bidirectional traceability; each has a fit criterion, verification method, owner, allocated design element and test/evidence state. No NOT_RUN test is silently marked PASS. The separate KNW-01 28-case analytical/system verification matrix is executed only against approved representative fixtures and methods.
+**Exit:** all 113 known requirements have complete bidirectional traceability; each has a fit criterion, verification method, owner, allocated design element and test/evidence state. No NOT_RUN test is silently marked PASS. The separate KNW-01 28-case analytical/system verification matrix is executed only against approved representative fixtures and methods.
 
 ### WP-90 — Architecture Review Board and next-phase release
 Run a cross-layer architecture review with System Owner, domain owners, security/privacy/legal, AI/ML governance, Edge owner, data/interface owners and V&V lead. Record accepted/rejected/conditional decisions and residual risks.
