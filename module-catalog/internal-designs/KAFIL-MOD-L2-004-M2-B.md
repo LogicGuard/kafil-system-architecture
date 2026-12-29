@@ -157,3 +157,56 @@ All tests remain NOT_RUN until a reviewed campaign is defined and executed.
 ## 13. Review and exit criteria
 
 This draft may be promoted only after source conflicts are resolved or recorded as residuals, exact source/purpose/data scope is approved, input/output schemas are defined, privacy and security reviews are accepted, interfaces align with SYS-DOM-002/F0, verification evidence is produced and System Owner approval is recorded.
+
+## 14. Internal component interaction and interface design
+
+- SysML architecture definition: `KAFIL_MOD_L2_004_M2B_Design`
+- Component type references in this module: `KAFIL_M2B_TradeAdapter`, `KAFIL_M2B_UnitHarmonizer`, `KAFIL_M2B_FlowModel`, `KAFIL_M2B_Reconciliation`, `KAFIL_M2B_Publisher`
+- Explicit typed internal connectors: 4
+- Status: **PROPOSED LOGICAL DESIGN — PARSER / OWNER REVIEW PENDING**
+
+### 14.1 Internal interaction sequence
+
+| Order | Producer port / component | Consumer port / component | Logical payload | Validation and failure rule |
+|---:|---|---|---|---|
+| 1 | `tradeAdapter` / `KAFIL_M2B_TradeAdapter` | `harmonizer` / `KAFIL_M2B_UnitHarmonizer` | `KAFILDataEnvelope` | Validate schema, purpose, classification, provenance and correlation; fail closed on mismatch. |
+| 2 | `harmonizer` / `KAFIL_M2B_UnitHarmonizer` | `flowModel` / `KAFIL_M2B_FlowModel` | `KAFILDataEnvelope` | Validate schema, purpose, classification, provenance and correlation; fail closed on mismatch. |
+| 3 | `flowModel` / `KAFIL_M2B_FlowModel` | `reconciliation` / `KAFIL_M2B_Reconciliation` | `KAFILDataEnvelope` | Validate schema, purpose, classification, provenance and correlation; fail closed on mismatch. |
+| 4 | `reconciliation` / `KAFIL_M2B_Reconciliation` | `publisher` / `KAFIL_M2B_Publisher` | `KAFILDataEnvelope` | Validate schema, purpose, classification, provenance and correlation; fail closed on mismatch. |
+
+The source-level SysML architecture declares each connector explicitly. Component responsibilities remain as specified in the module's functional decomposition above; the component type IDs here bind those responsibilities to the model elements.
+
+### 14.2 Canonical artifact contract
+
+- Producer port: `KAFIL_DataProductOutputPort`; consumer port: `KAFIL_DataProductInputPort`.
+- Logical envelope: `KAFILDataEnvelope`.
+- Canonical envelope fields: `envelopeId`, `schemaVersion`, `payloadReference`, `classification`, `purpose`, `correlationId`, `provenanceReference`.
+- Domain payload schema remains owned by the parent system and must be selected from the canonical schema catalogue or formally added there.
+- Data envelope is not an authorization token. Identity, operation authorization and purpose checks remain external governed dependencies.
+
+### 14.3 Transaction, state and recovery semantics
+
+Each hand-off is a versioned artifact boundary, not shared mutable state. The producer commits its owned artifact and publication intent atomically where an outbox is used; consumers deduplicate by stable envelope/correlation identity and record the consumed version. A failed validation is quarantined or rejected with a reason reference. Transient failure permits bounded retry; replay must be idempotent. Unknown authority, stale policy, integrity mismatch or missing provenance transitions to `HOLD`, never `PUBLISHED`.
+
+### 14.4 Security and quality controls
+
+- Least-privilege identity and purpose-bound authorization at ingress and privileged operations.
+- Classification and minimization before downstream propagation.
+- Immutable provenance references and reproducible component/method versions.
+- Correlated audit/telemetry with payload redaction and bounded retention.
+- Schema compatibility, temporal validity, data quality and uncertainty checks.
+- Human approval where required by the parent system or module implementation gate.
+
+### 14.5 Verification obligations
+
+| Test family | Expected evidence | Status |
+|---|---|---|
+| Connector integrity | All 4 connectors resolve to typed producer/consumer ports | NOT_RUN |
+| Contract compatibility | Envelope/schema version and payload semantics validated | NOT_RUN |
+| Authorization and purpose | Deny, expiry and cross-scope tests block processing | NOT_RUN |
+| Data quality and lineage | Missing, stale, conflicting or unprovenanced input held/quarantined | NOT_RUN |
+| Recovery | Duplicate delivery, retry, restart and replay produce no duplicate effect | NOT_RUN |
+| Audit and human control | Correlated evidence, reviewer and approval reference retained | NOT_RUN |
+
+Technology remains `NOT_SELECTED`; no runtime, broker, database, framework, API route or deployment unit is approved by this logical design.
+
