@@ -8,6 +8,7 @@ on:
       - "docs/diagrams/**"
       - "tooling/validate_sysml.py"
       - "tooling/render_diagrams.py"
+      - "interfaces/**"
       - ".github/workflows/architecture-model-validation.yml"
   pull_request:
     branches: [main]
@@ -106,3 +107,33 @@ jobs:
           path: ${{ runner.temp }}/mermaid-render/
           if-no-files-found: warn
           retention-days: 30
+
+  contract-lint:
+    name: OpenAPI 3.1 and AsyncAPI 3.0 contract lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout KAFIL
+        uses: actions/checkout@v7
+
+      - name: Set up Node 22.13.1
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+
+      - name: Install pinned Redocly CLI
+        env:
+          REDOCLY_TELEMETRY: "off"
+          REDOCLY_SUPPRESS_NOTIFICATIONS: "true"
+        run: npm install --no-save --package-lock=false @redocly/cli@2.99.0
+
+      - name: Lint OpenAPI 3.1.0 contract
+        env:
+          REDOCLY_TELEMETRY: "off"
+          REDOCLY_SUPPRESS_NOTIFICATIONS: "true"
+        run: ./node_modules/.bin/redocly lint interfaces/openapi/kafil-platform.openapi.yaml
+
+      - name: Lint AsyncAPI 3.0.0 contract
+        env:
+          REDOCLY_TELEMETRY: "off"
+          REDOCLY_SUPPRESS_NOTIFICATIONS: "true"
+        run: ./node_modules/.bin/redocly lint interfaces/asyncapi/kafil-events.asyncapi.yaml

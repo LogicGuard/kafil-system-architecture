@@ -22,6 +22,7 @@ This register separates authored design coverage from architecture acceptance, m
 | Aggregate ownership | 24 proposed roots; 14 explicit no-local-root dispositions (8 restricted + 6 read/projection/stateless/subordinate) | All 38 service candidates have a DDD write-model disposition | Accepted write owner, invariants, transaction scope and owner decision remain pending |
 | SLO / operations | 38 rows unmeasured/unapproved | SLI/SLO placeholder register exists | Workload profile, measurement, target owner, RTO/RPO and runbooks |
 | SysML v2 | 44 packages registered | Textual package manifest exists | Parser, import, type, semantic and trace validation |
+| OpenAPI / AsyncAPI | OpenAPI 3.1.0 + AsyncAPI 3.0.0 contracts | Logical interface files exist | Redocly lint and producer/consumer tests |
 | Mermaid source views | 72 source files | Diagram source inventory is present | Rendering, visual review and model-conformance | Diagram source inventory is present | Rendering, visual review and model-conformance | Diagram source inventory can be audited | Rendering, visual review and model-conformance |
 | Derived architecture requirements | 38 requirements | Candidate architecture constraints and tests are enumerated | System Owner approval and link to stakeholder/source requirements |
 | V&V execution | NOT_RUN | Verification is planned | Approved criteria, datasets, workloads, test runs and evidence |
@@ -88,6 +89,7 @@ The gate is NOT MET until all of the following are satisfied:
 3. Approve canonical data product and API/event schemas; run provider/consumer tests.
 4. Obtain approved stakeholder requirements and replace candidate engineering requirement IDs with formal allocation.
 5. Pin and execute SysML v2 parser/semantic checks.
+- Run OpenAPI 3.1 and AsyncAPI 3.0 lint; resolve all errors before contract approval.
 6. Pin Mermaid rendering and generate visual atlas from the accepted model.
 7. Build validated scenario model set and simulation verification dataset only after model governance approval.
 

@@ -29,6 +29,7 @@
 - [Interface control standard](../04-logical-architecture/14-interface-control-and-contract-standard.md)
 - [Enterprise data architecture](../04-logical-architecture/15-enterprise-data-architecture.md)
 - [Consolidated interface control register](../04-logical-architecture/16-consolidated-interface-control-register.md)
+- [OpenAPI / AsyncAPI contracts](../../interfaces/)
 - [Service dependency topology audit](../04-logical-architecture/17-service-dependency-topology-audit.md)
 - [Consolidated interface control register](../04-logical-architecture/16-consolidated-interface-control-register.md)
 - [Enterprise data architecture](../04-logical-architecture/15-enterprise-data-architecture.md)
