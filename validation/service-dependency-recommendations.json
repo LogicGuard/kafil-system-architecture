@@ -1,0 +1,1022 @@
+{
+  "registerId": "KAFIL-DEPENDENCY-RECOMMENDATIONS-0001",
+  "version": "0.1.0",
+  "status": "ENGINEERING_RECOMMENDATIONS_PENDING_OWNER_REVIEW",
+  "date": "2026-12-29",
+  "sourceRegister": "module-catalog/service-relationship-register.json",
+  "sourceRelationshipCount": 49,
+  "relationTypes": [
+    "SYNCHRONOUS_RUNTIME",
+    "ASYNCHRONOUS_EVENT",
+    "DATA_PRODUCT_READ",
+    "WORKFLOW_PARTICIPATION",
+    "GOVERNANCE_CONTROL",
+    "UNCLASSIFIED"
+  ],
+  "recommendationPolicy": {
+    "preserveOriginalSourceEdges": true,
+    "interpretation": "candidateDependencies is an untyped source reference; recommendations do not rewrite or approve the original relationship register.",
+    "acceptance": "No relation is accepted until accountable domain owner, System Architect and Security/Privacy review record a decision and contract reference.",
+    "deployment": "No deployment or runtime call path is authorized by this register.",
+    "synchronousGraph": "No synchronous runtime edges are inferred from the current source references. The synchronous graph remains NOT_PROVABLE until owners accept the typed relationships and actual API contracts.",
+    "restrictedBoundary": "Relationships involving restricted source-trace services remain held and must not become runtime, event, data-product or deployment paths."
+  },
+  "summary": {
+    "total": 49,
+    "recommendationsByType": {
+      "ASYNCHRONOUS_EVENT": 6,
+      "UNCLASSIFIED": 5,
+      "DATA_PRODUCT_READ": 21,
+      "GOVERNANCE_CONTROL": 5,
+      "WORKFLOW_PARTICIPATION": 12
+    },
+    "ownerAccepted": 0,
+    "pendingReview": 49,
+    "restrictedHolds": 3,
+    "candidateEdgeRetirements": 2,
+    "synchronousRuntimeEdgesProposed": 0,
+    "synchronousAcyclicityStatus": "NOT_PROVABLE_PENDING_OWNER_ACCEPTANCE"
+  },
+  "recommendations": [
+    {
+      "relationshipId": "REL-001",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-FUS-03",
+        "targetServiceId": "KAFIL-SVC-FUS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "ASYNCHRONOUS_EVENT",
+      "recommendedDisposition": "KEEP_AS_PRODUCER_TO_EVIDENCE_EVENT",
+      "providerServiceId": "KAFIL-SVC-FUS-03",
+      "consumerServiceId": "KAFIL-SVC-FUS-05",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "FUS-03 emits TradeFlowReconciled; FUS-05 consumes the immutable reconciliation fact for evidence packaging. No producer-side call to FUS-05 is required.",
+      "rationale": "FUS-03 emits TradeFlowReconciled; FUS-05 consumes the immutable reconciliation fact for evidence packaging. No producer-side call to FUS-05 is required.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-002",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-FUS-04",
+        "targetServiceId": "KAFIL-SVC-FUS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "ASYNCHRONOUS_EVENT",
+      "recommendedDisposition": "KEEP_AS_PRODUCER_TO_EVIDENCE_EVENT",
+      "providerServiceId": "KAFIL-SVC-FUS-04",
+      "consumerServiceId": "KAFIL-SVC-FUS-05",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "FUS-04 emits FusionResultPublished; FUS-05 consumes the immutable fusion fact for evidence packaging. Restricted COL source paths remain excluded.",
+      "rationale": "FUS-04 emits FusionResultPublished; FUS-05 consumes the immutable fusion fact for evidence packaging. Restricted COL source paths remain excluded.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-003",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-FUS-05",
+        "targetServiceId": "KAFIL-SVC-FUS-03",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "UNCLASSIFIED",
+      "recommendedDisposition": "RETIRE_REVERSE_CANDIDATE_DEPENDENCY",
+      "providerServiceId": "KAFIL-SVC-FUS-03",
+      "consumerServiceId": "KAFIL-SVC-FUS-05",
+      "governanceAuthoritySystemId": "REL-001",
+      "relatedRecommendationId": "FUS-03 should not synchronously depend on the evidence service to commit its own TradeFlowBalance. Revisit only if a separate read/API use case is specified.",
+      "rationale": "FUS-03 should not synchronously depend on the evidence service to commit its own TradeFlowBalance. Revisit only if a separate read/API use case is specified.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-004",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-FUS-05",
+        "targetServiceId": "KAFIL-SVC-FUS-04",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "UNCLASSIFIED",
+      "recommendedDisposition": "RETIRE_REVERSE_CANDIDATE_DEPENDENCY",
+      "providerServiceId": "KAFIL-SVC-FUS-04",
+      "consumerServiceId": "KAFIL-SVC-FUS-05",
+      "governanceAuthoritySystemId": "REL-002",
+      "relatedRecommendationId": "FUS-04 should not synchronously depend on evidence packaging to commit its own MultimodalObservation. Revisit only if a separate read/API use case is specified.",
+      "rationale": "FUS-04 should not synchronously depend on evidence packaging to commit its own MultimodalObservation. Revisit only if a separate read/API use case is specified.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-005",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-FUS-05",
+        "targetServiceId": "KAFIL-SVC-FUS-06",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-FUS-06",
+      "consumerServiceId": "KAFIL-SVC-FUS-05",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "FUS-05 may read an approved GraphProjection/TemporalRelation product from FUS-06; source data and ESV ownership remain separate and unresolved.",
+      "rationale": "FUS-05 may read an approved GraphProjection/TemporalRelation product from FUS-06; source data and ESV ownership remain separate and unresolved.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-006",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-KNW-01",
+        "targetServiceId": "KAFIL-SVC-FUS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-FUS-05",
+      "consumerServiceId": "KAFIL-SVC-KNW-01",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "KNW-01 consumes immutable EvidencePackage references and lineage from FUS-05; no cross-context write is allowed.",
+      "rationale": "KNW-01 consumes immutable EvidencePackage references and lineage from FUS-05; no cross-context write is allowed.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-007",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-01",
+        "targetServiceId": "KAFIL-SVC-KNW-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-KNW-01",
+      "consumerServiceId": "KAFIL-SVC-DEC-01",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "DEC-01 reads version-bound AnalysisPackage outputs from KNW-01 as decision-case evidence; it does not modify the analysis aggregate.",
+      "rationale": "DEC-01 reads version-bound AnalysisPackage outputs from KNW-01 as decision-case evidence; it does not modify the analysis aggregate.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-008",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-01",
+        "targetServiceId": "KAFIL-SVC-OPS-02",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "GOVERNANCE_CONTROL",
+      "recommendedDisposition": "POLICY_ENFORCEMENT_PATH_NOT_AUTHORITY_TRANSFER",
+      "providerServiceId": "KAFIL-SVC-OPS-02",
+      "consumerServiceId": "KAFIL-SVC-DEC-01",
+      "governanceAuthoritySystemId": "KAFIL-SYS-PLT-003",
+      "relatedRecommendationId": "OPS-02 is a policy enforcement/evaluation runtime; SYS-PLT-003 remains policy authoring and approval authority. Unknown or expired policy yields HOLD/DENY.",
+      "rationale": "OPS-02 is a policy enforcement/evaluation runtime; SYS-PLT-003 remains policy authoring and approval authority. Unknown or expired policy yields HOLD/DENY.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-009",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-03",
+        "targetServiceId": "KAFIL-SVC-FUS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-FUS-05",
+      "consumerServiceId": "KAFIL-SVC-DEC-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "DEC-03 reads immutable evidence and provenance references from FUS-05 to support explanation; no source mutation.",
+      "rationale": "DEC-03 reads immutable evidence and provenance references from FUS-05 to support explanation; no source mutation.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-010",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-03",
+        "targetServiceId": "KAFIL-SVC-KNW-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-KNW-01",
+      "consumerServiceId": "KAFIL-SVC-DEC-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "DEC-03 reads approved AnalysisPackage and rationale references from KNW-01; unsupported claims remain labeled as hypotheses.",
+      "rationale": "DEC-03 reads approved AnalysisPackage and rationale references from KNW-01; unsupported claims remain labeled as hypotheses.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-011",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-03",
+        "targetServiceId": "KAFIL-SVC-DEC-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-DEC-05",
+      "consumerServiceId": "KAFIL-SVC-DEC-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "DEC-03 reads a versioned OptionEvaluationScorecard from DEC-05; evaluation remains advisory and human-reviewed.",
+      "rationale": "DEC-03 reads a versioned OptionEvaluationScorecard from DEC-05; evaluation remains advisory and human-reviewed.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-012",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-04",
+        "targetServiceId": "KAFIL-SVC-DEC-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "DECISION_CASE_TO_DECISION_RECORD_LIFECYCLE",
+      "providerServiceId": "KAFIL-SVC-DEC-01",
+      "consumerServiceId": "KAFIL-SVC-DEC-04",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "DEC-01 owns case and review lifecycle; DEC-04 records the human-authorized decision against the exact case version. No autonomous approval.",
+      "rationale": "DEC-01 owns case and review lifecycle; DEC-04 records the human-authorized decision against the exact case version. No autonomous approval.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-013",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-04",
+        "targetServiceId": "KAFIL-SVC-OPS-02",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "GOVERNANCE_CONTROL",
+      "recommendedDisposition": "POLICY_ENFORCEMENT_PATH_NOT_AUTHORITY_TRANSFER",
+      "providerServiceId": "KAFIL-SVC-OPS-02",
+      "consumerServiceId": "KAFIL-SVC-DEC-04",
+      "governanceAuthoritySystemId": "KAFIL-SYS-PLT-003",
+      "relatedRecommendationId": "Decision-record commit/publication requires a fresh policy receipt; SYS-PLT-003 remains the authority for purpose, classification and retention.",
+      "rationale": "Decision-record commit/publication requires a fresh policy receipt; SYS-PLT-003 remains the authority for purpose, classification and retention.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-014",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-04",
+        "targetServiceId": "KAFIL-SVC-OPS-04",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "ASYNCHRONOUS_EVENT",
+      "recommendedDisposition": "KEEP_ONE_WAY_DECISION_FACT_TO_AUDIT",
+      "providerServiceId": "KAFIL-SVC-DEC-04",
+      "consumerServiceId": "KAFIL-SVC-OPS-04",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "DEC-04 publishes DecisionRecorded/DecisionRecordCorrected through outbox; OPS-04 subscribes asynchronously. DEC-04 must not wait on OPS-04 to commit.",
+      "rationale": "DEC-04 publishes DecisionRecorded/DecisionRecordCorrected through outbox; OPS-04 subscribes asynchronously. DEC-04 must not wait on OPS-04 to commit.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-015",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-PLN-01",
+        "targetServiceId": "KAFIL-SVC-DEC-04",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-DEC-04",
+      "consumerServiceId": "KAFIL-SVC-PLN-01",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "PLN-01 reads approved DecisionRecord context as a versioned input; output remains high-level and non-actuating.",
+      "rationale": "PLN-01 reads approved DecisionRecord context as a versioned input; output remains high-level and non-actuating.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-016",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-PLN-01",
+        "targetServiceId": "KAFIL-SVC-SIM-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "PLANNING_SIMULATION_PROCESS_PARTICIPATION",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-01",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "PLN-01 coordinates a long-running scenario/calibration workflow; SIM-01 participates asynchronously and does not synchronously call back into PLN-01.",
+      "rationale": "PLN-01 coordinates a long-running scenario/calibration workflow; SIM-01 participates asynchronously and does not synchronously call back into PLN-01.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-017",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-PLN-01",
+        "targetServiceId": "KAFIL-SVC-SIM-02",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "PLANNING_SIMULATION_PROCESS_PARTICIPATION",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-02",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "PLN-01 coordinates scenario runs and consumes bounded results through a correlated process; no synchronous mutual dependency.",
+      "rationale": "PLN-01 coordinates scenario runs and consumes bounded results through a correlated process; no synchronous mutual dependency.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-018",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-PLN-01",
+        "targetServiceId": "KAFIL-SVC-SIM-03",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "PLANNING_SIMULATION_PROCESS_PARTICIPATION",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "PLN-01 coordinates aggregate economic scenario experiments; SIM-03 returns evidence-bearing aggregate results through the process boundary.",
+      "rationale": "PLN-01 coordinates aggregate economic scenario experiments; SIM-03 returns evidence-bearing aggregate results through the process boundary.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-019",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-PLN-01",
+        "targetServiceId": "KAFIL-SVC-SIM-04",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "PLANNING_SIMULATION_PROCESS_PARTICIPATION",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-04",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "PLN-01 coordinates aggregate network-resilience scenario experiments; SIM-04 returns bounded results, not execution instructions.",
+      "rationale": "PLN-01 coordinates aggregate network-resilience scenario experiments; SIM-04 returns bounded results, not execution instructions.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-020",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-PLN-02",
+        "targetServiceId": "KAFIL-SVC-PLN-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-PLN-02",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "PLN-02 reads a versioned ScenarioSet from PLN-01 to construct resource and timeline alternatives.",
+      "rationale": "PLN-02 reads a versioned ScenarioSet from PLN-01 to construct resource and timeline alternatives.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-021",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-01",
+        "targetServiceId": "KAFIL-SVC-PLN-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "PLANNING_SIMULATION_PROCESS_PARTICIPATION",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-01",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "This reciprocal source reference is the SIM-01 participation side of the PLN-01 process, not a second direct call edge.",
+      "rationale": "This reciprocal source reference is the SIM-01 participation side of the PLN-01 process, not a second direct call edge.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-022",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-01",
+        "targetServiceId": "KAFIL-SVC-OPS-02",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "GOVERNANCE_CONTROL",
+      "recommendedDisposition": "POLICY_ENFORCEMENT_PATH_NOT_AUTHORITY_TRANSFER",
+      "providerServiceId": "KAFIL-SVC-OPS-02",
+      "consumerServiceId": "KAFIL-SVC-SIM-01",
+      "governanceAuthoritySystemId": "KAFIL-SYS-PLT-003",
+      "relatedRecommendationId": "Simulation/calibration operations require current policy, purpose and data admissibility. OPS-02 evaluates/enforces; it does not author policy.",
+      "rationale": "Simulation/calibration operations require current policy, purpose and data admissibility. OPS-02 evaluates/enforces; it does not author policy.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-023",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-02",
+        "targetServiceId": "KAFIL-SVC-SIM-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-SIM-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-02",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "SIM-02 reads approved model/calibration candidate references from SIM-01; SYS-PLT-004 alone controls authoritative ModelVersion release.",
+      "rationale": "SIM-02 reads approved model/calibration candidate references from SIM-01; SYS-PLT-004 alone controls authoritative ModelVersion release.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-024",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-02",
+        "targetServiceId": "KAFIL-SVC-PLN-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "PLANNING_SIMULATION_PROCESS_PARTICIPATION",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-02",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "SIM-02 participates in the PLN-01 scenario workflow using correlated asynchronous requests/results.",
+      "rationale": "SIM-02 participates in the PLN-01 scenario workflow using correlated asynchronous requests/results.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-025",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-03",
+        "targetServiceId": "KAFIL-SVC-SIM-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-SIM-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "SIM-03 consumes version-bound calibrated-model candidate information from SIM-01; no direct persistence sharing.",
+      "rationale": "SIM-03 consumes version-bound calibrated-model candidate information from SIM-01; no direct persistence sharing.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-026",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-03",
+        "targetServiceId": "KAFIL-SVC-PLN-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "PLANNING_SIMULATION_PROCESS_PARTICIPATION",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "SIM-03 participates in the aggregate economic scenario workflow coordinated by PLN-01.",
+      "rationale": "SIM-03 participates in the aggregate economic scenario workflow coordinated by PLN-01.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-027",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-04",
+        "targetServiceId": "KAFIL-SVC-SIM-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-SIM-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-04",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "SIM-04 consumes approved calibrated-model candidate references from SIM-01; source model authority remains SYS-PLT-004.",
+      "rationale": "SIM-04 consumes approved calibrated-model candidate references from SIM-01; source model authority remains SYS-PLT-004.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-028",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-04",
+        "targetServiceId": "KAFIL-SVC-PLN-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "PLANNING_SIMULATION_PROCESS_PARTICIPATION",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-04",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "SIM-04 participates in the aggregate network-resilience scenario process coordinated by PLN-01.",
+      "rationale": "SIM-04 participates in the aggregate network-resilience scenario process coordinated by PLN-01.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-029",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-05",
+        "targetServiceId": "KAFIL-SVC-SIM-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-SIM-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-05",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "SIM-05 uses a versioned model/candidate reference from SIM-01 in a bounded experiment; no agent-policy promotion or deployment.",
+      "rationale": "SIM-05 uses a versioned model/candidate reference from SIM-01 in a bounded experiment; no agent-policy promotion or deployment.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-030",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-SIM-05",
+        "targetServiceId": "KAFIL-SVC-PLN-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "PLANNING_SIMULATION_PROCESS_PARTICIPATION",
+      "providerServiceId": "KAFIL-SVC-PLN-01",
+      "consumerServiceId": "KAFIL-SVC-SIM-05",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "SIM-05 is a controlled experiment participant under a human-governed aggregate scenario; it cannot release operational agent policies.",
+      "rationale": "SIM-05 is a controlled experiment participant under a human-governed aggregate scenario; it cannot release operational agent policies.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-031",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-03",
+        "targetServiceId": "KAFIL-SVC-OPS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "UNCLASSIFIED",
+      "recommendedDisposition": "HOLD_RESTRICTED_SOURCE_TRACE_ONLY",
+      "providerServiceId": null,
+      "consumerServiceId": null,
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-05 is a restricted source-trace placeholder with no active producer or runtime; the workspace must not depend on an alert/incident feed from it.",
+      "rationale": "OPS-05 is a restricted source-trace placeholder with no active producer or runtime; the workspace must not depend on an alert/incident feed from it.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-032",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-03",
+        "targetServiceId": "KAFIL-SVC-KNW-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-KNW-01",
+      "consumerServiceId": "KAFIL-SVC-OPS-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-03 displays authorized analysis outputs from KNW-01 as read-only, scope-bound products.",
+      "rationale": "OPS-03 displays authorized analysis outputs from KNW-01 as read-only, scope-bound products.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-033",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-03",
+        "targetServiceId": "KAFIL-SVC-DEC-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-DEC-01",
+      "consumerServiceId": "KAFIL-SVC-OPS-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-03 reads decision-case and review-state projections from DEC-01; commands remain authorized and are handled by the owning service.",
+      "rationale": "OPS-03 reads decision-case and review-state projections from DEC-01; commands remain authorized and are handled by the owning service.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-034",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-03",
+        "targetServiceId": "KAFIL-SVC-DEC-04",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-DEC-04",
+      "consumerServiceId": "KAFIL-SVC-OPS-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-03 reads immutable decision-record projections from DEC-04; it cannot mutate the decision record or approve a decision.",
+      "rationale": "OPS-03 reads immutable decision-record projections from DEC-04; it cannot mutate the decision record or approve a decision.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-035",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-03",
+        "targetServiceId": "KAFIL-SVC-OPS-06",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "HUMAN_GOVERNED_EXERCISE_WORKFLOW",
+      "providerServiceId": "KAFIL-SVC-OPS-06",
+      "consumerServiceId": "KAFIL-SVC-OPS-03",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-06 owns the authorized team-exercise lifecycle; OPS-03 is a user workspace participant, not the process authority.",
+      "rationale": "OPS-06 owns the authorized team-exercise lifecycle; OPS-03 is a user workspace participant, not the process authority.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-036",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-04",
+        "targetServiceId": "KAFIL-SVC-OPS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "UNCLASSIFIED",
+      "recommendedDisposition": "HOLD_RESTRICTED_SOURCE_TRACE_ONLY",
+      "providerServiceId": null,
+      "consumerServiceId": null,
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-05 remains restricted; OPS-04 must not establish an active dependency on alert/incident records until a separate redesign and approval.",
+      "rationale": "OPS-05 remains restricted; OPS-04 must not establish an active dependency on alert/incident records until a separate redesign and approval.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-037",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-04",
+        "targetServiceId": "KAFIL-SVC-DEC-04",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "ASYNCHRONOUS_EVENT",
+      "recommendedDisposition": "KEEP_ONE_WAY_DECISION_FACT_TO_AUDIT",
+      "providerServiceId": "KAFIL-SVC-DEC-04",
+      "consumerServiceId": "KAFIL-SVC-OPS-04",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-04 subscribes to DecisionRecorded and related immutable decision facts; no synchronous request from DEC-04 to audit is needed for commit.",
+      "rationale": "OPS-04 subscribes to DecisionRecorded and related immutable decision facts; no synchronous request from DEC-04 to audit is needed for commit.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-038",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-04",
+        "targetServiceId": "KAFIL-SVC-OPS-06",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "ASYNCHRONOUS_EVENT",
+      "recommendedDisposition": "EXERCISE_COMPLETION_AUDIT_SUBSCRIPTION",
+      "providerServiceId": "KAFIL-SVC-OPS-06",
+      "consumerServiceId": "KAFIL-SVC-OPS-04",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-04 subscribes to ExerciseCompleted from OPS-06 for audit/review; event is restricted to the human-authorized exercise lifecycle.",
+      "rationale": "OPS-04 subscribes to ExerciseCompleted from OPS-06 for audit/review; event is restricted to the human-authorized exercise lifecycle.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-039",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-05",
+        "targetServiceId": "KAFIL-SVC-OPS-04",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "UNCLASSIFIED",
+      "recommendedDisposition": "HOLD_RESTRICTED_SOURCE_TRACE_ONLY",
+      "providerServiceId": null,
+      "consumerServiceId": null,
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-05 is restricted source-trace only; reciprocal alert/incident dependency remains held and has no active runtime edge.",
+      "rationale": "OPS-05 is restricted source-trace only; reciprocal alert/incident dependency remains held and has no active runtime edge.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-040",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-KNW-04",
+        "targetServiceId": "KAFIL-SVC-FUS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-FUS-05",
+      "consumerServiceId": "KAFIL-SVC-KNW-04",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "KNW-04 may read approved evidence products for governed theory/invariant extraction; its output remains a read model, not source truth.",
+      "rationale": "KNW-04 may read approved evidence products for governed theory/invariant extraction; its output remains a read model, not source truth.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-041",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-KNW-05",
+        "targetServiceId": "KAFIL-SVC-FUS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-FUS-05",
+      "consumerServiceId": "KAFIL-SVC-KNW-05",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "KNW-05 may read approved evidence products for long-horizon aggregate trends, with purpose, lineage and uncertainty retained.",
+      "rationale": "KNW-05 may read approved evidence products for long-horizon aggregate trends, with purpose, lineage and uncertainty retained.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-042",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-KNW-06",
+        "targetServiceId": "KAFIL-SVC-FUS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-FUS-05",
+      "consumerServiceId": "KAFIL-SVC-KNW-06",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "KNW-06 may read evidence only for explicitly authorized defensive assessment of owned assets or controlled tabletop fixtures.",
+      "rationale": "KNW-06 may read evidence only for explicitly authorized defensive assessment of owned assets or controlled tabletop fixtures.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-043",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-05",
+        "targetServiceId": "KAFIL-SVC-KNW-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-KNW-01",
+      "consumerServiceId": "KAFIL-SVC-DEC-05",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "DEC-05 reads versioned evidence-grounded analysis outputs from KNW-01; option scores remain advisory and require human review.",
+      "rationale": "DEC-05 reads versioned evidence-grounded analysis outputs from KNW-01; option scores remain advisory and require human review.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-044",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-DEC-05",
+        "targetServiceId": "KAFIL-SVC-OPS-02",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "GOVERNANCE_CONTROL",
+      "recommendedDisposition": "POLICY_ENFORCEMENT_PATH_NOT_AUTHORITY_TRANSFER",
+      "providerServiceId": "KAFIL-SVC-OPS-02",
+      "consumerServiceId": "KAFIL-SVC-DEC-05",
+      "governanceAuthoritySystemId": "KAFIL-SYS-PLT-003",
+      "relatedRecommendationId": "DEC-05 requires current purpose, action-class and data policy decisions; no local policy fallback or self-approval.",
+      "rationale": "DEC-05 requires current purpose, action-class and data policy decisions; no local policy fallback or self-approval.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-045",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-06",
+        "targetServiceId": "KAFIL-SVC-DEC-01",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "WORKFLOW_PARTICIPATION",
+      "recommendedDisposition": "HUMAN_GOVERNED_EXERCISE_WORKFLOW",
+      "providerServiceId": "KAFIL-SVC-OPS-06",
+      "consumerServiceId": "KAFIL-SVC-DEC-01",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "A decision-case reference may participate in a human-authorized tabletop exercise; the exercise does not issue or execute the decision.",
+      "rationale": "A decision-case reference may participate in a human-authorized tabletop exercise; the exercise does not issue or execute the decision.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-046",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-06",
+        "targetServiceId": "KAFIL-SVC-DEC-04",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-DEC-04",
+      "consumerServiceId": "KAFIL-SVC-OPS-06",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-06 reads the exact decision-record reference as exercise context; approval/action authority remains outside the exercise service.",
+      "rationale": "OPS-06 reads the exact decision-record reference as exercise context; approval/action authority remains outside the exercise service.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-047",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-06",
+        "targetServiceId": "KAFIL-SVC-OPS-02",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "GOVERNANCE_CONTROL",
+      "recommendedDisposition": "POLICY_ENFORCEMENT_PATH_NOT_AUTHORITY_TRANSFER",
+      "providerServiceId": "KAFIL-SVC-OPS-02",
+      "consumerServiceId": "KAFIL-SVC-OPS-06",
+      "governanceAuthoritySystemId": "KAFIL-SYS-PLT-003",
+      "relatedRecommendationId": "Exercise creation, participant scope and publication require policy checks; the workflow stays human-authorized and bounded.",
+      "rationale": "Exercise creation, participant scope and publication require policy checks; the workflow stays human-authorized and bounded.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-048",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-07",
+        "targetServiceId": "KAFIL-SVC-OPS-06",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "ASYNCHRONOUS_EVENT",
+      "recommendedDisposition": "EXERCISE_COMPLETION_TO_VALIDATION",
+      "providerServiceId": "KAFIL-SVC-OPS-06",
+      "consumerServiceId": "KAFIL-SVC-OPS-07",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-07 consumes ExerciseCompleted from the separately bounded OPS-06 session and produces a defensive/read-only ExerciseValidationReport; authorization proof is mandatory.",
+      "rationale": "OPS-07 consumes ExerciseCompleted from the separately bounded OPS-06 session and produces a defensive/read-only ExerciseValidationReport; authorization proof is mandatory.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    },
+    {
+      "relationshipId": "REL-049",
+      "sourceDependencyReference": {
+        "sourceServiceId": "KAFIL-SVC-OPS-07",
+        "targetServiceId": "KAFIL-SVC-FUS-05",
+        "sourceField": "candidateDependencies"
+      },
+      "recommendedRelationType": "DATA_PRODUCT_READ",
+      "recommendedDisposition": "REORIENT_TO_PRODUCT_OWNER_TO_READER",
+      "providerServiceId": "KAFIL-SVC-FUS-05",
+      "consumerServiceId": "KAFIL-SVC-OPS-07",
+      "governanceAuthoritySystemId": null,
+      "relatedRecommendationId": "OPS-07 reads authorized FUS-05 evidence references only within its defensive validation scope.",
+      "rationale": "OPS-07 reads authorized FUS-05 evidence references only within its defensive validation scope.",
+      "ownerDecision": null,
+      "contractReference": null,
+      "architectureApproval": "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW",
+      "implementationStatus": "NOT_AUTHORIZED",
+      "technologyStatus": "NOT_SELECTED"
+    }
+  ]
+}
