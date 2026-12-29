@@ -56,6 +56,34 @@ def check(condition: bool, message: str) -> None:
         ERRORS.append(message)
 
 
+def parser_validation_is_evidence_backed(manifest: Any) -> bool:
+    """Accept an explicit pending state or a whole-model parse pass with matching evidence."""
+    if not isinstance(manifest, dict):
+        return False
+    status = manifest.get("parserValidationStatus")
+    pending_states = {
+        "NOT_PARSER_VALIDATED",
+        "PENDING_CI_MONTICORE_SYNTAX_VALIDATION",
+        "PENDING_CI_GLOBAL_MODEL_VALIDATION",
+    }
+    if status in pending_states:
+        return True
+    if status != "WHOLE_MODEL_PARSE_PASS":
+        return False
+    evidence = manifest.get("parserEvidence", {})
+    toolchain = manifest.get("toolchain", {})
+    packages = manifest.get("packages", [])
+    return (
+        isinstance(evidence, dict)
+        and isinstance(toolchain, dict)
+        and evidence.get("result") == "PASS"
+        and evidence.get("workflowRunId") == toolchain.get("validationRunId")
+        and evidence.get("commitSha") == toolchain.get("lastSuccessfulCommit")
+        and evidence.get("sourceFileCount") == len(packages)
+        and evidence.get("scope") == "whole-model-parse-and-parser-supported-checks"
+    )
+
+
 def main() -> int:
     module_catalog = read_json("module-catalog/69-module-source-catalog.json")
     service_catalog = read_json("module-catalog/candidate-service-catalog.json")
@@ -266,8 +294,8 @@ def main() -> int:
               "L1 guarded module design SysML package is missing from the manifest")
         check(any(x.get("package") == "KAFIL_Source_Acquisition_Architecture" for x in manifest.get("packages", [])),
               "SYS-DOM-001 SysML structure package is missing from the manifest")
-        check(manifest.get("parserValidationStatus") in {"NOT_PARSER_VALIDATED", "PENDING_CI_MONTICORE_SYNTAX_VALIDATION"},
-              "Registering a SysML package must not imply parser validation")
+        check(parser_validation_is_evidence_backed(manifest),
+              "SysML parser status must be pending or supported by matching whole-model evidence")
         detailed = next((x for x in systems if x.get("systemId") == "KAFIL-SYS-DOM-001"), {})
         check(detailed.get("detailedDesignStatus") == "PROPOSED_SYSTEM_DEFINITION_DRAFT",
               "SYS-DOM-001 must remain a proposed system-definition draft")
@@ -348,8 +376,8 @@ def main() -> int:
               "Edge component mappings must remain NOT_VERIFIED")
         check(any(x.get("package") == "KAFIL_Edge_Technology_Architecture" for x in manifest.get("packages", [])),
               "Edge technology SysML package missing from manifest")
-        check(manifest.get("parserValidationStatus") in {"NOT_PARSER_VALIDATED", "PENDING_CI_MONTICORE_SYNTAX_VALIDATION"},
-              "Edge technology package registration must not imply SysML parser validation")
+        check(parser_validation_is_evidence_backed(manifest),
+              "Edge technology package status must not overstate parser evidence")
         tech_doc = read_text("docs/08-deployment-infrastructure/16-edge-technology-architecture.md")
         check("NO PRODUCT OR HARDWARE SELECTED" in tech_doc,
               "Edge technology document must explicitly state no product/hardware selected")
@@ -415,8 +443,8 @@ def main() -> int:
               "F0 system catalogue component/interface counts do not match")
         check(any(x.get("package") == "KAFIL_Common_Data_Fabric_Architecture" for x in manifest.get("packages", [])),
               "F0 SysML package is missing from the manifest")
-        check(manifest.get("parserValidationStatus") in {"NOT_PARSER_VALIDATED", "PENDING_CI_MONTICORE_SYNTAX_VALIDATION"},
-              "F0 SysML registration must not imply parser validation")
+        check(parser_validation_is_evidence_backed(manifest),
+              "F0 package status must not overstate parser evidence")
         print(f"PASS F0: 3 source variants (2/7/8); {len(f0_components)} proposed components; {len(f0_interfaces)} logical interfaces; {len(f0_source_crosswalk)} source crosswalk rows")
 
     # Candidate microservice decomposition.
@@ -660,7 +688,15 @@ def main() -> int:
           "Canonical domain model missing expected domain concepts")
     check("KAFIL_DataPersistenceTopology" in persistence_model and "KAFIL_EventBackbone" in persistence_model,
           "Data persistence SysML model is missing the topology or event backbone")
-    check("KAFILDomainEvent" in application, "Application model does not use canonical domain event type")
+    system_interface_contracts = read_text("sysml/05-interfaces/06_System_Interface_Contracts.sysml")
+    check(
+        "KAFIL_System_Interface_Contracts::*" in application
+        and "KAFIL_EventPublisherPort" in application
+        and "KAFIL_EventSubscriberPort" in application
+        and "out item domainEvent : KAFILDomainEvent;" in system_interface_contracts
+        and "in item domainEvent : KAFILDomainEvent;" in system_interface_contracts,
+        "Application model must expose canonical domain events through shared typed event ports",
+    )
     check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
           "Expected 3 behavioral state machine definitions")
     check("state hold;" in behavior and "state stopped;" in behavior,
@@ -693,14 +729,13 @@ def main() -> int:
           "Edge SysML architecture package missing from model manifest")
     check(any(x.get("package") == "KAFIL_Edge_Requirements" for x in manifest.get("packages", [])),
           "Edge requirements package missing from model manifest")
-    check(manifest is not None and manifest.get("parserValidationStatus") in {
-              "NOT_PARSER_VALIDATED", "PENDING_CI_MONTICORE_SYNTAX_VALIDATION"
-          }, "Model manifest must explicitly show parser validation pending")
+    check(parser_validation_is_evidence_backed(manifest),
+          "Model manifest parser status must be pending or backed by matching whole-model evidence")
     tool_candidate = manifest.get("toolchainCandidate", {}) if manifest else {}
     check(
         tool_candidate.get("officialSysMLv2Release") == "Systems-Modeling/SysML-v2-Release@2026-10"
         and tool_candidate.get("independentParser") == "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd"
-        and tool_candidate.get("status") == "PINNED_FOR_CI_EXECUTION_NOT_YET_VALIDATED",
+        and tool_candidate.get("status") == "WHOLE_MODEL_PARSE_PASS_SEMANTIC_CONFORMANCE_PENDING",
         "SysML official baseline and independent parser must be pinned while validation remains pending",
     )
     print("PASS SysML structure inventory (static checks only; no SysML parser invoked)")
