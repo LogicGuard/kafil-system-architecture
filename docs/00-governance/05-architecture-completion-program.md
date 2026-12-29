@@ -174,3 +174,8 @@ Run a cross-layer architecture review with System Owner, domain owners, security
 - Architecture issues: `validation/architecture-issue-register.md`
 
 The architecture is not declared complete until the backlog is closed or every remaining item has a reviewed, explicit non-operational/waived disposition. Production readiness is a separate gate.
+
+
+### Technology architecture and selection control
+
+A candidate target technology profile is now recorded in `docs/08-deployment-infrastructure/09-target-technology-stack-and-capability-allocation.md`, with a 24-row machine-readable candidate register at `system-catalog/technology-selection-candidate-register.csv`. This defines the on-prem control, data, AI/ML, trust, operations and Edge capability map plus PoC gates. All 24 records remain `CANDIDATE_NOT_SELECTED`; no technology, production endpoint or runtime is approved by this increment. The first implementation PoCs must qualify cluster/network, identity/policy/key custody and PostgreSQL/event/outbox before domain services are expanded.
