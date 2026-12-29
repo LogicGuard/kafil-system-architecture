@@ -10,7 +10,8 @@
     "deployment": "ON_PREMISES",
     "softwareStyle": "MICROSERVICES",
     "functionalLayers": 7,
-    "horizontalFabric": "F0_NOT_L8"
+    "horizontalFabric": "F0_NOT_L8",
+    "commit": "db5f86a156312c9b30619abeca62576236f6bf2e"
   },
   "datasets": [
     {
@@ -66,38 +67,38 @@
   ],
   "joins": [
     {
-      "from": "DS-01.systems.id",
-      "to": "DS-01.components.systemId",
+      "from": "DS-01.systems[].id",
+      "to": "DS-01.components[].systemId",
       "relation": "CONTAINS_COMPONENT"
     },
     {
-      "from": "DS-01.systems.id",
-      "to": "DS-02.systemInterfaces.systemId",
+      "from": "DS-01.systems[].id",
+      "to": "DS-02.interfaces[].systemId",
       "relation": "OWNS_SYSTEM_INTERFACE"
     },
     {
-      "from": "DS-03.sourceModules.primarySystemCandidateId",
-      "to": "DS-01.systems.id",
+      "from": "DS-03.nodes[type=sourceModule].primarySystemCandidateId",
+      "to": "DS-01.systems[].id",
       "relation": "PROPOSED_PRIMARY_SYSTEM_ALLOCATION"
     },
     {
-      "from": "DS-03.sourceModules.candidateServiceId",
-      "to": "DS-03.candidateServices.id",
+      "from": "DS-03.nodes[type=sourceModule].candidateServiceId",
+      "to": "DS-03.nodes[type=candidateService].id",
       "relation": "PROPOSED_SERVICE_MAPPING"
     },
     {
-      "from": "DS-03.requirements.candidateSystemIds[]",
-      "to": "DS-01.systems.id",
+      "from": "DS-03.nodes[type=requirement].candidateSystemIds[]",
+      "to": "DS-01.systems[].id",
       "relation": "CANDIDATE_REQUIREMENT_ALLOCATION"
     },
     {
-      "from": "DS-03.relationshipRecommendations.*ServiceId",
-      "to": "DS-03.candidateServices.id",
+      "from": "DS-03.nodes[type=relationshipRecommendation].*ServiceId",
+      "to": "DS-03.nodes[type=candidateService].id",
       "relation": "PROPOSED_RELATIONSHIP_ENDPOINT"
     },
     {
-      "from": "DS-03.eventCandidates.producer/consumer",
-      "to": "DS-03.candidateServices.id",
+      "from": "DS-03.nodes[type=eventCandidate].producerServiceId/consumerServiceIds[]",
+      "to": "DS-03.nodes[type=candidateService].id",
       "relation": "CANDIDATE_EVENT_ENDPOINT"
     }
   ],
@@ -117,7 +118,13 @@
     "DS-01",
     "DS-02",
     "DS-03",
-    "visualization/viewpoint-catalog.json"
+    "visualization/viewpoint-catalog.json",
+    "simulation-modeling/model-family-catalog.json",
+    "simulation-modeling/scenario-portfolio.csv",
+    "simulation-modeling/parameter-dimension-register.csv",
+    "simulation-modeling/metric-catalog.csv",
+    "simulation-modeling/experiment-campaign-register.csv",
+    "simulation-modeling/validation-gate-matrix.csv"
   ],
   "visualizationGuidance": {
     "layout": "hierarchical partitions > systems > components; interfaces attach to owning systems; candidate links in a separate overlay",
@@ -150,7 +157,16 @@
     "metricCatalog": "simulation-modeling/metric-catalog.csv",
     "experimentRegister": "simulation-modeling/experiment-campaign-register.csv",
     "validationGates": "simulation-modeling/validation-gate-matrix.csv",
-    "noRunsExecuted": true
+    "noRunsExecuted": true,
+    "structuredSchemas": [
+      "interfaces/json-schema/scenario-model-v0.1.schema.json",
+      "interfaces/json-schema/simulation-parameter-set-v0.1.schema.json",
+      "interfaces/json-schema/simulation-experiment-design-v0.1.schema.json",
+      "interfaces/json-schema/simulation-run-manifest-v0.1.schema.json",
+      "interfaces/json-schema/simulation-result-v0.1.schema.json",
+      "interfaces/json-schema/simulation-validation-report-v0.1.schema.json"
+    ]
   },
-  "sourceOfTruthRule": "JSON exports are derived view datasets; source registers and SysML remain authoritative."
+  "sourceOfTruthRule": "JSON exports are derived view datasets; source registers and SysML remain authoritative.",
+  "baselineNotes": "The baseline commit field identifies the source snapshot from which the three derived JSON datasets were generated. Refresh it and regenerate the exports when source registers change."
 }
