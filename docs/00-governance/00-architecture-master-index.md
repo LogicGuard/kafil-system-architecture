@@ -57,6 +57,7 @@
 - [Seven-layer module internal flow design](../03-functional-architecture/02-seven-layer-module-internal-flow-design.md)
 - [Module internal component-flow register](../../module-catalog/module-internal-component-flow-register.csv)
 - [Restricted redesign envelope register](../../module-catalog/restricted-design-dispositions/restricted-design-envelope-register.csv)
+- [F0 component internal-flow register](../../system-catalog/F0-component-internal-flow-register.csv)
 
 - [All module internal design drafts](../../module-catalog/internal-designs/README.md)
 - [Restricted module disposition register](../../module-catalog/restricted-module-disposition.csv)

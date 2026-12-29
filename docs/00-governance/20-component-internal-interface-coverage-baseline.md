@@ -35,22 +35,22 @@ A component list or boundary port does not prove the internal collaboration arch
 | SYS-PLT-006 Platform Runtime Operations | 10 | 62 | 10 | Internal-flow model present |
 | SYS-EDG-001 Central Edge Fleet | 10 | 13 | 0 | Boundary ports only |
 | SYS-EDG-002 Edge Site Execution | 12 | 17 | 0 | Boundary ports only |
-| **Total** | **143** | **346** | **108** | **4 systems have explicit internal connections** |
+| **Total** | **143** | **364** | **120** | **5 systems have explicit internal connections** |
 
 The counts are source counts for component part usages, typed port declarations and explicit `connect` statements. They do not measure semantic correctness, completeness of allocations, protocol compatibility, operational deployment, or owner acceptance.
 
 ## 3. Architecture implications
 
-Eleven of the fifteen logical system models currently have no explicit internal `connect` statements. They have component decomposition and system-level interfaces, but the source-level evidence needed to claim that all component collaborations, data/event directions, failure paths and recovery interactions are architecturally closed is still missing.
+Ten of the fifteen logical system models currently have no explicit internal `connect` statements. They have component decomposition and system-level interfaces, but the source-level evidence needed to claim that all component collaborations, data/event directions, failure paths and recovery interactions are architecturally closed is still missing.
 
-The four systems with internal connection models are:
+The five systems with internal connection models are:
 - **SYS-DOM-002:** 54 explicit internal connections.
 - **SYS-PLT-001 (F0):** 12 boundary/internal connections.
 - **SYS-DOM-003:** 33 explicit internal connections.
 - **SYS-DOM-006:** 11 explicit internal connections.
 - **SYS-PLT-006:** 10 explicit internal connections.
 
-Even these three remain subject to review of port semantics, producer/consumer ownership, payload schemas, error handling, idempotency, security and verification coverage.
+Even these five remain subject to review of port semantics, producer/consumer ownership, payload schemas, error handling, idempotency, security and verification coverage.
 
 ## 4. Recommended closure sequence
 
