@@ -246,3 +246,20 @@ This system definition may be accepted only after:
 - module-catalog/ddd-ownership-reconciliation.json
 - docs/04-logical-architecture/05-service-dependency-and-data-ownership.md
 - docs/04-logical-architecture/systems/SYS-DOM-002-data-integration-evidence.md
+
+
+## 14. Internal component interaction and interface design
+
+The six F0 logical component parts are connected through five internal hand-offs and seven system-boundary mappings. See `system-catalog/F0-component-internal-flow-register.csv`.
+
+| Flow | Producer → consumer | Contract | Responsibility |
+|---|---|---|---|
+| F0-IF-001 | Event backbone → Product distribution | Event publisher/subscriber | Route committed domain events |
+| F0-IF-002 | Schema registry → Data-product catalogue | Typed data-product ports | Bind schema versions and compatibility metadata |
+| F0-IF-003 | Catalogue → Product distribution | Typed data-product ports | Supply ownership and lineage references |
+| F0-IF-004 | Integrity infrastructure → Product distribution | Evidence output/input | Supply integrity-checked evidence references |
+| F0-IF-005 | Trust/policy adapter → Product distribution | Typed policy-decision reference | Enforce external policy result before distribution |
+
+Boundary mappings are recorded separately. F0 consumes policy decisions; it does not author, approve or revoke policy. It transports committed events and immutable products; it does not own domain write models. Protected audit authority remains external.
+
+All hand-offs require schema compatibility, classification, purpose, provenance and correlation checks. Unknown policy or integrity failure produces HOLD/REJECT, not permissive publication. Technology remains NOT_SELECTED and verification remains NOT_RUN.

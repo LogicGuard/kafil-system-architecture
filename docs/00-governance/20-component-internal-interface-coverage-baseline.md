@@ -27,7 +27,7 @@ A component list or boundary port does not prove the internal collaboration arch
 | SYS-DOM-005 Planning & Resilience | 8 | 7 | 0 | Boundary ports only |
 | SYS-DOM-006 Simulation & Digital Twin | 10 | 49 | 11 | Internal-flow model present |
 | SYS-DOM-007 Workflow Coordination | 8 | 8 | 0 | Boundary ports only |
-| SYS-PLT-001 Common Data Fabric | 6 | 7 | 0 | Boundary ports only |
+| SYS-PLT-001 Common Data Fabric (F0) | 6 | 25 | 12 | Internal-flow model present |
 | SYS-PLT-002 Identity & Trust | 10 | 6 | 0 | Boundary ports only |
 | SYS-PLT-003 Governance & Privacy Assurance | 10 | 7 | 0 | Boundary ports only |
 | SYS-PLT-004 AI/ML Model Governance | 10 | 7 | 0 | Boundary ports only |
@@ -45,6 +45,7 @@ Eleven of the fifteen logical system models currently have no explicit internal 
 
 The four systems with internal connection models are:
 - **SYS-DOM-002:** 54 explicit internal connections.
+- **SYS-PLT-001 (F0):** 12 boundary/internal connections.
 - **SYS-DOM-003:** 33 explicit internal connections.
 - **SYS-DOM-006:** 11 explicit internal connections.
 - **SYS-PLT-006:** 10 explicit internal connections.

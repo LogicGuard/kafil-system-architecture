@@ -157,7 +157,7 @@ def main() -> int:
         total_components += component_count
         total_ports += port_count
         total_internal_connections += connection_count
-    check((total_components, total_ports, total_internal_connections) == (143, 346, 108),
+    check((total_components, total_ports, total_internal_connections) == (143, 364, 120),
           f"System architecture coverage baseline drift: {(total_components, total_ports, total_internal_connections)}")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")

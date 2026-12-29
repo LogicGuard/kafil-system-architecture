@@ -70,6 +70,12 @@ This is a common logical artifact hand-off. It does not replace domain schemas, 
 | L7 / SYS-DOM-007 | L1–L6 | Governed workflow request, review result and feedback | Authenticated, authorized, state-checked and audited |
 | F0 / SYS-PLT-001–006 | All layers | Data products, identity, policy, model release, telemetry | Horizontal shared services; domain ownership retained |
 
+## 7. F0 — horizontal common data fabric internal composition
+
+F0 is a horizontal platform fabric spanning L1–L7, not a vertical L0 or eighth layer. Its six logical component parts now have typed interfaces and 12 explicit connectors: seven boundary mappings and five internal capability hand-offs. Internal hand-offs connect event transport to distribution, schema registry to catalogue, catalogue to distribution, integrity evidence to distribution and trust-policy decision references to distribution. Boundary mappings expose event/product ingress and egress, external policy authority and protected audit ingress/egress. F0 does not own domain writes, author policy, replace the API gateway or become the protected audit authority.
+
+The authoritative register is [`F0 component internal-flow register`](../../system-catalog/F0-component-internal-flow-register.csv). All connectors remain logical proposals pending parser and owner review.
+
 ## 7. Verification and promotion
 
 The static baseline validator checks all 69 module records, 48 eligible design documents, 21 restricted/excluded dispositions, module architecture blocks, typed component ports and every connector-register row against SysML source. This is static consistency evidence, not SysML parser evidence or semantic correctness.

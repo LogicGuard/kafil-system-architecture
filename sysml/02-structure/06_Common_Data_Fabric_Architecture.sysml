@@ -9,10 +9,36 @@ package KAFIL_Common_Data_Fabric_Architecture {
     // F0 is a horizontal platform fabric; it owns no domain business aggregate.
     // These parts do not imply six independently deployable microservices.
 
-    part def KAFIL_F0_Schema_Registry;
-    part def KAFIL_F0_Data_Product_Catalogue;
-    part def KAFIL_F0_Product_Distribution;
-    part def KAFIL_F0_Trust_Policy_Adapter;
+    part def KAFIL_F0_Event_Backbone_Adapter {
+        port eventIn : KAFIL_EventSubscriberPort;
+        port eventOut : KAFIL_EventPublisherPort;
+    }
+    part def KAFIL_F0_Schema_Registry {
+        port schemaIn : KAFIL_DataProductInputPort;
+        port schemaOut : KAFIL_DataProductOutputPort;
+    }
+    part def KAFIL_F0_Catalogue_Adapter {
+        port schemaIn : KAFIL_DataProductInputPort;
+        port catalogueOut : KAFIL_DataProductOutputPort;
+    }
+    part def KAFIL_F0_Product_Distribution {
+        port eventIn : KAFIL_EventSubscriberPort;
+        port catalogueIn : KAFIL_DataProductInputPort;
+        port evidenceIn : KAFIL_EvidenceInputPort;
+        port policyDecisionIn : KAFIL_DataProductInputPort;
+        port productIn : KAFIL_DataProductInputPort;
+        port productOut : KAFIL_DataProductOutputPort;
+    }
+    part def KAFIL_F0_Integrity_Adapter {
+        port evidenceIn : KAFIL_EvidenceInputPort;
+        port evidenceOut : KAFIL_EvidenceOutputPort;
+        port auditIn : KAFIL_AuditSubscriberPort;
+        port auditOut : KAFIL_AuditPublisherPort;
+    }
+    part def KAFIL_F0_Trust_Policy_Adapter {
+        port policyApiRequired : ~KAFIL_SynchronousApiPort;
+        port policyDecisionOut : KAFIL_DataProductOutputPort;
+    }
 
     part def KAFIL_F0_Internal_Architecture :> KAFIL_SYS_PLT_001 {
         // Typed system-boundary ports; protocol, physical route and deployment remain unselected.
@@ -23,12 +49,28 @@ package KAFIL_Common_Data_Fabric_Architecture {
         port trustPolicyApiRequired : ~KAFIL_SynchronousApiPort;
         port auditIn : KAFIL_AuditSubscriberPort;
         port auditOut : KAFIL_AuditPublisherPort;
-        part eventBackbone : KAFIL_EventBackbone;
+        part eventBackbone : KAFIL_F0_Event_Backbone_Adapter;
         part schemaRegistry : KAFIL_F0_Schema_Registry;
-        part dataProductCatalogue : KAFIL_DataCatalogAndLineage;
+        part dataProductCatalogue : KAFIL_F0_Catalogue_Adapter;
         part productDistribution : KAFIL_F0_Product_Distribution;
-        part integrityInfrastructure : KAFIL_EvidenceIntegrityStore;
+        part integrityInfrastructure : KAFIL_F0_Integrity_Adapter;
         part trustPolicyAdapter : KAFIL_F0_Trust_Policy_Adapter;
+
+        // External boundary mappings.
+        connect eventIn to eventBackbone.eventIn;
+        connect eventBackbone.eventOut to eventOut;
+        connect dataProductIn to productDistribution.productIn;
+        connect productDistribution.productOut to dataProductOut;
+        connect trustPolicyApiRequired to trustPolicyAdapter.policyApiRequired;
+        connect auditIn to integrityInfrastructure.auditIn;
+        connect integrityInfrastructure.auditOut to auditOut;
+
+        // Internal F0 capability composition.
+        connect eventBackbone.eventOut to productDistribution.eventIn;
+        connect schemaRegistry.schemaOut to dataProductCatalogue.schemaIn;
+        connect dataProductCatalogue.catalogueOut to productDistribution.catalogueIn;
+        connect integrityInfrastructure.evidenceOut to productDistribution.evidenceIn;
+        connect trustPolicyAdapter.policyDecisionOut to productDistribution.policyDecisionIn;
     }
 
     // Domain producers own transactional outbox and authoritative writes.
