@@ -339,7 +339,7 @@ def main() -> int:
             source_path = ROOT / snapshot.get("path", "")
             if source_path.is_file():
                 source_bytes = source_path.read_bytes()
-                git_header = f"blob {len(source_bytes)}\\0".encode("utf-8")
+                git_header = f"blob {len(source_bytes)}\0".encode("utf-8")
                 actual_blob_sha = hashlib.sha1(git_header + source_bytes).hexdigest()
                 check(actual_blob_sha == snapshot.get("blobSha"),
                       f"Visualization source snapshot is stale: {snapshot.get('path')}")
