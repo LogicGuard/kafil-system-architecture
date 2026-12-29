@@ -68,3 +68,10 @@ A schema registry entry or generated document does not activate an interface. Ac
 ## 6. Activation checklist
 
 Interface cannot move to APPROVED_FOR_ACTIVATION until producer/consumer, owner, exact schema, data classification, purpose, policy decision, identity, error/timeout, idempotency, sequence/replay, operational owner, test evidence and version compatibility are accepted.
+
+
+## 7. AsyncAPI server security and contract lint
+
+The logical AsyncAPI 3.0.0 document declares the on-prem event broker's server-level `WorkloadX509` security reference. AsyncAPI 3.0 server security applies to operations using that server unless an operation explicitly modifies the requirement. This expresses a workload-certificate trust boundary without selecting a PKI/HSM product or establishing a live broker. Every producer/consumer still requires authorization and policy enforcement at runtime.
+
+The pinned Redocly CLI 2.99.0 CI job lints both OpenAPI 3.1.0 and AsyncAPI 3.0.0. Lint is specification-structure evidence only; it does not prove producer ownership, schema semantics, broker configuration, authentication runtime, contract compatibility or interface activation.

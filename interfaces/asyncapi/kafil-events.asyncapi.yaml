@@ -2,9 +2,8 @@ asyncapi: 3.0.0
 info:
   title: KAFIL Logical Domain Event Catalogue
   version: 0.3.0
-  summary: Proposed event contracts for asynchronous context integration.
   description: |
-    Logical event channel catalogue only. Channel addresses are proposed identifiers,
+    Proposed event contracts for asynchronous context integration. Logical event channel catalogue only. Channel addresses are proposed identifiers,
     not provisioned Kafka topics. Broker topology, partition keys, retention,
     consumer groups, authentication and delivery QoS require deployment approval.
 defaultContentType: application/json
@@ -13,6 +12,8 @@ servers:
     host: '{brokerHost}:{brokerPort}'
     protocol: kafka
     description: Placeholder on-premises event broker endpoint; not provisioned.
+    security:
+      - $ref: '#/components/securitySchemes/WorkloadX509'
     variables:
       brokerHost:
         default: event-broker.kafil.internal
@@ -268,6 +269,10 @@ operations:
       - $ref: '#/channels/edgeNodeQuarantined/messages/EdgeNodeQuarantined'
 
 components:
+  securitySchemes:
+    WorkloadX509:
+      type: X509
+      description: Logical client-certificate identity for authorized producer and consumer workloads. Trust roots, PKI, certificate profile and key custody remain subject to security architecture decision and deployment qualification.
   messages:
     PolicyBundlePublished:
       name: PolicyBundlePublished
