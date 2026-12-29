@@ -91,3 +91,48 @@ Trace every included responsibility and component to system/derived requirements
 8. Execute independent verification and record objective evidence.
 
 This document closes the initial logical decomposition artifact only, not semantic acceptance, service approval, production implementation or operational readiness.
+
+
+## Internal site-plane orchestration — proposed realization
+
+### Site processing and synchronization flow
+
+1. **ESE-C01** establishes boot-integrity and hardware-bound key evidence. Failed or unknown boot posture blocks further trust and yields quarantine/HOLD.
+2. **ESE-C02** runs only centrally approved, isolated workload releases within a site-qualified resource/network/storage envelope.
+3. **ESE-C09** evaluates the signed policy bundle locally for each protected operation. It is an enforcement point only; it cannot author policy or extend the lease.
+4. **ESE-C03** accepts only allow-listed, purpose-bound source references and records local source receipts.
+5. **ESE-C04** validates schema, integrity, classification, minimization, quality and retention before any local processing. Unknown purpose/class/retention means HOLD.
+6. **ESE-C05** produces aggregate features/indicators from approved, minimized data, enforcing aggregation and re-identification controls.
+7. **ESE-C06** runs only signed approved models, returning advisory output, uncertainty/provenance or abstention. It has no tool/action interface or consequential authority.
+8. **ESE-C07** stores only approved aggregate products and sync batches in encrypted, quota/TTL-bounded local storage, respecting legal hold and deletion.
+9. **ESE-C08** sends signed monotonic sequence-bound batches to ECF-C06 and processes a durable receipt. Duplicate/reordered messages are reconciled without duplicate side effects.
+10. **ESE-C10** records minimized local health/update state and verifies signed atomic updates; rollback is permitted only to an approved non-revoked release.
+
+### Proposed site lifecycle
+
+`BOOT_VERIFY → NODE_ATTESTED → POLICY_VALIDATED → WORKLOAD_VALIDATED → SOURCE_SCOPE_APPROVED → DATA_MINIMIZED → LOCAL_PROCESSING → PRODUCT_SEALED → SYNC_PENDING → RECEIPT_RECONCILED`
+
+Exception states: `HOLD`, `QUARANTINED`, `LEASE_EXPIRED`, `OFFLINE_BOUNDED`, `REJOIN_PENDING`, `UPDATE_ROLLBACK`, `RETIRED`. An offline site may continue only within a pre-approved signed lease and bounded workload scope; after expiry it enters HOLD/safe degraded mode.
+
+### Invariants and site restrictions
+
+- Hardware trust and workload identity are separate checks; neither alone authorizes data processing.
+- All inputs carry source/purpose/classification/retention and lineage references.
+- Aggregation must satisfy approved thresholds and re-identification controls; person-level output is prohibited.
+- Model outputs are advisory and include abstention/uncertainty status; no autonomous decision or external action.
+- Local persistence is encrypted, quota-bound, retention-bound and subject to legal hold/deletion.
+- Sync is at-least-once, idempotent and replay-safe; sequence gaps and policy expiry are visible.
+- No network, policy, model or storage fallback may broaden offline rights.
+
+### Interface realization map
+
+- `ESE-IF-001..002`: signed policy/workload bundles and device attestation.
+- `ESE-IF-003..006`: approved local source, minimized aggregate inputs, approved model and advisory product.
+- `ESE-IF-007..009`: internal signed sync batch, central transfer and durable receipt.
+- `ESE-IF-010`: minimized local health/security telemetry.
+
+All 10 interfaces remain logical drafts; hardware, operating system, runtime, local storage, accelerator, network and offline lease are not selected or qualified.
+
+### Verification focus
+
+Test secure boot failure, identity mismatch, expired policy lease, unapproved source, minimization bypass, re-identification suppression, model signature/revocation, resource quota, retention/legal hold, offline limit, batch replay, sequence gap, signed update rollback and rejoin attestation.
