@@ -1,0 +1,55 @@
+{
+  "catalogId": "KAFIL-SIM-PARAMSET-TEMPLATES-0001",
+  "version": "0.1.0",
+  "status": "UNPOPULATED_TEMPLATES_NO_NUMERIC_VALUES",
+  "parameterSets": [
+    {
+      "parameterSetId": "PARSET-SCN-001-TBD",
+      "version": "0.1.0",
+      "scenarioId": "SCN-001",
+      "values": [],
+      "provenanceComplete": false,
+      "note": "No numeric parameter values have been populated. Values require source/owner evidence, units, ranges and uncertainty review."
+    },
+    {
+      "parameterSetId": "PARSET-SCN-002-TBD",
+      "version": "0.1.0",
+      "scenarioId": "SCN-002",
+      "values": [],
+      "provenanceComplete": false,
+      "note": "No numeric parameter values have been populated. Values require source/owner evidence, units, ranges and uncertainty review."
+    },
+    {
+      "parameterSetId": "PARSET-SCN-003-TBD",
+      "version": "0.1.0",
+      "scenarioId": "SCN-003",
+      "values": [],
+      "provenanceComplete": false,
+      "note": "No numeric parameter values have been populated. Values require source/owner evidence, units, ranges and uncertainty review."
+    },
+    {
+      "parameterSetId": "PARSET-SCN-004-TBD",
+      "version": "0.1.0",
+      "scenarioId": "SCN-004",
+      "values": [],
+      "provenanceComplete": false,
+      "note": "No numeric parameter values have been populated. Values require source/owner evidence, units, ranges and uncertainty review."
+    },
+    {
+      "parameterSetId": "PARSET-SCN-005-TBD",
+      "version": "0.1.0",
+      "scenarioId": "SCN-005",
+      "values": [],
+      "provenanceComplete": false,
+      "note": "No numeric parameter values have been populated. Values require source/owner evidence, units, ranges and uncertainty review."
+    },
+    {
+      "parameterSetId": "PARSET-SCN-006-TBD",
+      "version": "0.1.0",
+      "scenarioId": "SCN-006",
+      "values": [],
+      "provenanceComplete": false,
+      "note": "No numeric parameter values have been populated. Values require source/owner evidence, units, ranges and uncertainty review."
+    }
+  ]
+}
