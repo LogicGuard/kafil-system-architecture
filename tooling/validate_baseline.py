@@ -902,8 +902,8 @@ def main() -> int:
           "Expected 8 SysML verification case definitions")
     check(len(re.findall(r"objective\s+[A-Za-z_][A-Za-z0-9_]*\s*\{", verify)) == 8,
           "Each SysML verification case must have one named objective")
-    check(len(re.findall(r"verify\s+requirement\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 53,
-          "Expected 53 typed requirement verification links")
+    check(len(re.findall(r"verify\s+requirement\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*[A-Za-z_][A-Za-z0-9_]*\s*;", verify)) == 55,
+          "Expected 55 typed requirement verification links after GOV-013/014 allocation")
     check("KAFIL_OnPremisesSite" in deployment and "KAFIL_WorkerPool" in deployment,
           "On-premises deployment SysML model is missing site or worker pool definitions")
     check(all(name in deployment for name in ["ExternalIntegrationZone", "EdgeDmzZone", "ManagementZone", "ApplicationZone", "DataZone", "AiMlComputeZone", "ObservabilityZone", "BackupRecoveryZone"]),
@@ -977,14 +977,14 @@ def main() -> int:
     parser_evidence = manifest.get("toolchain", {}) if manifest else {}
     parser_report = manifest.get("parserValidationEvidence", {}) if manifest else {}
     if manifest.get("parserValidationStatus") == "NOT_PARSER_VALIDATED":
-        check(parser_evidence.get("validationStatus") == "NOT_RUN_AFTER_MANIFEST_EXPANSION" and
-              parser_report.get("status") == "STALE_FOR_EXPANDED_MANIFEST" and
-              parser_report.get("previousManifestVersion") == "0.5.10" and
-              parser_report.get("previousParsedPackages") == 39 and
+        check(parser_evidence.get("validationStatus") == "NOT_RUN_AFTER_REQUIREMENT_ID_RECONCILIATION" and
+              parser_report.get("status") == "STALE_FOR_UPDATED_REQUIREMENT_SOURCE" and
+              parser_report.get("previousManifestVersion") == "0.6.1" and
+              parser_report.get("previousParsedPackages") == 51 and
               parser_report.get("currentManifestVersion") == manifest.get("version") and
               parser_report.get("currentManifestPackageCount") == len(manifest.get("packages", [])) and
               parser_report.get("currentSysMLSourceFileCount") == len(list((ROOT / "sysml").rglob("*.sysml"))),
-              "Pending parser status must explicitly mark prior 39-package evidence stale and identify the complete current manifest")
+              "Pending parser status must mark prior v0.6.1/51-package evidence stale and identify the complete updated source model")
     else:
         required_parser_fields = (
             "validationRunId", "validationRunUrl", "validationBranchHeadSha", "validationCommitSha",
