@@ -880,7 +880,7 @@ def main() -> int:
     for model_text, design_name, component_count, component_prefix in expected_system_model_parts:
         check(design_name in model_text,
               f"Missing SysML logical realization {design_name}")
-        check(len(re.findall(r"part\s+def\s+" + re.escape(component_prefix) + r"(?!Component)[A-Za-z0-9_]+, model_text)) == component_count,
+        check(len(re.findall(r"part\s+def\s+" + re.escape(component_prefix) + r"(?!Component)[A-Za-z0-9_]+", model_text)) == component_count,
               f"{design_name} component definition count mismatch")
     check("KAFIL_ESE_AdvisoryLocalModelRuntime" in edge002_model and
           "KAFIL_ESE_LocalPolicyEnforcementPoint" in edge002_model,
