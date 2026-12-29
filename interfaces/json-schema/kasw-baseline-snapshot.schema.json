@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:kasw:baseline-snapshot:1.0.0",
+  "title": "KASW Immutable Baseline Snapshot",
+  "description": "Read-only, provenance-bearing inventory imported from pinned KAFIL repositories. This is a snapshot envelope, not an approval record.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "snapshotId": {
+      "type": "string",
+      "pattern": "^KAFIL-BASELINE-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{3}$"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repositories": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "$ref": "#/$defs/repositoryRef"
+        },
+        "architecture": {
+          "$ref": "#/$defs/repositoryRef"
+        }
+      },
+      "required": [
+        "application",
+        "architecture"
+      ]
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "functionalLayers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "commonDataFabric": {
+          "type": "string",
+          "const": "F0"
+        },
+        "sourceModules": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "logicalSystemCandidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidateServices": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sysmlSourceFiles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sysmlManifestPackages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mermaidDiagramSources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceDiagramSpecifications": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "functionalLayers",
+        "commonDataFabric",
+        "sourceModules",
+        "logicalSystemCandidates",
+        "candidateServices",
+        "sysmlSourceFiles",
+        "sysmlManifestPackages",
+        "mermaidDiagramSources",
+        "sourceDiagramSpecifications"
+      ]
+    },
+    "assurance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sysmlParser": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currentHeadStatus": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lastSuccessfulRunId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lastSuccessfulCommit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([0-9a-f]{40})?$"
+            }
+          },
+          "required": [
+            "currentHeadStatus",
+            "lastSuccessfulRunId",
+            "lastSuccessfulCommit"
+          ]
+        },
+        "mermaidRender": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "priorRenderStatus": {
+              "type": "string",
+              "minLength": 1
+            },
+            "visualConformanceStatus": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "priorRenderStatus",
+            "visualConformanceStatus"
+          ]
+        },
+        "architectureOwnerAcceptance": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sysmlParser",
+        "mermaidRender",
+        "architectureOwnerAcceptance"
+      ]
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repositoryImportMode": {
+          "type": "string",
+          "const": "READ_ONLY_PINNED_SNAPSHOT"
+        },
+        "sourceAuthority": {
+          "type": "string",
+          "const": "ARCHITECTURE_REPOSITORY"
+        },
+        "viewsAreDerivedProjections": {
+          "const": true
+        },
+        "simulationDataDefault": {
+          "type": "string",
+          "enum": [
+            "SYNTHETIC_OR_AUTHORIZED_AGGREGATE_ONLY"
+          ]
+        },
+        "simulationNetworkEgress": {
+          "type": "string",
+          "enum": [
+            "DENY_BY_DEFAULT"
+          ]
+        },
+        "operationalKafilNetworkAccess": {
+          "const": false
+        },
+        "externalActuation": {
+          "const": false
+        },
+        "humanReviewForConsequentialUse": {
+          "const": true
+        }
+      },
+      "required": [
+        "repositoryImportMode",
+        "sourceAuthority",
+        "viewsAreDerivedProjections",
+        "simulationDataDefault",
+        "simulationNetworkEgress",
+        "operationalKafilNetworkAccess",
+        "externalActuation",
+        "humanReviewForConsequentialUse"
+      ]
+    },
+    "sourceArtifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "artifactId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifactVersion": {
+            "type": "string",
+            "pattern": "^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "blobSha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "contentKind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "itemCount": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "artifactId",
+          "artifactVersion",
+          "path",
+          "blobSha",
+          "contentKind",
+          "itemCount"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "repositoryRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commitSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "required": [
+        "owner",
+        "name",
+        "ref",
+        "commitSha"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "snapshotId",
+    "capturedAt",
+    "repositories",
+    "inventory",
+    "assurance",
+    "constraints",
+    "sourceArtifacts"
+  ]
+}

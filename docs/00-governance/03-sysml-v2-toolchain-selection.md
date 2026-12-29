@@ -56,14 +56,15 @@ The standard library package `VerificationCases` is imported from the selected S
 ## 5. Required parser validation sequence
 
 ### Stage A — Syntax
-- Parse every `.sysml` source file.
-- Record diagnostics by file and source span.
-- Reject unresolved syntax errors.
+- Invoke the pinned MontiCore CLI once against the complete `sysml/` directory using `-i <directory>`.
+- Let the CLI create artifact symbol tables for all parsed SysML files before reference completion and CoCo execution.
+- Retain the full CLI log and summary against the exact repository commit.
+- Reject parser errors; do not treat independent single-file parsing as a global model pass.
 
 ### Stage B — Resolution
-- Resolve package imports and standard library dependencies.
-- Resolve every referenced definition, usage, feature and type.
-- Check qualified names and duplicate definitions.
+- Resolve package imports and standard-library dependencies in the single global artifact scope.
+- Resolve referenced definitions, usages, features, ports, parts and types across package boundaries.
+- Check qualified names and duplicate definitions; preserve any allowed external library dependency as a distinct dependency, not a fabricated local package.
 
 ### Stage C — Structural / semantic consistency
 - Check part typing, connection typing, port direction and interface conformance.
@@ -98,9 +99,10 @@ Phase 1 (current):
 - package manifest, identifier, traceability and diagram inventory checks.
 
 Phase 2:
-- install a pinned SysML v2 pilot implementation in a dedicated runner or controlled self-hosted runner;
-- validate package loading and parser diagnostics;
-- upload immutable validation reports.
+- install the pinned MontiCore SysML v2 CLI in a dedicated runner;
+- parse the entire `sysml/` directory in one global symbol context (not one CLI invocation per file);
+- validate package loading and cross-package symbol completion;
+- upload an immutable global-model log and summary bound to the exact commit SHA.
 
 Phase 3:
 - add model-diff checks, qualified-name/type checks, generated diagram comparison and review gates.
@@ -112,8 +114,8 @@ Phase 3:
 - JSON Schema checks: enabled.
 - OpenAPI/AsyncAPI YAML parsing and structural checks: enabled.
 - Dedicated OpenAPI/AsyncAPI conformance validators: not configured.
-- SysML v2 parser: **NOT RUN**.
-- SysML semantic engineering review: **IN PROGRESS**.
+- SysML v2 parser: **GLOBAL MODEL RUN PENDING**. An earlier diagnostic run parsed each package independently and produced false cross-package unresolved-reference failures; it is not accepted as a global model pass.
+- SysML semantic engineering review: **IN PROGRESS**, separate from parser acceptance.
 - Requirement verification execution: **NOT RUN**.
 
-The model manifest deliberately preserves `parserValidationStatus = NOT_PARSER_VALIDATED` until a real parser run and report are committed.
+The model manifest deliberately preserves `parserValidationStatus = PENDING_CI_GLOBAL_MODEL_VALIDATION` until the global-directory parser run succeeds and its immutable report is committed. A parser pass remains distinct from engineering semantic review, formal OMG conformance, requirement verification and owner acceptance.

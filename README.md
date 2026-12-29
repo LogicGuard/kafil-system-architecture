@@ -53,7 +53,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Data persistence, data quality, data product governance, source-to-decision lineage, classification and retention architecture documented.
 
 ### Interfaces and integration
-- 39 draft JSON Schemas.
+- 57 Draft 2020-12 JSON Schemas, including the KASW baseline snapshot contract.
 - OpenAPI 3.1 logical API contract: 41 paths.
 - AsyncAPI 3.0 logical event contract: 21 channels (14 domain messages + 7 Edge messages).
 - Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a service producer mapping; PolicyBundlePublished has a separate system-level GOV-C10 publisher candidate; four domain messages remain without any producer assignment.
