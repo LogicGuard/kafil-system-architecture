@@ -81,3 +81,41 @@ Trace every included responsibility and component to system/derived requirements
 8. Execute independent verification and record objective evidence.
 
 This document closes the initial logical decomposition artifact only, not semantic acceptance, service approval, production implementation or operational readiness.
+
+
+## Internal component orchestration — proposed realization
+
+### Bounded model-experiment flow
+
+1. **SIM-C01** registers an aggregate system/digital-twin model, version, semantic scope, variable catalogue and owner review state.
+2. **SIM-C02** binds approved aggregate observations to the exact model version, preserving measurement definitions, missingness, valid-time, calibration diagnostics and drift.
+3. **SIM-C07** accepts only a bounded run request with authorized purpose, resource quota, exact scenario snapshot, model release and stop conditions.
+4. **SIM-C03..C06 and SIM-C09** execute isolated, reproducible model families: system dynamics, aggregate economic agent classes, service/network resilience, identified aggregate impact/counterfactual estimands, and synthetic cooperative/policy evaluation.
+5. **SIM-C08** validates coverage, convergence, calibration, uncertainty, reproducibility, sensitivity and lineage. It may return a withheld result or NOT_IDENTIFIED/HOLD rather than a number.
+6. Validated aggregate outputs are returned as read-only products to SYS-DOM-005 planning and SYS-DOM-004 decision support with exact run/model/dataset references.
+
+### Proposed lifecycle
+
+`MODEL_DRAFT → MODEL_REVIEWED → DATASET_READY → CALIBRATION_PENDING → CALIBRATED_OR_LIMITED → RUN_REQUESTED → POLICY_CHECKED → QUEUED → RUNNING → VALIDATING → VALIDATED`
+
+Alternative states: `NOT_IDENTIFIED`, `NOT_CONVERGED`, `INSUFFICIENT_SUPPORT`, `QUARANTINED`, `CANCELLED`, `FAILED`, `HOLD`. A model release used for a run must be approved by SYS-PLT-004; SYS-DOM-006 does not issue a platform model release.
+
+### Model and experiment invariants
+
+- Models represent aggregate economic, institutional, infrastructure and service-continuity systems; no natural-person tracking or individual targeting.
+- A run manifest binds model digest, dataset snapshot, transformations, parameter values/ranges, seed reference, software/dependency versions, quota and execution environment.
+- Counterfactual estimates are emitted only when identification, positivity/support and sensitivity gates pass; otherwise output is NOT_IDENTIFIED/HOLD.
+- No imputation silently replaces missing or stale observations; calibration limitations remain visible.
+- Simulation is advisory, isolated and non-actuating. No disruption-path, evasion or coercive optimization objective is permitted.
+- Unvalidated, uncalibrated or non-reproducible outputs cannot be promoted as decision evidence.
+
+### Interface realization map
+
+- `SIM-IF-001..003`: bounded run request, approved aggregate observation set and exact twin/model release.
+- `SIM-IF-004..005`: internal execution manifest and result envelope to validation.
+- `SIM-IF-006..008`: validated result publication, runtime/control telemetry and audit references (see system interface register).
+- Remaining interfaces are bounded by source interface-register entries; all are LOGICAL_ONLY_NOT_DESIGNED.
+
+### Verification focus
+
+Test dataset readiness, model-version pinning, calibration drift, quota enforcement, run isolation, deterministic reproduction where supported, seed handling, output completeness, causal-identification failure, result withholding, cancellation and prohibited objective rejection.
