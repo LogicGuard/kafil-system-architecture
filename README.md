@@ -83,7 +83,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 ### Model-based systems engineering
 - 51 SysML packages are registered in manifest v0.6.2; the pinned 2026-10 pilot parser passed 51/51 packages with zero failures on branch head `5bedcfc3b06c8a75236369dc923c2fd044e67e4d` (run `52416166752`, artifact `18100142372`, SHA-256 `d7877e1c74de56878b7284018b8be8f5d5a7f0e8c738bf06ecc85403fae532cb`). This is parser/load evidence, not engineering acceptance.
-- 54 curated Mermaid architecture views are indexed in `docs/diagrams/README.md`, separate from 133 imported source-atlas specifications.
+- 57 curated Mermaid architecture views are indexed in `docs/diagrams/README.md`, separate from 133 imported source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
 - **Current parser state:** manifest v0.6.2 is parser-passed (51/51, 0 failures); semantic engineering review and model-baseline acceptance remain open.
 
@@ -159,6 +159,9 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | Canonical 157-interface model | [02-system-interface-model.json](visualization/02-system-interface-model.json) |
 | Cross-domain trace model | [03-cross-domain-trace-model.json](visualization/03-cross-domain-trace-model.json) |
 | Simulation architecture and modeling readiness | [01-simulation-architecture-and-readiness.md](docs/12-simulation-modeling/01-simulation-architecture-and-readiness.md) |
+| 15-system behavior state-machine model | [04-system-behavior-model.json](visualization/04-system-behavior-model.json) |
+| Six-family symbolic model-structure catalog | [model-structure-catalog.json](simulation-modeling/model-structure-catalog.json) |
+| Symbolic model structures and variable semantics | [02-model-structure-and-variable-semantics.md](docs/12-simulation-modeling/02-model-structure-and-variable-semantics.md) |
 | Simulation model-family catalogue | [model-family-catalog.json](simulation-modeling/model-family-catalog.json) |
 | Scenario portfolio templates | [scenario-portfolio.csv](simulation-modeling/scenario-portfolio.csv) |
 | Simulation experiment campaigns | [experiment-campaign-register.csv](simulation-modeling/experiment-campaign-register.csv) |
