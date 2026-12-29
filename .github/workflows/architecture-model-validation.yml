@@ -51,7 +51,10 @@ jobs:
         working-directory: parser-src
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon -PisPipelineFullBuild=false :language:shadowJar
+          # MontiCore stores this Gradle property as a String; normalize Groovy truthiness.
+          sed -i 's/if (isPipelineFullBuild)/if ("true".equals(isPipelineFullBuild))/g' language/build.gradle
+          sed -i 's/if (!isPipelineFullBuild)/if (!"true".equals(isPipelineFullBuild))/g' language/build.gradle
+          ./gradlew --no-daemon -PisPipelineFullBuild=false -x :language:compileTestJava :language:shadowJar
           find language/target/libs -maxdepth 1 -type f -name '*mc-tool.jar' -print
 
       - name: Run parser against all registered SysML packages
