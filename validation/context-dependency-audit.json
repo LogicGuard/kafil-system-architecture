@@ -1,8 +1,8 @@
 {
   "auditId": "KAFIL-ARCH-CTX-AUDIT-0002",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "date": "2026-12-29",
-  "status": "PROPOSED_ENGINEERING_AUDIT",
+  "status": "PROPOSED_ENGINEERING_AUDIT_WITH_TYPED_RECOMMENDATIONS_PENDING_OWNER_REVIEW",
   "source": "module-catalog/candidate-service-operating-profiles.json",
   "baseline": {
     "candidateServices": 38,
@@ -109,6 +109,24 @@
     "No owner assignment is accepted",
     "No SysML parser validation is claimed",
     "No event producer is authorized by name alone",
-    "No performance or production readiness claim"
-  ]
+    "No performance or production readiness claim",
+    "The 49-edge typing register contains engineering recommendations only; no relationship is owner-accepted or implementation-authorized."
+  ],
+  "recommendationRegister": "validation/service-dependency-recommendations.json",
+  "recommendationSummary": {
+    "totalRelationships": 49,
+    "proposedTypes": {
+      "ASYNCHRONOUS_EVENT": 6,
+      "DATA_PRODUCT_READ": 21,
+      "WORKFLOW_PARTICIPATION": 12,
+      "GOVERNANCE_CONTROL": 5,
+      "UNCLASSIFIED": 5
+    },
+    "ownerAccepted": 0,
+    "pendingOwnerReview": 49,
+    "restrictedOps05RelationshipsHeld": 3,
+    "reverseCandidateEdgesProposedForRetirement": 2,
+    "synchronousRuntimeEdgesProposed": 0,
+    "synchronousAcyclicity": "NOT_PROVABLE_PENDING_OWNER_ACCEPTANCE"
+  }
 }
