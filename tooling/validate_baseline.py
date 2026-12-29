@@ -74,6 +74,7 @@ def main() -> int:
     knw_requirements = read_csv("requirements/knw-01-derived-requirements.csv")
     knw_verification = read_csv("traceability/knw-01-requirements-verification.csv")
     event_gap_register = read_json("interfaces/event-contract-gap-register.json")
+    event_contract_recommendations = read_json("validation/event-contract-recommendations.json")
     service_slo_rows = read_csv("traceability/service-slo-register.csv")
     service_gate_conformance = read_csv("module-catalog/service-module-gate-conformance.csv")
     service_dependency_rows = read_csv("traceability/service-dependency-matrix.csv")
@@ -1156,6 +1157,61 @@ def main() -> int:
               "Recommendations must not silently rewrite the original 49 unclassified source relationships")
         print("PASS dependency recommendations: 49/49 proposed; 0 owner-accepted; 3 restricted relationships held; synchronous graph remains unproven")
 
+    # Event coverage and producer/consumer ownership recommendations.
+    if event_gap_register and event_contract_recommendations and service_profiles:
+        event_recs = event_contract_recommendations.get("recommendations", [])
+        source_unmapped = set(event_gap_register.get("unmappedCandidateProducedEvents", []))
+        source_unmapped_profile = {x.get("eventName") for x in event_recs if x.get("gapClass") == "SERVICE_PRODUCED_EVENT_NOT_IN_ASYNCAPI"}
+        source_profile_gaps = {x.get("event") for x in event_gap_register.get("contractedDomainMessagesWithoutProfileProducerMapping", [])}
+        rec_profile_gaps = {x.get("eventName") for x in event_recs if x.get("gapClass") == "ASYNCAPI_DOMAIN_MESSAGE_WITHOUT_PROFILE_PRODUCER"}
+        source_system_gaps = {x.get("event") for x in event_gap_register.get("systemProducerMappings", [])}
+        rec_system_gaps = {x.get("eventName") for x in event_recs if x.get("gapClass") == "SYSTEM_LEVEL_PRODUCER_CANDIDATE"}
+        source_additional = set(event_gap_register.get("additionalProcessEventCandidatesNotInServiceProfiles", []))
+        rec_additional = {x.get("eventName") for x in event_recs if x.get("gapClass") == "ADDITIONAL_PROCESS_EVENT_CANDIDATE_NOT_IN_SERVICE_PROFILES"}
+        check(event_contract_recommendations.get("status") == "PROPOSED_GAP_DISPOSITION_PENDING_OWNER_REVIEW",
+              "Event contract recommendations must remain pending owner review")
+        check(event_contract_recommendations.get("baseline", {}).get("candidateServiceProfiles") == 38 and
+              event_contract_recommendations.get("baseline", {}).get("distinctServiceProducedEventNames") == 30 and
+              event_contract_recommendations.get("baseline", {}).get("mappedServiceProducedEvents") == 8 and
+              event_contract_recommendations.get("baseline", {}).get("unmappedServiceProducedEvents") == 22,
+              "Event recommendation baseline must preserve 38 profiles, 30 produced names, 8 mapped and 22 unmapped")
+        check(len(event_recs) == 35 and source_unmapped_profile == source_unmapped and
+              rec_profile_gaps == source_profile_gaps and rec_system_gaps == source_system_gaps and
+              rec_additional == source_additional,
+              "Event recommendation register must cover all 35 source gaps/candidates exactly")
+        check(all(x.get("ownerDecision") is None and x.get("contractReference") is None and
+                  x.get("schemaReference") is None and x.get("channelActivation") == "NOT_AUTHORIZED" and
+                  x.get("implementationStatus") == "NOT_AUTHORIZED"
+                  for x in event_recs),
+              "Event recommendations must not imply owner acceptance, schema approval, implementation or channel activation")
+        service_by_id = {x.get("serviceId"): x for x in service_profiles.get("services", [])}
+        service_event_recs = [x for x in event_recs if x.get("gapClass") == "SERVICE_PRODUCED_EVENT_NOT_IN_ASYNCAPI"]
+        for item in service_event_recs:
+            producer = service_by_id.get(item.get("candidateProducerServiceId"))
+            check(producer is not None and item.get("eventName") in producer.get("producedLogicalEvents", []) and
+                  item.get("producerImplementationGate") == producer.get("implementationGate"),
+                  f"{item.get('eventName')} producer recommendation does not match the source operating profile")
+            if producer and producer.get("implementationGate") == "RESTRICTED_REDESIGN":
+                check(item.get("disposition") == "HELD_RESTRICTED_PRODUCER_NO_RUNTIME",
+                      f"Restricted producer event {item.get('eventName')} must remain held")
+        restricted_source_events = {"SourceRecordRegistered", "IngestionCompleted", "WorkflowStateChanged"}
+        held_restricted = [x for x in event_recs if x.get("eventName") in restricted_source_events or
+                           x.get("eventName") in {"AgentExperimentCompleted", "IncidentClosed"}]
+        check(len(held_restricted) == 5 and all(x.get("disposition") == "HELD_RESTRICTED_PRODUCER_NO_RUNTIME"
+                                                for x in held_restricted),
+              "All five restricted-producer event candidates must remain held with no runtime")
+        check(event_contract_recommendations.get("coverage", {}).get("ownerAccepted") == 0 and
+              event_contract_recommendations.get("coverage", {}).get("pendingOwnerReview") == 35 and
+              event_contract_recommendations.get("coverage", {}).get("schemaReferencesAssigned") == 0 and
+              event_contract_recommendations.get("coverage", {}).get("contractReferencesAssigned") == 0 and
+              event_contract_recommendations.get("coverage", {}).get("channelsAuthorizedForActivation") == 0,
+              "Event recommendation summary must not claim owner, schema, contract or channel approval")
+        command_candidate = next((x for x in event_recs if x.get("eventName") == "SimulationRequested"), None)
+        check(command_candidate is not None and
+              command_candidate.get("disposition") == "PENDING_COMMAND_VS_EVENT_SEMANTIC_DECISION" and
+              command_candidate.get("semanticRecommendation") == "COMMAND_OR_REQUEST_NOT_A_DOMAIN_FACT_UNLESS_EXPLICITLY_DECIDED",
+              "SimulationRequested must remain a command/request-vs-event decision, not an assumed domain fact")
+        print("PASS event gap recommendations: 35/35 accounted; 0 channels activated; 5 restricted producer events held; SimulationRequested semantics unresolved")
     if l2_event_contracts:
         contracts = l2_event_contracts.get("contracts", [])
         expected_events = {"TradeFlowReconciled", "FusionResultPublished", "GraphProjectionPublished", "EvidencePackagePublished"}
