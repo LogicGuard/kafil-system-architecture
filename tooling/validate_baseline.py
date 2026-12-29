@@ -709,8 +709,18 @@ def main() -> int:
         and "in item domainEvent : KAFILDomainEvent;" in system_interface_contracts,
         "Application model must expose canonical domain events through shared typed event ports",
     )
-    check(len(re.findall(r"state\s+def\s+", behavior)) == 3,
-          "Expected 3 behavioral state machine definitions")
+    expected_behavior_states = {
+        "GovernedPlatformWorkflow",
+        "LawfulOptionLifecycle",
+        "OperationalAlertLifecycle",
+        "KAFIL_SimulationRunLifecycle",
+        "KAFIL_IntegrationContractLifecycle",
+        "KAFIL_EdgeNodeTrustLifecycle",
+        "KAFIL_PlatformIncidentRecoveryLifecycle",
+    }
+    actual_behavior_states = set(re.findall(r"state\s+def\s+([A-Za-z_][A-Za-z0-9_]*)", behavior))
+    check(actual_behavior_states == expected_behavior_states,
+          f"Behavioral state machine inventory mismatch: expected {sorted(expected_behavior_states)}, found {sorted(actual_behavior_states)}")
     check("state hold;" in behavior and "state stopped;" in behavior,
           "HOLD and STOP states are required")
     check("HumanResumeAuthorized" in behavior and "HumanStopAuthorized" in behavior,
