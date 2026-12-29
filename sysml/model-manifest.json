@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "PENDING_CI_GLOBAL_MODEL_VALIDATION",
@@ -285,7 +285,8 @@
       "dependsOn": [
         "KAFIL_System_Decomposition",
         "KAFIL_Core",
-        "KAFIL_System_Interface_Contracts"
+        "KAFIL_System_Interface_Contracts",
+        "KAFIL_Knowledge_Analytical_Contracts"
       ],
       "purpose": "Proposed internal logical structure of SYS-DOM-003; semantic architecture review pending."
     },
@@ -434,6 +435,16 @@
       "purpose": "Shared typed API, event, evidence, data-product and audit ports/interfaces used by services and system internal models."
     },
     {
+      "package": "KAFIL_Knowledge_Analytical_Contracts",
+      "path": "sysml/05-interfaces/07_Knowledge_Analytical_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_Data_Contracts",
+        "KAFIL_System_Interface_Contracts",
+        "KAFIL_AI_Model_Lifecycle_Contracts"
+      ],
+      "purpose": "Typed contracts for governed evidence references, claim/evidence binding, causal method execution, aggregate series, resilience indicators, analytical result bundles, reviewable AnalysisPackage candidates, processing authorization receipts and reproducibility records."
+    },
+    {
       "package": "KAFIL_Data_Integration_Evidence_Architecture",
       "path": "sysml/02-structure/17_Data_Integration_Evidence_Architecture.sysml",
       "dependsOn": [
@@ -462,7 +473,8 @@
     "SYS-PLT-004 model lifecycle packages are proposed logical structures. Model registry, build orchestration, evaluation, signing, serving runtime and Edge rollout products remain unselected; no model is approved or deployed; parser pass evidence is recorded; semantic validation remains pending.",
     "2026-12-29: nine logical-system structure packages added for SYS-DOM-003..007, SYS-PLT-005..006 and SYS-EDG-001..002. They remain proposed and parser pass evidence is recorded; semantic validation remains pending.",
     "2026-12-29: five L3-L7 module architecture packages and common module design core registered. They cover 37 previously added gate-eligible module drafts; SysML parser pass is recorded; semantic validation remains pending.",
-    "2026-12-29: pinned independent MontiCore SysML v2 parser and Mermaid CLI CI toolchains; parser/render results remain pending until workflow artifacts are produced."
+    "2026-12-29: pinned independent MontiCore SysML v2 parser and Mermaid CLI CI toolchains; parser/render results remain pending until workflow artifacts are produced.",
+    "2026-12-29: KAFIL_Knowledge_Analytical_Contracts and a nine-component typed SYS-DOM-003 logical composition were added. Parser status reset pending; no owner or semantic acceptance is implied."
   ],
   "toolchainCandidate": {
     "officialSysMLv2Release": "Systems-Modeling/SysML-v2-Release@2026-10",
@@ -473,7 +485,7 @@
     "java": "21",
     "mermaidCli": "12.2.0",
     "node": "22.13.1",
-    "status": "WHOLE_MODEL_PARSE_PASS_SEMANTIC_CONFORMANCE_PENDING"
+    "status": "PENDING_CI_GLOBAL_MODEL_VALIDATION"
   },
   "updatedAt": "2026-12-29",
   "semanticValidationStatus": "NOT_SEMANTICALLY_VALIDATED",
