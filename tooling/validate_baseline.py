@@ -353,7 +353,7 @@ def main() -> int:
         check(len(diagram_files) == 57 and
               "57 curated Mermaid views" in diagram_index_text and
               "133 source diagram specifications" in diagram_index_text,
-              "Controlled diagram index must reconcile 54 curated views separately from the 133-entry source atlas")
+              "Controlled diagram index must reconcile 57 curated views separately from the 133-entry source atlas")
         required_new_views = [
             "37-system-responsibility-authority.mmd", "38-component-ownership-map.mmd",
             "39-system-interface-map.mmd", "40-cross-system-data-flow.mmd",
@@ -364,7 +364,7 @@ def main() -> int:
             "56-simulation-experiment-and-evidence-flow.mmd"
         ]
         check(all((ROOT / "docs/diagrams" / p).is_file() for p in required_new_views),
-              "System, interface, traceability and simulation diagrams DGM-037..042 / DGM-050..053 must exist")
+              "System, interface, traceability, behavior and simulation diagrams DGM-037..042 / DGM-050..056 must exist")
         check("F0 is horizontal" in diagram_index_text and "F0 is not L8" in visualization_readme_text,
               "Viewpoint and import guidance must preserve F0 as horizontal, not L8")
         print("PASS architecture views: 57 Mermaid diagrams; 31 indexed viewpoints; 133 source atlas entries preserved")
