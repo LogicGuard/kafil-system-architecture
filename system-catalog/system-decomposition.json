@@ -1,7 +1,7 @@
 {
   "catalogueId": "KAFIL-SYSTEM-DECOMPOSITION-0001",
   "version": "0.5.0",
-  "status": "PROPOSED_LOGICAL_SYSTEM_DECOMPOSITION_WITH_15_SYSTEM_DEFINITION_DRAFTS",
+  "status": "PROPOSED_LOGICAL_SYSTEM_DECOMPOSITION",
   "date": "2026-12-29",
   "systemOfInterest": "KAFIL Platform",
   "acceptedContext": {
@@ -902,5 +902,7 @@
     "logicalInterfaceCount": 171,
     "parserValidationStatus": "NOT_PARSER_VALIDATED",
     "note": "All 15 logical system candidates now have definition documents. This is documentation coverage only; all remain proposed pending owner/domain/security/operations review. No implementation, parser validation or verification is claimed."
-  }
+  },
+  "definitionCoverageStatus": "15_OF_15_SYSTEM_DEFINITION_DOCUMENTS_DRAFTED",
+  "ownerAcceptanceStatus": "PENDING_SYSTEM_OWNER_AND_DOMAIN_REVIEW"
 }

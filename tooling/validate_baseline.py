@@ -151,21 +151,40 @@ def main() -> int:
               f"Expected 69 module internal-design register rows; found {len(module_design_register)}")
         check({x.get("canonical_module_id") for x in module_design_register} == set(alloc_ids),
               "Module internal-design register does not match the source module IDs")
-        l1_draft_ids = {"M1-E", "M1-F", "M1-G", "M1-I"}
-        l2_draft_ids = {"M2", "M4", "M2-B", "M2-C", "M2-E", "M2-G", "M2-H"}
-        all_draft_ids = l1_draft_ids | l2_draft_ids
+        eligible_gates = {
+            "ALLOWED_WITH_GUARDS",
+            "AUTHORIZED_DEFENSIVE_ONLY",
+            "GUARDED_HIGH_LEVEL",
+            "GUARDED_HUMAN_GOVERNED",
+        }
+        blocked_gates = {"RESTRICTED_REDESIGN", "EXCLUDE_OPERATIONAL_IMPLEMENTATION"}
+        eligible_source_ids = {
+            x.get("source_module_id") for x in module_design_register
+            if x.get("implementation_gate") in eligible_gates
+        }
+        blocked_source_ids = {
+            x.get("source_module_id") for x in module_design_register
+            if x.get("implementation_gate") in blocked_gates
+        }
         draft_rows = [x for x in module_design_register if x.get("internal_design_status") == "PROPOSED_INTERNAL_DESIGN_DRAFT"]
         not_designed_rows = [x for x in module_design_register if x.get("internal_design_status") == "NOT_DESIGNED"]
-        check(len(draft_rows) == 11 and {x.get("source_module_id") for x in draft_rows} == all_draft_ids,
-              "Exactly four guarded L1 and seven guarded L2 modules must have design drafts")
-        check(len(not_designed_rows) == 58,
-              f"Expected 58 module records to remain NOT_DESIGNED; found {len(not_designed_rows)}")
-        check(all(x.get("implementation_gate") == "ALLOWED_WITH_GUARDS" for x in draft_rows),
-              "Only modules with ALLOWED_WITH_GUARDS may be in the current internal-design draft set")
+        draft_source_ids = {x.get("source_module_id") for x in draft_rows}
+        not_designed_source_ids = {x.get("source_module_id") for x in not_designed_rows}
+        check(len(eligible_source_ids) == 48 and len(draft_rows) == 48
+              and draft_source_ids == eligible_source_ids,
+              "All and only the 48 gate-eligible modules must have proposed internal design drafts")
+        check(len(blocked_source_ids) == 21 and len(not_designed_rows) == 21
+              and not_designed_source_ids == blocked_source_ids,
+              "All 20 restricted and one excluded module must remain NOT_DESIGNED")
+        check(all(x.get("implementation_gate") in eligible_gates for x in draft_rows),
+              "A restricted or excluded module entered the internal-design draft set")
         check(all(x.get("internal_design_status") == "NOT_DESIGNED"
                   for x in module_design_register
-                  if x.get("source_module_id") not in all_draft_ids),
-              "Modules outside the 11 guarded L1/L2 drafts must remain NOT_DESIGNED")
+                  if x.get("implementation_gate") in blocked_gates),
+              "Restricted/excluded modules must not receive operational internal designs")
+        check(all(x.get("internal_design_status") in {"PROPOSED_INTERNAL_DESIGN_DRAFT", "NOT_DESIGNED"}
+                  for x in module_design_register),
+              "Module design status contains an unrecognized state")
         check(all(x.get("internal_design_spec_path") for x in draft_rows),
               "Every module design draft must reference its design specification")
         check(all(x.get("inputs_outputs_status") == "DRAFT_REVIEW_REQUIRED"
@@ -186,8 +205,9 @@ def main() -> int:
               "Module verification status must remain NOT_RUN/NOT_DEFINED until evidence is recorded")
         check(len(system_interface_register) == 15,
               f"Expected 15 logical system-interface records; found {len(system_interface_register)}")
-        check(len({x.get("interface_id") for x in system_interface_register}) == 13,
-              "System interface register IDs are not unique")
+        system_interface_ids = [x.get("interface_id") for x in system_interface_register]
+        check(all(system_interface_ids) and len(set(system_interface_ids)) == 15,
+              "The 15 logical system-interface records must have 15 unique non-empty IDs")
         check(all(x.get("status") == "LOGICAL_ONLY_NOT_DESIGNED" for x in system_interface_register),
               "System interface register must not imply physical/interface design completion")
         check(all(x.get("protocol_or_transport") == "NOT_SELECTED" for x in system_interface_register),
@@ -284,7 +304,7 @@ def main() -> int:
               "SYS-DOM-001 interface records must remain logical and not fully designed")
         check(all(x.get("protocol_transport") == "NOT_SELECTED" for x in sys_dom_001_interfaces),
               "SYS-DOM-001 physical interface transports must remain NOT_SELECTED")
-        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; 58 modules NOT_DESIGNED; 4 guarded L1 + 7 guarded L2 module design drafts; {len(system_interface_register)} platform interfaces")
+        print(f"PASS system decomposition: {len(systems)} proposed systems; {len(module_system_allocation)} module allocations; 48 gate-eligible module design drafts; 21 restricted/excluded modules remain NOT_DESIGNED; {len(system_interface_register)} unique logical system interfaces")
         print(f"PASS SYS-DOM-001: {len(sys_dom_001_components)} proposed logical components; {len(sys_dom_001_interfaces)} logical interfaces; technology NOT_SELECTED")
 
     # Edge technology architecture: candidate-only decision and allocation controls.
