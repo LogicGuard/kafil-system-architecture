@@ -60,10 +60,13 @@ These diagrams are controlled engineering views. Each view is explicitly classif
 | DGM-051 | Simulation Run Lifecycle | `51-simulation-run-lifecycle.mmd` | Authority, data, parameter, quota, execution and validation states |
 | DGM-052 | Model & Result Validation Gates | `52-model-validation-gates.mmd` | Structural, calibration, uncertainty, identification and human acceptance gates |
 | DGM-053 | Simulation Experiment Portfolio | `53-simulation-experiment-matrix.mmd` | Six scenario templates mapped to candidate model families and common validation |
+| DGM-054 | 15-System Lifecycle Overview | `54-system-lifecycle-overview.mmd` | Proposed lifecycle states for all 15 systems; not executable workflows |
+| DGM-055 | Simulation Model Structure Catalog | `55-simulation-model-structure-catalog.mmd` | Six symbolic model structures; no numeric parameters or calibration |
+| DGM-056 | Simulation Experiment and Evidence Flow | `56-simulation-experiment-and-evidence-flow.mmd` | Pre-registration, reproducible run manifest, validation and human result acceptance |
 
 ## Source atlas versus controlled architecture views
 
-The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 54 curated Mermaid views (DGM-000 through DGM-053) are controlled working views for architecture, internal structure, behavior, requirements and simulation-modeling reviews. DGM-037 through DGM-042 add the complete system/component/interface and traceability layers; DGM-050 through DGM-053 add scenario and simulation lifecycle/validation views. The counts describe different artefacts and must not be conflated.
+The repository separately preserves **133 source diagram specifications across 15 source categories** in `source-register/diagram-atlas-133.json`. These are source specifications, not 133 validated engineering drawings. The 57 curated Mermaid views (DGM-000 through DGM-056) are controlled working views for architecture, internal structure, behavior, requirements and simulation-modeling reviews. DGM-037 through DGM-042 add the complete system/component/interface and traceability layers; DGM-050 through DGM-053 add scenario and simulation lifecycle/validation views. The counts describe different artefacts and must not be conflated.
 
 ## Mandatory interpretation rules
 
