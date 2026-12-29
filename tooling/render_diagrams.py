@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +35,7 @@ def main() -> int:
                "passed": sum(x["status"] == "PASS" for x in results),
                "failed": sum(x["status"] == "FAIL" for x in results),
                "results": results}
-    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\\n", encoding="utf-8")
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return 0 if summary["failed"] == 0 and sources else 1
 
 if __name__ == "__main__":
