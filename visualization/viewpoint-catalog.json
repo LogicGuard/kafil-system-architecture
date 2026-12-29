@@ -759,6 +759,99 @@
         "showMaturityStatus": true,
         "showOpenDecisions": true
       }
+    },
+    {
+      "viewId": "DGM-054",
+      "name": "15-System Lifecycle Overview",
+      "path": "docs/diagrams/54-system-lifecycle-overview.mmd",
+      "viewpoint": "system-behavior-lifecycle",
+      "primaryNodeTypes": [
+        "system",
+        "state",
+        "transition"
+      ],
+      "edgeTypes": [
+        "STATE_TRANSITION"
+      ],
+      "sourceOfTruth": "visualization/04-system-behavior-model.json",
+      "maturity": "PROPOSED_BEHAVIORAL_MODEL",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-055",
+      "name": "Simulation Model Structure Catalog",
+      "path": "docs/diagrams/55-simulation-model-structure-catalog.mmd",
+      "viewpoint": "simulation-model-structure",
+      "primaryNodeTypes": [
+        "modelFamily",
+        "stock",
+        "flow",
+        "syntheticClass",
+        "nodeClass",
+        "edgeClass",
+        "causalNode"
+      ],
+      "edgeTypes": [
+        "MODEL_STRUCTURE",
+        "STOCK_FLOW",
+        "CAUSAL_HYPOTHESIS"
+      ],
+      "sourceOfTruth": "simulation-modeling/model-structure-catalog.json",
+      "maturity": "SYMBOLIC_STRUCTURE_ONLY",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
+    },
+    {
+      "viewId": "DGM-056",
+      "name": "Simulation Experiment and Evidence Flow",
+      "path": "docs/diagrams/56-simulation-experiment-and-evidence-flow.mmd",
+      "viewpoint": "simulation-experiment-evidence",
+      "primaryNodeTypes": [
+        "scenario",
+        "parameterSet",
+        "modelFamily",
+        "experiment",
+        "simulationRun",
+        "result",
+        "validationGate"
+      ],
+      "edgeTypes": [
+        "INPUT_TO_RUN",
+        "RUN_TO_RESULT",
+        "VALIDATION_GATE"
+      ],
+      "sourceOfTruth": "simulation-modeling/experiment-design-template-catalog.json",
+      "maturity": "PROPOSED_NOT_RUN",
+      "defaultFilters": {
+        "hideRestrictedByDefault": true,
+        "hideUnclassifiedCandidateEdges": false,
+        "acceptedOnly": false
+      },
+      "interaction": {
+        "drilldownByStableId": true,
+        "showSourceRegister": true,
+        "showMaturityStatus": true,
+        "showOpenDecisions": true
+      }
     }
   ]
 }
