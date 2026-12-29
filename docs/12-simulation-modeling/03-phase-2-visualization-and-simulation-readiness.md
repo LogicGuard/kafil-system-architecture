@@ -68,11 +68,11 @@ Until all gates pass, the modeling workspace remains structural/qualitative. It 
 
 ## 6. Automated evidence
 
-- Architecture baseline: PASS on commit `fb6f6324871d47f2b57a15686d0c2a87ae6114ac` (15 systems, 139 components, 157 interfaces, 57 Mermaid diagrams, 31 viewpoints, 113 requirement rows and scenario/model template checks).
-- SysML v2 parser: PASS for manifest v0.6.2, 51/51 packages, zero parser failures; this is parser/load evidence, not semantic engineering acceptance.
-- KNW-01 migration/API tests: PASS on the same earlier baseline; this is not platform-wide operational acceptance.
+- Architecture baseline: PASS on commit `af9ba44d23f8e036c6e9468997ff37013c8a786b` (run `52426531988`). Verified 15 systems, 139 components, 157 interfaces, 5 canonical datasets, 57 Mermaid diagrams, 31 viewpoints, source-blob pins, adapter contract and simulation-template checks.
+- SysML v2 parser: PASS for manifest v0.6.2, 51/51 packages, zero parser failures on the same baseline (run `52426531982`; artifact `18105071524`; SHA-256 `c3f9290198c6d34e57fdc174ee88a56fe22a7db6e8f18313b22c6878b9f75e93`). This is parser/load evidence, not semantic engineering acceptance.
+- KNW-01 migration/API tests: PASS on the same baseline (run `52426532021`); this is a bounded prototype test result, not platform-wide operational acceptance.
 - Requirement verification: all 113 known requirements have planned verification references, but execution remains NOT_RUN in the allocation review matrix.
-- The latest working-branch controls must be re-run after this readiness/adapter documentation change; do not reuse an earlier CI result as proof for a later commit.
+- All three workflows were successful on the recorded baseline commit `af9ba44d`. Any subsequent source/model/document change must trigger and pass the relevant checks again before its content is treated as validated.
 
 ## 7. Phase transition criteria
 
