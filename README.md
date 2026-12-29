@@ -32,7 +32,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 52 general engineering-derived architecture requirements modelled separately from source requirements.
 - 16 engineering-derived Edge requirements modelled and allocated to eight SysML verification cases.
 - A separate KNW-01 increment adds 16 proposed engineering-derived requirements and 28 verification cases (all NOT_RUN). The Decision Support increment adds 12 proposed requirements and 18 verification cases (all NOT_RUN). Neither increment inflates the existing 85-row digital thread.
-- The existing unified requirement digital thread contains 85 rows: 17 system + 52 general derived + 16 Edge derived.
+- The existing unified requirement digital thread contains 85 rows: 17 system + 52 general derived + 16 Edge derived. KNW-01 (16) and Decision Support (12) remain in separate controlled registers. A consolidated review matrix crosswalks 113 known requirements across all five families to candidate systems/components and verification references; all 113 verification items remain NOT_RUN.
 - The legacy source code claims 90 requirements (50 IR + 40 OR), but all 90 fully expanded source statements have not been recovered. Eight explicit legacy requirement examples are recorded separately.
 - Source requirement totals are not inflated by engineering-derived requirements.
 
@@ -82,10 +82,10 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - Edge site qualification, hardware reference, network segmentation and acceptance checklist documented.
 
 ### Model-based systems engineering
-- 51 SysML packages registered in manifest v0.6.1; the pinned 2026-10 SysML v2 pilot parser passed 51/51 packages with zero failures on branch head `cffafc61fd5dc3fd25d270bd3654fc29113b8fae` (run `52414054843`, artifact `18100052372`, SHA-256 `2698f767677b2e3403fab43d25aa48880bf5f39fd7c1dbf6c086eef6224a461d`). The parser result is not semantic engineering acceptance or requirement verification.
+- 51 SysML packages are registered in manifest v0.6.2; the pinned 2026-10 pilot parser passed 51/51 packages with zero failures on branch head `5bedcfc3b06c8a75236369dc923c2fd044e67e4d` (run `52416166752`, artifact `18100142372`, SHA-256 `d7877e1c74de56878b7284018b8be8f5d5a7f0e8c738bf06ecc85403fae532cb`). This is parser/load evidence, not engineering acceptance.
 - 43 curated Mermaid architecture views are indexed separately from the 133 source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
-- **Current parser state:** v0.6.1 registers all 51 SysML source files. The preceding 51/51 result is retained as historical evidence for branch head `8541a6dc`; it does not validate the current post-L4-reconciliation branch head. The older v0.5.10 39-package run is also retained in the parser record.
+- **Current parser state:** manifest v0.6.2 is parser-passed (51/51, 0 failures); semantic engineering review and model-baseline acceptance remain open.
 
 ### Architecture governance
 - Architecture issue register currently tracks 64 open issues, including OPEN-060 through OPEN-064 for dependency typing, L2 contract readiness, KNW-01 analytical validity, method governance and broker delivery guarantees.
@@ -237,10 +237,10 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - **Knowledge subsystem:** SYS-DOM-003 with 12 proposed logical components and 12 logical interfaces; KNW-01 guarded service design and executable vertical-slice prototype.
 - **Module architecture coverage:** 48 proposed module internal-design drafts across L1–L7 plus 21 restricted/excluded boundary dispositions. These are drafts, not owner-approved designs or implementation authorization.
 - **KNW analytical governance:** 16 engineering-derived requirements and 28 verification cases, all proposed / NOT_RUN; six versioned method profiles remain PROPOSED_NOT_APPROVED.
-- **Data and models:** 58 JSON Schemas; 22 platform AsyncAPI channels; 10 logical KNW-01 OpenAPI paths; 48 SysML v2 packages in manifest v0.6.0 (parser pending).
-- **Traceability:** the pre-existing requirement digital thread contains 85 rows (17 system + 52 general derived + 16 Edge). The 16 KNW-01 requirements are separately tracked and do not silently alter that thread.
+- **Data and models:** 58 JSON Schemas; 22 platform AsyncAPI channels; 10 logical KNW-01 OpenAPI paths; 51 SysML v2 packages in manifest v0.6.2 (parser 51/51, 0 failures; semantic review open).
+- **Traceability:** the core requirement digital thread remains 85 rows (17 system + 52 general derived + 16 Edge), with KNW-01 (16) and Decision Support (12) in separate controlled registers. The consolidated 113-row review matrix covers all five families, preserves unresolved system-allocation decisions, and records planned verification references; all verification is NOT_RUN.
 - **Architecture issues:** 64 open issues, including OPEN-060–OPEN-064.
 - **Execution status:** KNW-01 supports immutable evidence binding, analyst-authored hypotheses, independent exact-version human review and immutable AnalysisPackage publication intent. Authorization and external governance adapters default to DENY; local header identity is explicit development-only. Six method profiles are version checked; no analytical worker executes. The provider-neutral outbox relay supports leases, bounded retries and dead-letter handling with at-least-once delivery semantics; no concrete broker publisher is connected.
 - **Verification:** CI on branch head `2068720` passed 28 tests (one dependency deprecation warning), including the PostgreSQL 17 two-worker `SKIP LOCKED` concurrency test; Alembic migrations passed on SQLite and PostgreSQL; repository-wide architecture baseline checks passed (KNW run `52408939562`, baseline run `52408939565`). The separate 28-case analytical/system verification matrix remains NOT_RUN.
-- **SysML validation:** manifest v0.6.2 registers 51 packages; parser validation is pending after governance requirement-ID reconciliation. The v0.6.1 51/51 pass remains historical evidence for the prior source set only; it does not validate v0.6.2.
+- **SysML validation:** manifest v0.6.2 passed all 51 packages, 0 failures (run `52416166752`; artifact `18100142372`; SHA-256 `d7877e1c74de56878b7284018b8be8f5d5a7f0e8c738bf06ecc85403fae532cb`). Status remains PARSER_PASSED_NOT_ENGINEERING_ACCEPTED.
 - No production readiness is claimed.
