@@ -21,6 +21,8 @@
 - [Architecture completion program](07-architecture-completion-program.md)
 - [Module design coverage and restricted dispositions](08-module-design-coverage-and-restricted-disposition.md)
 - [DDD/service boundary audit](../04-logical-architecture/10-ddd-service-boundary-audit.md)
+- [DDD aggregate write-model reconciliation](../04-logical-architecture/18-ddd-aggregate-write-model-reconciliation.md)
+- [Proposed ADR-018 — DDD aggregate and projection boundary](../../architecture-decisions/ADR-018-ddd-write-model-vs-projection-boundaries.md)
 - [Cross-system behavioral architecture](../04-logical-architecture/11-cross-system-behavioral-architecture.md)
 - [On-prem deployment architecture](../04-logical-architecture/12-onprem-deployment-architecture.md)
 - [Quality attributes and NFR architecture](../04-logical-architecture/13-quality-attribute-and-nfr-architecture.md)

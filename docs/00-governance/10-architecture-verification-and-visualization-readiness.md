@@ -18,8 +18,8 @@ This register separates authored design coverage from architecture acceptance, m
 | System logical structure | 143 component candidates / 171 interface candidates | Internal decomposition and logical interface coverage | Exact contract schemas, protocols, owner approvals and verification |
 | Gate-eligible modules | 48/48 design documents | All design-eligible module candidates have a module-specific draft | Detailed design review, source reconciliation, requirements and verification |
 | Restricted/excluded modules | 21/21 disposition records | Restricted and excluded source gates remain visible | Formal redesign for restricted; excluded remains excluded |
-| Candidate services | 38 service profiles | Candidate service catalogue and gate crosswalk exist | DDD ownership, RACI, accept/split/merge, operational profiles |
-| Aggregate ownership | 16 candidate roots referenced; 22 service profiles without a root | DDD gaps are made explicit | One authoritative writer, invariants, transaction scope and owner decision |
+| Candidate services | 38 profiles; 38 proposed owner-role mappings | Candidate service catalogue, gate crosswalk and role-target matrix exist | Actual accountable appointments, DDD acceptance, accept/split/merge and operational profiles |
+| Aggregate ownership | 24 proposed roots; 14 explicit no-local-root dispositions (8 restricted + 6 read/projection/stateless/subordinate) | All 38 service candidates have a DDD write-model disposition | Accepted write owner, invariants, transaction scope and owner decision remain pending |
 | SLO / operations | 38 rows unmeasured/unapproved | SLI/SLO placeholder register exists | Workload profile, measurement, target owner, RTO/RPO and runbooks |
 | SysML v2 | 44 packages registered | Textual package manifest exists | Parser, import, type, semantic and trace validation |
 | Mermaid source views | 72 source files | Diagram source inventory is present | Rendering, visual review and model-conformance | Diagram source inventory is present | Rendering, visual review and model-conformance | Diagram source inventory can be audited | Rendering, visual review and model-conformance |

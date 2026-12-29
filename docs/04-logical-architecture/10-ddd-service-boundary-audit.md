@@ -20,8 +20,9 @@ This audit reconciles 38 candidate service families with the 69-module source re
 | Candidates blocked by restricted/excluded gates | 10 |
 | Service gate weaker than a mapped module gate | 0 |
 | Service and operational owners TBD | 38/38 |
-| Services without aggregate root candidate | 22/38 |
-| Distinct candidate aggregate roots referenced | 16 |
+| Candidate services with proposed aggregate root | 24/38 |
+| Services intentionally without local aggregate | 14/38 (8 restricted; 6 read/projection/stateless/subordinate) |
+| Distinct proposed aggregate roots referenced | 24 |
 | Duplicate aggregate-root claims | 0 |
 | SLO rows not measured/approved | 38/38 |
 
@@ -66,3 +67,8 @@ All 38 SLO rows remain unmeasured and unapproved. Source targets/cadences are no
 ## 7. Readiness
 
 Service/module gate crosswalk is auditable, but boundaries are not accepted. Owner assignment, aggregate ownership, missing roots, interface activation, SLO approval, DDD decisions and operational qualification remain blockers. This is an audit baseline, not microservice implementation readiness.
+
+
+## 8. Follow-on DDD write-model reconciliation
+
+See [DDD Aggregate and Service-Write-Model Reconciliation](18-ddd-aggregate-write-model-reconciliation.md) and [ADR-018](../../architecture-decisions/ADR-018-ddd-write-model-vs-projection-boundaries.md). Proposed functional ownership roles are recorded in `module-catalog/service-accountability-register.csv`; all actual service, data, operations, security and contract-owner appointments remain `TBD` / `NOT_APPOINTED`. A role proposal does not satisfy the accountable-owner gate.
