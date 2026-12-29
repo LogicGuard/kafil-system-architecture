@@ -115,6 +115,10 @@
     "reviewedAt": {
       "type": "string",
       "format": "date-time"
+    },
+    "note": {
+      "type": "string",
+      "description": "Human-readable note explaining unpopulated values and owner-evidence requirements."
     }
   }
 }
