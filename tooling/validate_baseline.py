@@ -97,6 +97,8 @@ def main() -> int:
     module_design_register = read_csv("module-catalog/module-internal-design-register.csv")
     system_interface_register = read_csv("system-catalog/system-interface-register.csv")
     system_design_realization = read_csv("system-catalog/system-design-realization-matrix.csv")
+    module_internal_design_register = read_csv("module-catalog/module-internal-design-register.csv")
+    module_design_realization = read_csv("module-catalog/module-design-realization-matrix.csv")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
     sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
@@ -152,6 +154,38 @@ def main() -> int:
         check(component_total == 139 and interface_total == 157,
               f"System realization totals must be 139 components and 157 interfaces; found {component_total}/{interface_total}")
         print(f"PASS system realization matrix: 15/15 systems; {component_total} components; {interface_total} interfaces; all remain proposed")
+
+    # Module internal-design realization coverage for the 48 gate-eligible modules.
+    if module_internal_design_register and module_design_realization:
+        source_design_rows = [
+            row for row in module_internal_design_register
+            if (row.get("internal_design_spec_path") or "").strip()
+        ]
+        source_module_id_field = next(
+            (key for key in ("module_id", "canonical_module_id", "canonical_id")
+             if key in module_internal_design_register[0]),
+            None
+        )
+        source_design_ids = {
+            row.get(source_module_id_field) for row in source_design_rows
+        } if source_module_id_field else set()
+        matrix_design_ids = [row.get("module_id") for row in module_design_realization]
+        check(len(module_internal_design_register) == 69,
+              f"Module internal-design register must preserve 69 source modules; found {len(module_internal_design_register)}")
+        check(len(source_design_rows) == 48 and len(module_design_realization) == 48,
+              "Exactly 48 gate-eligible modules must have design specification paths and realization-matrix rows")
+        check(source_module_id_field is not None and
+              len(source_design_ids) == 48 and
+              set(matrix_design_ids) == source_design_ids and
+              len(set(matrix_design_ids)) == 48,
+              "Module design realization matrix must map the 48 source register module IDs exactly once")
+        check(all((ROOT / row.get("design_spec_path", "")).is_file()
+                  for row in module_design_realization),
+              "Every module design realization row must link to an existing design specification")
+        check(all(row.get("acceptance_status") == "PENDING_INTERNAL_DESIGN_REVIEW"
+                  for row in module_design_realization),
+              "Module design realization matrix must not imply owner acceptance, implementation or verification")
+        print("PASS module design realization: 48/48 eligible design paths; 69 source modules preserved; all 48 remain pending review")
 
     # Canonical module catalogue.
     if module_catalog:
