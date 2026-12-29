@@ -29,6 +29,6 @@ sequenceDiagram
     F0-->>D: Publication receipt
   else Reject / defer / hold
     Reviewer->>W: REJECT / DEFER / HOLD + rationale
-    W->>D: Human disposition; no execution
+    W->>D: Human disposition, without execution
   end
   Note over R,W: Solver PASS is not human approval or action authority.

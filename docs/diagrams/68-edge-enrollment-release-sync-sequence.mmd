@@ -25,7 +25,7 @@ sequenceDiagram
     Note right of SITE: No local lease extension or policy expansion
   end
   alt Lease expires / time uncertain / revocation
-    SITE->>SITE: Stop protected processing; safe maintenance state
+    SITE->>SITE: Stop protected processing and enter safe maintenance state
     SITE-->>FLE: Signed safe-state receipt when connection returns
   else Sequence gap or signature conflict
     SITE->>SITE: HOLD / QUARANTINE
