@@ -1,0 +1,133 @@
+# KAFIL-MOD-L3-009 — Trend Analyzer
+
+- Canonical module ID: `KAFIL-MOD-L3-009`
+- Original source ID: `M3-I`
+- Layer: `L3`
+- Parent system: `KAFIL-SYS-DOM-003`
+- Candidate service: `KAFIL-SVC-KNW-05` (proposed; gate conformance still requires review)
+- Source implementation gate: `ALLOWED_WITH_GUARDS`
+- Design version: 0.1.0
+- Status: **PROPOSED_INTERNAL_DESIGN_DRAFT — REVIEW REQUIRED**
+- Source normalized catalogue: `module-catalog/69-module-source-catalog.json` (source blob `a75c1095aa0749667ed08dca7eec02b35791686a`)
+- Legacy interface detail: `not present in enriched source`
+- Source conflict fields: none recorded in enriched catalogue
+- Design owner / reviewer: TBD
+
+## 1. Source statements and provenance
+
+| Field | Source-preserved value |
+|---|---|
+| Source name | Trend Analyzer |
+| Source mission | تحلیل روند بلندمدت |
+| Source algorithm/stack | Informer / TFT Long-Horizon |
+| Source target | Source value not measured; no accepted SLO |
+| Source implementation boundary | ALLOWED_WITH_GUARDS — Produce uncertainty-aware long-horizon forecasts for authorized aggregate economic, institutional and infrastructure time series. The legacy source has no explicit I/O detail; suggested contracts are derived and remain subject to domain validation. |
+
+Source discrepancies are retained in `traceability/module-source-discrepancies.csv` where present. Source targets are not measured SLI/SLOs. Source labels are not approved acceptance criteria.
+
+## 2. Purpose, approved scope and constraints
+
+**Purpose:** Produce uncertainty-aware long-horizon forecasts for authorized aggregate economic, institutional and infrastructure time series. The legacy source has no explicit I/O detail; suggested contracts are derived and remain subject to domain validation.
+
+**Mandatory controls:** purpose-bound data access, verified provenance, least privilege, minimization, schema validation, immutable version lineage, audit, bounded resource quotas, HOLD/STOP and accountable human review where output is consequential.
+
+**Explicit exclusions:** any source capability outside the recorded implementation gate; personal targeting/profiling; covert collection; autonomous consequential decisions; external actuation; policy bypass; unapproved cross-border transfer; treating model-generated output as fact. For defensive-only scope, no activity beyond the written authorization charter is permitted.
+
+## 3. Functional specification
+
+| Function | Responsibility | Trigger | Inputs | Outputs | Preconditions / postconditions |
+|---|---|---|---|---|---|
+| F01 Intake and scope | Validate request, actor, purpose and exact input versions. | Authorized request / scheduled batch | Derived approved evidence/data-product references | Validated input manifest or HOLD | Policy, source rights and schema must be valid; no processing on UNKNOWN scope. |
+| F02 Core processing | Execute the bounded method described below. | Validated manifest | Pinned data/method/model version | Candidate result and diagnostics | All assumptions recorded; reproducible where feasible. |
+| F03 Quality / uncertainty | Check quality, stability, limits and completeness. | Candidate result | Result + validation profile | Quality/uncertainty record | Failed validation cannot be labelled complete. |
+| F04 Product assembly | Bind evidence, method, lineage and control receipt. | Quality-passed candidate | Results, provenance, policy receipt | Versioned candidate product | Missing mandatory lineage blocks publication. |
+| F05 Review / publication | Route to reviewer or publish only approved low-risk product. | Candidate product | Exact digest and review rules | Published reference or HOLD | Human authorization is mandatory wherever policy or output risk requires it. |
+
+## 4. Internal component structure
+
+| Component ID | Component | Responsibility | State / storage | Failure boundary |
+|---|---|---|---|---|
+| `TRN-C01` | Series Contract & Lineage Binder | Bind time series, units, calendar, source versions, revisions and permitted purpose. | Component-owned versioned state; no cross-context writes. | Invalid input/result => quarantine this module run. |
+| `TRN-C02` | Temporal Quality & Regime Analyzer | Assess missingness, seasonality, structural breaks, outliers and regime shifts. | Component-owned versioned state; no cross-context writes. | Invalid input/result => quarantine this module run. |
+| `TRN-C03` | Forecast Model Runner | Execute approved baseline and deep temporal model profiles with pinned parameters. | Component-owned versioned state; no cross-context writes. | Invalid input/result => quarantine this module run. |
+| `TRN-C04` | Forecast Calibration & Backtest | Run rolling-origin backtests, calibration, error decomposition and benchmark comparisons. | Component-owned versioned state; no cross-context writes. | Invalid input/result => quarantine this module run. |
+| `TRN-C05` | Forecast Product Publisher | Publish horizon-specific distributions, confidence/coverage and caveats. | Component-owned versioned state; no cross-context writes. | Invalid input/result => quarantine this module run. |
+
+## 5. Input/output contracts
+
+**Source-preserved input labels**
+- No input contract is present in the reconciled source catalogue. Candidate envelope: approved aggregate evidence/data-product references, provenance, purpose, classification, time bounds and quality metadata. This is engineering-derived, not a recovered source fact.
+
+**Source-preserved output labels**
+- No output contract is present in the reconciled source catalogue. Candidate envelope: versioned analytical product, source/model/method lineage, uncertainty, limitations and reviewer state. This is engineering-derived, not a recovered source fact.
+
+**Derived envelope requirements (not source facts):** every input carries stable ID/version/digest, producer/owner, schema version, observation/effective time, provenance, classification, purpose, retention, quality and uncertainty metadata. Every output carries product/run ID, input digest set, method/model/prompt version where relevant, parameter manifest, created-at time, quality state, uncertainty, limitations, policy receipt and review status. Exact schemas remain TBD until producer/consumer owners approve them.
+
+## 6. Processing and algorithm architecture
+
+Benchmark Informer/TFT candidates against naive, seasonal and statistical baselines. Use rolling-origin temporal validation, leakage checks, prediction intervals and regime-change alerts. Do not choose architecture solely from source algorithm labels or target claims; evaluation determines applicability.
+
+Processing stages: (1) authorize and bind immutable inputs; (2) validate source, units, temporal semantics and quality; (3) construct a reproducible input snapshot; (4) execute the approved method profile; (5) evaluate robustness and uncertainty; (6) assemble provenance-bearing output; (7) route for human review/publication. A source algorithm name is a candidate method label, not a mandated implementation or performance result.
+
+## 7. Data model, lifecycle and invariants
+
+- Candidate records: `KAFIL-MOD-L3-009-Run`, `KAFIL-MOD-L3-009-InputManifest`, `KAFIL-MOD-L3-009-Result`, `KAFIL-MOD-L3-009-EvidenceRef`, `KAFIL-MOD-L3-009-QualityReport`, `KAFIL-MOD-L3-009-PublicationReceipt`.
+- Lifecycle: `SERIES_BOUND → QUALITY_CHECKED → MODEL_EVALUATED → FORECASTED → CALIBRATED → REVIEWED → PUBLISHED / INCONCLUSIVE`.
+- Invariants: exact source/model/method versions are immutable per run; every output is traceable; retry cannot duplicate a publication; rejected/held runs remain auditable; UNKNOWN is never converted to PASS.
+- Idempotency: stable request/run key and input digest; duplicate request returns prior receipt.
+- Consistency: run state is authoritative inside this module context; output publication uses durable outbox; no distributed transaction across systems.
+- Retention/deletion: SYS-PLT-003 policy and data owner determine retention; derived data follows lineage and legal-hold propagation.
+- Replay: only from same authorized snapshot and pinned execution manifest; changed data/model creates a new run/version.
+
+## 8. Interfaces and dependencies
+
+| Interface | Producer | Consumer | Contract | Protocol | Authorization | Error / recovery |
+|---|---|---|---|---|---|---|
+| IF-01 Input | Parent system/data product | F0 / module intake | Approved input manifest | NOT_SELECTED | SYS-PLT-002/003 PDP + PEP | Invalid/stale => HOLD; no fallback source. |
+| IF-02 Model/method | SYS-PLT-004 or approved method catalogue | Core processor | Immutable approved method/model ref | NOT_SELECTED | Intended-use and scope checked | Revoked/expired => stop. |
+| IF-03 Result | Core processor | Quality evaluator | Typed candidate result + diagnostics | Internal logical | Workload identity | Partial/malformed => INCOMPLETE. |
+| IF-04 Publication | Module output adapter | SYS-PLT-001 F0 / parent consumer | Versioned product/event candidate | NOT_SELECTED | Product owner, purpose, class, recipient and policy checked | Durable outbox; retry idempotently. |
+| IF-05 Review | Module | SYS-DOM-004 / SYS-DOM-007 | Review package + exact digest | NOT_SELECTED | Authorized reviewer / separation of duties | No reviewer/quorum => HOLD. |
+
+Dependencies: parent logical system `KAFIL-SYS-DOM-003`; proposed service `KAFIL-SVC-KNW-05`; SYS-PLT-001 F0; SYS-PLT-002 identity/trust; SYS-PLT-003 governance/privacy; SYS-PLT-004 where model artefacts are used; SYS-PLT-006 runtime/observability. No direct database coupling.
+
+## 9. Security, privacy and safety
+
+- Gate `ALLOWED_WITH_GUARDS` is binding. A service cannot widen it.
+- All reads, compute, model loading, publication and export must be purpose- and classification-authorized.
+- Untrusted text and model output cannot create authority, policy, schema or approval.
+- Minimize fields and resolution; default to aggregate outputs and suppression where small cohorts or re-identification risk arise.
+- Audit decision metadata, versions and digests; do not log secrets or raw sensitive payloads by default.
+- Fail closed to HOLD/DENY for stale policy, unknown class, missing source rights, invalid integrity or scope drift.
+- Human review is required for disputed/low-confidence/high-impact outputs.
+- Aggregate and non-personal data only under explicit purpose; forecasts must expose uncertainty, source drift and limits. Outputs are advisory, not autonomous decision or resource control.
+
+## 10. Resource and deployment profile
+
+- Deployment intent: on-premises KAFIL runtime; logical deployment only, no host/product choice.
+- Execution: bounded batch or asynchronous job by default; streaming only after measured freshness requirement and approved backpressure design.
+- CPU/RAM/storage/network/accelerator: TBD from representative workload; no hardware is selected.
+- Edge execution: NOT_ASSUMED; central-only unless a separate site-bound release and approved offline lease authorize a minimized profile.
+- Source target `Source value not measured; no accepted SLO` is preserved as a source claim and is **not** a proposed or measured SLO. Availability, latency, throughput and recovery objectives require owner-approved workload definitions and benchmarks.
+- Observability: run state, queue age, resource usage, quality state, error class and lineage completeness; payload minimized.
+
+## 11. Verification plan
+
+| Test ID | Objective | Method | Expected result | Status |
+|---|---|---|---|---|
+| KAFIL-MOD-L3-009-VV-01 | Gate and purpose enforcement | Negative authorization tests | Out-of-scope requests never execute. | NOT_RUN |
+| KAFIL-MOD-L3-009-VV-02 | Input contract integrity | Schema/digest/provenance tests | Invalid/stale input is rejected or held. | NOT_RUN |
+| KAFIL-MOD-L3-009-VV-03 | Method correctness | Golden datasets / benchmark cases | Reproducible outputs within owner-approved criteria. | NOT_RUN |
+| KAFIL-MOD-L3-009-VV-04 | Uncertainty and edge cases | Missingness, drift, contradictory evidence and sensitivity tests | Uncertainty/limitations exposed; no false PASS. | NOT_RUN |
+| KAFIL-MOD-L3-009-VV-05 | Failure and recovery | Duplicate, timeout, process restart and outbox replay | No duplicate side effect or silent data loss. | NOT_RUN |
+| KAFIL-MOD-L3-009-VV-06 | Human review and traceability | Challenge/reject/hold and audit replay | Exact result version and authority remain traceable. | NOT_RUN |
+
+## 12. Traceability and unresolved decisions
+
+- Parent system: `KAFIL-SYS-DOM-003`; candidate service: `KAFIL-SVC-KNW-05`.
+- Source: `module-catalog/69-module-source-catalog.json`; enriched I/O status: `NOT_PRESENT_IN_LEGACY_ARCHITECTURE_SOURCE`.
+- Source discrepancy fields: none indexed; do not overwrite source values during normalization.
+- Candidate engineering requirement: `KAFIL-ENGREQ-L3-009-01` (to be reconciled with canonical requirements register; not yet approved).
+- SysML structural element: `KAFIL_KAFIL_MOD_L3_009` (to be added to layer-specific module structure package).
+- Open decisions: schema and data owner; exact quality thresholds; method/model qualification; reviewer/RACI; resource profile; protocol; source conflict disposition.
+- Approval: none recorded. Design remains a draft pending System Owner, data owner, domain and security review.
