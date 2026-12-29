@@ -1,0 +1,156 @@
+{
+  "packageId": "KAFIL-VIS-MODEL-PACKAGE-0001",
+  "version": "0.1.0",
+  "status": "WORKING_VISUALIZATION_PACKAGE_NOT_ACCEPTED",
+  "intendedUse": "Import into the project's IcePanel-like architecture visualizer and simulation-model workspace.",
+  "baseline": {
+    "repository": "LogicGuard/kafil-system-architecture",
+    "branch": "work/arch-016-context-dependency-integrity",
+    "systemBoundary": "PLATFORM",
+    "deployment": "ON_PREMISES",
+    "softwareStyle": "MICROSERVICES",
+    "functionalLayers": 7,
+    "horizontalFabric": "F0_NOT_L8"
+  },
+  "datasets": [
+    {
+      "datasetId": "DS-01",
+      "path": "visualization/01-system-component-model.json",
+      "format": "JSON",
+      "entities": [
+        "partition",
+        "system",
+        "component"
+      ],
+      "counts": {
+        "partitions": 3,
+        "systems": 15,
+        "components": 139
+      },
+      "joinKey": "id"
+    },
+    {
+      "datasetId": "DS-02",
+      "path": "visualization/02-system-interface-model.json",
+      "format": "JSON",
+      "entities": [
+        "systemInterface"
+      ],
+      "counts": {
+        "interfaces": 157
+      },
+      "joinKey": "id;systemId"
+    },
+    {
+      "datasetId": "DS-03",
+      "path": "visualization/03-cross-domain-trace-model.json",
+      "format": "JSON",
+      "entities": [
+        "sourceModule",
+        "candidateService",
+        "f0CapabilityCandidate",
+        "relationshipRecommendation",
+        "requirement",
+        "eventCandidate"
+      ],
+      "counts": {
+        "modules": 69,
+        "services": 38,
+        "f0Capabilities": 8,
+        "relationshipRecommendations": 49,
+        "requirements": 113,
+        "eventRecommendations": 35
+      },
+      "joinKey": "id"
+    }
+  ],
+  "joins": [
+    {
+      "from": "DS-01.systems.id",
+      "to": "DS-01.components.systemId",
+      "relation": "CONTAINS_COMPONENT"
+    },
+    {
+      "from": "DS-01.systems.id",
+      "to": "DS-02.systemInterfaces.systemId",
+      "relation": "OWNS_SYSTEM_INTERFACE"
+    },
+    {
+      "from": "DS-03.sourceModules.primarySystemCandidateId",
+      "to": "DS-01.systems.id",
+      "relation": "PROPOSED_PRIMARY_SYSTEM_ALLOCATION"
+    },
+    {
+      "from": "DS-03.sourceModules.candidateServiceId",
+      "to": "DS-03.candidateServices.id",
+      "relation": "PROPOSED_SERVICE_MAPPING"
+    },
+    {
+      "from": "DS-03.requirements.candidateSystemIds[]",
+      "to": "DS-01.systems.id",
+      "relation": "CANDIDATE_REQUIREMENT_ALLOCATION"
+    },
+    {
+      "from": "DS-03.relationshipRecommendations.*ServiceId",
+      "to": "DS-03.candidateServices.id",
+      "relation": "PROPOSED_RELATIONSHIP_ENDPOINT"
+    },
+    {
+      "from": "DS-03.eventCandidates.producer/consumer",
+      "to": "DS-03.candidateServices.id",
+      "relation": "CANDIDATE_EVENT_ENDPOINT"
+    }
+  ],
+  "idRules": {
+    "canonicalId": "Use id fields exactly; do not derive IDs from labels.",
+    "duplicates": "Duplicate IDs across datasets are allowed only for explicit cross-reference to the same logical entity; entity types distinguish node classes.",
+    "missingReferences": "Keep as unresolved and report; never synthesize nodes from free-text endpoint descriptions."
+  },
+  "relationshipMaturity": {
+    "accepted": "Only explicit accepted decision/contract reference can be styled as accepted.",
+    "proposed": "PROPOSED_* / PENDING_* remain proposed.",
+    "held": "RESTRICTED / HOLD / NOT_AUTHORIZED are non-operational and shown in a separate traceability layer.",
+    "unknown": "UNCLASSIFIED / REVIEW_REQUIRED must not become directed runtime dependency."
+  },
+  "viewCatalog": "visualization/viewpoint-catalog.json",
+  "importOrder": [
+    "DS-01",
+    "DS-02",
+    "DS-03",
+    "visualization/viewpoint-catalog.json"
+  ],
+  "visualizationGuidance": {
+    "layout": "hierarchical partitions > systems > components; interfaces attach to owning systems; candidate links in a separate overlay",
+    "filters": [
+      "functionalLayer",
+      "partition",
+      "systemId",
+      "implementationGate",
+      "designStatus",
+      "technologyStatus",
+      "verificationStatus",
+      "allocationStatus",
+      "relationshipMaturity"
+    ],
+    "drilldown": [
+      "platform",
+      "partition",
+      "system",
+      "component",
+      "interface",
+      "requirement",
+      "verificationReference"
+    ]
+  },
+  "simulationGuidance": {
+    "modelingOnly": true,
+    "scenarioAndModelCatalog": "simulation-modeling/model-family-catalog.json",
+    "scenarioPortfolio": "simulation-modeling/scenario-portfolio.csv",
+    "parameterRegister": "simulation-modeling/parameter-dimension-register.csv",
+    "metricCatalog": "simulation-modeling/metric-catalog.csv",
+    "experimentRegister": "simulation-modeling/experiment-campaign-register.csv",
+    "validationGates": "simulation-modeling/validation-gate-matrix.csv",
+    "noRunsExecuted": true
+  },
+  "sourceOfTruthRule": "JSON exports are derived view datasets; source registers and SysML remain authoritative."
+}
