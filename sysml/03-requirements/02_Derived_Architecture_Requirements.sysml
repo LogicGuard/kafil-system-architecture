@@ -74,13 +74,13 @@ package KAFIL_Derived_Architecture_Requirements {
         subject platform : KAFIL_Platform;
     }
 
-    requirement def <'KAFIL-DREQ-GOV-001'> FailClosedPolicyDependency {
+    requirement def <'KAFIL-DREQ-GOV-013'> FailClosedPolicyDependency {
         doc /* Protected workflow transitions shall fail closed when identity, authorization
            or policy validation is unavailable or inconclusive. */
         subject platform : KAFIL_Platform;
     }
 
-    requirement def <'KAFIL-DREQ-GOV-002'> HumanOnlyHoldResumeAndTerminalStop {
+    requirement def <'KAFIL-DREQ-GOV-014'> HumanOnlyHoldResumeAndTerminalStop {
         doc /* HOLD resumes only after separate human authentication, delegated authority,
            cleared hold condition and fresh policy evaluation; STOPPED is terminal. */
         subject platform : KAFIL_Platform;
