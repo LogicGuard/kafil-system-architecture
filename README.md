@@ -149,6 +149,11 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | Proposed on-prem target technology architecture | [09-target-technology-stack-and-capability-allocation.md](docs/08-deployment-infrastructure/09-target-technology-stack-and-capability-allocation.md) |
 | Seven-wave service implementation plan | [01-service-implementation-wave-plan.md](docs/11-implementation/01-service-implementation-wave-plan.md) |
 | Visualization model package manifest | [model-package-manifest.json](visualization/model-package-manifest.json) |
+| Visualization import instructions | [README.md](visualization/README.md) |
+| Viewpoint catalogue | [viewpoint-catalog.json](visualization/viewpoint-catalog.json) |
+| Visualization package schema | [model-package-manifest.schema.json](visualization/model-package-manifest.schema.json) |
+| Simulation scenario, parameter and experiment templates | [scenario-template-catalog.json](simulation-modeling/scenario-template-catalog.json) |
+| Simulation structured contracts | [JSON Schema contracts](interfaces/json-schema) |
 | Visualization viewpoint catalogue | [viewpoint-catalog.json](visualization/viewpoint-catalog.json) |
 | Canonical 15-system / 139-component model | [01-system-component-model.json](visualization/01-system-component-model.json) |
 | Canonical 157-interface model | [02-system-interface-model.json](visualization/02-system-interface-model.json) |
