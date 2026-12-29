@@ -85,7 +85,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - 51 SysML packages are registered in manifest v0.6.2; the pinned 2026-10 pilot parser passed 51/51 packages with zero failures on branch head `5bedcfc3b06c8a75236369dc923c2fd044e67e4d` (run `52416166752`, artifact `18100142372`, SHA-256 `d7877e1c74de56878b7284018b8be8f5d5a7f0e8c738bf06ecc85403fae532cb`). This is parser/load evidence, not engineering acceptance.
 - 57 curated Mermaid architecture views are indexed in `docs/diagrams/README.md`, separate from 133 imported source-atlas specifications.
 - Static CI checks repository consistency, requirements traceability, JSON Schema validity and YAML structure.
-- **Current parser state:** manifest v0.6.2 is parser-passed (51/51, 0 failures); semantic engineering review and model-baseline acceptance remain open.
+- **Current parser state:** manifest v0.6.2 passed 51/51 packages with zero parser failures on baseline `af9ba44d` (run `52426531982`; artifact `18105071524`); semantic engineering review and model-baseline acceptance remain open.
 
 ### Architecture governance
 - Architecture issue register currently tracks 64 open issues, including OPEN-060 through OPEN-064 for dependency typing, L2 contract readiness, KNW-01 analytical validity, method governance and broker delivery guarantees.
@@ -273,5 +273,5 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - **Architecture issues:** 64 open issues, including OPEN-060–OPEN-064.
 - **Execution status:** KNW-01 supports immutable evidence binding, analyst-authored hypotheses, independent exact-version human review and immutable AnalysisPackage publication intent. Authorization and external governance adapters default to DENY; local header identity is explicit development-only. Six method profiles are version checked; no analytical worker executes. The provider-neutral outbox relay supports leases, bounded retries and dead-letter handling with at-least-once delivery semantics; no concrete broker publisher is connected.
 - **Verification:** CI on branch head `2068720` passed 28 tests (one dependency deprecation warning), including the PostgreSQL 17 two-worker `SKIP LOCKED` concurrency test; Alembic migrations passed on SQLite and PostgreSQL; repository-wide architecture baseline checks passed (KNW run `52408939562`, baseline run `52408939565`). The separate 28-case analytical/system verification matrix remains NOT_RUN.
-- **SysML validation:** manifest v0.6.2 passed all 51 packages, 0 failures (run `52416166752`; artifact `18100142372`; SHA-256 `d7877e1c74de56878b7284018b8be8f5d5a7f0e8c738bf06ecc85403fae532cb`). Status remains PARSER_PASSED_NOT_ENGINEERING_ACCEPTED.
+- **SysML validation:** manifest v0.6.2 passed all 51 packages with zero failures on baseline `af9ba44d` (run `52426531982`; artifact `18105071524`; SHA-256 `c3f9290198c6d34e57fdc174ee88a56fe22a7db6e8f18313b22c6878b9f75e93`). Status remains PARSER_PASSED_NOT_ENGINEERING_ACCEPTED.
 - No production readiness is claimed.
