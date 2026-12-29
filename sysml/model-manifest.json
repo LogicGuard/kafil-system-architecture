@@ -381,7 +381,8 @@
       "dependsOn": [
         "KAFIL_System_Decomposition",
         "KAFIL_Application_Architecture",
-        "KAFIL_Data_Contracts"
+        "KAFIL_Data_Contracts",
+        "KAFIL_Decision_Support_Contracts"
       ],
       "purpose": "Seven-component logical definition of SYS-DOM-004 with human approval and advisory-only outputs."
     },
