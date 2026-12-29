@@ -1,5 +1,6 @@
 package KAFIL_System_Context {
     public import KAFIL_Functional_Architecture::*;
+    public import KAFIL_System_Decomposition::*;
 
     part def KAFILContextActor;
     part def AnalystRole :> KAFILContextActor;
@@ -17,12 +18,12 @@ package KAFIL_System_Context {
     part def OnPremInfrastructureBoundary :> KAFILContextActor;
 
     connection def PlatformContextInteraction {
-        end part platform : KAFIL_Platform;
+        end part platform : KAFIL_Platform_Decomposition;
         end part externalActor : KAFILContextActor;
     }
 
     part def KAFILSystemContext {
-        part platform : KAFIL_Platform;
+        part platform : KAFIL_Platform_Decomposition;
 
         part analyst : AnalystRole;
         part seniorAnalyst : SeniorAnalystRole;
