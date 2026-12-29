@@ -73,6 +73,8 @@ def main() -> int:
     knw_event_contracts = read_json("interfaces/knw-01-event-contracts.json")
     knw_requirements = read_csv("requirements/knw-01-derived-requirements.csv")
     knw_verification = read_csv("traceability/knw-01-requirements-verification.csv")
+    sys_dom_004_requirements = read_csv("requirements/sys-dom-004-derived-requirements.csv")
+    sys_dom_004_verification = read_csv("traceability/sys-dom-004-requirements-verification.csv")
     event_gap_register = read_json("interfaces/event-contract-gap-register.json")
     event_contract_recommendations = read_json("validation/event-contract-recommendations.json")
     service_slo_rows = read_csv("traceability/service-slo-register.csv")
@@ -746,6 +748,12 @@ def main() -> int:
     check(len(derived_verification) == 52, f"Expected 52 derived verification allocations; found {len(derived_verification)}")
     check(derived_ids == derived_trace_ids == derived_model_ids,
           "Derived requirement CSV, verification trace and SysML IDs do not match")
+    check(len(derived_ids) == len(derived_requirements) == 52 and
+          len(derived_trace_ids) == len(derived_verification) == 52 and
+          len(derived_model_ids) == 52,
+          "Derived architecture requirement IDs and verification IDs must be unique")
+    check(len({row.get("verification_id") for row in derived_verification}) == 52,
+          "Derived architecture verification identifiers must be unique")
     check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in derived_requirements),
           "Derived requirements must remain explicitly proposed and engineering-derived")
 
@@ -759,6 +767,26 @@ def main() -> int:
     check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in edge_requirements),
           "Edge requirements must remain proposed and engineering-derived")
     check(len(digital_thread) == 85, f"Expected 85 digital thread requirement rows; found {len(digital_thread)}")
+    check(len({row.get("requirement_id") for row in digital_thread}) == 85,
+          "Digital thread requirement identifiers must be unique across system, general-derived and Edge rows")
+    if sys_dom_004_requirements and sys_dom_004_verification:
+        dec_req_ids = {row.get("requirement_id") for row in sys_dom_004_requirements}
+        dec_ver_req_ids = {row.get("requirement_id") for row in sys_dom_004_verification}
+        check(len(sys_dom_004_requirements) == 12 and len(dec_req_ids) == 12,
+              "Decision Support must define 12 unique proposed engineering requirements")
+        check(len(sys_dom_004_verification) == 18 and dec_ver_req_ids == dec_req_ids and
+              all(row.get("status") == "NOT_RUN" for row in sys_dom_004_verification),
+              "Decision Support verification must cover all 12 requirements with 18 NOT_RUN verification cases")
+    all_known_requirement_rows = (
+        req_csv + derived_requirements + edge_requirements +
+        knw_requirements + sys_dom_004_requirements
+    )
+    all_known_requirement_ids = [
+        row.get("requirement_id") or row.get("derived_requirement_id")
+        for row in all_known_requirement_rows
+    ]
+    check(len(all_known_requirement_rows) == 113 and len(set(all_known_requirement_ids)) == 113,
+          "The 113 known requirements across system, general, Edge, KNW-01 and Decision Support must have globally unique IDs")
     check(len(edge_tests) == 30, f"Expected 30 Edge verification test cases; found {len(edge_tests)}")
     check(len(edge_fmea) == 18, f"Expected 18 Edge FMEA records; found {len(edge_fmea)}")
     if edge_service_allocation:
