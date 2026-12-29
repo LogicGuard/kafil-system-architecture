@@ -76,7 +76,8 @@
       "package": "KAFIL_System_Context",
       "path": "sysml/01-context/01_System_Context.sysml",
       "dependsOn": [
-        "KAFIL_Functional_Architecture"
+        "KAFIL_Functional_Architecture",
+        "KAFIL_System_Decomposition"
       ],
       "purpose": "Human roles, external actors and platform context interactions."
     },
@@ -86,7 +87,8 @@
       "dependsOn": [
         "KAFIL_Functional_Architecture",
         "KAFIL_Data_Contracts",
-        "KAFIL_Domain_Model"
+        "KAFIL_Domain_Model",
+        "KAFIL_System_Interface_Contracts"
       ],
       "purpose": "Candidate services grouped by proposed bounded contexts, typed event ports and API interfaces."
     },
@@ -133,7 +135,8 @@
         "KAFIL_Application_Architecture",
         "KAFIL_Data_Contracts",
         "KAFIL_Data_Persistence_Architecture",
-        "KAFIL_Edge_Requirements"
+        "KAFIL_Edge_Requirements",
+        "KAFIL_Core"
       ],
       "purpose": "Federated Edge node components, central fleet management, signed policy/model contracts, node lifecycle and bounded connectivity state machines."
     },
@@ -214,7 +217,8 @@
         "KAFIL_Core",
         "KAFIL_System_Decomposition",
         "KAFIL_Application_Architecture",
-        "KAFIL_System_Interface_Contracts"
+        "KAFIL_System_Interface_Contracts",
+        "KAFIL_Identity_Governance_Contracts"
       ],
       "purpose": "Proposed SYS-PLT-002 human/workload/device identity, trust, assurance, ABAC context, PDP integration, credential lifecycle and revocation architecture; no technology selection."
     },
@@ -225,7 +229,8 @@
         "KAFIL_Core",
         "KAFIL_System_Decomposition",
         "KAFIL_Data_Contracts",
-        "KAFIL_System_Interface_Contracts"
+        "KAFIL_System_Interface_Contracts",
+        "KAFIL_Identity_Governance_Contracts"
       ],
       "purpose": "Proposed SYS-PLT-003 policy/control lifecycle, purpose, data classification, privacy, retention/legal hold, human authority, exception and assurance architecture; no policy owner or technology selection."
     },

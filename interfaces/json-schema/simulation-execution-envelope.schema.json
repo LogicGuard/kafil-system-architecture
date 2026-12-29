@@ -136,6 +136,10 @@
         "properties": {
           "approvedEgressTargets": {
             "minItems": 1
+          },
+          "egressApprovalReference": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
