@@ -1,5 +1,5 @@
 package KAFIL_Data_Contracts {
-    private import ScalarValues::*;
+    private import ScalarValues::String;
     // Canonical data contracts are logical definitions. Physical schemas and serialization remain separate artifacts.
     item def SourceRecord {
         attribute sourceRecordId : String;

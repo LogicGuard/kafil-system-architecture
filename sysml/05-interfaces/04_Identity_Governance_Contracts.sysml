@@ -1,5 +1,6 @@
 package KAFIL_Identity_Governance_Contracts {
-    private import ScalarValues::*;
+    private import ScalarValues::Boolean;
+    private import ScalarValues::String;
     // Logical data contracts only. Physical JSON Schema definitions are maintained in interfaces/json-schema.
 
     item def KAFIL_PrincipalContext {

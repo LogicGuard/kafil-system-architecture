@@ -1,4 +1,6 @@
 package KAFIL_AI_Model_Lifecycle_Contracts {
+    private import ScalarValues::String;
+    private import ScalarValues::Integer;
     private import ScalarValues::*;
     public import KAFIL_Identity_Governance_Contracts::*;
 

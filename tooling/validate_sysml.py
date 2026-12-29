@@ -19,9 +19,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--jar", required=True, type=Path)
     ap.add_argument("--report-dir", required=True, type=Path)
+    ap.add_argument("--library-dir", required=True, type=Path)
     args = ap.parse_args()
     jar = args.jar.resolve()
     report = args.report_dir.resolve()
+    library = args.library_dir.resolve()
     report.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((ROOT / "sysml/model-manifest.json").read_text(encoding="utf-8"))
     packages = manifest.get("packages", [])
@@ -66,6 +68,8 @@ def main() -> int:
         errors.append(f"Manifest path absent from SysML source tree: {path}")
     if not jar.is_file():
         errors.append(f"Parser JAR not found: {jar}")
+    if not library.is_dir():
+        errors.append(f"SysML standard-library directory not found: {library}")
     if errors:
         (report / "preflight-errors.txt").write_text("\n".join(errors) + "\n", encoding="utf-8")
         print("\n".join(errors), file=sys.stderr)
@@ -74,7 +78,7 @@ def main() -> int:
         source = ROOT / package["path"]
         safe = re.sub(r"[^A-Za-z0-9_.-]", "_", package["package"])
         log = report / f"{index:02d}-{safe}.log"
-        cmd = ["java", "-jar", str(jar), "-i", str(source), "-path", str(ROOT / "sysml")]
+        cmd = ["java", "-jar", str(jar), "-i", str(source), "-path", str(ROOT / "sysml") + " " + str(library)]
         run = subprocess.run(cmd, cwd=ROOT, text=True, stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, check=False)
         log.write_text(run.stdout, encoding="utf-8")

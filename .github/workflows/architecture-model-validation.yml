@@ -58,11 +58,17 @@ jobs:
           ./gradlew --no-daemon -PisPipelineFullBuild=false -x :language:compileTestJava :language:shadowJar
           find language/target/libs -maxdepth 1 -type f -name '*mc-tool.jar' -print
 
+      - name: Prepare SysML standard-library search path
+        run: |
+          LIBRARY="$RUNNER_TEMP/sysml-standard-library"
+          ln -s "$GITHUB_WORKSPACE/parser-src/language/src/main/resources" "$LIBRARY"
+          echo "SYSML_LIBRARY_DIR=$LIBRARY" >> "$GITHUB_ENV"
+
       - name: Run parser against all registered SysML packages
         run: |
           JAR="$(find parser-src/language/target/libs -maxdepth 1 -type f -name '*mc-tool.jar' | head -n 1)"
           test -n "$JAR"
-          python tooling/validate_sysml.py --jar "$JAR" --report-dir "$RUNNER_TEMP/sysml-validation"
+          python tooling/validate_sysml.py --jar "$JAR" --library-dir "$SYSML_LIBRARY_DIR" --report-dir "$RUNNER_TEMP/sysml-validation"
 
       - name: Upload SysML parser report
         if: always()
