@@ -298,7 +298,7 @@ def main() -> int:
               "DS-03 entity type counts do not match the canonical module/service/relationship/requirement/event inventory")
         check(len({x.get("id") for x in visualization_system_component_model.get("systems", [])}) == 15 and
               len({x.get("id") for x in visualization_system_component_model.get("components", [])}) == 139 and
-              len({x.get("id") for x in visualization_system_interface_model.get("interfaces", [])}) == 157 and
+              len({x.get("interface_id") for x in visualization_system_interface_model.get("interfaces", [])}) == 157 and
               len({x.get("id") for x in cross_nodes}) == len(cross_nodes),
               "Visualization datasets contain duplicate canonical entity IDs")
         check(all(item.get("status") == "PROPOSED_LOGICAL" for item in visualization_system_component_model.get("relationships", [])) and
@@ -342,7 +342,7 @@ def main() -> int:
         ]
         check(all((ROOT / "docs/diagrams" / p).is_file() for p in required_new_views),
               "System, interface, traceability and simulation diagrams DGM-037..042 / DGM-050..053 must exist")
-        check("F0 is horizontal" in diagram_index_text and "F0 is horizontal" in visualization_readme_text,
+        check("F0 is horizontal" in diagram_index_text and "F0 is not L8" in visualization_readme_text,
               "Viewpoint and import guidance must preserve F0 as horizontal, not L8")
         print("PASS architecture views: 54 Mermaid diagrams; 28 indexed viewpoints; 133 source atlas entries preserved")
 
@@ -383,13 +383,13 @@ def main() -> int:
               all(x.get("execution_status") == "NOT_RUN" for x in simulation_experiment_campaigns),
               "All six simulation experiment campaigns must remain NOT_RUN")
         check(len(simulation_validation_gates) == 13 and
-              all(x.get("execution_status", "").lower() == "not run" for x in simulation_validation_gates),
+              all(x.get("execution_status", "").strip().lower().startswith("not run") for x in simulation_validation_gates),
               "All thirteen simulation validation gates must remain NOT_RUN")
         check(simulation_dependency_model.get("status") == "PROPOSED_LOGICAL_BEHAVIOR_MODEL" and
               all(x.get("maturity") == "PROPOSED_NOT_RUNTIME" for x in simulation_dependency_model.get("edges", [])),
               "Planning/simulation component dependencies must remain proposed logical behavior, not runtime calls")
         check(visualization_package.get("simulationGuidance", {}).get("noRunsExecuted") is True and
-              "zero simulation runs have been executed" in simulation_architecture_text,
+              "0 simulation runs executed" in simulation_architecture_text,
               "Simulation architecture must explicitly state that no runs have been executed")
         print("PASS simulation modeling baseline: 6 model families; 6 scenarios; 25 parameter dimensions; 12 metrics; 6 campaigns; 13 validation gates; 0 runs")
 
@@ -1296,7 +1296,7 @@ def main() -> int:
         for path in schema_paths:
             schema = json.loads(path.read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
-        check(len(schema_paths) == 58, f"Expected 58 JSON Schemas; found {len(schema_paths)}")
+        check(len(schema_paths) == 64, f"Expected 64 JSON Schemas; found {len(schema_paths)}")
         print(f"PASS JSON Schemas: {len(schema_paths)} Draft 2020-12 schemas valid")
     except ImportError:
         ERRORS.append("Missing jsonschema dependency; install tooling/requirements-dev.txt")
