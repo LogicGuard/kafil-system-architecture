@@ -30,4 +30,4 @@ sequenceDiagram
     end
     GW-->>EDGE: Final disposition and acknowledged sequence
   end
-  Note over EDGE,GW: At-least-once delivery; idempotency and receipts provide business-level deduplication
+  Note over EDGE,GW: Delivery is at least once, and the consumer enforces idempotency with receipts

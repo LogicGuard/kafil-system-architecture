@@ -51,7 +51,7 @@ jobs:
         working-directory: parser-src
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon :language:shadowJar
+          ./gradlew --no-daemon -PisPipelineFullBuild=false :language:shadowJar
           find language/target/libs -maxdepth 1 -type f -name '*mc-tool.jar' -print
 
       - name: Run parser against all registered SysML packages

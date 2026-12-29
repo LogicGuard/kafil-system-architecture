@@ -11,7 +11,7 @@ sequenceDiagram
   participant F0 as PLT-001 F0
   Analyst->>A: Request authorized analysis
   A-->>D: Analysis package + evidence lineage
-  D->>D: Create case; bind options and criteria versions
+  D->>D: Create decision case, then bind options and criteria versions
   D->>P: Request purpose / policy obligations
   P-->>D: Policy receipt
   D->>M: Evaluate options and uncertainty

@@ -32,7 +32,7 @@ flowchart LR
   SRC -->|"authorized data + provenance"| L1
   ENT <-->|"versioned enterprise APIs"| F0
   IDP <-->|"identity federation"| SEC
-  AUD <--|"authorized evidence export"| GOV
+  GOV -->|"authorized evidence export"| AUD
   INF <-->|"runtime / storage / network"| OPS
 
   U1 <-->|"analysis workspace"| UX

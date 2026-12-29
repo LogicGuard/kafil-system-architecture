@@ -22,7 +22,7 @@ sequenceDiagram
     FLE-->>SITE: Receipt / acknowledged cursor
   else WAN disconnected within lease
     SITE->>SITE: Continue only within signed scope and queue budget
-    Note over SITE: No local lease extension or policy expansion
+    Note right of SITE: No local lease extension or policy expansion
   end
   alt Lease expires / time uncertain / revocation
     SITE->>SITE: Stop protected processing; safe maintenance state
