@@ -1,9 +1,9 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
-  "parserValidationStatus": "NOT_PARSER_VALIDATED",
+  "parserValidationStatus": "PENDING_CI_MONTICORE_SYNTAX_VALIDATION",
   "toolchain": {
     "parser": null,
     "version": null,
@@ -208,7 +208,7 @@
       "dependsOn": [
         "KAFIL_Core",
         "KAFIL_System_Decomposition",
-        "KAFIL_Candidate_Service_Architecture"
+        "KAFIL_Application_Architecture"
       ],
       "purpose": "Proposed SYS-PLT-002 human/workload/device identity, trust, assurance, ABAC context, PDP integration, credential lifecycle and revocation architecture; no technology selection."
     },
@@ -417,15 +417,19 @@
     "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation.",
     "SYS-PLT-004 model lifecycle packages are proposed logical structures. Model registry, build orchestration, evaluation, signing, serving runtime and Edge rollout products remain unselected; no model is approved or deployed; parser validation remains NOT_PARSER_VALIDATED.",
     "2026-12-29: nine logical-system structure packages added for SYS-DOM-003..007, SYS-PLT-005..006 and SYS-EDG-001..002. They remain proposed and parser validation is NOT_PARSER_VALIDATED.",
-    "2026-12-29: five L3-L7 module architecture packages and common module design core registered. They cover 37 previously added gate-eligible module drafts; SysML parser and semantic validation still pending."
+    "2026-12-29: five L3-L7 module architecture packages and common module design core registered. They cover 37 previously added gate-eligible module drafts; SysML parser and semantic validation still pending.",
+    "2026-12-29: pinned independent MontiCore SysML v2 parser and Mermaid CLI CI toolchains; parser/render results remain pending until workflow artifacts are produced."
   ],
   "toolchainCandidate": {
-    "implementation": "Systems-Modeling/SysML-v2-Release",
-    "release": "2026-10",
-    "eclipseIntegration": "0.64.0",
-    "eclipseBaseline": "2025-12",
-    "status": "CANDIDATE_NOT_INSTALLED_OR_EXECUTED",
-    "installationGuide": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/master/INSTALL.md"
+    "officialSysMLv2Release": "Systems-Modeling/SysML-v2-Release@2026-10",
+    "officialPilotImplementation": "Systems-Modeling/SysML-v2-Pilot-Implementation@2026-10",
+    "pilotEclipseIntegration": "0.64.0",
+    "independentParser": "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd",
+    "independentParserScope": "Textual parse and parser-supported checks; not full SysML v2 semantic conformance certification",
+    "java": "21",
+    "mermaidCli": "12.2.0",
+    "node": "22.13.1",
+    "status": "PINNED_FOR_CI_EXECUTION_NOT_YET_VALIDATED"
   },
   "updatedAt": "2026-12-29"
 }

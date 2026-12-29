@@ -1,0 +1,115 @@
+name: KAFIL SysML and Diagram Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sysml/**"
+      - "docs/diagrams/**"
+      - "tooling/validate_sysml.py"
+      - "tooling/render_diagrams.py"
+      - ".github/workflows/architecture-model-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "sysml/**"
+      - "docs/diagrams/**"
+      - "tooling/validate_sysml.py"
+      - "tooling/render_diagrams.py"
+      - ".github/workflows/architecture-model-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: architecture-model-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sysml-parser:
+    name: SysML v2 textual parser (pinned MontiCore)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout KAFIL
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Checkout pinned MontiCore SysML v2 parser
+        uses: actions/checkout@v7
+        with:
+          repository: MontiCore/sysmlv2
+          ref: 00d13755facef44d63921312efc0c9c3609d73bd
+          path: parser-src
+
+      - name: Build parser CLI
+        working-directory: parser-src
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon :language:shadowJar
+          find language/target/libs -maxdepth 1 -type f -name '*mc-tool.jar' -print
+
+      - name: Run parser against all registered SysML packages
+        run: |
+          JAR="$(find parser-src/language/target/libs -maxdepth 1 -type f -name '*mc-tool.jar' | head -n 1)"
+          test -n "$JAR"
+          python tooling/validate_sysml.py --jar "$JAR" --report-dir "$RUNNER_TEMP/sysml-validation"
+
+      - name: Upload SysML parser report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kafil-sysml-parser-report
+          path: ${{ runner.temp }}/sysml-validation/
+          if-no-files-found: warn
+          retention-days: 30
+
+  mermaid-render:
+    name: Mermaid 12.2.0 render all diagram sources
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout KAFIL
+        uses: actions/checkout@v7
+
+      - name: Set up Node 22.13.1
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+          cache: npm
+
+      - name: Install pinned Mermaid CLI and Puppeteer
+        run: |
+          npm install --no-save --package-lock=false @mermaid-js/mermaid-cli@12.2.0 puppeteer@25.12.0
+          npx puppeteer browsers install chrome
+
+      - name: Write headless browser configuration
+        run: |
+          cat > "$RUNNER_TEMP/puppeteer.json" <<'JSON'
+                    {
+            "args": [
+              "--no-sandbox",
+              "--disable-setuid-sandbox"
+            ]
+          }
+          JSON
+
+      - name: Render all Mermaid files
+        run: |
+          python tooling/render_diagrams.py \
+            --mmdc "$GITHUB_WORKSPACE/node_modules/.bin/mmdc" \
+            --output-dir "$RUNNER_TEMP/mermaid-render" \
+            --puppeteer-config "$RUNNER_TEMP/puppeteer.json"
+
+      - name: Upload SVG render atlas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kafil-mermaid-render-atlas
+          path: ${{ runner.temp }}/mermaid-render/
+          if-no-files-found: warn
+          retention-days: 30
