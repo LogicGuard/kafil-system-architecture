@@ -75,6 +75,7 @@ def main() -> int:
     knw_verification = read_csv("traceability/knw-01-requirements-verification.csv")
     sys_dom_004_requirements = read_csv("requirements/sys-dom-004-derived-requirements.csv")
     sys_dom_004_verification = read_csv("traceability/sys-dom-004-requirements-verification.csv")
+    requirement_system_allocation_review = read_csv("traceability/requirement-system-allocation-review.csv")
     event_gap_register = read_json("interfaces/event-contract-gap-register.json")
     event_contract_recommendations = read_json("validation/event-contract-recommendations.json")
     service_slo_rows = read_csv("traceability/service-slo-register.csv")
@@ -752,7 +753,7 @@ def main() -> int:
           len(derived_trace_ids) == len(derived_verification) == 52 and
           len(derived_model_ids) == 52,
           "Derived architecture requirement IDs and verification IDs must be unique")
-    check(len({row.get("verification_id") for row in derived_verification}) == 52,
+    check(len({row.get("verification_case") for row in derived_verification}) == 52,
           "Derived architecture verification identifiers must be unique")
     check(all(row.get("provenance") == "ENGINEERING_DERIVED" and row.get("status") == "PROPOSED" for row in derived_requirements),
           "Derived requirements must remain explicitly proposed and engineering-derived")
@@ -787,6 +788,37 @@ def main() -> int:
     ]
     check(len(all_known_requirement_rows) == 113 and len(set(all_known_requirement_ids)) == 113,
           "The 113 known requirements across system, general, Edge, KNW-01 and Decision Support must have globally unique IDs")
+    allocation_ids = [row.get("requirement_id") for row in requirement_system_allocation_review]
+    allocation_family_counts = {}
+    for row in requirement_system_allocation_review:
+        family = row.get("requirement_family")
+        allocation_family_counts[family] = allocation_family_counts.get(family, 0) + 1
+    expected_allocation_families = {
+        "SYSTEM": 17,
+        "DERIVED_GENERAL": 52,
+        "EDGE": 16,
+        "KNW-01": 16,
+        "DECISION_SUPPORT": 12,
+    }
+    check(len(requirement_system_allocation_review) == 113 and
+          len(allocation_ids) == 113 and len(set(allocation_ids)) == 113,
+          "Requirement-to-system allocation review must contain 113 globally unique requirement IDs")
+    check(allocation_family_counts == expected_allocation_families and
+          set(allocation_ids) == set(all_known_requirement_ids),
+          "Requirement allocation matrix families and IDs must match all 113 authoritative requirement records")
+    check(all(row.get("verification_reference_ids") and
+              int(row.get("verification_item_count", "0")) >= 1
+              for row in requirement_system_allocation_review),
+          "Every requirement allocation row must carry at least one verification reference")
+    check(all(row.get("verification_execution_status") == "NOT_RUN"
+              for row in requirement_system_allocation_review),
+          "Requirement allocation review must not imply that planned verification has been executed")
+    check(sum(1 for row in requirement_system_allocation_review
+              if row.get("allocation_status") == "CROSS_SYSTEM_BASELINE_ALLOCATION_REQUIRED") == 17 and
+          sum(1 for row in requirement_system_allocation_review
+              if row.get("allocation_status") == "NO_EXPLICIT_SYSTEM_ALLOCATION_REQUIRES_REVIEW") == 16,
+          "Unallocated system-level and derived requirements must remain explicitly open")
+    print("PASS requirement allocation review: 113/113 unique; 5 families; all verification references linked; 0 executed")
     check(len(edge_tests) == 30, f"Expected 30 Edge verification test cases; found {len(edge_tests)}")
     check(len(edge_fmea) == 18, f"Expected 18 Edge FMEA records; found {len(edge_fmea)}")
     if edge_service_allocation:
