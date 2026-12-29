@@ -1,0 +1,393 @@
+{
+  "catalogId": "KAFIL-SIM-MODEL-STRUCTURE-CATALOG-0001",
+  "version": "0.1.0",
+  "status": "SYMBOLIC_MODEL_STRUCTURE_DRAFT_NOT_CALIBRATED",
+  "scope": "Aggregate civilian/economic, public-service, enterprise-continuity and owned/authorized infrastructure analysis; non-actuating.",
+  "families": [
+    {
+      "modelFamilyId": "MF-SD-001",
+      "name": "Aggregate System Dynamics",
+      "structuralForm": "STOCK_FLOW_FEEDBACK",
+      "modelComponentId": "SIM-C03",
+      "stocks": [
+        {
+          "id": "STK-001",
+          "name": "Aggregate input availability",
+          "unit": "TBD",
+          "sourceParameterRefs": [
+            "PAR-002",
+            "PAR-003"
+          ],
+          "valueStatus": "NOT_PARAMETERIZED"
+        },
+        {
+          "id": "STK-002",
+          "name": "Aggregate service backlog",
+          "unit": "TBD",
+          "sourceParameterRefs": [
+            "PAR-012",
+            "PAR-013"
+          ],
+          "valueStatus": "NOT_PARAMETERIZED"
+        },
+        {
+          "id": "STK-003",
+          "name": "Aggregate output/service capacity",
+          "unit": "TBD",
+          "sourceParameterRefs": [
+            "PAR-005",
+            "PAR-011"
+          ],
+          "valueStatus": "NOT_PARAMETERIZED"
+        }
+      ],
+      "flows": [
+        {
+          "id": "FLW-001",
+          "name": "Aggregate input replenishment",
+          "from": "outside-model-boundary",
+          "to": "STK-001",
+          "rateUnit": "TBD"
+        },
+        {
+          "id": "FLW-002",
+          "name": "Aggregate input consumption",
+          "from": "STK-001",
+          "to": "outside-model-boundary",
+          "rateUnit": "TBD"
+        },
+        {
+          "id": "FLW-003",
+          "name": "Aggregate service arrivals",
+          "from": "outside-model-boundary",
+          "to": "STK-002",
+          "rateUnit": "TBD"
+        },
+        {
+          "id": "FLW-004",
+          "name": "Aggregate service completion",
+          "from": "STK-002",
+          "to": "outside-model-boundary",
+          "rateUnit": "TBD"
+        },
+        {
+          "id": "FLW-005",
+          "name": "Aggregate capacity recovery",
+          "from": "outside-model-boundary",
+          "to": "STK-003",
+          "rateUnit": "TBD"
+        }
+      ],
+      "symbolicRelations": [
+        {
+          "id": "EQ-SD-001",
+          "expression": "STK_001(t+dt) = STK_001(t) + FLW_001(t)*dt - FLW_002(t)*dt",
+          "status": "SYMBOLIC_ONLY"
+        },
+        {
+          "id": "EQ-SD-002",
+          "expression": "STK_002(t+dt) = STK_002(t) + FLW_003(t)*dt - FLW_004(t)*dt",
+          "status": "SYMBOLIC_ONLY"
+        },
+        {
+          "id": "EQ-SD-003",
+          "expression": "STK_003(t+dt) = STK_003(t) + FLW_005(t)*dt - CAPACITY_DEGRADATION(t)*dt",
+          "status": "SYMBOLIC_ONLY"
+        }
+      ],
+      "feedbackLoops": [
+        {
+          "id": "FB-SD-001",
+          "name": "Capacity-pressure-recovery loop",
+          "relationship": "Backlog and capacity pressure may affect recovery investment/effort; causal form and sign require owner evidence."
+        }
+      ],
+      "requiredParameters": [
+        "PAR-001",
+        "PAR-002",
+        "PAR-003",
+        "PAR-005",
+        "PAR-006",
+        "PAR-011",
+        "PAR-012",
+        "PAR-013"
+      ],
+      "validationRequirements": [
+        "Dimensional consistency",
+        "Stock-flow conservation",
+        "Time-step convergence",
+        "Hold-out calibration",
+        "Boundary behavior",
+        "Sensitivity and uncertainty"
+      ],
+      "unresolved": [
+        "Equations require domain-owner definitions.",
+        "No units, coefficients, initial values or calibration series are supplied.",
+        "Capacity degradation function is undefined."
+      ]
+    },
+    {
+      "modelFamilyId": "MF-ABM-002",
+      "name": "Aggregate Economic Agent-Class Model",
+      "structuralForm": "SYNTHETIC_AGGREGATE_AGENT_CLASSES",
+      "modelComponentId": "SIM-C04",
+      "syntheticClasses": [
+        {
+          "id": "AGC-001",
+          "name": "Sector class",
+          "identityMode": "SYNTHETIC_AGGREGATE_NOT_PERSON"
+        },
+        {
+          "id": "AGC-002",
+          "name": "Enterprise-size or service-provider class",
+          "identityMode": "SYNTHETIC_AGGREGATE_NOT_PERSON"
+        },
+        {
+          "id": "AGC-003",
+          "name": "Public-service or institutional class",
+          "identityMode": "SYNTHETIC_AGGREGATE_NOT_PERSON"
+        }
+      ],
+      "stateDimensions": [
+        "Aggregate capacity band",
+        "Aggregate demand band",
+        "Input availability class",
+        "Lead-time distribution",
+        "Service continuity state"
+      ],
+      "interactionTypes": [
+        "Aggregate input/output exchange",
+        "Capacity and demand response",
+        "High-level service dependency",
+        "Policy/program assumption response"
+      ],
+      "requiredParameters": [
+        "PAR-001",
+        "PAR-002",
+        "PAR-003",
+        "PAR-004",
+        "PAR-005",
+        "PAR-006",
+        "PAR-014",
+        "PAR-015",
+        "PAR-016"
+      ],
+      "validationRequirements": [
+        "Aggregate conservation where defined",
+        "Synthetic class stability",
+        "Rule sensitivity",
+        "Replicate stability",
+        "Hold-out aggregate validation"
+      ],
+      "unresolved": [
+        "Agent rules and update ordering require specification.",
+        "All behavioral coefficients/ranges are TBD.",
+        "No real-person/real-target identities or actionable evasion objectives."
+      ]
+    },
+    {
+      "modelFamilyId": "MF-NET-003",
+      "name": "Owned Network & Service Resilience",
+      "structuralForm": "AGGREGATE_NETWORK_CAPACITY_AND_RECOVERY",
+      "modelComponentId": "SIM-C05",
+      "nodeClasses": [
+        "Owned service class",
+        "Authorized infrastructure class",
+        "Aggregate demand/service class"
+      ],
+      "edgeClasses": [
+        "Service dependency",
+        "Aggregate capacity transfer",
+        "Recovery dependency"
+      ],
+      "nodeAttributes": [
+        "Capacity envelope",
+        "Availability state",
+        "Recovery class",
+        "Service criticality class"
+      ],
+      "edgeAttributes": [
+        "Dependency type",
+        "Capacity limit",
+        "Transfer/latency class",
+        "Confidence/provenance"
+      ],
+      "requiredParameters": [
+        "PAR-007",
+        "PAR-008",
+        "PAR-009",
+        "PAR-010"
+      ],
+      "metrics": [
+        "MET-002",
+        "MET-003",
+        "MET-005",
+        "MET-007"
+      ],
+      "validationRequirements": [
+        "Topology consistency",
+        "Capacity bounds",
+        "Flow conservation if applicable",
+        "Failure/recovery invariants",
+        "Sensitivity"
+      ],
+      "unresolved": [
+        "Topology, edge semantics and ownership are source-dependent.",
+        "No real operational network is included by default.",
+        "Failure scenarios are synthetic or explicitly authorized aggregate fixtures."
+      ]
+    },
+    {
+      "modelFamilyId": "MF-CAUSAL-004",
+      "name": "Aggregate Impact & Counterfactual",
+      "structuralForm": "PRE_REGISTERED_CAUSAL_DAG_AND_ESTIMAND",
+      "modelComponentId": "SIM-C06",
+      "nodeTypes": [
+        "Aggregate intervention/exposure",
+        "Aggregate outcome",
+        "Pre-treatment confounder",
+        "Mediator (only if estimand permits)",
+        "Contextual effect modifier"
+      ],
+      "edgeStatus": "OWNER_SPECIFIED_HYPOTHESES_ONLY_NOT_INFERRED",
+      "requiredArtifacts": [
+        "Pre-registered estimand",
+        "DAG version",
+        "Time-ordering justification",
+        "Data snapshot and lineage",
+        "Identification/support report",
+        "Sensitivity plan"
+      ],
+      "requiredParameters": [
+        "PAR-017",
+        "PAR-018",
+        "PAR-019",
+        "PAR-020"
+      ],
+      "gateOutcomes": [
+        "IDENTIFIED_FOR_INTENDED_USE",
+        "NOT_IDENTIFIED",
+        "INSUFFICIENT_SUPPORT",
+        "REJECTED"
+      ],
+      "validationRequirements": [
+        "Causal ordering",
+        "Positivity/support",
+        "Confounder review",
+        "Falsification/placebo where justified",
+        "Sensitivity analysis"
+      ],
+      "unresolved": [
+        "No DAG arrows or effect sizes are pre-specified.",
+        "No estimate is permitted until identification review passes.",
+        "Prediction performance alone is not causal identification."
+      ]
+    },
+    {
+      "modelFamilyId": "MF-COOP-005",
+      "name": "Cooperative Aggregate Multi-Agent Experiment",
+      "structuralForm": "SYNTHETIC_COOPERATIVE_MULTI_CLASS_EXPERIMENT",
+      "modelComponentId": "SIM-C09",
+      "actorClasses": [
+        "Synthetic sector group",
+        "Synthetic public/enterprise service group",
+        "Synthetic coordination role class"
+      ],
+      "abstractStates": [
+        "Aggregate service condition",
+        "Capacity envelope",
+        "Information sufficiency",
+        "Coordination status"
+      ],
+      "interactionRules": [
+        "Bounded cooperation",
+        "Information exchange under approved purpose",
+        "Collective continuity objective",
+        "Human review and stop condition"
+      ],
+      "rewardDesignStatus": "TBD_REQUIRES_POLICY_AND_DOMAIN_REVIEW",
+      "constraints": [
+        "No adversarial operational agent",
+        "No targeting or individual scoring",
+        "No coercive allocation",
+        "No offensive or disruptive behavior",
+        "No external actuation"
+      ],
+      "validationRequirements": [
+        "Objective/constraint review",
+        "Stable outcomes across replicates",
+        "Sensitivity",
+        "Boundary conditions",
+        "Human review"
+      ],
+      "unresolved": [
+        "No reward weights or agent strategies defined.",
+        "No numeric values or policies supplied."
+      ]
+    },
+    {
+      "modelFamilyId": "MF-EDGE-006",
+      "name": "Federated Edge Availability & Rejoin",
+      "structuralForm": "AGGREGATE_SITE_CLASS_AVAILABILITY_AND_QUEUEING",
+      "modelComponentId": "SIM-C05",
+      "stocks": [
+        {
+          "id": "STK-EDGE-001",
+          "name": "Queued aggregate synchronization batches",
+          "unit": "batches",
+          "sourceParameterRefs": [
+            "PAR-023",
+            "PAR-024"
+          ],
+          "valueStatus": "NOT_PARAMETERIZED"
+        }
+      ],
+      "flowVariables": [
+        {
+          "id": "FLW-EDGE-001",
+          "name": "Sync batch arrival rate",
+          "parameterRef": "PAR-023",
+          "unit": "batches/time"
+        },
+        {
+          "id": "FLW-EDGE-002",
+          "name": "Successful sync transfer rate",
+          "parameterRef": "PAR-024",
+          "unit": "batches/time"
+        }
+      ],
+      "symbolicRelations": [
+        {
+          "id": "EQ-EDGE-001",
+          "expression": "QUEUE(t+dt) = max(0, QUEUE(t) + ARRIVAL_RATE(t)*dt - TRANSFER_RATE(t)*dt)",
+          "status": "SYMBOLIC_ONLY"
+        }
+      ],
+      "otherParameters": [
+        "PAR-021",
+        "PAR-022",
+        "PAR-025"
+      ],
+      "validationRequirements": [
+        "Queue stability",
+        "Offline lease expiry",
+        "Duplicate/replay invariants",
+        "Sequence reconciliation",
+        "Rejoin convergence"
+      ],
+      "unresolved": [
+        "Site class, queue capacity, offline lease and transfer parameters remain TBD.",
+        "No site-specific vulnerability or disruption analysis."
+      ]
+    }
+  ],
+  "globalModelRules": [
+    "All stocks, flows, parameters and metrics require an approved unit and time basis before numerical execution.",
+    "Symbolic equation text is not an executable solver specification.",
+    "No numeric initial conditions, coefficients, parameter values or probability distributions are supplied.",
+    "The model boundary and aggregation level must be explicit before connecting to data.",
+    "Every relation, assumption and parameter requires provenance or an explicit unassessed status.",
+    "Results may be withheld, marked NOT_IDENTIFIED or rejected when validation gates fail.",
+    "All runs require versioned source, model, dataset, parameter, seed and approval manifests."
+  ]
+}
