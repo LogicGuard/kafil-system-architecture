@@ -1,0 +1,31 @@
+%% DGM-041 — KAFIL requirement allocation and verification traceability
+%% Status: SOURCE-REGISTER-ALIGNED REVIEW VIEW; CANDIDATE ALLOCATIONS NOT OWNER-ACCEPTED.
+flowchart TB
+  ROOT["113 unique requirements · 5 controlled families"]
+  SYS["SYSTEM · 17<br/>Cross-system allocation needs owner adjudication"]
+  GEN["DERIVED_GENERAL · 52<br/>37 component-derived candidates<br/>16 with no explicit system allocation"]
+  EDGE["EDGE · 16<br/>Central + site Edge candidate allocation"]
+  KNW["KNW-01 · 16<br/>Explicit system/service allocation — pending owner acceptance"]
+  DEC["DECISION_SUPPORT · 12<br/>Explicit system/service allocation — pending owner acceptance"]
+  ROOT --> SYS
+  ROOT --> GEN
+  ROOT --> EDGE
+  ROOT --> KNW
+  ROOT --> DEC
+  SYS --> SYSOPEN["17 open system-level allocations"]
+  GEN --> GENOPEN["16 open derived requirement allocations"]
+  GEN --> GENCAND["37 candidate allocations via component references"]
+  EDGE --> EDGESYS["SYS-EDG-001 + SYS-EDG-002"]
+  KNW --> KNWSYS["SYS-DOM-003"]
+  DEC --> DECSYS["SYS-DOM-004"]
+  V["131 planned verification reference links<br/>113/113 have at least one reference"]
+  RUN["Execution status: 0/113 verified in this crosswalk<br/>all remain NOT_RUN"]
+  SYS --> V
+  GEN --> V
+  EDGE --> V
+  KNW --> V
+  DEC --> V
+  V --> RUN
+  ARCH["15 systems · 139 components · 157 interface classes"]
+  ARCH -. candidate architecture targets .-> SYS
+  ARCH -. candidate architecture targets .-> GEN
