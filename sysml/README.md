@@ -60,3 +60,18 @@ The exact package/import resolution must be validated with a conformant parser. 
 8. Only after successful parse and review may a model baseline be tagged.
 
 A parser pass does not prove requirement satisfaction. Verification cases need independent execution evidence.
+
+
+## System definition packages added — 2026-12-29
+
+- `KAFIL_Knowledge_Analytical_Architecture` — `sysml/02-structure/10_Knowledge_Analytical_Architecture.sysml`; logical structure only, parser validation pending.
+- `KAFIL_Decision_Human_Review_Architecture` — `sysml/02-structure/11_Decision_Human_Review_Architecture.sysml`; logical structure only, parser validation pending.
+- `KAFIL_Planning_Resilience_Architecture` — `sysml/02-structure/12_Planning_Resilience_Architecture.sysml`; logical structure only, parser validation pending.
+- `KAFIL_Simulation_Digital_Twin_Architecture` — `sysml/02-structure/13_Simulation_Digital_Twin_Architecture.sysml`; logical structure only, parser validation pending.
+- `KAFIL_Workflow_Coordination_Architecture` — `sysml/02-structure/14_Workflow_Coordination_Architecture.sysml`; logical structure only, parser validation pending.
+- `KAFIL_Integration_API_Mediation_Architecture` — `sysml/02-structure/15_Integration_API_Mediation_Architecture.sysml`; logical structure only, parser validation pending.
+- `KAFIL_Platform_Runtime_Operations_Architecture` — `sysml/02-structure/16_Platform_Runtime_Operations_Architecture.sysml`; logical structure only, parser validation pending.
+- `KAFIL_Central_Edge_Fleet_Architecture` — `sysml/09-edge/04_Central_Edge_Fleet_Architecture.sysml`; logical structure only, parser validation pending.
+- `KAFIL_Edge_Site_Execution_Architecture` — `sysml/09-edge/05_Edge_Site_Execution_Architecture.sysml`; logical structure only, parser validation pending.
+
+The manifest now registers 38 packages. The complete package set must be loaded with resolved dependencies and parsed using a pinned conformant SysML v2 toolchain. Registration is not parser or semantic validation.

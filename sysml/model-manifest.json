@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -265,6 +265,87 @@
         "KAFIL_AI_Model_Lifecycle_Contracts"
       ],
       "purpose": "Proposed model release lifecycle with data, build, evaluation, security review, human approval, signing, central/Edge qualification, canary, activation, HOLD, quarantine, revocation and retirement."
+    },
+    {
+      "package": "KAFIL_Knowledge_Analytical_Architecture",
+      "path": "sysml/02-structure/10_Knowledge_Analytical_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-DOM-003; review and parser validation pending."
+    },
+    {
+      "package": "KAFIL_Decision_Human_Review_Architecture",
+      "path": "sysml/02-structure/11_Decision_Human_Review_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-DOM-004; review and parser validation pending."
+    },
+    {
+      "package": "KAFIL_Planning_Resilience_Architecture",
+      "path": "sysml/02-structure/12_Planning_Resilience_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-DOM-005; review and parser validation pending."
+    },
+    {
+      "package": "KAFIL_Simulation_Digital_Twin_Architecture",
+      "path": "sysml/02-structure/13_Simulation_Digital_Twin_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-DOM-006; review and parser validation pending."
+    },
+    {
+      "package": "KAFIL_Workflow_Coordination_Architecture",
+      "path": "sysml/02-structure/14_Workflow_Coordination_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-DOM-007; review and parser validation pending."
+    },
+    {
+      "package": "KAFIL_Integration_API_Mediation_Architecture",
+      "path": "sysml/02-structure/15_Integration_API_Mediation_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-PLT-005; review and parser validation pending."
+    },
+    {
+      "package": "KAFIL_Platform_Runtime_Operations_Architecture",
+      "path": "sysml/02-structure/16_Platform_Runtime_Operations_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-PLT-006; review and parser validation pending."
+    },
+    {
+      "package": "KAFIL_Central_Edge_Fleet_Architecture",
+      "path": "sysml/09-edge/04_Central_Edge_Fleet_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-EDG-001; review and parser validation pending."
+    },
+    {
+      "package": "KAFIL_Edge_Site_Execution_Architecture",
+      "path": "sysml/09-edge/05_Edge_Site_Execution_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-EDG-002; review and parser validation pending."
     }
   ],
   "notes": [
@@ -281,7 +362,8 @@
     "KAFIL_Identity_Trust_Architecture and KAFIL_Governance_Privacy_Assurance_Architecture are proposed logical structures for SYS-PLT-002/003. Identity provider, token/session service, SPIFFE issuer implementation, PDP engine, PKI/HSM and policy registry products remain unselected; no owner or operational authority is created by the model.",
     "Identity/gov schemas and SysML contracts are engineering-derived proposed contracts. They remain subject to policy-owner acceptance, interface compatibility review, test evidence and parser validation.",
     "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation.",
-    "SYS-PLT-004 model lifecycle packages are proposed logical structures. Model registry, build orchestration, evaluation, signing, serving runtime and Edge rollout products remain unselected; no model is approved or deployed; parser validation remains NOT_PARSER_VALIDATED."
+    "SYS-PLT-004 model lifecycle packages are proposed logical structures. Model registry, build orchestration, evaluation, signing, serving runtime and Edge rollout products remain unselected; no model is approved or deployed; parser validation remains NOT_PARSER_VALIDATED.",
+    "2026-12-29: nine logical-system structure packages added for SYS-DOM-003..007, SYS-PLT-005..006 and SYS-EDG-001..002. They remain proposed and parser validation is NOT_PARSER_VALIDATED."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",
@@ -290,5 +372,6 @@
     "eclipseBaseline": "2025-12",
     "status": "CANDIDATE_NOT_INSTALLED_OR_EXECUTED",
     "installationGuide": "https://github.com/Systems-Modeling/SysML-v2-Release/blob/master/INSTALL.md"
-  }
+  },
+  "updatedAt": "2026-12-29"
 }

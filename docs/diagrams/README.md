@@ -63,3 +63,21 @@ The repository separately preserves **133 source diagram specifications across 1
 ## Related controlled baseline
 
 See `docs/00-governance/06-controlled-architecture-baseline.md` for the frozen decisions, current design maturity, explicit design gaps and next system/module/Edge technology design sequence.
+
+
+## Integrated system-level views added — 2026-12-29
+
+| Diagram | Scope | Maturity |
+|---|---|---|
+| `48-kafil-system-of-systems-logical-view.mmd` | 15 logical system candidates across domain, platform and federated Edge partitions | PROPOSED |
+| `49-system-dom-003-knowledge-analytics.mmd` | Internal component view | PROPOSED |
+| `50-system-dom-004-decision-review.mmd` | Internal component view | PROPOSED |
+| `51-system-dom-005-planning-resilience.mmd` | Internal component view | PROPOSED |
+| `52-system-dom-006-simulation-twin.mmd` | Internal component view | PROPOSED |
+| `53-system-dom-007-workflow-coordination.mmd` | Internal component view | PROPOSED |
+| `54-system-plt-005-integration-mediation.mmd` | Internal component view | PROPOSED |
+| `55-system-plt-006-runtime-operations.mmd` | Internal component view | PROPOSED |
+| `56-system-edg-001-central-fleet.mmd` | Internal component view | PROPOSED |
+| `57-system-edg-002-edge-site-execution.mmd` | Internal component view | PROPOSED |
+
+These views are logical render sources. Their syntax/rendering and consistency against parsed SysML remain to be checked; they do not prove implementation or system verification.
