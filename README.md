@@ -144,6 +144,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | 113-requirement system allocation review matrix | [requirement-system-allocation-review.csv](traceability/requirement-system-allocation-review.csv) |
 | Requirement allocation review method and gates | [04-requirement-system-allocation-review.md](docs/10-verification-validation/04-requirement-system-allocation-review.md) |
 | Current SysML v2 parser evidence | [sysml-parser-validation-2026-12-29.md](validation/sysml-parser-validation-2026-12-29.md) |
+| 24-capability technology selection candidate register | [technology-selection-candidate-register.csv](system-catalog/technology-selection-candidate-register.csv) |
+| Proposed on-prem target technology architecture | [09-target-technology-stack-and-capability-allocation.md](docs/08-deployment-infrastructure/09-target-technology-stack-and-capability-allocation.md) |
 
 | Purpose | Artifact |
 |---|---|
