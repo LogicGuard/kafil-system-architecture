@@ -140,3 +140,19 @@ No event is live merely because a name appears in a profile or AsyncAPI file. Ea
 ## 10. Explicit non-claims
 
 This document does not assert that services are deployed, owners assigned, contracts accepted, parser validation passed, performance measured, Edge sites qualified or operations approved. All candidate service statuses remain unchanged.
+
+
+## 11. Proposed edge typing register — current working increment
+
+A separate machine-readable recommendation register now covers each of the 49 original candidate relationship IDs:
+
+- Register: `validation/service-dependency-recommendations.json`
+- Coverage: 49/49 source edge IDs; original `module-catalog/service-relationship-register.json` remains unchanged and all 49 rows remain `UNCLASSIFIED / REVIEW_REQUIRED`.
+- Proposed interpretation: 6 asynchronous event relationships, 21 data-product reads, 12 workflow-participation relationships, 5 governance-control paths and 5 unclassified/held relationships.
+- Three relationships touching restricted OPS-05 remain explicitly held and have no operational producer/consumer path.
+- Two reverse candidate references are proposed for retirement in favor of their corresponding producer-to-evidence event direction; they are not silently deleted from the source register.
+- No synchronous runtime edge is proposed from the untyped candidate field. Therefore synchronous acyclicity is still `NOT_PROVABLE_PENDING_OWNER_ACCEPTANCE`.
+
+Every recommendation remains `PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW`, has no accepted contract reference, and is `NOT_AUTHORIZED` for implementation. The register is a review aid, not a modified runtime graph. Domain owners must accept, reject or revise every edge and attach an authoritative API/event/data-product/workflow/policy contract before the source relation register can be updated.
+
+The current proposal deliberately preserves the central authority split: SYS-PLT-002 supplies identity/trust; SYS-PLT-003 authors policy and purpose; SYS-PLT-004 approves model releases; domain services own domain facts; F0 carries governed references but does not take domain ownership.
