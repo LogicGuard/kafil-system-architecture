@@ -6,6 +6,7 @@ package KAFIL_Common_Data_Fabric_Architecture {
     public import KAFIL_System_Decomposition::*;
 
     // PROPOSED F0 internal logical decomposition.
+    // Parser validation uses one source file per documented MontiCore CLI invocation.
     // F0 is a horizontal platform fabric; it owns no domain business aggregate.
     // These parts do not imply six independently deployable microservices.
 
