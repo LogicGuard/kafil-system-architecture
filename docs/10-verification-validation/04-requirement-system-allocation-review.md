@@ -120,3 +120,11 @@ This work package can be marked **allocation-reviewed** only when:
 6. The review register, source catalogues, SysML allocations and verification registers are synchronized under one versioned baseline.
 
 Even after allocation review, this work package does not claim the 113 requirements are verified. Test execution and evidence closure are subsequent tasks.
+
+
+## 9. Configuration baseline references
+
+- Current SysML manifest: `sysml/model-manifest.json`, version `0.6.2`.
+- Current parser receipt: `validation/sysml-parser-validation-2026-12-29.md` (51/51 packages, 0 parser failures; semantic acceptance remains open).
+- Governance requirement ID reconciliation: workflow-only fail-closed and HOLD-resume requirements are `KAFIL-DREQ-GOV-013/014`; current policy authority and policy lifecycle requirements retain `KAFIL-DREQ-GOV-001/002`.
+- Current requirement allocation matrix: `traceability/requirement-system-allocation-review.csv`; regenerate or reconcile it whenever a source requirement or verification register changes.
