@@ -67,6 +67,7 @@ def main() -> int:
     ownership_reconciliation = read_json("module-catalog/ddd-ownership-reconciliation.json")
     service_profiles = read_json("module-catalog/candidate-service-operating-profiles.json")
     service_relationships = read_json("module-catalog/service-relationship-register.json")
+    service_dependency_recommendations = read_json("validation/service-dependency-recommendations.json")
     l2_event_contracts = read_json("interfaces/l2-event-contract-candidates.json")
     knw_event_contracts = read_json("interfaces/knw-01-event-contracts.json")
     knw_requirements = read_csv("requirements/knw-01-derived-requirements.csv")
@@ -1073,6 +1074,72 @@ def main() -> int:
               "Candidate dependency edges must remain unclassified until owner adjudication")
         check(len({x.get("relationshipId") for x in relationships}) == 49,
               "Typed service relationship register contains duplicate relationship IDs")
+    if service_dependency_recommendations and service_relationships:
+        source_relationships = service_relationships.get("relationships", [])
+        proposed_relationships = service_dependency_recommendations.get("recommendations", [])
+        source_ids = {x.get("relationshipId") for x in source_relationships}
+        proposed_ids = {x.get("relationshipId") for x in proposed_relationships}
+        check(service_dependency_recommendations.get("status") ==
+              "ENGINEERING_RECOMMENDATIONS_PENDING_OWNER_REVIEW",
+              "Service dependency recommendations must remain explicitly unaccepted")
+        check(len(proposed_relationships) == 49 and proposed_ids == source_ids,
+              "Dependency recommendations must cover each of the 49 original edges exactly once")
+        allowed_recommendation_types = set(service_relationships.get("allowedRelationTypes", [])) | {"UNCLASSIFIED"}
+        check(all(x.get("recommendedRelationType") in allowed_recommendation_types
+                  for x in proposed_relationships),
+              "Dependency recommendation contains an unsupported relationship type")
+        check(all(x.get("ownerDecision") is None and x.get("contractReference") is None and
+                  x.get("architectureApproval") == "PENDING_DOMAIN_OWNER_AND_SECURITY_REVIEW" and
+                  x.get("implementationStatus") == "NOT_AUTHORIZED" and
+                  x.get("technologyStatus") == "NOT_SELECTED"
+                  for x in proposed_relationships),
+              "Dependency recommendation must not imply owner acceptance, implementation approval or technology selection")
+        computed_types = {}
+        for item in proposed_relationships:
+            relation_type = item.get("recommendedRelationType")
+            computed_types[relation_type] = computed_types.get(relation_type, 0) + 1
+            if relation_type in {"ASYNCHRONOUS_EVENT", "DATA_PRODUCT_READ"}:
+                check(bool(item.get("providerServiceId")) and bool(item.get("consumerServiceId")),
+                      f"{item.get('relationshipId')} must define product/event provider and consumer")
+            elif relation_type == "WORKFLOW_PARTICIPATION":
+                check(bool(item.get("processCoordinatorServiceId")) and
+                      bool(item.get("processParticipantServiceId")),
+                      f"{item.get('relationshipId')} must define workflow coordinator and participant")
+            elif relation_type == "GOVERNANCE_CONTROL":
+                check(bool(item.get("policyEnforcementServiceId")) and
+                      bool(item.get("protectedServiceId")) and
+                      item.get("governanceAuthoritySystemId") == "KAFIL-SYS-PLT-003",
+                      f"{item.get('relationshipId')} must separate policy enforcement from SYS-PLT-003 authority")
+            elif relation_type == "UNCLASSIFIED":
+                check(item.get("recommendedDisposition") in {
+                    "RETIRE_REVERSE_CANDIDATE_DEPENDENCY", "HOLD_RESTRICTED_SOURCE_TRACE_ONLY"
+                } and not item.get("providerServiceId") and not item.get("consumerServiceId"),
+                f"{item.get('relationshipId')} unclassified recommendation must remain held or proposed for retirement")
+        check(computed_types == service_dependency_recommendations.get("summary", {}).get("recommendationsByType"),
+              "Dependency recommendation summary does not match the 49 detailed recommendations")
+        check(service_dependency_recommendations.get("summary", {}).get("ownerAccepted") == 0 and
+              service_dependency_recommendations.get("summary", {}).get("pendingReview") == 49 and
+              service_dependency_recommendations.get("summary", {}).get("synchronousRuntimeEdgesProposed") == 0 and
+              service_dependency_recommendations.get("summary", {}).get("synchronousAcyclicityStatus") ==
+              "NOT_PROVABLE_PENDING_OWNER_ACCEPTANCE",
+              "Dependency recommendations must not claim owner acceptance or synchronous-graph proof")
+        restricted_ids = {
+            x.get("relationshipId") for x in source_relationships
+            if "KAFIL-SVC-OPS-05" in {x.get("sourceServiceId"), x.get("targetServiceId")}
+        }
+        restricted_recommendations = [
+            x for x in proposed_relationships if x.get("relationshipId") in restricted_ids
+        ]
+        check(len(restricted_ids) == 3 and len(restricted_recommendations) == 3 and
+              all(x.get("recommendedRelationType") == "UNCLASSIFIED" and
+                  x.get("recommendedDisposition") == "HOLD_RESTRICTED_SOURCE_TRACE_ONLY"
+                  for x in restricted_recommendations),
+              "All OPS-05 relationships must remain held and non-operational")
+        check(all(x.get("relationType") == "UNCLASSIFIED" and x.get("status") == "REVIEW_REQUIRED"
+                  for x in source_relationships),
+              "Recommendations must not silently rewrite the original 49 unclassified source relationships")
+        print("PASS dependency recommendations: 49/49 proposed; 0 owner-accepted; 3 restricted relationships held; synchronous graph remains unproven")
+
     if l2_event_contracts:
         contracts = l2_event_contracts.get("contracts", [])
         expected_events = {"TradeFlowReconciled", "FusionResultPublished", "GraphProjectionPublished", "EvidencePackagePublished"}
