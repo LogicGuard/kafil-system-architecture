@@ -1,4 +1,5 @@
 package KAFIL_Domain_Model {
+    private import ScalarValues::*;
     public import KAFIL_Data_Contracts::*;
 
     // Logical domain types. These definitions are not physical database tables.

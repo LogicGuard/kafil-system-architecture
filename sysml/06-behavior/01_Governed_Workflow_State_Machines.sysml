@@ -1,4 +1,5 @@
 package KAFIL_Behavior_Architecture {
+    private import ScalarValues::*;
     public import KAFIL_Application_Architecture::*;
 
     // Trigger items are typed workflow signals; they do not represent unrestricted external commands.

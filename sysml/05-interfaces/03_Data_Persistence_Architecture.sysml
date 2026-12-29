@@ -1,4 +1,5 @@
 package KAFIL_Data_Persistence_Architecture {
+    private import ScalarValues::*;
     public import KAFIL_Data_Contracts::*;
     public import KAFIL_Domain_Model::*;
 
