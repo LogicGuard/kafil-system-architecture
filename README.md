@@ -57,8 +57,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 ### Interfaces and integration
 - 58 draft JSON Schemas.
 - Platform OpenAPI 3.1 logical API contract: 49 paths; a separate KNW-01 OpenAPI 3.1 logical contract defines ten service paths.
-- AsyncAPI 3.0 logical event contract: 22 channels (15 domain messages + 7 Edge messages). KNW-01 event input/output contracts are separately drafted but are not yet provisioned as AsyncAPI channels.
-- Event coverage gap register: 31 distinct produced event names across 38 candidate services; 8 mapped to current AsyncAPI, 23 not yet represented, and five AsyncAPI domain messages lack a service producer mapping; PolicyBundlePublished has a separate system-level GOV-C10 publisher candidate; four domain messages remain without any producer assignment.
+- AsyncAPI 3.0 logical event contract: 22 channels (15 domain messages + 7 Edge messages). KNW-01 event input/output contracts remain separately drafted and are not yet provisioned as AsyncAPI channels. No channel is created solely to close an event-name gap.
+- Event coverage gap register: 30 distinct service-produced event names across 38 candidate services; 8 mapped to AsyncAPI and 22 unmapped. Seven domain messages have producer-assignment gaps (five service-profile gaps and two separate system-level producer candidates). A 35-entry recommendation register records owner-review dispositions; no new channel is authorized.
 - Central–Edge interface control and seven Edge event families are included.
 - All API paths and event addresses are logical drafts; no endpoint or broker topic is provisioned.
 - A dedicated `system-catalog/system-interface-control-drafts.md` defines draft ICDs for all 15 system interfaces, including trust/purpose, payload semantics, error/recovery, verification and explicit TBDs. Source interface-register status remains LOGICAL_ONLY_NOT_DESIGNED; no schema, protocol, transport or endpoint is approved.
@@ -205,6 +205,7 @@ Use focused commits. Accepted decisions change only through an explicit ADR revi
 - OPEN-060 remains open. The separate recommendation register types all 49 references for owner review but does not approve any edge, contract, service or deployment.
 
 - [Typed source relationship register](module-catalog/service-relationship-register.json): preserves the original 49 unclassified/review-required edges; [proposed typing register](validation/service-dependency-recommendations.json) records 49 recommendations with zero owner acceptances.
+- [Event contract recommendations](validation/event-contract-recommendations.json): all 35 producer/consumer/command-semantic gaps are recorded; no channel/schema is approved or activated.
 - [15 system interface control drafts](system-catalog/system-interface-control-drafts.md): draft ICDs for all system interfaces; schema/protocol/owner acceptance remains open.
 - [Service relationship JSON Schema](interfaces/json-schema/service-relationship.schema.json): controlled vocabulary for synchronous runtime, asynchronous event, data-product read, workflow participation and governance-control relationships.
 
