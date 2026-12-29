@@ -84,6 +84,7 @@
 
 - [Architecture decision register](../../architecture-decisions/README.md)
 - [Owner appointment and architecture acceptance pack](13-owner-appointment-and-architecture-acceptance-pack.md)
+- [Visualization and simulation phase entry plan](15-visualization-and-simulation-phase-entry-plan.md)
 - [Machine-readable owner acceptance register](../../governance/architecture-owner-appointment-and-acceptance-register.csv)
 - [Static consistency audit](12-architecture-static-consistency-audit.md)
 - [Legacy issue reassessment](../../validation/architecture-issue-reassessment-register.csv)
