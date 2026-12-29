@@ -8,6 +8,7 @@ on:
       - "docs/diagrams/**"
       - "tooling/validate_sysml.py"
       - "tooling/render_diagrams.py"
+      - "tooling/validate_json_schemas.cjs"
       - "interfaces/**"
       - ".github/workflows/architecture-model-validation.yml"
   pull_request:
@@ -17,6 +18,8 @@ on:
       - "docs/diagrams/**"
       - "tooling/validate_sysml.py"
       - "tooling/render_diagrams.py"
+      - "tooling/validate_json_schemas.cjs"
+      - "interfaces/**"
       - ".github/workflows/architecture-model-validation.yml"
   workflow_dispatch:
 
@@ -143,3 +146,21 @@ jobs:
           REDOCLY_TELEMETRY: "off"
           REDOCLY_SUPPRESS_NOTIFICATIONS: "true"
         run: ./node_modules/.bin/redocly lint interfaces/asyncapi/kafil-events.asyncapi.yaml
+
+  json-schema-validation:
+    name: JSON Schema Draft 2020-12 compilation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout KAFIL
+        uses: actions/checkout@v7
+
+      - name: Set up Node 22.13.1
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+
+      - name: Install pinned Ajv and format support
+        run: npm install --no-save --package-lock=false ajv@8.21.0 ajv-formats@3.0.1
+
+      - name: Compile all JSON Schemas and resolve references
+        run: node tooling/validate_json_schemas.cjs
