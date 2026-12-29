@@ -189,3 +189,8 @@ A candidate target technology profile is now recorded in `docs/08-deployment-inf
 ### Implementation sequencing baseline
 
 `docs/11-implementation/01-service-implementation-wave-plan.md` defines seven dependency-ordered service implementation waves (W0–W6), the per-service implementation gate, service package skeleton and release criteria. The initial gate is foundational identity/policy/runtime, followed by F0/integration, source/evidence, knowledge, decision/workflow, planning/simulation and Edge. Source Intake and KNW-01 remain prototypes until their external trust, policy, evidence, broker and operational gates are satisfied.
+
+
+### Architecture visualization and simulation-modeling readiness
+
+The architecture visualization hand-off now consists of three canonical JSON datasets, a viewpoint catalogue and `visualization/model-package-manifest.json` with stable-ID joins and maturity semantics. A controlled diagram index now covers 54 Mermaid views while preserving the separate 133-entry source diagram atlas. The simulation-modeling package contains six model families, six scenario templates, 25 parameter dimensions, 12 metrics, six planned experiment campaigns and 13 validation gates. This completes the initial visualization/modeling information package; all scenario/model definitions remain proposed, all parameter values and thresholds remain TBD, and no simulation runs have been executed.
