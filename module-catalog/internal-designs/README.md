@@ -20,6 +20,10 @@ Totals: 69 source modules; 48 design-eligible modules with proposed internal des
 
 All 48 gate-eligible module architecture definitions now declare typed data-product input/output ports and explicit internal connectors. See [the machine-readable component-flow register](../module-internal-component-flow-register.csv) and [the seven-layer internal-flow design](../../docs/03-functional-architecture/02-seven-layer-module-internal-flow-design.md). These remain proposed logical connections, not parser-validated or owner-accepted designs. The 21 restricted/excluded modules remain without operational component/interface designs.
 
+## Restricted redesign envelopes
+
+The 21 restricted/excluded modules have individual non-operational redesign and assurance envelopes under [`restricted-design-dispositions/`](../restricted-design-dispositions/). These preserve the safe redesign scope and formal owner/legal/privacy/security/safety gates; they do not grant operational design permission.
+
 ## Design draft documents
 
 | Layer | Source ID | Canonical module | Preserved source name | Gate | Design document | Status |
