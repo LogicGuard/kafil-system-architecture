@@ -194,3 +194,8 @@ Required next decisions:
 7. The visualization/simulation tool adapter maps these stable IDs and typed schemas without inventing relations.
 
 No software implementation or deployment is required to complete this modeling readiness phase.
+
+
+## 13. System behavior and symbolic model structure
+
+The visualization hand-off includes `visualization/04-system-behavior-model.json`, which records proposed state machines for all 15 logical systems (219 transitions pending owner review). The simulation-modeling workspace includes `simulation-modeling/model-structure-catalog.json`, which defines symbolic stocks/flows, synthetic aggregate classes, authorized network classes, causal-DAG node types, cooperative aggregate states and Edge queue/rejoin primitives. See `docs/12-simulation-modeling/02-model-structure-and-variable-semantics.md`. No numeric initial conditions, coefficients, causal arrows, calibration results or simulation runs are present or implied.
