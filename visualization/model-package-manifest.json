@@ -221,12 +221,12 @@
         "blobSha": "771b23e9e16b7c3ab046f6ac4ef6669523e9b2c4"
       },
       {
-        "path": "simulation-modeling/model-structure-catalog.json",
-        "blobSha": "a44d95f7b2c80ec484c478b12f353582d28afd15"
-      },
-      {
         "path": "docs/12-simulation-modeling/02-model-structure-and-variable-semantics.md",
         "blobSha": "45cf280d59abbbd6a752f88c46d6d2d03cf907f5"
+      },
+      {
+        "path": "simulation-modeling/model-structure-catalog.json",
+        "blobSha": "a44d95f7b2c80ec484c478b12f353582d28afd15"
       }
     ],
     "sourceSnapshotPolicy": "Exact Git blob SHAs per source file; no synthetic global commit is asserted because derived exports were generated from several sequential source snapshots."
