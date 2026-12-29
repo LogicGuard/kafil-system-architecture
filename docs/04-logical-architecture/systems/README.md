@@ -31,3 +31,5 @@ Each new system definition is accompanied by a component register and interface 
 - [Architecture completion program](../../00-governance/07-architecture-completion-program.md)
 
 SysML v2 structure packages are registered in `sysml/model-manifest.json`; parser validation is still `NOT_PARSER_VALIDATED`.
+
+- [SYS-DOM-002 internal interface architecture](SYS-DOM-002-internal-interface-architecture.md) — 12 component roles, 24 typed logical interface/control records, and explicit restricted-scope boundaries.

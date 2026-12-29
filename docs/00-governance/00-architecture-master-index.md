@@ -101,3 +101,6 @@
 ## 8. Current maturity
 
 Document coverage is broad but draft. No claim is made that the architecture is fully accepted, SysML parsed, diagrams rendered, SLOs measured, contracts activated, services deployed or system verified. The formal gate is in [Architecture Verification and Visualization Readiness](10-architecture-verification-and-visualization-readiness.md).
+
+- [SYS-DOM-002 internal interface architecture](../04-logical-architecture/systems/SYS-DOM-002-internal-interface-architecture.md)
+- [SYS-DOM-002 interface control register](../../system-catalog/SYS-DOM-002-internal-interface-control-register.csv)
