@@ -1,4 +1,5 @@
 package KAFIL_Behavior_Architecture {
+    private import ScalarValues::Boolean;
     public import KAFIL_Application_Architecture::*;
 
     // Trigger items are typed workflow signals; they do not represent unrestricted external commands.
@@ -33,12 +34,12 @@ package KAFIL_Behavior_Architecture {
     port def KAFIL_OperatorWorkflowPort;
 
     state def GovernedPlatformWorkflow {
-        in attribute identityAndAuthorityValid : boolean;
-        in attribute policyChecksPassed : boolean;
-        in attribute evidenceQualityAccepted : boolean;
-        in attribute humanApprovalPresent : boolean;
-        in attribute humanResumePresent : boolean;
-        in attribute holdConditionPresent : boolean;
+        in attribute identityAndAuthorityValid : Boolean;
+        in attribute policyChecksPassed : Boolean;
+        in attribute evidenceQualityAccepted : Boolean;
+        in attribute humanApprovalPresent : Boolean;
+        in attribute humanResumePresent : Boolean;
+        in attribute holdConditionPresent : Boolean;
 
         port operatorPort;
 
@@ -207,9 +208,9 @@ package KAFIL_Behavior_Architecture {
     }
 
     state def LawfulOptionLifecycle {
-        in attribute policyChecksPassed : boolean;
-        in attribute reviewerAuthorityValid : boolean;
-        in attribute humanApprovalPresent : boolean;
+        in attribute policyChecksPassed : Boolean;
+        in attribute reviewerAuthorityValid : Boolean;
+        in attribute humanApprovalPresent : Boolean;
 
         port reviewPort;
 
@@ -303,9 +304,9 @@ package KAFIL_Behavior_Architecture {
     }
 
     state def OperationalAlertLifecycle {
-        in attribute alertOwnerAssigned : boolean;
-        in attribute triageCompleted : boolean;
-        in attribute authorizedResponder : boolean;
+        in attribute alertOwnerAssigned : Boolean;
+        in attribute triageCompleted : Boolean;
+        in attribute authorizedResponder : Boolean;
 
         port alertPort;
 

@@ -51,6 +51,9 @@ jobs:
           ref: 00d13755facef44d63921312efc0c9c3609d73bd
           path: parser-src
 
+      - name: Patch pinned MontiCore Boolean guard compatibility
+        run: python tooling/patch_monticore_sysmlv2.py --root parser-src
+
       - name: Build parser CLI
         working-directory: parser-src
         run: |

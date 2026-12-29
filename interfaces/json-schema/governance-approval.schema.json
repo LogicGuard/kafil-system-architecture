@@ -126,7 +126,8 @@
       "then": {
         "properties": {
           "approvers": {
-            "minItems": 2
+            "minItems": 2,
+            "type": "array"
           }
         }
       }

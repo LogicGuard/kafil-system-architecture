@@ -201,12 +201,12 @@ package KAFIL_Edge_Intelligence_Architecture {
     }
 
     state def KAFIL_EdgeNodeLifecycle {
-        in attribute identityValid : boolean;
-        in attribute attestationValid : boolean;
-        in attribute policyValid : boolean;
-        in attribute integrityValid : boolean;
-        in attribute securityIncidentPresent : boolean;
-        in attribute recoveryAccepted : boolean;
+        in attribute identityValid : Boolean;
+        in attribute attestationValid : Boolean;
+        in attribute policyValid : Boolean;
+        in attribute integrityValid : Boolean;
+        in attribute securityIncidentPresent : Boolean;
+        in attribute recoveryAccepted : Boolean;
         port lifecyclePort;
 
         entry;
@@ -329,10 +329,10 @@ package KAFIL_Edge_Intelligence_Architecture {
     }
 
     state def KAFIL_EdgeConnectivityLifecycle {
-        in attribute authenticatedCentralChannel : boolean;
-        in attribute centralChannelHealthy : boolean;
-        in attribute localPolicyLeaseValid : boolean;
-        in attribute clockTrusted : boolean;
+        in attribute authenticatedCentralChannel : Boolean;
+        in attribute centralChannelHealthy : Boolean;
+        in attribute localPolicyLeaseValid : Boolean;
+        in attribute clockTrusted : Boolean;
         port connectivityPort;
 
         entry;
