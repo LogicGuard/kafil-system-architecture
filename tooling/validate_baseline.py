@@ -294,6 +294,18 @@ def main() -> int:
                   f"Missing internal interaction design section for {row.get('canonical_module_id')}")
         blocked_ids = {x.get("canonical_module_id") for x in not_designed_rows}
         check(not (blocked_ids & flow_module_ids), "Restricted/excluded module entered operational internal-flow register")
+        restricted_design_rows = read_csv("module-catalog/restricted-design-dispositions/restricted-design-envelope-register.csv")
+        check(len(restricted_design_rows) == 21,
+              f"Expected 21 restricted redesign envelopes; found {len(restricted_design_rows)}")
+        restricted_doc_ids = {x.get("canonical_module_id") for x in restricted_design_rows}
+        check(restricted_doc_ids == blocked_ids,
+              "Restricted redesign envelope register must cover all and only the 21 restricted/excluded modules")
+        for disposition in restricted_design_rows:
+            disposition_text = read_text(disposition.get("disposition_document", ""))
+            check("non-operational redesign and assurance envelope" in disposition_text,
+                  f"Restricted disposition document missing controlled scope label: {disposition.get('canonical_module_id')}")
+            check(not re.search(r"^\\s*(?:part def|connect)\\s+", disposition_text, flags=re.MULTILINE),
+                  f"Restricted module {disposition.get('canonical_module_id')} must not contain operational component/connect designs")
         check(all(x.get("technology_status") == "NOT_SELECTED" for x in module_design_register),
               "Module technology selections must remain NOT_SELECTED until ADR approval")
         check(all(x.get("verification_status") in {"NOT_DEFINED", "NOT_RUN"} for x in module_design_register),

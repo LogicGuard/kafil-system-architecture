@@ -78,3 +78,23 @@ A system may move from `BOUNDARY_PORTS_ONLY` to `INTERNAL_FLOW_MODEL_PRESENT` on
 - a named system owner and independent architecture reviewer accept the model and residual risks.
 
 The CSV states are inventory states only. No system is marked owner-accepted by this baseline.
+
+
+## 6. Module-level internal design coverage
+
+The 69-module catalogue is now dispositioned as follows:
+
+| Layer | Eligible modules | Logical component usages | Explicit internal flows | Restricted/excluded |
+|---|---:|---:|---:|---:|
+| L1 | 4 | 24 | 20 | 8 |
+| L2 | 7 | 35 | 28 | 3 |
+| L3 | 6 | 30 | 24 | 4 |
+| L4 | 7 | 35 | 28 | 2 |
+| L5 | 8 | 40 | 32 | 0 |
+| L6 | 10 | 50 | 40 | 0 |
+| L7 | 6 | 30 | 24 | 4 |
+| **Total** | **48** | **244** | **196** | **21** |
+
+The 48 eligible module specifications each include an internal interaction design section and are bound to the 196-row component-flow register. The 21 restricted/excluded modules each have a non-operational redesign and assurance envelope; they are not counted as operational internal designs. See `module-catalog/restricted-design-dispositions/restricted-design-envelope-register.csv`.
+
+These are source-level logical declarations. They are not 244 running components, 196 deployed connections, approved service boundaries, or executed verification evidence. All 48 module drafts remain subject to parser validation, domain/security review and owner acceptance.
