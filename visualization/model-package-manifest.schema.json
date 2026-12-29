@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kafil:visualization-model-package:0.1.0",
+  "title": "KAFIL Visualization Model Package Manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageId",
+    "version",
+    "status",
+    "intendedUse",
+    "baseline",
+    "datasets",
+    "joins",
+    "idRules",
+    "relationshipMaturity",
+    "viewCatalog",
+    "importOrder",
+    "visualizationGuidance",
+    "simulationGuidance",
+    "sourceOfTruthRule",
+    "baselineNotes"
+  ],
+  "properties": {
+    "packageId": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "status": {
+      "const": "WORKING_VISUALIZATION_PACKAGE_NOT_ACCEPTED"
+    },
+    "intendedUse": {
+      "type": "string"
+    },
+    "baseline": {
+      "type": "object"
+    },
+    "datasets": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "datasetId",
+          "path",
+          "format",
+          "entities",
+          "counts",
+          "joinKey"
+        ],
+        "properties": {
+          "datasetId": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "JSON",
+              "CSV",
+              "MERMAID"
+            ]
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counts": {
+            "type": "object"
+          },
+          "joinKey": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "joins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "relation"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "idRules": {
+      "type": "object"
+    },
+    "relationshipMaturity": {
+      "type": "object"
+    },
+    "viewCatalog": {
+      "type": "string"
+    },
+    "importOrder": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visualizationGuidance": {
+      "type": "object"
+    },
+    "simulationGuidance": {
+      "type": "object"
+    },
+    "sourceOfTruthRule": {
+      "type": "string"
+    },
+    "baselineNotes": {
+      "type": "string"
+    }
+  }
+}
