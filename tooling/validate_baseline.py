@@ -123,8 +123,20 @@ def main() -> int:
         port_type = boundary.get("port_type", "")
         source = read_text(source_path)
         declaration = f"port {port_name} : {port_type};"
-        check(bool(re.search(declaration, source)),
+        check(declaration in source,
               f"System boundary trace does not match SysML port declaration: {boundary.get('system_id')} {boundary.get('interface_id')} {port_name}:{port_type}")
+    internal_flows = read_csv("traceability/component-internal-flow-coverage.csv")
+    check(len(internal_flows) >= 10, "Runtime component internal-flow trace must contain at least 10 typed flows")
+    internal_flow_keys = [(x.get("system_id"), x.get("flow_id")) for x in internal_flows]
+    check(len(internal_flow_keys) == len(set(internal_flow_keys)), "Component internal-flow trace contains duplicate keys")
+    for flow in internal_flows:
+        source = read_text(flow.get("sysml_package", ""))
+        producer_declaration = f"port {flow.get('producer_port', '')} : {flow.get('producer_port_type', '')};"
+        consumer_declaration = f"port {flow.get('consumer_port', '')} : {flow.get('consumer_port_type', '')};"
+        exchange_declaration = f"interface {flow.get('exchange_name', '')} : {flow.get('exchange_type', '')}"
+        connection_statement = f"connect {flow.get('producer_instance', '')}.{flow.get('producer_port', '')} to {flow.get('consumer_instance', '')}.{flow.get('consumer_port', '')};"
+        check(producer_declaration in source and consumer_declaration in source and exchange_declaration in source and connection_statement in source,
+              f"Component internal-flow trace does not match typed SysML ports/connection: {flow.get('system_id')} {flow.get('flow_id')}")
     sys_plt_002_components = read_csv("system-catalog/SYS-PLT-002-component-register.csv")
     sys_plt_002_interfaces = read_csv("system-catalog/SYS-PLT-002-interface-register.csv")
     sys_plt_003_components = read_csv("system-catalog/SYS-PLT-003-component-register.csv")
