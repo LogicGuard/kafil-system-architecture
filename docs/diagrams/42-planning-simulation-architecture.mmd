@@ -1,0 +1,68 @@
+%% DGM-042 — Planning and Simulation system collaboration
+%% Status: PROPOSED AGGREGATE SIMULATION ARCHITECTURE; NON-ACTUATING AND OWNER REVIEW REQUIRED.
+flowchart LR
+  subgraph INPUTS["Governed Inputs and Authority"]
+    EVD["SYS-DOM-002 / SYS-DOM-003<br/>Versioned aggregate evidence"]
+    DEC["SYS-DOM-004<br/>Approved decision/context reference"]
+    IDT["SYS-PLT-002<br/>Identity and trust"]
+    GOV["SYS-PLT-003<br/>Purpose, classification, policy, retention"]
+    MLG["SYS-PLT-004<br/>Model/method release authority"]
+  end
+  subgraph PLN["SYS-DOM-005 — Planning & Resilience"]
+    P1["PLN-C01<br/>Scenario Set Registry"]
+    P2["PLN-C02<br/>Assumption & Constraint Manager"]
+    P3["PLN-C03<br/>Horizon / Backcasting"]
+    P4["PLN-C04<br/>Robustness / Sensitivity"]
+    P5["PLN-C05<br/>Resource Envelope"]
+    P6["PLN-C06<br/>Timeline / Dependencies"]
+    P7["PLN-C07<br/>Resilience Plan Package"]
+  end
+  subgraph SIM["SYS-DOM-006 — Simulation & Digital Twin"]
+    S1["SIM-C01<br/>Twin / Model Registry"]
+    S2["SIM-C02<br/>Calibration & Data Readiness"]
+    S7["SIM-C07<br/>Run Orchestrator"]
+    subgraph ENGINES["Bounded aggregate model families"]
+      S3["SIM-C03<br/>System Dynamics"]
+      S4["SIM-C04<br/>Aggregate Economic ABM"]
+      S5["SIM-C05<br/>Network / Service Resilience"]
+      S6["SIM-C06<br/>Impact / Counterfactual"]
+      S9["SIM-C09<br/>Cooperative Aggregate Experiment"]
+    end
+    S8["SIM-C08<br/>Result Validation & Uncertainty"]
+  end
+  RUNTIME["SYS-PLT-006<br/>Runtime evidence / quotas"]
+  F0["SYS-PLT-001 / F0<br/>Contracts, lineage and governed products"]
+  HUMAN["Accountable human reviewer"]
+  EVD --> P2
+  DEC --> P1
+  IDT --> GOV
+  GOV --> P1
+  GOV --> S7
+  MLG --> S1
+  MLG --> S7
+  P1 --> P2 --> P3
+  P2 --> P4
+  P3 --> P5 --> P6
+  S1 --> S2 --> S7
+  P1 --> S7
+  P4 --> S7
+  P5 --> S7
+  P6 --> S7
+  S7 --> S3
+  S7 --> S4
+  S7 --> S5
+  S7 --> S6
+  S7 --> S9
+  S3 --> S8
+  S4 --> S8
+  S5 --> S8
+  S6 --> S8
+  S9 --> S8
+  RUNTIME --> S7
+  S8 --> P4
+  S8 --> P7
+  P7 --> HUMAN
+  HUMAN --> F0
+  S8 --> F0
+  NOACT["No external actuation, no person-level ranking, no coercive optimization, no sanctions-evasion or disruption planning"]
+  S8 -.-> NOACT
