@@ -51,7 +51,7 @@ Render edge maturity as separate visual semantics:
 | Restricted / held / NOT_AUTHORIZED | Hidden in normal operational view; available in a separate traceability layer |
 | Unknown / unclassified | No directional runtime arrow; show an unresolved relationship marker |
 
-The platform boundary, L1–L7 functional layers and horizontal F0 must remain separate concepts. F0 is not L8. A functional module is not automatically a system, service or deployable.
+The platform boundary, L1–L7 functional layers and horizontal F0 must remain separate concepts. F0 is horizontal and is not L8. A functional module is not automatically a system, service or deployable.
 
 ## 4. Viewpoint usage
 
