@@ -102,6 +102,8 @@ package KAFIL_Verification_Architecture {
             verify requirement gOV_010 : GOV_010;
             verify requirement gOV_011 : GOV_011;
             verify requirement gOV_012 : GOV_012;
+            verify requirement gOV_013 : FailClosedPolicyDependency;
+            verify requirement gOV_014 : HumanOnlyHoldResumeAndTerminalStop;
         }
         doc /* Candidate verification allocation only. All tests remain NOT_RUN until implementation, on-prem profile and evidence are approved. */
     }
