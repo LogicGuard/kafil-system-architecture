@@ -1,0 +1,21 @@
+flowchart LR
+  S["Source Provider"] --> L["DZ-00 Landing / Quarantine"]
+  L --> E["DZ-01 Evidence + Provenance"]
+  E --> N["DZ-02 Governed Normalization"]
+  N --> A["DZ-03 Curated Aggregate Products"]
+  A --> X["DZ-04 Analytics"]
+  X --> D["DZ-05 Decisions / Planning"]
+  D --> SIM["DZ-06 Simulation / Model Artifacts"]
+  A --> SIM
+  D --> W["DZ-07 Workflow / Domain Events"]
+  X -. "registered product refs" .-> F0["SYS-PLT-001 F0 Catalogue / Contracts / Lineage"]
+  SIM -. "registered result refs" .-> F0
+  W -. "event contracts" .-> F0
+  T["SYS-PLT-002 Identity"] -.-> F0
+  G["SYS-PLT-003 Governance"] -.-> F0
+  OPS["DZ-08 Runtime / Technical Audit"] --> RET["DZ-09 Retention / Archive / Deletion"]
+  E --> RET
+  X --> RET
+  D --> RET
+  SIM --> RET
+  W --> RET

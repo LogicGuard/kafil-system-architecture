@@ -1,0 +1,21 @@
+flowchart TB
+  A["Domain / Model Owner"] --> B["Intended Use + Risk Tier"]
+  B --> C["Data Rights / Dataset Manifest"]
+  C --> D["Reproducible Training / Candidate Build"]
+  D --> E["Independent Evaluation"]
+  E --> F["Security / Privacy / Domain Review"]
+  F --> G["SYS-PLT-004 Candidate Registry"]
+  G --> H["Release Approval + Signature"]
+  H --> I["SYS-PLT-006 Runtime Admission"]
+  H --> J["SYS-EDG-001 Site-Bound Release"]
+  J --> K["SYS-EDG-002 Local Verification"]
+  I --> L["Monitoring / Drift"]
+  K --> L
+  L --> M["Rollback / Revocation / Retirement"]
+  M -. "new candidate required" .-> D
+  R["SYS-PLT-003 Policy / Purpose / Class"] -.-> C
+  R -.-> E
+  R -.-> I
+  R -.-> J
+  Z["SYS-PLT-002 Identity / Authorization"] -.-> I
+  Z -.-> K
