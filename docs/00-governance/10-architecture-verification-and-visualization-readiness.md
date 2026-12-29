@@ -22,7 +22,7 @@ This register separates authored design coverage from architecture acceptance, m
 | Aggregate ownership | 16 candidate roots referenced; 22 service profiles without a root | DDD gaps are made explicit | One authoritative writer, invariants, transaction scope and owner decision |
 | SLO / operations | 38 rows unmeasured/unapproved | SLI/SLO placeholder register exists | Workload profile, measurement, target owner, RTO/RPO and runbooks |
 | SysML v2 | 44 packages registered | Textual package manifest exists | Parser, import, type, semantic and trace validation |
-| Mermaid source views | 69 source files | Diagram source inventory can be audited | Rendering, visual review and model-conformance |
+| Mermaid source views | 75 source files | Diagram source inventory is present | Rendering, visual review and model-conformance | Diagram source inventory can be audited | Rendering, visual review and model-conformance |
 | Derived architecture requirements | 38 requirements | Candidate architecture constraints and tests are enumerated | System Owner approval and link to stakeholder/source requirements |
 | V&V execution | NOT_RUN | Verification is planned | Approved criteria, datasets, workloads, test runs and evidence |
 
@@ -36,7 +36,7 @@ This register separates authored design coverage from architecture acceptance, m
 6. Generate a coverage report linking requirements → systems → modules/components/interfaces → verification cases.
 7. Only then mark parser/semantic validation PASS. A manual text review is not parser validation.
 
-Current parser and semantic status remain NOT_PARSER_VALIDATED / NOT_SEMANTICALLY_VALIDATED. The package dependency inventory is in `sysml/package-dependency-and-validation-register.csv`.
+Current parser and semantic status remain NOT_PARSER_VALIDATED / NOT_SEMANTICALLY_VALIDATED. 44 SysML packages are registered. The package dependency inventory is in `sysml/package-dependency-and-validation-register.csv`.
 
 ## 4. Diagram render and conformance protocol
 
@@ -48,7 +48,7 @@ Current parser and semantic status remain NOT_PARSER_VALIDATED / NOT_SEMANTICALL
 6. Review readability, directionality, trust boundaries, state guards, exception branches and traceability.
 7. Mark individual diagrams RENDERED only when artifact and review evidence exist.
 
-The row-level diagram inventory is in `docs/diagrams/diagram-coverage-register.csv`. All diagrams currently remain NOT_RENDERED_OR_VISUALLY_REVIEWED unless a separate retained render artifact is linked.
+The row-level diagram inventory is in `docs/diagrams/diagram-coverage-register.csv`. The current repository contains 75 Mermaid source views, all still NOT_RENDERED_OR_VISUALLY_REVIEWED unless a separate retained render artifact is linked.
 
 ## 5. Verification and validation levels
 

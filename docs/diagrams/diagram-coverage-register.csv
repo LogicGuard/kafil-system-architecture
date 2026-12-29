@@ -68,3 +68,6 @@
 "73-data-product-state-machine","73-data-product-state-machine.mmd","GENERATED_BEHAVIOR_VIEW","STATE_MACHINE","State contracts + derived requirements","PROPOSED_NOT_RENDER_VALIDATED","NOT_RENDERED_OR_VISUALLY_REVIEWED"
 "74-model-lifecycle-and-release","74-model-lifecycle-and-release.mmd","GENERATED_MODEL_GOVERNANCE_VIEW","MODEL_LIFECYCLE","SYS-PLT-004 model governance","PROPOSED_NOT_RENDER_VALIDATED","NOT_RENDERED_OR_VISUALLY_REVIEWED"
 "75-enterprise-data-lifecycle-and-lineage","75-enterprise-data-lifecycle-and-lineage.mmd","GENERATED_DATA_VIEW","ENTERPRISE_DATA_LIFECYCLE","Enterprise Data Architecture + F0","PROPOSED_NOT_RENDER_VALIDATED","NOT_RENDERED_OR_VISUALLY_REVIEWED"
+"76","76-candidate-service-dependency-topology.mmd","GENERATED_LOGICAL_VIEW","CANDIDATE_SERVICE_DEPENDENCY_TOPOLOGY","38 candidate service profiles","PROPOSED_NOT_RENDER_VALIDATED","NOT_RENDERED_OR_VISUALLY_REVIEWED"
+"77","77-onprem-deployment-trust-zones.mmd","GENERATED_LOGICAL_VIEW","ON_PREM_DEPLOYMENT_TRUST_ZONES","Deployment architecture + system decomposition","PROPOSED_NOT_RENDER_VALIDATED","NOT_RENDERED_OR_VISUALLY_REVIEWED"
+"78","78-security-trust-boundary-map.mmd","GENERATED_SECURITY_VIEW","SECURITY_TRUST_BOUNDARIES","Security architecture and threat model","PROPOSED_NOT_RENDER_VALIDATED","NOT_RENDERED_OR_VISUALLY_REVIEWED"
