@@ -84,3 +84,43 @@ Trace every included responsibility and component to system/derived requirements
 8. Execute independent verification and record objective evidence.
 
 This document closes the initial logical decomposition artifact only, not semantic acceptance, service approval, production implementation or operational readiness.
+
+
+## Internal component orchestration — proposed realization
+
+### Governed workflow flow
+
+1. **OPS-C01** owns allow-listed workflow instance state, versioned transitions, idempotency, deadlines and accountable hand-offs.
+2. **OPS-C07** checks identity, authority, current policy and workflow state before protected transitions. It implements DENY/HOLD/STOP semantics and does not author policy.
+3. **OPS-C02** assigns review work to qualified human roles and enforces separation of duties, availability and scope.
+4. **OPS-C03** coordinates only explicitly authorized tabletop or defensive validation sessions in bounded environments, with written asset authorization, scope and stop conditions.
+5. **OPS-C04** records authorized alert/incident lifecycle facts, severity evidence, triage ownership and closure. It must not issue autonomous punitive actions.
+6. **OPS-C05** stores minimized, append-only audit references; it is not the business source of record for a decision, workflow or incident aggregate.
+7. **OPS-C06** creates human-reviewed after-action reports and remediation ownership from completed, authorized workflows/exercises.
+8. SYS-EDG-001 may provide site-health/quarantine references; restricted OPS-05 source-trace records must not be interpreted as a live feed or activated by this design.
+
+### Proposed state model
+
+`CREATED → AUTHORITY_CHECKED → ASSIGNED → IN_PROGRESS → REVIEW_PENDING → COMPLETED`
+
+Control/exception states: `HOLD`, `STOPPED` (terminal for that instance), `CANCELLED`, `EXPIRED`, `REJECTED`. Resume from HOLD requires separate authenticated human authorization, fresh policy evaluation and revalidation of the workflow version. STOP cannot be cleared on the same instance.
+
+### Invariants and authority
+
+- Workflow type, transitions, required approver roles and deadlines are allow-listed and version-controlled.
+- Commands require an authenticated principal, purpose, exact workflow version and idempotency token.
+- No self-approval; consequential transitions require independent human authority and evidence-bound review.
+- HOLD is fail-closed; STOP is terminal for the workflow instance.
+- Exercises are authorized and defensive, with written scope and safety stop conditions; no offensive playbook or live action orchestration.
+- Audit references are minimized, integrity-protected and retention-controlled; secret/raw payload data is not logged by default.
+
+### Interface realization map
+
+- `OPS-IF-001..003`: authorized workflow command, task/review assignment and bounded exercise context.
+- `OPS-IF-004..006`: incident/audit/after-action lifecycle hand-offs.
+- `OPS-IF-007..008`: review/remediation and outbound workflow audit references.
+- All interface records remain logical; identity provider, workflow transport, notification and storage technologies are unselected.
+
+### Verification focus
+
+Test allow-listed workflow types, illegal transitions, stale-version writes, idempotent commands, reviewer separation, policy expiry, HOLD/resume revalidation, terminal STOP, exercise authorization, privacy-minimized audit and no automated punitive response.
