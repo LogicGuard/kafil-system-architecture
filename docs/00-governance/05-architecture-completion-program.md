@@ -26,9 +26,9 @@ The work is managed by dependency and acceptance gates, not by an artificial fix
 | Service dependency graph | 49 source edges + 49 typed recommendations | All 49 recommendations are pending owner/security review; 3 OPS-05 paths held; synchronous graph remains unproven |
 | Service-produced event names | 30 | 8 mapped; 22 unmapped; 35 gap dispositions are documented but all remain unapproved |
 | Data contracts | 58 JSON Schemas; 22 AsyncAPI channels; 49 platform OpenAPI paths; 10 KNW-01 OpenAPI paths | Semantic ownership, producer/consumer, compatibility and event coverage need reconciliation |
-| SysML v2 | Manifest v0.6.2; 51 packages registered | Fresh parser run pending after requirement-ID reconciliation; v0.6.1 51/51 proof is historical for the prior source set |
+| SysML v2 | Manifest v0.6.2; 51/51 parsed, 0 failures | Pinned parser proof recorded; semantic engineering and System Owner acceptance remain open |
 | Architecture CI | Static validation defects are being reconciled against the current 12/14 Decision Support baseline; latest current-head workflow result is pending | KNW-01's 28-test pass remains tied to its exact historical commit; current-head rerun and all system/analytical V&V remain open |
-| Requirements | 17 system + 52 general derived + 16 Edge + 16 KNW-01 + 12 Decision Support requirements | 113 known requirements require complete bidirectional allocation and evidence; KNW-01 and Decision Support increments remain in separate traceability matrices |
+| Requirements | 113 known requirements in 5 families | Consolidated 113-row allocation review matrix exists; 17 system-level allocations and 16 general-derived allocations need owner review; 113 verification references exist and all remain NOT_RUN |
 | Architecture issues | 64 tracked issues | Open items require owner, disposition and evidence before the applicable gate |
 
 ## 3. Completion semantics
@@ -85,6 +85,8 @@ The 34 added drafts cover the remaining eligible L3–L7 modules. High-level pla
 For the 20 `RESTRICTED_REDESIGN` modules, create boundary-only records with no operational processing design, no endpoint/feed, no service runtime, and no deployment allocation. For M7-D, retain an explicit non-operational exclusion record. These records close architecture traceability; they do not convert the modules into operational designs.
 
 **Exit:** 69/69 modules have one approved-by-review disposition; restricted/excluded modules cannot appear in service composition or deployment manifests.
+
+**Requirement allocation increment:** `traceability/requirement-system-allocation-review.csv` covers 113 unique requirements across SYSTEM (17), DERIVED_GENERAL (52), EDGE (16), KNW-01 (16) and DECISION_SUPPORT (12). It links verification references but does not claim execution. The unresolved 17 system-level and 16 general-derived allocations remain explicit owner-review items.
 
 ### WP-30 — Close system/service/interface integration
 
