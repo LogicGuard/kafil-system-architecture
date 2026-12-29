@@ -1,0 +1,15 @@
+flowchart TB
+  DATA["DOM-002/003 · Aggregate Data + Models"] --> TWIN["L6-001 · Economic Digital Twin"]
+  TWIN --> SD["L6-007 · System Dynamics"]
+  TWIN --> ABM["L6-006 · Synthetic Economic ABM"]
+  TWIN --> MF["L6-004 · Aggregate Mean Field"]
+  TWIN --> NET["L6-008 · Abstract Network Simulation"]
+  TWIN --> IMP["L6-002 · Aggregate Impact Simulation"]
+  TWIN --> CFX["L6-003 · Counterfactual Simulation"]
+  TWIN --> MARL["L6-005 · Cooperative Sandbox MARL"]
+  TWIN --> GAME["L6-009 · Abstract Policy/Game Analysis"]
+  SD --> CAL["L6-010 · Calibration Candidate"]
+  ABM --> CAL
+  IMP --> VALID["SYS-PLT-004 / DOM-005 · Model Review + Resilience Analysis"]
+  CFX --> VALID
+  MARL --> VALID

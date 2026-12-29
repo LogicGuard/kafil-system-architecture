@@ -1,0 +1,12 @@
+flowchart TB
+  CASE["DOM-003/005 · Evidence / Options"] --> MCDM["L4-004 · MCDM"]
+  CASE --> RISK["L4-007 · Aggregate Risk Assessment"]
+  MCDM --> DSI["L4-005 · Process Quality Indicator"]
+  MCDM --> EXP["L4-006 · Explainability"]
+  RISK --> EXP
+  MCDM --> WB["L4-002 · Decision Workbench"]
+  DSI --> WB
+  EXP --> WB
+  WB --> HMI["L4-009 · Human Interface"]
+  HMI --> REC["L4-008 · Decision Record"]
+  REC --> WF["DOM-007 · Governed Workflow"]

@@ -1,6 +1,6 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
   "parserValidationStatus": "NOT_PARSER_VALIDATED",
@@ -346,6 +346,59 @@
         "KAFIL_Core"
       ],
       "purpose": "Proposed internal logical structure of SYS-EDG-002; review and parser validation pending."
+    },
+    {
+      "package": "KAFIL_Module_Design_Core",
+      "path": "sysml/03-modules/00_Module_Design_Core.sysml",
+      "dependsOn": [
+        "KAFIL_Core"
+      ],
+      "purpose": "Shared structural base types for module and component decomposition."
+    },
+    {
+      "package": "KAFIL_L3_Module_Architecture",
+      "path": "sysml/03-modules/01_L3_Knowledge_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Knowledge_Analytical_Architecture"
+      ],
+      "purpose": "LL3 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_L4_Decision_Module_Architecture",
+      "path": "sysml/03-modules/02_L4_Decision_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Decision_Human_Review_Architecture"
+      ],
+      "purpose": "LL4 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_L5_Planning_Module_Architecture",
+      "path": "sysml/03-modules/03_L5_Planning_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Planning_Resilience_Architecture"
+      ],
+      "purpose": "LL5 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_L6_Simulation_Module_Architecture",
+      "path": "sysml/03-modules/04_L6_Simulation_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Simulation_Digital_Twin_Architecture"
+      ],
+      "purpose": "LL6 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_L7_Workflow_Governance_Module_Architecture",
+      "path": "sysml/03-modules/05_L7_Workflow_Governance_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Workflow_Coordination_Architecture"
+      ],
+      "purpose": "LL7 module/component decomposition; structural model only."
     }
   ],
   "notes": [
@@ -363,7 +416,8 @@
     "Identity/gov schemas and SysML contracts are engineering-derived proposed contracts. They remain subject to policy-owner acceptance, interface compatibility review, test evidence and parser validation.",
     "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation.",
     "SYS-PLT-004 model lifecycle packages are proposed logical structures. Model registry, build orchestration, evaluation, signing, serving runtime and Edge rollout products remain unselected; no model is approved or deployed; parser validation remains NOT_PARSER_VALIDATED.",
-    "2026-12-29: nine logical-system structure packages added for SYS-DOM-003..007, SYS-PLT-005..006 and SYS-EDG-001..002. They remain proposed and parser validation is NOT_PARSER_VALIDATED."
+    "2026-12-29: nine logical-system structure packages added for SYS-DOM-003..007, SYS-PLT-005..006 and SYS-EDG-001..002. They remain proposed and parser validation is NOT_PARSER_VALIDATED.",
+    "2026-12-29: five L3-L7 module architecture packages and common module design core registered. They cover 37 previously added gate-eligible module drafts; SysML parser and semantic validation still pending."
   ],
   "toolchainCandidate": {
     "implementation": "Systems-Modeling/SysML-v2-Release",

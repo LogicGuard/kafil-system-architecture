@@ -75,3 +75,15 @@ A parser pass does not prove requirement satisfaction. Verification cases need i
 - `KAFIL_Edge_Site_Execution_Architecture` — `sysml/09-edge/05_Edge_Site_Execution_Architecture.sysml`; logical structure only, parser validation pending.
 
 The manifest now registers 38 packages. The complete package set must be loaded with resolved dependencies and parsed using a pinned conformant SysML v2 toolchain. Registration is not parser or semantic validation.
+
+
+## Module decomposition packages — 2026-12-29
+
+- `KAFIL_Module_Design_Core` — shared logical module/component types.
+- `KAFIL_L3_Module_Architecture` — L3 module and internal component structures for 6 modules.
+- `KAFIL_L4_Decision_Module_Architecture` — L4 module and internal component structures for 7 modules.
+- `KAFIL_L5_Planning_Module_Architecture` — L5 module and internal component structures for 8 modules.
+- `KAFIL_L6_Simulation_Module_Architecture` — L6 module and internal component structures for 10 modules.
+- `KAFIL_L7_Workflow_Governance_Module_Architecture` — L7 module and internal component structures for 6 modules.
+
+These packages structurally represent 37 L3–L7 module design drafts. They remain proposed and parser validation is NOT_PARSER_VALIDATED; component parts do not represent deployable units.

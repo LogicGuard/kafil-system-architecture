@@ -1,0 +1,11 @@
+flowchart TB
+  D2["DOM-002 · Governed Evidence"] --> TRN["L3-009 · Trend Analyzer"]
+  D2 --> THY["L3-003 · Theory Extractor"]
+  TRN --> CAE["L3-002 · Causal Engine"]
+  CAE --> HYP["L3-001 · Hypothesis Generator"]
+  CAE --> CFR["L3-010 · Counterfactual Reasoner"]
+  D2 --> VUL["L3-008 · Defensive Vulnerability Assessment"]
+  VUL -. "authorized defensive evidence only" .-> OPS["DOM-007 · Review / Remediation"]
+  HYP --> D4["DOM-004 · Human Decision Review"]
+  CFR --> D4
+  THY --> D4

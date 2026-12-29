@@ -1,0 +1,11 @@
+flowchart TB
+  INPUT["Authorized Case / Incident / Exercise"] --> TCO["L7-007 · Team Coordination"]
+  INPUT --> DTR["L7-003 · Approved Policy Constraint Evaluation"]
+  DTR --> REVIEW["Human Review / HOLD / STOP"]
+  TCO --> WRM["L7-006 · Situational Awareness Workspace"]
+  REVIEW --> WRM
+  WRM --> LOG["L7-008 · Append-only Operational Record"]
+  INPUT --> RED["L7-001 · Authorized Defensive Exercise Only"]
+  RED --> AAR["L7-010 · After-Action Review"]
+  LOG --> AAR
+  AAR --> REM["DOM-007 · Remediation Workflow"]

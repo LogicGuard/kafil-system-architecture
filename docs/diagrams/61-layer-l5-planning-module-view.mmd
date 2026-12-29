@@ -1,0 +1,12 @@
+flowchart TB
+  INPUT["DOM-003/004 · Evidence + Objectives"] --> SCG["L5-002 · Scenario Generator"]
+  INPUT --> SSIM["L5-001 · Scenario Workbench"]
+  SCG --> SSIM
+  SSIM --> WILD["L5-004 · Tail-Risk Stress Scenarios"]
+  SSIM --> DMDU["L5-006 · Deep Uncertainty Comparison"]
+  SSIM --> BACK["L5-003 · Backcasting"]
+  BACK --> TIME["L5-008 · Timeline Planner"]
+  DMDU --> ROB["L5-005 · Robustness Analyzer"]
+  ROB --> RES["L5-007 · Aggregate Resource Portfolio"]
+  TIME --> RES
+  RES --> REVIEW["DOM-004 · Human Review"]
