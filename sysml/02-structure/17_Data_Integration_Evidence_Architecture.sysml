@@ -12,71 +12,113 @@ package KAFIL_Data_Integration_Evidence_Architecture {
     part def KAFIL_DIE_Component;
 
     part def KAFIL_DIE_C01_Evidence_Intake_Adapter :> KAFIL_DIE_Component {
+        port quarantineEvidenceOut : KAFIL_EvidenceOutputPort;
+        port sourceAuthorizationIn : KAFIL_SourceAuthorizationEvidenceConsumerPort;
+        port identityApiRequired : ~KAFIL_SynchronousApiPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port sourceApiRequired : ~KAFIL_SynchronousApiPort;
         port evidenceOut : KAFIL_EvidenceOutputPort;
         port eventOut : KAFIL_EventPublisherPort;
     }
     part def KAFIL_DIE_C02_Schema_Reference_Normalizer :> KAFIL_DIE_Component {
+        port quarantineEvidenceOut : KAFIL_EvidenceOutputPort;
+        port normalizedModalityOut : KAFIL_DataProductOutputPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port evidenceIn : KAFIL_EvidenceInputPort;
         port evidenceOut : KAFIL_EvidenceOutputPort;
         port eventOut : KAFIL_EventPublisherPort;
     }
     part def KAFIL_DIE_C03_Temporal_Semantics_Manager :> KAFIL_DIE_Component {
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port evidenceIn : KAFIL_EvidenceInputPort;
         port evidenceOut : KAFIL_EvidenceOutputPort;
     }
     part def KAFIL_DIE_C04_Privacy_Scope_Enforcement_Adapter :> KAFIL_DIE_Component {
+        port sourceAuthorizationIn : KAFIL_SourceAuthorizationEvidenceConsumerPort;
+        port identityApiRequired : ~KAFIL_SynchronousApiPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port policyApiRequired : ~KAFIL_SynchronousApiPort;
         port scopeDecisionProvided : KAFIL_SynchronousApiPort;
         port policyEventIn : KAFIL_EventSubscriberPort;
     }
     part def KAFIL_DIE_C05_Aggregate_Domain_Graph_Builder :> KAFIL_DIE_Component {
+        port aggregateGraphOut : KAFIL_DataProductOutputPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port evidenceIn : KAFIL_EvidenceInputPort;
         port scopeDecisionRequired : ~KAFIL_SynchronousApiPort;
         port productOut : KAFIL_DataProductOutputPort;
         port eventOut : KAFIL_EventPublisherPort;
     }
     part def KAFIL_DIE_C06_Cross_Modal_Evidence_Fusion :> KAFIL_DIE_Component {
+        port modelReleaseIn : KAFIL_ModelReleaseConsumerPort;
+        port normalizedModalityIn : KAFIL_DataProductInputPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port evidenceIn : KAFIL_EvidenceInputPort;
         port scopeDecisionRequired : ~KAFIL_SynchronousApiPort;
         port productOut : KAFIL_DataProductOutputPort;
         port eventOut : KAFIL_EventPublisherPort;
     }
     part def KAFIL_DIE_C07_Temporal_Knowledge_Graph_Manager :> KAFIL_DIE_Component {
+        port quarantineEvidenceOut : KAFIL_EvidenceOutputPort;
+        port aggregateGraphIn : KAFIL_DataProductInputPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port evidenceIn : KAFIL_EvidenceInputPort;
         port productOut : KAFIL_DataProductOutputPort;
         port eventOut : KAFIL_EventPublisherPort;
     }
     part def KAFIL_DIE_C08_Trade_Rail_Resilience_Analytics :> KAFIL_DIE_Component {
+        port modelReleaseIn : KAFIL_ModelReleaseConsumerPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port evidenceIn : KAFIL_EvidenceInputPort;
         port scopeDecisionRequired : ~KAFIL_SynchronousApiPort;
         port productOut : KAFIL_DataProductOutputPort;
         port eventOut : KAFIL_EventPublisherPort;
     }
     part def KAFIL_DIE_C09_Evidence_Quality_Conflict_Manager :> KAFIL_DIE_Component {
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port productIn : KAFIL_DataProductInputPort;
         port evidenceOut : KAFIL_EvidenceOutputPort;
         port eventOut : KAFIL_EventPublisherPort;
     }
     part def KAFIL_DIE_C10_Evidence_Provenance_Integrity_Ledger :> KAFIL_DIE_Component {
+        port quarantineEvidenceOut : KAFIL_EvidenceOutputPort;
+        port integrityFailureEventOut : KAFIL_EventPublisherPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port evidenceIn : KAFIL_EvidenceInputPort;
         port evidenceOut : KAFIL_EvidenceOutputPort;
         port auditOut : KAFIL_AuditPublisherPort;
     }
     part def KAFIL_DIE_C11_Evidence_Product_Publisher :> KAFIL_DIE_Component {
+        port feedbackIn : KAFIL_DataProductFeedbackConsumerPort;
+        port eventIn : KAFIL_EventSubscriberPort;
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port evidenceIn : KAFIL_EvidenceInputPort;
         port productOut : KAFIL_DataProductOutputPort;
         port eventOut : KAFIL_EventPublisherPort;
     }
     part def KAFIL_DIE_C12_Quarantine_Reconciliation_Manager :> KAFIL_DIE_Component {
+        port telemetryOut : KAFIL_OperationalTelemetryPublisherPort;
         port quarantineEvidenceIn : KAFIL_EvidenceInputPort;
         port eventIn : KAFIL_EventSubscriberPort;
         port eventOut : KAFIL_EventPublisherPort;
         port auditOut : KAFIL_AuditPublisherPort;
-        port reconciliationApi : KAFIL_SynchronousApiPort;
+        port reconciliationApiProvided : KAFIL_SynchronousApiPort;
     }
 
     part def KAFIL_SYS_DOM_002_Internal_Architecture :> KAFIL_SYS_DOM_002 {
+        // External control, publication, feedback and assurance boundaries.
+        port approvedSourceProvider : KAFIL_SynchronousApiPort;
+        port identityAuthorityProvider : KAFIL_SynchronousApiPort;
+        port governancePolicyProvider : KAFIL_SynchronousApiPort;
+        port governancePolicyEventPublisher : KAFIL_EventPublisherPort;
+        port sourceAuthorizationProvider : KAFIL_SourceAuthorizationEvidencePublisherPort;
+        port modelReleaseProvider : KAFIL_ModelReleasePublisherPort;
+        port f0ProductConsumer : KAFIL_DataProductInputPort;
+        port f0EventConsumer : KAFIL_EventSubscriberPort;
+        port operationsTelemetryCollector : KAFIL_OperationalTelemetryCollectorPort;
+        port knowledgeFeedbackPublisher : KAFIL_DataProductFeedbackPublisherPort;
+        port reconciliationOperator : ~KAFIL_SynchronousApiPort;
+        port auditCollector : KAFIL_AuditSubscriberPort;
         // Typed system-boundary ports; protocol, physical route and deployment remain unselected.
         port evidenceIn : KAFIL_EvidenceInputPort;
         port policyApiRequired : ~KAFIL_SynchronousApiPort;
@@ -135,8 +177,95 @@ package KAFIL_Data_Integration_Evidence_Architecture {
             connect evidenceIntake.eventOut to quarantineReconciliation.eventIn;
         interface normalization_quarantine : KAFIL_EventExchange
             connect schemaNormalizer.eventOut to quarantineReconciliation.eventIn;
-        interface quality_quarantine : KAFIL_EventExchange
-            connect qualityConflict.eventOut to quarantineReconciliation.eventIn;
+        interface quality_to_product_publisher_events : KAFIL_EventExchange
+            connect qualityConflict.eventOut to productPublisher.eventIn;
+
+        // IF-001/002/003: explicitly mediated external source, identity and policy control.
+        interface source_api_to_intake : KAFIL_SynchronousApiInterface
+            connect approvedSourceProvider to evidenceIntake.sourceApiRequired;
+        interface identity_to_intake : KAFIL_SynchronousApiInterface
+            connect identityAuthorityProvider to evidenceIntake.identityApiRequired;
+        interface identity_to_privacy_scope : KAFIL_SynchronousApiInterface
+            connect identityAuthorityProvider to privacyScope.identityApiRequired;
+        interface policy_to_privacy_scope : KAFIL_SynchronousApiInterface
+            connect governancePolicyProvider to privacyScope.policyApiRequired;
+        interface policy_refresh_to_privacy_scope : KAFIL_EventExchange
+            connect governancePolicyEventPublisher to privacyScope.policyEventIn;
+        interface source_rights_to_intake : KAFIL_SourceAuthorizationExchange
+            connect sourceAuthorizationProvider to evidenceIntake.sourceAuthorizationIn;
+        interface source_rights_to_privacy_scope : KAFIL_SourceAuthorizationExchange
+            connect sourceAuthorizationProvider to privacyScope.sourceAuthorizationIn;
+
+        // IF-018: model artifacts are signed centrally and only consumed by named model-backed components.
+        interface model_release_to_cross_modal : KAFIL_ModelReleaseExchange
+            connect modelReleaseProvider to crossModalFusion.modelReleaseIn;
+        interface model_release_to_trade_rail : KAFIL_ModelReleaseExchange
+            connect modelReleaseProvider to tradeRailAnalytics.modelReleaseIn;
+
+        // IF-019/020: explicit normalized modality and aggregate graph hand-offs.
+        interface normalized_modality_to_cross_modal : KAFIL_DataProductExchange
+            connect schemaNormalizer.normalizedModalityOut to crossModalFusion.normalizedModalityIn;
+        interface aggregate_graph_to_temporal_graph : KAFIL_DataProductExchange
+            connect aggregateGraph.aggregateGraphOut to temporalGraph.aggregateGraphIn;
+
+        // IF-014: quarantine receives evidence references and events from the authoritative stages.
+        interface intake_quarantine_evidence : KAFIL_EvidenceExchange
+            connect evidenceIntake.quarantineEvidenceOut to quarantineReconciliation.quarantineEvidenceIn;
+        interface normalization_quarantine_evidence : KAFIL_EvidenceExchange
+            connect schemaNormalizer.quarantineEvidenceOut to quarantineReconciliation.quarantineEvidenceIn;
+        interface temporal_graph_quarantine_evidence : KAFIL_EvidenceExchange
+            connect temporalGraph.quarantineEvidenceOut to quarantineReconciliation.quarantineEvidenceIn;
+        interface integrity_quarantine_evidence : KAFIL_EvidenceExchange
+            connect provenanceIntegrity.quarantineEvidenceOut to quarantineReconciliation.quarantineEvidenceIn;
+        interface temporal_graph_quarantine_event : KAFIL_EventExchange
+            connect temporalGraph.eventOut to quarantineReconciliation.eventIn;
+        interface integrity_quarantine_event : KAFIL_EventExchange
+            connect provenanceIntegrity.integrityFailureEventOut to quarantineReconciliation.eventIn;
+
+        // IF-015: F0 publication is downstream of quality and integrity gates.
+        interface approved_product_to_f0 : KAFIL_DataProductExchange
+            connect productPublisher.productOut to f0ProductConsumer;
+        interface domain_event_to_f0 : KAFIL_EventExchange
+            connect productPublisher.eventOut to f0EventConsumer;
+        interface quarantine_event_to_f0 : KAFIL_EventExchange
+            connect quarantineReconciliation.eventOut to f0EventConsumer;
+
+        // IF-017: component telemetry is separate from domain evidence and protected audit.
+        interface telemetry_c01 : KAFIL_OperationalTelemetryExchange
+            connect evidenceIntake.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c02 : KAFIL_OperationalTelemetryExchange
+            connect schemaNormalizer.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c03 : KAFIL_OperationalTelemetryExchange
+            connect temporalSemantics.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c04 : KAFIL_OperationalTelemetryExchange
+            connect privacyScope.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c05 : KAFIL_OperationalTelemetryExchange
+            connect aggregateGraph.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c06 : KAFIL_OperationalTelemetryExchange
+            connect crossModalFusion.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c07 : KAFIL_OperationalTelemetryExchange
+            connect temporalGraph.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c08 : KAFIL_OperationalTelemetryExchange
+            connect tradeRailAnalytics.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c09 : KAFIL_OperationalTelemetryExchange
+            connect qualityConflict.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c10 : KAFIL_OperationalTelemetryExchange
+            connect provenanceIntegrity.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c11 : KAFIL_OperationalTelemetryExchange
+            connect productPublisher.telemetryOut to operationsTelemetryCollector;
+        interface telemetry_c12 : KAFIL_OperationalTelemetryExchange
+            connect quarantineReconciliation.telemetryOut to operationsTelemetryCollector;
+
+        // IF-022: consumer feedback is version-bound and cannot mutate evidence values.
+        interface knowledge_feedback_to_publisher : KAFIL_DataProductFeedbackExchange
+            connect knowledgeFeedbackPublisher to productPublisher.feedbackIn;
+
+        interface reconciliation_api_to_operator : KAFIL_SynchronousApiInterface
+            connect quarantineReconciliation.reconciliationApiProvided to reconciliationOperator;
+        interface integrity_audit_to_pl006 : KAFIL_AuditExchange
+            connect provenanceIntegrity.auditOut to auditCollector;
+        interface quarantine_audit_to_pl006 : KAFIL_AuditExchange
+            connect quarantineReconciliation.auditOut to auditCollector;
     }
 
     part dataIntegrationEvidence : KAFIL_SYS_DOM_002_Internal_Architecture;

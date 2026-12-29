@@ -1,13 +1,13 @@
 {
   "manifestId": "KAFIL-SYSML-MANIFEST-0001",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
-  "parserValidationStatus": "WHOLE_MODEL_PARSE_PASS",
+  "parserValidationStatus": "PENDING_CI_GLOBAL_MODEL_VALIDATION",
   "toolchain": {
     "parser": "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd",
     "version": null,
-    "validationRunId": "52444156740",
+    "validationRunId": null,
     "parserAdapter": "tooling/patch_monticore_sysmlv2.py",
     "lastSuccessfulRunId": "52444156740",
     "lastSuccessfulCommit": "06f2ecced9e2ab52f53d3daab5003bc6487fcc48"
@@ -416,7 +416,8 @@
       "path": "sysml/05-interfaces/06_System_Interface_Contracts.sysml",
       "dependsOn": [
         "KAFIL_Core",
-        "KAFIL_Data_Contracts"
+        "KAFIL_Data_Contracts",
+        "KAFIL_AI_Model_Lifecycle_Contracts"
       ],
       "purpose": "Shared typed API, event, evidence, data-product and audit ports/interfaces used by services and system internal models."
     },
@@ -429,7 +430,7 @@
         "KAFIL_Data_Contracts",
         "KAFIL_System_Interface_Contracts"
       ],
-      "purpose": "12-component internal architecture for SYS-DOM-002; restricted M2-A, M2-D and M2-F remain excluded."
+      "purpose": "12-component internal architecture for SYS-DOM-002 with typed external identity, policy, source-rights, model-release, F0, telemetry, audit and Knowledge feedback ports; restricted M2-A, M2-D and M2-F remain excluded."
     }
   ],
   "notes": [
@@ -464,7 +465,7 @@
   },
   "updatedAt": "2026-12-29",
   "semanticValidationStatus": "NOT_SEMANTICALLY_VALIDATED",
-  "parserEvidence": {
+  "lastSuccessfulParserEvidence": {
     "result": "PASS",
     "workflowRunId": "52444156740",
     "workflowRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52444156740",
