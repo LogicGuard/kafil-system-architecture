@@ -3,14 +3,14 @@
   "version": "0.8.0",
   "language": "OMG SysML v2.0 textual notation",
   "languageReference": "https://www.omg.org/spec/SysML/2.0",
-  "parserValidationStatus": "PENDING_CI_GLOBAL_MODEL_VALIDATION",
+  "parserValidationStatus": "WHOLE_MODEL_PARSE_PASS",
   "toolchain": {
     "parser": "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd",
     "version": null,
-    "validationRunId": null,
+    "validationRunId": "52444156740",
     "parserAdapter": "tooling/patch_monticore_sysmlv2.py",
-    "lastSuccessfulRunId": "52443325699",
-    "lastSuccessfulCommit": "49d59afa4341578b975ef7b4cad82d64143a0e46"
+    "lastSuccessfulRunId": "52444156740",
+    "lastSuccessfulCommit": "06f2ecced9e2ab52f53d3daab5003bc6487fcc48"
   },
   "packages": [
     {
@@ -452,7 +452,19 @@
     "java": "21",
     "mermaidCli": "12.2.0",
     "node": "22.13.1",
-    "status": "PINNED_FOR_CI_EXECUTION_NOT_YET_VALIDATED"
+    "status": "WHOLE_MODEL_PARSE_PASS_SEMANTIC_CONFORMANCE_PENDING"
   },
-  "updatedAt": "2026-12-29"
+  "updatedAt": "2026-12-29",
+  "semanticValidationStatus": "NOT_SEMANTICALLY_VALIDATED",
+  "parserEvidence": {
+    "result": "PASS",
+    "workflowRunId": "52444156740",
+    "workflowRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52444156740",
+    "commitSha": "06f2ecced9e2ab52f53d3daab5003bc6487fcc48",
+    "sourceFileCount": 46,
+    "scope": "whole-model-parse-and-parser-supported-checks",
+    "artifactId": "18111563934",
+    "artifactName": "kafil-sysml-parser-report",
+    "limitations": "Parser and parser-supported checks passed in one shared context; this is not a complete OMG normative semantic-conformance or stakeholder-acceptance claim."
+  }
 }
