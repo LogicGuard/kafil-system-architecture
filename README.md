@@ -137,6 +137,11 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | 15-system component/interface realization matrix | [system-design-realization-matrix.csv](system-catalog/system-design-realization-matrix.csv) |
 | 15-system internal design coverage | [13-system-internal-design-coverage.md](docs/04-logical-architecture/13-system-internal-design-coverage.md) |
 | Proposed typing of 49 service dependencies | [service-dependency-recommendations.json](validation/service-dependency-recommendations.json) |
+| Event contract gap dispositions | [event-contract-recommendations.json](validation/event-contract-recommendations.json) |
+| Event contract ownership and coverage | [12-event-contract-coverage-and-ownership.md](docs/04-logical-architecture/12-event-contract-coverage-and-ownership.md) |
+| 113-requirement system allocation review matrix | [requirement-system-allocation-review.csv](traceability/requirement-system-allocation-review.csv) |
+| Requirement allocation review method and gates | [04-requirement-system-allocation-review.md](docs/10-verification-validation/04-requirement-system-allocation-review.md) |
+| Current SysML v2 parser evidence | [sysml-parser-validation-2026-12-29.md](validation/sysml-parser-validation-2026-12-29.md) |
 
 | Purpose | Artifact |
 |---|---|
