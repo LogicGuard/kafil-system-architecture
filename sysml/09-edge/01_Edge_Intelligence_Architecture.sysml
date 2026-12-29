@@ -232,13 +232,13 @@ package KAFIL_Edge_Intelligence_Architecture {
         transition enrollmentComplete
             first provisioning
             accept EdgeIdentityValidated via lifecyclePort
-            if identityValid
+            if identityValid == true
             then enrolled;
 
         transition attestationPass
             first enrolled
             accept EdgeAttestationAccepted via lifecyclePort
-            if identityValid and attestationValid and integrityValid
+            if identityValid == true and attestationValid == true and integrityValid == true
             then attested;
 
         transition attestationFail
@@ -249,7 +249,7 @@ package KAFIL_Edge_Intelligence_Architecture {
         transition activate
             first attested
             accept EdgePolicyBundleReceived via lifecyclePort
-            if identityValid and attestationValid and policyValid and integrityValid
+            if identityValid == true and attestationValid == true and policyValid == true and integrityValid == true
             then active;
 
         transition activeDegraded
@@ -270,19 +270,19 @@ package KAFIL_Edge_Intelligence_Architecture {
         transition restoreFromDisconnected
             first disconnected
             accept EdgeConnectivityRestored via lifecyclePort
-            if identityValid and integrityValid
+            if identityValid == true and integrityValid == true
             then rejoining;
 
         transition restoreFromDegraded
             first degraded
             accept EdgeConnectivityRestored via lifecyclePort
-            if identityValid and integrityValid
+            if identityValid == true and integrityValid == true
             then rejoining;
 
         transition reattest
             first rejoining
             accept EdgeAttestationAccepted via lifecyclePort
-            if identityValid and attestationValid and integrityValid and policyValid
+            if identityValid == true and attestationValid == true and integrityValid == true and policyValid == true
             then active;
 
         transition securityQuarantine
@@ -313,7 +313,7 @@ package KAFIL_Edge_Intelligence_Architecture {
         transition maintenanceReprovision
             first maintenance
             accept EdgeEnrollmentRequested via lifecyclePort
-            if recoveryAccepted
+            if recoveryAccepted == true
             then provisioning;
 
         transition retirement
@@ -324,7 +324,7 @@ package KAFIL_Edge_Intelligence_Architecture {
         transition invalidPolicyQuarantine
             first active
             accept EdgeAttestationRejected via lifecyclePort
-            if not policyValid
+            if policyValid == true == false
             then quarantined;
     }
 
@@ -362,25 +362,25 @@ package KAFIL_Edge_Intelligence_Architecture {
         transition safeLocalDegraded
             first disconnected
             accept EdgeConnectivityDegraded via connectivityPort
-            if localPolicyLeaseValid and clockTrusted
+            if localPolicyLeaseValid == true and clockTrusted == true
             then disconnected;
 
         transition reconnectStart
             first disconnected
             accept EdgeConnectivityRestored via connectivityPort
-            if authenticatedCentralChannel
+            if authenticatedCentralChannel == true
             then rejoining;
 
         transition reconnectComplete
             first rejoining
             accept EdgeConnectivityRestored via connectivityPort
-            if authenticatedCentralChannel and centralChannelHealthy and localPolicyLeaseValid
+            if authenticatedCentralChannel == true and centralChannelHealthy == true and localPolicyLeaseValid == true
             then connected;
 
         transition invalidOfflineTrust
             first disconnected
             accept EdgeAttestationRejected via connectivityPort
-            if not localPolicyLeaseValid or not clockTrusted
+            if localPolicyLeaseValid == true == false or clockTrusted == true == false
             then quarantined;
 
         transition quarantineOnFault
@@ -396,3 +396,4 @@ package KAFIL_Edge_Intelligence_Architecture {
 
     part federatedEdge : KAFIL_FederatedEdgeSubsystem;
 }
+

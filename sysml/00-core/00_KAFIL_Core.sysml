@@ -5,8 +5,25 @@ package KAFIL_Core {
        Application/service structure is defined in KAFIL_Application_Architecture.
        This package deliberately contains no duplicate platform or layer definitions. */
 
-    item def KAFILDataEnvelope;
-    item def KAFILEvidenceEnvelope;
+    item def KAFILDataEnvelope {
+        attribute envelopeId : String;
+        attribute schemaVersion : String;
+        attribute payloadReference : String;
+        attribute classification : String;
+        attribute purpose : String;
+        attribute correlationId : String;
+        attribute provenanceReference : String;
+    }
+
+    item def KAFILEvidenceEnvelope {
+        attribute evidenceEnvelopeId : String;
+        attribute evidencePackageReference : String;
+        attribute contentDigest : String;
+        attribute lineageReference : String;
+        attribute verificationStatus : String;
+        attribute classification : String;
+        attribute purpose : String;
+    }
     item def KAFILEventEnvelope;
     item def KAFILCommandEnvelope;
 
