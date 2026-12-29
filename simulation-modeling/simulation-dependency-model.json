@@ -1,0 +1,337 @@
+{
+  "modelId": "KAFIL-SIM-DEPENDENCY-MODEL-0001",
+  "version": "0.1.0",
+  "status": "PROPOSED_LOGICAL_BEHAVIOR_MODEL",
+  "nodes": [
+    {
+      "id": "SYS-PLT-002",
+      "type": "authority",
+      "name": "Identity & Trust"
+    },
+    {
+      "id": "SYS-PLT-003",
+      "type": "authority",
+      "name": "Purpose, Policy, Privacy and Retention"
+    },
+    {
+      "id": "SYS-PLT-004",
+      "type": "authority",
+      "name": "Model and Method Release"
+    },
+    {
+      "id": "SYS-PLT-006",
+      "type": "platform",
+      "name": "Runtime and Resource Quota"
+    },
+    {
+      "id": "PLN-C01",
+      "type": "planningComponent"
+    },
+    {
+      "id": "PLN-C02",
+      "type": "planningComponent"
+    },
+    {
+      "id": "PLN-C03",
+      "type": "planningComponent"
+    },
+    {
+      "id": "PLN-C04",
+      "type": "planningComponent"
+    },
+    {
+      "id": "PLN-C05",
+      "type": "planningComponent"
+    },
+    {
+      "id": "PLN-C06",
+      "type": "planningComponent"
+    },
+    {
+      "id": "PLN-C07",
+      "type": "planningComponent"
+    },
+    {
+      "id": "SIM-C01",
+      "type": "simulationComponent"
+    },
+    {
+      "id": "SIM-C02",
+      "type": "simulationComponent"
+    },
+    {
+      "id": "SIM-C03",
+      "type": "simulationComponent"
+    },
+    {
+      "id": "SIM-C04",
+      "type": "simulationComponent"
+    },
+    {
+      "id": "SIM-C05",
+      "type": "simulationComponent"
+    },
+    {
+      "id": "SIM-C06",
+      "type": "simulationComponent"
+    },
+    {
+      "id": "SIM-C07",
+      "type": "simulationComponent"
+    },
+    {
+      "id": "SIM-C08",
+      "type": "simulationComponent"
+    },
+    {
+      "id": "SIM-C09",
+      "type": "simulationComponent"
+    },
+    {
+      "id": "SYS-DOM-002",
+      "type": "system",
+      "name": "Data Integration & Evidence"
+    },
+    {
+      "id": "SYS-DOM-003",
+      "type": "system",
+      "name": "Knowledge & Analytical Products"
+    },
+    {
+      "id": "SYS-DOM-004",
+      "type": "system",
+      "name": "Decision Support & Human Review"
+    },
+    {
+      "id": "F0",
+      "type": "fabric",
+      "name": "Common Data Fabric"
+    }
+  ],
+  "edges": [
+    {
+      "id": "SIMEDGE-001",
+      "source": "SYS-DOM-003",
+      "target": "PLN-C01",
+      "type": "GOVERNED_READ_CONTEXT",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-002",
+      "source": "SYS-DOM-004",
+      "target": "PLN-C01",
+      "type": "HUMAN_AUTHORIZED_PLANNING_REQUEST",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-003",
+      "source": "SYS-PLT-003",
+      "target": "PLN-C01",
+      "type": "PURPOSE_AND_POLICY_GATE",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-004",
+      "source": "PLN-C01",
+      "target": "PLN-C02",
+      "type": "SCENARIO_AND_ASSUMPTIONS",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-005",
+      "source": "PLN-C02",
+      "target": "PLN-C03",
+      "type": "APPROVED_ASSUMPTIONS",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-006",
+      "source": "PLN-C02",
+      "target": "PLN-C04",
+      "type": "PARAMETER_AND_CONSTRAINT_SET",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-007",
+      "source": "PLN-C03",
+      "target": "PLN-C05",
+      "type": "HORIZON_ENVELOPE",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-008",
+      "source": "PLN-C04",
+      "target": "PLN-C05",
+      "type": "ROBUSTNESS_ENVELOPE",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-009",
+      "source": "PLN-C05",
+      "target": "PLN-C06",
+      "type": "RESOURCE_ENVELOPE",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-010",
+      "source": "PLN-C06",
+      "target": "SIM-C07",
+      "type": "SCENARIO_RUN_REQUEST",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-011",
+      "source": "PLN-C01",
+      "target": "SIM-C07",
+      "type": "SCENARIO_SNAPSHOT",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-012",
+      "source": "SYS-PLT-004",
+      "target": "SIM-C01",
+      "type": "SIGNED_MODEL_RELEASE_AUTHORITY",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-013",
+      "source": "SYS-DOM-002",
+      "target": "SIM-C02",
+      "type": "AUTHORIZED_AGGREGATE_OBSERVATION",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-014",
+      "source": "SYS-DOM-003",
+      "target": "SIM-C02",
+      "type": "LINEAGE_AND_DATA_QUALITY_REFERENCE",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-015",
+      "source": "SIM-C01",
+      "target": "SIM-C07",
+      "type": "MODEL_VERSION_AND_SCOPE",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-016",
+      "source": "SIM-C02",
+      "target": "SIM-C07",
+      "type": "CALIBRATION_AND_DATA_READINESS",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-017",
+      "source": "SYS-PLT-003",
+      "target": "SIM-C07",
+      "type": "CURRENT_PURPOSE_POLICY_DECISION",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-018",
+      "source": "SYS-PLT-006",
+      "target": "SIM-C07",
+      "type": "RESOURCE_QUOTA_AND_ISOLATION",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-019",
+      "source": "SIM-C07",
+      "target": "SIM-C03",
+      "type": "BOUNDED_RUN_MANIFEST",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-020",
+      "source": "SIM-C07",
+      "target": "SIM-C04",
+      "type": "BOUNDED_RUN_MANIFEST",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-021",
+      "source": "SIM-C07",
+      "target": "SIM-C05",
+      "type": "BOUNDED_RUN_MANIFEST",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-022",
+      "source": "SIM-C07",
+      "target": "SIM-C06",
+      "type": "BOUNDED_RUN_MANIFEST",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-023",
+      "source": "SIM-C07",
+      "target": "SIM-C09",
+      "type": "BOUNDED_RUN_MANIFEST",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-024",
+      "source": "SIM-C03",
+      "target": "SIM-C08",
+      "type": "AGGREGATE_RESULT_AND_DIAGNOSTICS",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-025",
+      "source": "SIM-C04",
+      "target": "SIM-C08",
+      "type": "AGGREGATE_RESULT_AND_DIAGNOSTICS",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-026",
+      "source": "SIM-C05",
+      "target": "SIM-C08",
+      "type": "AGGREGATE_RESULT_AND_DIAGNOSTICS",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-027",
+      "source": "SIM-C06",
+      "target": "SIM-C08",
+      "type": "ESTIMATE_OR_NOT_IDENTIFIED",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-028",
+      "source": "SIM-C09",
+      "target": "SIM-C08",
+      "type": "AGGREGATE_RESULT_AND_DIAGNOSTICS",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-029",
+      "source": "SIM-C08",
+      "target": "PLN-C04",
+      "type": "VALIDATED_SENSITIVITY_AND_UNCERTAINTY",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-030",
+      "source": "SIM-C08",
+      "target": "PLN-C07",
+      "type": "VALIDATED_RESULT_PACKAGE",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-031",
+      "source": "PLN-C07",
+      "target": "SYS-DOM-004",
+      "type": "HUMAN_REVIEW_PACKAGE",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    },
+    {
+      "id": "SIMEDGE-032",
+      "source": "SIM-C08",
+      "target": "F0",
+      "type": "VERSIONED_RESULT_AND_PROVENANCE",
+      "maturity": "PROPOSED_NOT_RUNTIME"
+    }
+  ]
+}
