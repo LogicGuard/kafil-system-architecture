@@ -122,7 +122,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 - `docs/09-operational-architecture/` — governed workflows, service operations, incident, on-call and Edge runbooks
 - `docs/10-verification-validation/` — system V&V, quality attributes, SLOs and Edge test campaign
 - `docs/diagrams/` — 43 curated Mermaid architecture views
-- `interfaces/` — 58 JSON Schema drafts, platform and KNW-01 OpenAPI drafts, AsyncAPI and logical event contracts
+- `interfaces/` — 64 JSON Schema drafts, platform and KNW-01 OpenAPI drafts, AsyncAPI and logical event contracts
 - `module-catalog/` — source-preserving 69-module catalogue, enriched catalogue and service/Edge crosswalks
 - `requirements/` — system, derived architecture and source requirement inventories
 - `source-register/` — source lineage, diagram atlas and archived legacy snapshots
@@ -181,7 +181,7 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 | Edge V&V test campaign | [06-edge-verification-test-campaign.md](docs/10-verification-validation/06-edge-verification-test-campaign.md) |
 | Edge FMEA | [04-edge-failure-modes-and-effects.md](docs/07-security-governance/04-edge-failure-modes-and-effects.md) |
 | Requirement digital thread | [requirement-digital-thread.csv](traceability/requirement-digital-thread.csv) |
-| JSON Schema drafts (54) | [interfaces/json-schema](interfaces/json-schema) |
+| JSON Schema drafts (64) | [interfaces/json-schema](interfaces/json-schema) |
 | OpenAPI 3.1 logical API | [kafil-platform.openapi.yaml](interfaces/openapi/kafil-platform.openapi.yaml) |
 | AsyncAPI 3.0 event catalogue | [kafil-events.asyncapi.yaml](interfaces/asyncapi/kafil-events.asyncapi.yaml) |
 | Event coverage gap register | [event-contract-gap-register.json](interfaces/event-contract-gap-register.json) |
