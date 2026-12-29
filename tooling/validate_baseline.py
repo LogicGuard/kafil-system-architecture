@@ -364,7 +364,7 @@ def main() -> int:
               "Adapter must forbid direct source writeback and numerical simulation execution")
         check("source of truth" in visualization_adapter_contract_text.lower() and
               "NOT_IDENTIFIED" in visualization_adapter_contract_text and
-              "numeric simulation gate" in visualization_adapter_contract_text.lower(),
+              "numerical simulation gate" in visualization_adapter_contract_text.lower(),
               "Adapter documentation must preserve source authority and numeric simulation gates")
         check("READY_FOR_VISUALIZATION_AND_CONCEPTUAL_MODELING_NOT_READY_FOR_NUMERIC_SIMULATION" in phase2_readiness_text and
               "Numerical simulation entry criteria" in phase2_readiness_text and
