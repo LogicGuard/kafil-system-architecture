@@ -1,0 +1,128 @@
+# KAFIL-MOD-L7-007 — Team Coordination
+
+- Canonical module ID: `KAFIL-MOD-L7-007`
+- Original source ID: `M7-F`
+- Layer: L7
+- Parent system: `KAFIL-SYS-DOM-007`
+- Candidate service: `KAFIL-SVC-OPS-06` (proposed; implementation-gate conformance pending)
+- Implementation gate: `GUARDED_HUMAN_GOVERNED`
+- Status: **PROPOSED_INTERNAL_DESIGN_DRAFT — REVIEW REQUIRED**
+- Source I/O detail: `NOT_PRESENT_IN_LEGACY_ARCHITECTURE_SOURCE`
+- Source conflict fields: none indexed
+
+## 1. Source provenance
+
+| Field | Source-preserved value |
+|---|---|
+| Source name | Team Coordination |
+| Source mission | هماهنگی تیمی و تمرین |
+| Source algorithm/stack | Multi-Team Exercise Channels |
+| Source target/cadence | < 5s (source target; unverified) |
+
+Source conflict fields and original provenance remain in the enriched/source catalogues. Source target is not a verified SLO. For missing I/O, the envelopes below are engineering-derived and require owner approval.
+
+## 2. Purpose, scope and governance boundary
+
+Coordinate authorized governance, resilience and defensive-exercise participants through task assignment, review queues, status acknowledgements and after-action evidence. The source I/O contract is absent; the interface model is engineering-derived.
+
+GUARDED_HUMAN_GOVERNED. The Red/Blue/White source naming is not authorization for offensive activity. In-scope roles are governance sponsor, defensive control owner, reviewer, observer and recorder. No offensive tasking, targeting, external execution or escalation automation. Human approval and stop/hold are mandatory.
+
+## 3. Functional specification
+
+| Function | Responsibility | Trigger | Result | Preconditions / postconditions |
+|---|---|---|---|---|
+| F01 Intake and authority | Bind actor, purpose, scope, exact subject version and approval references. | Authorized case/event/request | Validated input manifest or HOLD | No processing without identity, policy and source authority. |
+| F02 Core function | Perform the bounded workflow/analysis/UI/recording responsibility described below. | Validated input | Candidate output or controlled interaction | Exact inputs and versioned configuration retained. |
+| F03 Quality and integrity | Validate schema, evidence, completeness, freshness and invariants. | Candidate result | Quality/integrity record | UNKNOWN or incomplete never becomes PASS. |
+| F04 Human review | Route to accountable role with conflict/dissent support. | Reviewable package | Human disposition | Separation of duties and explicit decision rights. |
+| F05 Record and hand-off | Publish versioned result/fact and evidence references. | Accepted transition/review | Receipt or HOLD | Durable, idempotent publication; no external actuation. |
+
+## 4. Internal component architecture
+
+| Component ID | Component | Responsibility | Owned state | Failure boundary |
+|---|---|---|---|---|
+| `TCO-C01` | Exercise / Coordination Charter Binder | Bind the approved purpose, sponsor, participating organizations, scope, dates and communication rules. | Versioned state in this module/context only. | Invalid authority, contract or integrity => HOLD/quarantine. |
+| `TCO-C02` | Role & Responsibility Registry | Maintain accountable roles such as exercise lead, system owner, control reviewer, defender, observer and recorder. | Versioned state in this module/context only. | Invalid authority, contract or integrity => HOLD/quarantine. |
+| `TCO-C03` | Task & Acknowledgement Coordinator | Assign review tasks, track due dates, acknowledgements, dependencies and handoffs. | Versioned state in this module/context only. | Invalid authority, contract or integrity => HOLD/quarantine. |
+| `TCO-C04` | Structured Collaboration Adapter | Provide bounded discussion, evidence references and status updates with classification and retention controls. | Versioned state in this module/context only. | Invalid authority, contract or integrity => HOLD/quarantine. |
+| `TCO-C05` | Closure & After-Action Handoff | Collect participant observations and route findings to accountable review and remediation. | Versioned state in this module/context only. | Invalid authority, contract or integrity => HOLD/quarantine. |
+
+## 5. Input/output contracts
+
+**Source input labels**
+- Source I/O contract absent. Engineering-derived inputs: authorized case/workflow/event references, actor/workload identity, purpose and policy receipt, exact object digest, provenance, classification and review context.
+
+**Source output labels**
+- Source I/O contract absent. Engineering-derived outputs: versioned review package, state/event record, signed disposition, remediation reference or sanitized status view as applicable.
+
+All derived contract candidates carry stable ID/version/digest, producer and owner, schema version, event/valid time, classification, purpose, correlation/causation reference, retention, quality and authority metadata. They are not recovered source facts.
+
+## 6. Processing and algorithm architecture
+
+- **Exercise / Coordination Charter Binder:** Bind the approved purpose, sponsor, participating organizations, scope, dates and communication rules.
+- **Role & Responsibility Registry:** Maintain accountable roles such as exercise lead, system owner, control reviewer, defender, observer and recorder.
+- **Task & Acknowledgement Coordinator:** Assign review tasks, track due dates, acknowledgements, dependencies and handoffs.
+- **Structured Collaboration Adapter:** Provide bounded discussion, evidence references and status updates with classification and retention controls.
+- **Closure & After-Action Handoff:** Collect participant observations and route findings to accountable review and remediation.
+
+Use immutable input references, explicit lifecycle transitions and bounded processing. Source technology/algorithm terms are candidate references only; concrete frameworks and deployment choices require ADRs and verification.
+
+## 7. Data model, lifecycle and invariants
+
+- Candidate records: `KAFIL-MOD-L7-007-Case`, `KAFIL-MOD-L7-007-InputManifest`, `KAFIL-MOD-L7-007-Result`, `KAFIL-MOD-L7-007-ReviewDisposition`, `KAFIL-MOD-L7-007-AuditRef`.
+- Lifecycle: `DRAFT → AUTHORITY_CHECKED → IN_SCOPE → PROCESSING / IN_REVIEW → ACCEPTED / REJECTED / HELD / STOPPED / EXPIRED` as applicable.
+- Invariants: no operation outside exact scope; all state changes identify actor and authority; version/digest binding is mandatory; no silent override; human decisions remain explicit; UNKNOWN is never PASS.
+- Idempotency: stable case/event/request ID and producer sequence; duplicate delivery returns prior receipt.
+- Consistency: local aggregate transaction plus durable outbox/inbox; no cross-context database writes.
+- Retention: approved SYS-PLT-003 policy and accountable owner; legal hold and data minimization apply.
+
+## 8. Interfaces and dependencies
+
+| Interface | Producer | Consumer | Logical contract | Transport | Authorization / failure |
+|---|---|---|---|---|---|
+| IF-01 | Authorized requester / domain system | Module | Case or event reference | NOT_SELECTED | Verified identity, purpose and scope; otherwise HOLD. |
+| IF-02 | SYS-PLT-002 / SYS-PLT-003 | Module | Identity and policy receipt | NOT_SELECTED | Central authority; stale or unavailable => deny/hold. |
+| IF-03 | Module | SYS-DOM-007 workflow | Review/work item or disposition | NOT_SELECTED | Exact digest, role and separation-of-duties; timeout does not auto-approve. |
+| IF-04 | Module | SYS-PLT-001 F0 | Versioned product/event candidate | NOT_SELECTED | Schema/lineage/class/purpose validated; durable retry. |
+| IF-05 | Module | SYS-PLT-006 | Minimized operational/audit telemetry | NOT_SELECTED | Authenticated producer; no raw payload/secrets by default. |
+
+Dependencies: `KAFIL-SYS-DOM-007`; candidate service `KAFIL-SVC-OPS-06`; SYS-PLT-001 contract/product registration; SYS-PLT-002 identity/trust; SYS-PLT-003 policy/privacy/retention; SYS-PLT-006 runtime/audit; SYS-DOM-004 human decision workflow where needed. No direct action or external asset interface.
+
+## 9. Security, privacy and safety
+
+- Recheck identity, purpose, classification and policy at each protected boundary.
+- Preserve exact authority and approval reference; module-local state cannot grant roles or permissions.
+- Enforce least privilege, explicit human approval, separation of duties, challenge, defer, reject, HOLD and STOP.
+- Minimize event and display payloads; log references/digests instead of duplicated sensitive data.
+- Keep domain decision records separate from technical platform audit infrastructure.
+- Reject stale, untrusted, malformed or out-of-scope inputs; preserve evidence for authorized review.
+- GUARDED_HUMAN_GOVERNED. The Red/Blue/White source naming is not authorization for offensive activity. In-scope roles are governance sponsor, defensive control owner, reviewer, observer and recorder. No offensive tasking, targeting, external execution or escalation automation. Human approval and stop/hold are mandatory.
+
+## 10. Resource and deployment profile
+
+- Deployment intent: on-premises KAFIL platform; this document is logical and does not define a deployable microservice or host.
+- CPU/RAM/storage/network, concurrency and availability: TBD pending representative workload and owner approval.
+- Source target/cadence `< 5s (source target; unverified)` is not a proposed or measured SLO.
+- UI rendering, solver execution, durable event writes and review workflows may require different scaling/security profiles; do not co-locate by default without workload and threat analysis.
+- No frontend framework, policy engine, solver, WORM store, messaging protocol or visualization product is selected here.
+
+## 11. Verification plan
+
+| Test ID | Objective | Method | Expected result | Status |
+|---|---|---|---|---|
+| KAFIL-MOD-L7-007-VV-01 | Gate, purpose and authorization | Negative/expired/cross-scope tests | No protected processing on deny/HOLD. | NOT_RUN |
+| KAFIL-MOD-L7-007-VV-02 | Identity and role separation | Self-approval, role escalation, replay tests | Unauthorized transition rejected. | NOT_RUN |
+| KAFIL-MOD-L7-007-VV-03 | Data/integrity correctness | Schema, digest, sequence and version tests | Invalid/incomplete input held or quarantined. | NOT_RUN |
+| KAFIL-MOD-L7-007-VV-04 | Human-control invariant | Defer/reject/hold/stop and timeout tests | No automatic approval or external action. | NOT_RUN |
+| KAFIL-MOD-L7-007-VV-05 | Durability and recovery | Duplicate event, restart, outbox/inbox replay and restore | No silent loss or duplicate business effect. | NOT_RUN |
+| KAFIL-MOD-L7-007-VV-06 | Privacy and audit | Access/export and retention tests | Least privilege and policy-bound evidence trail. | NOT_RUN |
+
+
+## 12. Traceability and open decisions
+
+- Parent system: `KAFIL-SYS-DOM-007`; candidate service: `KAFIL-SVC-OPS-06`.
+- Source I/O status: `NOT_PRESENT_IN_LEGACY_ARCHITECTURE_SOURCE`; source conflict: none indexed.
+- Candidate engineering requirement: `KAFIL-ENGREQ-L7-007-01`; must be reconciled with canonical requirements register.
+- SysML trace: `KAFIL_KAFIL_MOD_L7_007`; add to L7 behavior and interaction packages.
+- Open decisions: process/system owner; RACI; exact schemas; role catalogue; retention/legal hold; incident and exercise taxonomy; UI accessibility; audit trust anchor/key custody; operational support; service boundary and resource profile.
+- Approval: none recorded; draft only.
