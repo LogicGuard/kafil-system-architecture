@@ -1,0 +1,22 @@
+%% DGM-050 — Scenario definition and approval lifecycle
+%% Status: PROPOSED HUMAN-GOVERNED SCENARIO LIFECYCLE.
+stateDiagram-v2
+  [*] --> DRAFT
+  DRAFT --> SCOPE_REVIEW: submit scenario metadata
+  SCOPE_REVIEW --> DATA_READINESS: purpose, scope and owner review pass
+  SCOPE_REVIEW --> HOLD: scope/policy ambiguity
+  DATA_READINESS --> ASSUMPTION_REVIEW: authorized aggregate inputs ready
+  DATA_READINESS --> INSUFFICIENT_DATA: missing/stale/incompatible input
+  ASSUMPTION_REVIEW --> MODEL_MATCH: assumptions, constraints and units reviewed
+  ASSUMPTION_REVIEW --> HOLD: unresolved/prohibited assumption
+  MODEL_MATCH --> HUMAN_APPROVAL: compatible approved model profile found
+  MODEL_MATCH --> NOT_IDENTIFIED: no valid model/estimand match
+  HUMAN_APPROVAL --> BASELINED: named human approves exact scenario version
+  HUMAN_APPROVAL --> REJECTED: reviewer rejects
+  BASELINED --> SUPERSEDED: new scenario version accepted
+  HOLD --> SCOPE_REVIEW: separately authenticated human resume + revalidation
+  INSUFFICIENT_DATA --> DATA_READINESS: new data snapshot and re-review
+  NOT_IDENTIFIED --> DRAFT: new estimand/model specification version
+  BASELINED --> [*]
+  REJECTED --> [*]
+  SUPERSEDED --> [*]
