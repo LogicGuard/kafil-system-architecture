@@ -238,7 +238,7 @@
       },
       {
         "path": "docs/12-simulation-modeling/03-phase-2-visualization-and-simulation-readiness.md",
-        "blobSha": "e747863e259fbb3c262aa3b5fd4618544ba8483b"
+        "blobSha": "aea96f428a30c90a1dd59a0dc0b36b8ec680f864"
       }
     ],
     "sourceSnapshotPolicy": "Exact Git blob SHAs per source file; no synthetic global commit is asserted because derived exports were generated from several sequential source snapshots."
