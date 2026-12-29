@@ -1,4 +1,5 @@
 package KAFIL_Identity_Governance_Contracts {
+    private import ScalarValues::*;
     // Logical data contracts only. Physical JSON Schema definitions are maintained in interfaces/json-schema.
 
     item def KAFIL_PrincipalContext {
@@ -17,7 +18,7 @@ package KAFIL_Identity_Governance_Contracts {
     item def KAFIL_AuthorizationRequest {
         attribute requestId : String;
         attribute principalContextReference : String;
-        attribute action : String;
+        attribute 'action' : String;
         attribute resourceType : String;
         attribute resourceId : String;
         attribute purposeReference : String;

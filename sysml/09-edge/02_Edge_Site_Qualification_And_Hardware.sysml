@@ -1,4 +1,5 @@
 package KAFIL_Edge_Site_Qualification {
+    private import ScalarValues::*;
     public import KAFIL_Edge_Intelligence_Architecture::*;
     public import KAFIL_Edge_Requirements::*;
 
