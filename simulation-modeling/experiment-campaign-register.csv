@@ -1,0 +1,7 @@
+"experiment_id","name","scenario_ids","input_snapshot_or_design","expected_analysis_outputs","execution_status","owner","open_gate"
+"EXP-001","Baseline calibration","All model families","Baseline and hold-out aggregate data snapshot","Fit, residual structure, dimensional checks, calibration status","NOT_RUN","Model Owner","No thresholds selected"
+"EXP-002","Scenario comparison","SCN-001;SCN-002;SCN-003","Versioned scenario alternatives with exact assumption sets","Outcome envelopes, scenario differences and limitations","NOT_RUN","Domain Owner","No scenario defaults or parameter values"
+"EXP-003","Parameter sensitivity","SCN-001;SCN-002;SCN-003;SCN-004","Reviewed parameter ranges and uncertainty representation","Sensitivity profiles and influential assumptions","NOT_RUN","Model Owner","Range approval required before run"
+"EXP-004","Uncertainty propagation","All eligible model families","Approved input, parameter and structural uncertainty descriptions","Distributions/envelopes; coverage and uncertainty attribution","NOT_RUN","Model Owner","Replicate count and interval level TBD"
+"EXP-005","Counterfactual identification review","SCN-005","Pre-registered estimand, DAG/causal assumptions and support report","Identification gate and estimate or NOT_IDENTIFIED disposition","NOT_RUN","Research Owner","No estimate unless all gates pass"
+"EXP-006","Edge availability and rejoin","SCN-006","Aggregate site-class and queue/rejoin assumptions","Availability envelope, queue convergence, recovery window","NOT_RUN","Edge Owner","No hardware/runtime sizing implied"
