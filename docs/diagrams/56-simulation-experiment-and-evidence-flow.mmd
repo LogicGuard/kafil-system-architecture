@@ -1,0 +1,23 @@
+%% DGM-056 — Simulation experiment, reproducibility and evidence flow
+%% Status: PROPOSED MODELING WORKFLOW; all experiments NOT_RUN.
+flowchart LR
+  SCN["ScenarioVersion"] --> ASM["Assumption / Constraint Set"]
+  ASM --> PAR["ParameterSet + Units + Uncertainty"]
+  PAR --> MOD["Approved ModelVersion + Digest"]
+  DATA["Authorized DatasetSnapshot + Lineage"] --> RUN["Run Manifest"]
+  MOD --> RUN
+  PAR --> RUN
+  SCN --> RUN
+  EXP["Experiment Design + Pre-registration + Seed"] --> RUN
+  GOV["Identity / Purpose / Policy / Human Approval"] --> RUN
+  QUOTA["Resource Quota / Stop Conditions"] --> RUN
+  RUN --> EXEC["Isolated aggregate model execution"]
+  EXEC --> RES["SimulationResult + Uncertainty + Limitations"]
+  RES --> VAL["13 validation gates"]
+  VAL -->|PASS| HUMAN["Independent human review"]
+  VAL -->|FAIL / HOLD / NOT_IDENTIFIED| STOP["Withhold result / record disposition"]
+  HUMAN -->|accept exact digest| PUB["Governed result product / F0"]
+  HUMAN -->|reject| STOP
+  NOTE["Run count: 0 · Calibration: 0 · Experiment status: NOT_RUN"]
+  STOP --> NOTE
+  PUB --> NOTE
