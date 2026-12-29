@@ -135,6 +135,8 @@ Authoritative engineering workspace for the KAFIL platform: system engineering, 
 
 | 15 system interface control drafts | [system-interface-control-drafts.md](system-catalog/system-interface-control-drafts.md) |
 | 15-system component/interface realization matrix | [system-design-realization-matrix.csv](system-catalog/system-design-realization-matrix.csv) |
+| 48-module internal-design realization matrix | [module-design-realization-matrix.csv](module-catalog/module-design-realization-matrix.csv) |
+| Module internal-design standard | [14-module-internal-design-standard.md](docs/04-logical-architecture/14-module-internal-design-standard.md) |
 | 15-system internal design coverage | [13-system-internal-design-coverage.md](docs/04-logical-architecture/13-system-internal-design-coverage.md) |
 | Proposed typing of 49 service dependencies | [service-dependency-recommendations.json](validation/service-dependency-recommendations.json) |
 | Event contract gap dispositions | [event-contract-recommendations.json](validation/event-contract-recommendations.json) |
