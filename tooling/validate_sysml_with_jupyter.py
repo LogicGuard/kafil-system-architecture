@@ -190,6 +190,10 @@ def main() -> int:
     if manifest_errors:
         report["status"] = "FAILED"
         finish_report(report)
+        print("SysML manifest validation failed:")
+        for error in manifest_errors:
+            print(f"- {error}")
+        print(f"Diagnostic report: {REPORT_PATH}")
         return 1
 
     manager = KernelManager(kernel_name=KERNEL_NAME)
@@ -243,10 +247,24 @@ def main() -> int:
             pass
 
     finish_report(report)
+    failed_packages = [
+        {
+            "package": item.get("package"),
+            "path": item.get("path"),
+            "diagnostics": item.get("diagnostics", []),
+        }
+        for item in report.get("packageResults", [])
+        if item.get("status") != "PARSED"
+    ]
     print(json.dumps({
         "status": report["status"],
+        "manifestVersion": report.get("manifestVersion"),
+        "manifestPackageCount": report.get("manifestPackageCount"),
         "passedPackages": report.get("passedPackages", 0),
         "failedPackages": report.get("failedPackages", len(report.get("manifestDiagnostics", []))),
+        "manifestDiagnostics": report.get("manifestDiagnostics", []),
+        "runnerError": report.get("runnerError"),
+        "packageFailures": failed_packages,
         "reportPath": str(REPORT_PATH),
     }, indent=2))
     return 0 if report["status"] == "PARSER_PASSED_NOT_ENGINEERING_ACCEPTED" else 1
