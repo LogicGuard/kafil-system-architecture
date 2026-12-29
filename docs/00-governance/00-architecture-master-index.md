@@ -28,6 +28,9 @@
 - [Enterprise data architecture](../04-logical-architecture/15-enterprise-data-architecture.md)
 - [Consolidated interface control register](../04-logical-architecture/16-consolidated-interface-control-register.md)
 - [Service dependency topology audit](../04-logical-architecture/17-service-dependency-topology-audit.md)
+- [Consolidated interface control register](../04-logical-architecture/16-consolidated-interface-control-register.md)
+- [Enterprise data architecture](../04-logical-architecture/15-enterprise-data-architecture.md)
+- [Platform operations, SRE and recovery](../04-logical-architecture/systems/SYS-PLT-006-platform-operations-sre-recovery-detailed-design.md)
 - [Architecture verification and visualization readiness](10-architecture-verification-and-visualization-readiness.md)
 
 ## 3. Detailed system designs
@@ -62,6 +65,9 @@
 - [AI model risk and LLM/RAG guardrails](../05-security/02-ai-model-risk-and-llm-guardrails.md)
 - [Model governance lifecycle](../04-logical-architecture/systems/SYS-PLT-004-mlops-model-governance-detailed-design.md)
 - [Service operations and recovery register](../../system-catalog/SYS-PLT-006-service-operations-recovery-register.csv)
+- [Quality attribute scenarios](../../traceability/quality-attribute-scenarios.csv)
+- [Model lifecycle register](../../system-catalog/SYS-PLT-004-model-lifecycle-register.csv)
+- [Consolidated interface inventory](../../system-catalog/consolidated-interface-control-register.csv)
 
 ## 6. SysML and diagram atlas
 
@@ -74,6 +80,9 @@
 ## 7. Decision records
 
 - [Architecture decision register](../../architecture-decisions/README.md)
+- [Static consistency audit](12-architecture-static-consistency-audit.md)
+- [Legacy issue reassessment](../../validation/architecture-issue-reassessment-register.csv)
+- [Static audit checks](../../validation/architecture-static-audit.csv)
 - Proposed ADR-012: F0 horizontal data fabric.
 - Proposed ADR-013: DDD aggregate ownership before service freeze.
 - Proposed ADR-014: event delivery semantics.
