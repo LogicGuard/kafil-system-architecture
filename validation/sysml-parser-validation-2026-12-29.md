@@ -24,6 +24,17 @@
 
 The parser workflow output identifies manifest `0.6.2`, a package count of 51, 51 passed packages and zero failures. The result is tied to the exact branch head and immutable artifact above. Later static-validator-only commits did not change SysML sources or the package/dependency set.
 
+## Latest parser execution on the visualization-ready baseline
+
+- Branch: `work/arch-016-context-dependency-integrity`
+- Commit: `af9ba44d23f8e036c6e9468997ff37013c8a786b`
+- Manifest: `0.6.2`
+- Packages: **51 passed, 0 failed**
+- Workflow run: [52426531982](https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52426531982)
+- Immutable artifact: [18105071524](https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52426531982/artifacts/18105071524)
+- Artifact SHA-256: `c3f9290198c6d34e57fdc174ee88a56fe22a7db6e8f18313b22c6878b9f75e93`
+
+This run validates the same 51-package manifest v0.6.2 against the visualization-ready baseline. Parser success remains distinct from semantic architecture acceptance and requirement verification.
 ## Historical parser validations
 
 - Manifest v0.6.1: 51/51 packages parsed successfully (run `52414054843`). Retained for audit trail only; superseded by v0.6.2.
