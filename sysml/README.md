@@ -29,7 +29,7 @@ The model is authored against OMG Systems Modeling Language (SysML) v2.0 textual
 16. `KAFIL_Deployment_Architecture`, `KAFIL_Edge_Intelligence_Architecture`, `KAFIL_Edge_Site_Qualification` and `KAFIL_Edge_Technology_Architecture`.
 17. `KAFIL_L3_Governed_Module_Designs`, `KAFIL_Decision_Support_Architecture`, `KAFIL_Planning_Resilience_Architecture`, `KAFIL_Simulation_Digital_Twin_Architecture`, `KAFIL_Workflow_Accountable_Coordination_Architecture`, `KAFIL_Integration_API_Mediation_Architecture`, `KAFIL_Runtime_Service_Operations_Architecture`, `KAFIL_Central_Edge_Fleet_Release_Architecture` and `KAFIL_Federated_Edge_Site_Execution_Architecture`.
 
-The pinned 2026-10 SysML v2 pilot kernel (0.64.0) previously parsed and resolved all 39 packages in manifest v0.5.10. Nine cross-layer system packages have since been added in v0.6.0, so that earlier result is historical and does not validate the current 48-package manifest. A fresh parser run is required. This is pilot-parser evidence, not formal OMG conformance certification. See [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
+The pinned 2026-10 SysML v2 pilot kernel (0.64.0), using Java 21, parsed and resolved all 51 packages registered in manifest v0.6.2 with zero package failures. Reproducible evidence is recorded in workflow run `52416166752` and the immutable artifact referenced from `validation/sysml-parser-validation-2026-12-29.md`. This is pilot parser/load evidence, not formal OMG conformance certification, semantic model acceptance, stakeholder validation or requirement verification. See [SysML v2 Toolchain Selection](../docs/00-governance/03-sysml-v2-toolchain-selection.md).
 
 ## Model status
 
@@ -43,7 +43,7 @@ The pinned 2026-10 SysML v2 pilot kernel (0.64.0) previously parsed and resolved
 - ESV ownership: proposed; pending ADR-003 acceptance.
 - Behavioral model: safe governed workflow abstraction.
 - Verification model: case definitions exist; all requirement verification cases remain NOT_RUN.
-- Parser status: **NOT_PARSER_VALIDATED for manifest v0.6.0**. Historical evidence: v0.5.10 parsed/resolved 39/39 packages; v0.6.0 now contains 48 packages and must pass a fresh parser run. Semantic engineering review, requirement verification and stakeholder acceptance remain separate gates.
+- Parser status: **PARSER_PASSED_NOT_ENGINEERING_ACCEPTED for manifest v0.6.2** (51/51 packages; zero parser failures). Semantic engineering review, system-owner acceptance, requirement verification and stakeholder acceptance remain separate gates.
 
 ## Modeling rules
 
@@ -64,6 +64,6 @@ The pinned 2026-10 SysML v2 pilot kernel (0.64.0) previously parsed and resolved
 5. Check cardinality, interface direction and connection conformance.
 6. Check requirement verification references.
 7. Export an immutable validation report tied to the exact Git commit SHA.
-8. The historical parse/load gate passed for manifest v0.5.10 (39 packages). The expanded v0.6.0/48-package manifest is pending a fresh parse/load run; only after parser success, semantic engineering review and owner acceptance may a model baseline be tagged.
+8. The current manifest v0.6.2 passed parse/load for all 51 packages. Parser success is necessary but not sufficient: semantic model review, interface/connection conformance, requirement verification and owner acceptance must still pass before the model baseline can be tagged.
 
 A parser pass does not prove requirement satisfaction. Verification cases need independent execution evidence.
