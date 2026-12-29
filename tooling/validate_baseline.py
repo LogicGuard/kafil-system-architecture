@@ -1006,9 +1006,26 @@ def main() -> int:
     diagram_files = list((ROOT / "docs/diagrams").glob("*.mmd"))
     issue_text = read_text("validation/architecture-issue-register.md")
     issue_count = len(re.findall(r"^\| OPEN-\d{3} \|", issue_text, flags=re.MULTILINE))
+    reassessment_rows = read_csv("validation/architecture-issue-reassessment-register.csv")
+    source_issue_ids = {row.get("issue_id") for row in reassessment_rows}
+    closure_matrix_text = read_text("docs/00-governance/19-architecture-closure-evidence-matrix.md")
+    closure_matrix_ids = []
+    for line in closure_matrix_text.splitlines():
+        if line.startswith("| CL-"):
+            fields = line.split("|")
+            if len(fields) > 2:
+                for token in fields[2].split(","):
+                    value = token.strip()
+                    if value:
+                        closure_matrix_ids.append(value if value.startswith("OPEN-") else f"OPEN-{value.zfill(3)}")
+    check(len(source_issue_ids) == 59, f"Expected 59 reassessed issue records; found {len(source_issue_ids)}")
+    check(set(closure_matrix_ids) == source_issue_ids,
+          "Closure workstreams must cover every reassessed issue exactly at least once")
+    check(len(closure_matrix_ids) == len(set(closure_matrix_ids)),
+          "Closure workstreams must not assign an issue to more than one primary workstream")
     check(len(diagram_files) >= 37, f"Expected at least 37 Mermaid views; found {len(diagram_files)}")
     check(issue_count >= 49, f"Expected at least 49 architecture issue records; found {issue_count}")
-    print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records")
+    print(f"PASS documentation views: {len(diagram_files)} diagrams; {issue_count} issue records; {len(closure_matrix_ids)} closure assignments")
 
     print("\nSysML parser validation: NOT RUN (separate required validation stage)")
     if ERRORS:
